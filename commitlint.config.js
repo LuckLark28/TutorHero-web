@@ -1,4 +1,4 @@
 // eslint-disable-next-line no-undef
 module.exports = {
-    extends: ['@commitlint/copnfig-conventional']
+    extends: ['@commitlint/config-conventional']
 }
