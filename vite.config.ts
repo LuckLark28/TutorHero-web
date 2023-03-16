@@ -23,5 +23,14 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       'components': '@/components'
     }
+  },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://152.136.185.210:5000',
+        rewrite: (path) => path.replace(/^\/api/, ""),
+        changeOrigin: true
+      }
+    }
   }
 })

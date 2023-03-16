@@ -1,11 +1,15 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+
+import publicRoutes from './publicRouter'
+import tutorHelpRoutes from './tutorHelp'
 
 const routes: RouteRecordRaw[] = [
+  ...tutorHelpRoutes,
+  ...publicRoutes,
   {
-    path: '/',
+    path: '/home',
     name: 'home',
-    component: HomeView
+    component: () => import('@/views/home/home.vue')
   },
   {
     path: '/about',
@@ -13,7 +17,12 @@ const routes: RouteRecordRaw[] = [
     // route level code-splitting
     // this generates a separate chunk (About.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
-    component: () => import('@/views/AboutView.vue')
+    component: () => import('@/views/login/index.vue')
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('@/views/login/index.vue')
   }
 ]
 

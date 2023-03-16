@@ -1,12 +1,13 @@
-import axios from 'axios'
+// import axios from 'axios'
 
-axios.defaults.baseURL = ''
+export * from './landing/landing'
+export * from './home/home'
+export * from './common/common'
+
+export * from './postDemand/postDemand'
+
+// axios.defaults.baseURL = '/api'
 // axios.defaults.headers =
 // axios.defaults.timeout =
-
-axios.interceptors.request.use()
-
-console.log(import.meta.env.BASE_URL);
-
 
 // axios.get()
