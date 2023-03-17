@@ -3,17 +3,17 @@
     <el-card :body-style="{ padding: '0px' }" style="height: 100%" shadow="hover">
       <div @click="clickServiceGoods(serviceGood.service_uuid)">
         <el-image
-          style="width: 270px; height: 162px; border-bottom: 1px solid lightgray"
+          class="main-image"
           :src="serviceGood.images[0]"
         />
-        <div style="display: flex; padding: 0 20px">
-          <el-image style="width: 50px" :src="serviceGood.tutor.avatar" />
-          <div style="padding-left: 20px">
+        <div class="tutor-info">
+          <el-image class="avatar" :src="serviceGood.tutor.avatar" />
+          <div style="padding-left: 1rem">
             <div class="tutor-nickname">{{ serviceGood.tutor.nickname }}</div>
             <div class="tutor-authenticated">{{ serviceGood.tutor.tutor_rank }}</div>
           </div>
         </div>
-        <div style="padding: 20px">
+        <div class="service-title">
           <span>{{ ellipsis(serviceGood.service_title) }}</span>
         </div>
         <div class="rank-wrapper">
@@ -23,7 +23,9 @@
             <span class="tutor-rate">({{ serviceGood.rate.rate_cnt }})</span>
           </div>
           <div class="tutor-rank">
-            <el-tag style="font-size: 14px" type="info">{{ serviceGood.service_category }}</el-tag>
+            <el-tag style="font-size: .8rem" type="info">
+              {{ serviceGood.service_category }}
+            </el-tag>
           </div>
         </div>
       </div>
@@ -32,9 +34,9 @@
 
       <el-row>
         <el-col :span="8" :offset="16">
-          <div style="font-size: 20px">
+          <div style="font-size: 1.4rem">
             ¥{{ serviceGood.service_price }}
-            <span style="font-size: 12px"> 起</span>
+            <span style="font-size: .8rem"> 起</span>
           </div>
         </el-col>
       </el-row>
@@ -59,8 +61,8 @@ export default defineComponent({
   setup() {
     const ellipsis = (value: string) => {
       if (!value) return ''
-      if (value.length > 35) {
-        return value.slice(0, 35) + '...'
+      if (value.length > 25) {
+        return value.slice(0, 25) + '...'
       }
       return value
     }
@@ -70,7 +72,6 @@ export default defineComponent({
     }
 
     return {
-      // tutor,
       ellipsis,
       clickServiceGoods
     }
@@ -81,39 +82,57 @@ export default defineComponent({
 <style scoped lang="less">
 .card-wrapper {
   cursor: pointer;
-  width: 270px;
-  min-width: 270px;
-  height: 370px;
-  min-height: 370px;
+  width: 18rem;
+  min-width: 18rem;
+  height: 24rem;
+  min-height: 24rem;
+
+  .main-image {
+    width: 18rem;
+    height: 10rem;
+    border-bottom: 1px solid lightgray;
+  }
+  .tutor-info {
+    display: flex;
+    padding: .7rem 1.4rem;
+  }
+
+  .avatar {
+    width: 3rem
+  }
+  .tutor-nickname {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+  .tutor-authenticated {
+    font-size: 1rem;
+    color: orange;
+  }
+
+  .service-title {
+    height: 3.3rem; margin: .7rem; font-size: 1.1rem;
+  }
 }
-.tutor-nickname {
-  font-size: 20px;
-  font-weight: bold;
-}
-.tutor-authenticated {
-  font-size: 16px;
-  color: orange;
-}
+
 
 .rank-wrapper {
   display: flex;
   justify-content: space-between;
-  padding: 0 10px;
+  padding: 0 .5rem;
   .star-filled {
-    width: 24px;
+    width: 1.5rem;
     vertical-align: middle;
     color: orange;
   }
   .tutor-rate {
     margin-left: 2px;
     color: orange;
-    font-size: 15px;
-    line-height: 20px;
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
   .tutor-rank {
-    font-size: 14px;
+    font-size: 1rem;
     color: orange;
-    // padding-top: 3px;
   }
 }
 </style>

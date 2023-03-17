@@ -9,7 +9,7 @@
       </el-button>
     </el-card>
     <el-card class="welcome-right" :body-style="{ padding: '0px' }">
-      <el-carousel trigger="click" height="250px" style="width: 100%">
+      <el-carousel trigger="click" style="width: 100%">
         <el-carousel-item v-for="(item, index) in topCarousel" :key="index">
           <el-link :href="item.redirect_url">
             <el-image :src="item.image_src" />
@@ -36,18 +36,6 @@ export default defineComponent({
       topCarousel.value = responseUnwrapper(res) ?? []
     })
 
-    onMounted(() => {
-      window.onresize = () => {
-        return (() => {
-          if (document.body.clientWidth < 1400) {
-            showWelcomeLeft.value = false
-          } else {
-            showWelcomeLeft.value = true
-          }
-        })()
-      }
-    })
-
     const postDemand = () => {
       emit('openPostDemandDialog')
     }
@@ -62,41 +50,40 @@ export default defineComponent({
 
 <style scoped lang="less">
 .welcome-box {
-  max-height: 250px;
+  width: 80rem;
+  margin: 1.8rem auto;
   display: flex;
   justify-content: space-between;
-  padding: 30px 15%;
 
   .welcome-left {
     position: relative;
-    min-width: 250px;
-    width: 250px;
-    min-height: 250px;
-    height: 250px;
+    width: 20rem;
     text-align: center;
 
     .welcome-title {
-      font-size: 22px;
+      font-size: 1.4rem;
       font-weight: bold;
       display: inline-block;
-      margin-top: 20px;
+      margin-top: 1.3rem;
     }
 
     .welcome-message {
-      font-size: 18px;
+      font-size: 1.2rem;
       display: inline-block;
-      margin: 20px;
+      margin: 1.3rem;
     }
 
     .welcome-btn {
-      margin-top: 10px;
+      width: 6rem;
+      margin-top: 1rem;
     }
   }
 
   .welcome-right {
-    width: 900px;
-    min-width: 900px;
-    // margin-left: 40px;
+    width: 54rem;
+    height: 15rem;
+    min-width: 54rem;
+    min-height: 15rem;
   }
 }
 

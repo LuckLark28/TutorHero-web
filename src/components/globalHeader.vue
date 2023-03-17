@@ -1,50 +1,53 @@
 <template>
-  <div class="header">
-    <div>
-      <el-link class="title" :underline="false">TutorHero</el-link>
-    </div>
-    <div>
-      <div class="navi-group">
-        <el-link class="navi" :underline="false"> 邀请领现金 </el-link>
-        <el-popover trigger="click">
-          <template #reference>
-            <span class="navi icon-navi">
-              <el-icon size="22px"><Bell /></el-icon>
-              10
-            </span>
-          </template>
+  <div style="width: 100%; border-bottom: 1px solid gray;">
+    <div class="header">
+      <div>
+        <el-link class="title" :underline="false">TutorHero</el-link>
+      </div>
+      <div>
+        <div class="navi-group">
+          <el-link class="navi" :underline="false"> 邀请领现金 </el-link>
+          <el-popover trigger="click">
+            <template #reference>
+              <span class="navi icon-navi">
+                <el-icon size="22px"><Bell /></el-icon>
+                10
+              </span>
+            </template>
 
-          聊天内容
-        </el-popover>
-        <el-popover trigger="click">
-          <template #reference>
-            <span class="navi icon-navi">
-              <el-icon size="22px"><Message /></el-icon>10
-            </span>
-          </template>
+            聊天内容
+          </el-popover>
+          <el-popover trigger="click">
+            <template #reference>
+              <span class="navi icon-navi">
+                <el-icon size="22px"><Message /></el-icon>10
+              </span>
+            </template>
 
-          聊天内容
-        </el-popover>
-        <el-link class="navi" :underline="false">Orders</el-link>
-        <el-dropdown trigger="click" style="cursor: pointer" @command="handleCommand">
-          <span>
-            <el-image style="width: 40px" :src="'/src/assets/home/banner.svg'" />
-          </span>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item command="account">账户信息</el-dropdown-item>
-              <el-dropdown-item command="invite">邀请领现金</el-dropdown-item>
-              <el-dropdown-item command="postDemand">发布需求</el-dropdown-item>
-              <el-dropdown-item command="becomeTutor" divided>成为 tutor</el-dropdown-item>
-              <el-dropdown-item command="myWallet">我的钱包</el-dropdown-item>
-              <el-dropdown-item command="helpCentre" divided>帮助中心</el-dropdown-item>
-              <el-dropdown-item command="customerService">联系客服</el-dropdown-item>
-              <el-dropdown-item command="logout" divided>Logout</el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
+            聊天内容
+          </el-popover>
+          <el-link class="navi" :underline="false">Orders</el-link>
+          <el-dropdown trigger="click" style="cursor: pointer" @command="handleCommand">
+            <span>
+              <el-image class="avatar" :src="'/src/assets/home/banner.svg'" />
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="account">账户信息</el-dropdown-item>
+                <el-dropdown-item command="invite">邀请领现金</el-dropdown-item>
+                <el-dropdown-item command="postDemand">发布需求</el-dropdown-item>
+                <el-dropdown-item command="becomeTutor" divided>成为 tutor</el-dropdown-item>
+                <el-dropdown-item command="myWallet">我的钱包</el-dropdown-item>
+                <el-dropdown-item command="helpCentre" divided>帮助中心</el-dropdown-item>
+                <el-dropdown-item command="customerService">联系客服</el-dropdown-item>
+                <el-dropdown-item command="logout" divided>Logout</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
       </div>
     </div>
+
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
@@ -83,28 +86,28 @@ export default defineComponent({
 
 <style scoped lang="less">
 .header {
-  height: 100%;
-  padding: 10px 15% 10px 15%;
-  // box-shadow: 0px 1px 10px gray;
-  border-bottom: 1px solid gray;
+  width: 80rem;
+  margin: .8rem auto;
   display: flex;
   justify-content: space-between;
   .title {
     height: 100%;
     vertical-align: middle;
-    font-size: 24px;
+    font-size: 1.6rem;
     font-weight: 900;
   }
 
   .navi-group {
     height: 100%;
+    .avatar {
+      width: 2.4rem
+    }
     .navi {
-      // color: black;
       height: 100%;
       vertical-align: middle;
-      font-size: 18px;
+      font-size: 1rem;
       font-weight: bold;
-      margin-right: 18px;
+      margin-right: 1.2rem;
     }
     .icon-navi {
       color: var(--el-text-color-regular);

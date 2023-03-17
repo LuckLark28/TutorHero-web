@@ -1,11 +1,11 @@
 <template>
   <div>
-    <el-container class="home-panel">
-      <el-affix :offset="0">
-        <el-header style="padding: 0" height="65px">
+    <el-container>
+      <!-- <el-affix :offset="0"> -->
+        <el-header class="header" height="65px">
           <naviBar @toggleLoginDialog="toggleLoginDialog" />
         </el-header>
-      </el-affix>
+      <!-- </el-affix> -->
       <el-main style="padding: 0">
         <mainBanner @toggleLoginDialog="toggleLoginDialog" />
 
@@ -65,4 +65,11 @@ export default defineComponent({
 })
 </script>
 
-<style scoped lang="less"></style>
+<style scoped lang="less">
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  padding: 0;
+}
+</style>

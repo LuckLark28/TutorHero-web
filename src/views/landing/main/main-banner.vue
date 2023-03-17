@@ -1,6 +1,6 @@
 <template>
-  <div class="banner">
-    <el-container>
+  <div class="banner-wrapper">
+    <el-container class="banner">
       <el-aside width="40%">
         <el-image :src="'src/assets/home/banner.svg'" />
       </el-aside>
@@ -15,7 +15,9 @@
           <span>Tutor 直接报价，没有中间商！</span>
         </div>
         <div style="display: flex; justify-content: space-around">
-          <el-button class="btn" round type="primary" @click="showLoginDialog">立即体验</el-button>
+          <el-button class="btn" round type="primary" @click="showLoginDialog">
+            立即体验
+          </el-button>
         </div>
       </el-main>
     </el-container>
@@ -39,28 +41,28 @@ export default defineComponent({
 </script>
 
 <style scoped lang="less">
-.banner {
-  padding: 50px 15%;
+.banner-wrapper {
   background-color: #e4f5eb;
-  // margin: 50px 0;
 
+  .banner {
+    width: 80rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
   .banner-main {
-    margin: 0 5%;
-    height: 100%;
-    padding-top: 10%;
-
+    margin: 10% 5% 0 5%;
     .banner-main-content {
-      font-size: 36px;
+      font-size: 2rem;
       font-weight: 900;
       vertical-align: middle;
     }
     .main-sub-content {
-      padding-top: 10px;
-      font-size: 26px;
+      padding-top: .5rem;
+      font-size: 1.5rem;
     }
     .btn {
-      height: 60px;
-      width: 180px;
+      height: 3.3rem;
+      width: 10rem;
       font-size: 20px;
       margin: 20px auto;
     }

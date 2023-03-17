@@ -10,11 +10,11 @@
 
     <goodsPlainLayout :category="category" />
 
-    <div style="padding: 0 15%">
-      <el-carousel trigger="click" style="margin: 40px 0">
+    <div style="width: 80rem; margin: 1.8rem auto;">
+      <el-carousel trigger="click" style="margin: 3rem 0">
         <el-carousel-item v-for="item in 4" :key="item">
           <el-image
-            style="width: 1200px; height: 300px; min-width: 1200px"
+            style="width: 80rem; height: 20rem;"
             src="/src/assets/home/banner.svg"
           />
         </el-carousel-item>
@@ -81,12 +81,4 @@ export default defineComponent({
 })
 </script>
 
-<style scoped lang="less">
-.el-carousel__item h3 {
-  color: #475669;
-  opacity: 0.75;
-  line-height: 150px;
-  margin: 0;
-  text-align: center;
-}
-</style>
+<style scoped lang="less"></style>

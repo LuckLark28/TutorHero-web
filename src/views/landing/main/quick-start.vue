@@ -1,10 +1,10 @@
 <template>
   <div class="quick-start">
     <div class="quick-start-content">
-      <div class="quick-start-shadow"></div>
-      <el-row>
-        <el-col :span="11" :offset="1">
-          <el-space direction="vertical" alignment="start" :size="20">
+      <el-row style="height: 100%;">
+        <el-col :span="11" :offset="3">
+          <div class="quick-start-shadow"></div>
+          <el-space direction="vertical" alignment="start" :size="20" style="margin-top: 2rem; margin-left: 2rem;">
             <el-space wrap :size="20">
               <el-card class="quick-start-card">
                 <div>1</div>
@@ -27,8 +27,11 @@
             </el-space>
           </el-space>
         </el-col>
-        <el-col :span="12">
-          <h1>从 4 个简单步骤开始</h1>
+        <el-col :span="9" style="height: 100%; vertical-align: middle;">
+          <div class="right-title">从 4 个简单步骤开始</div>
+          <div class="right-content">
+            2 分钟就可以收到回复！
+          </div>
         </el-col>
       </el-row>
     </div>
@@ -49,25 +52,36 @@ export default defineComponent({
 <style scoped lang="less">
 .quick-start {
   position: relative;
-  padding-top: 40px;
+  padding-top: 3rem;
   box-shadow: 0 2px 5px gray inset;
   background-color: white;
-  height: 400px;
+  height: 25rem;
   .quick-start-content {
-    padding: 20px 20%;
+    width: 80rem;
+    margin: 0 auto;
     .quick-start-shadow {
       position: absolute;
-      left: 20%;
-      top: 40px;
-      width: 300px;
-      height: 300px;
+      width: 20rem;
+      height: 20rem;
       background-color: lightgray;
       border-radius: 10px;
     }
     .quick-start-card {
-      width: 150px;
-      height: 150px;
+      width: 10rem;
+      height: 10rem;
+      border-radius: 10px;
+      z-index: 999;
+      font-size: 1.4rem;
     }
   }
+}
+.right-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 4rem;
+}
+.right-content {
+  font-size: 1.5rem;
+  margin-top: 1rem;
 }
 </style>

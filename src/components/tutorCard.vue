@@ -11,10 +11,10 @@
               <span class="tutor-nickname">{{ tutor.nickname }}</span>
             </div>
             <div style="margin-top: 5px">
-              <span style="font-size: 14px">{{ tutor.highest_education.university }}</span>
+              <span class="tutor-university">{{ tutor.highest_education.university }}</span>
             </div>
             <div>
-              <span style="font-size: 14px">
+              <span class="tutor-degree">
                 {{ tutor.highest_education.degree }} in {{ tutor.highest_education.major }}
               </span>
             </div>
@@ -36,7 +36,6 @@
       </div>
       <div class="tutor-rank">{{ tutor.tutor_rank }}</div>
     </div>
-
     <el-divider style="margin: 5px 0 10px 0" />
     <div class="card-footer">
       <div></div>
@@ -92,18 +91,20 @@ export default defineComponent({
 
 <style scoped lang="less">
 .tutor-card {
-  width: 270px;
-  min-width: 270px;
-  height: 370px;
-  min-height: 370px;
+  width: 18rem;
+  min-width: 18rem;
+  height: 24rem;
+  min-height: 24rem;
   cursor: pointer;
-  font-size: 16px;
   .tutor-nickname {
-    font-size: 20px;
+    font-size: 1.3rem;
     font-weight: bold;
   }
+  .tutor-university, .tutor-degree {
+    font-size: 1rem;
+  }
   .tutor-authenticated {
-    font-size: 12px;
+    font-size: .9rem;
     color: orange;
   }
 }
@@ -112,18 +113,17 @@ export default defineComponent({
   display: flex;
   justify-content: space-between;
   .star-filled {
-    width: 24px;
+    width: 1.5rem;
     vertical-align: middle;
     color: orange;
   }
   .tutor-rate {
-    margin-left: 2px;
+    font-size: 1rem;
     color: orange;
-    font-size: 15px;
-    line-height: 20px;
+    margin-left: 2px;
   }
   .tutor-rank {
-    font-size: 14px;
+    font-size: 1rem;
     color: orange;
     padding-top: 3px;
   }

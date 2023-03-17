@@ -1,8 +1,10 @@
 <template>
-  <div class="sub-header">
-    <el-link class="navi-tab" :underline="false">学业帮忙</el-link>
-    <el-link class="navi-tab" :underline="false">留学资料库</el-link>
-    <el-link class="navi-tab" :underline="false">官方自营</el-link>
+  <div style="border-bottom: 1px solid gray;">
+    <div class="sub-header">
+      <el-link class="navi-tab" :underline="false">学业帮忙</el-link>
+      <el-link class="navi-tab" :underline="false">留学资料库</el-link>
+      <el-link class="navi-tab" :underline="false">官方自营</el-link>
+    </div>
   </div>
 </template>
 
@@ -18,15 +20,14 @@ export default defineComponent({
 </script>
 
 <style scoped lang="less">
+
 .sub-header {
-  height: 100%;
-  padding: 10px 15% 10px 15%;
-  // box-shadow: 0px 1px 10px gray;
-  border-bottom: 1px solid gray;
+  width: 80rem;
+  margin: .8rem auto;
   display: flex;
   justify-content: space-around;
   .navi-tab {
-    font-size: 18px;
+    font-size: 1.2rem;
   }
 }
 </style>

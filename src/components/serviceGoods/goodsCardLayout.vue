@@ -1,11 +1,11 @@
 <template>
-  <div style="padding: 20px 15%">
+  <div style="width: 80rem; margin: 1.8rem auto;">
     <el-card>
       <template #header>
         <div style="display: flex; justify-content: space-between">
-          <span style="font-size: 28px; font-weight: bold">{{ title }}</span>
+          <span class="header">{{ title }}</span>
           <textActionButton
-            style="font-size: 20px"
+            style="font-size: 1.2rem"
             type="primary"
             :underline="false"
             v-if="showActionButton"
@@ -20,7 +20,7 @@
           v-for="(serviceGood, index) in services"
           :key="index"
           :serviceGood="serviceGood"
-          style="padding-bottom: 20px"
+          style="padding-bottom: 1rem"
         />
       </div>
     </el-card>
@@ -61,4 +61,9 @@ export default defineComponent({
 })
 </script>
 
-<style scoped lang="less"></style>
+<style scoped lang="less">
+.header {
+  font-size: 2rem;
+  font-weight: bold;
+}
+</style>
