@@ -10,16 +10,7 @@
 
     <goodsPlainLayout :category="category" />
 
-    <div style="width: 80rem; margin: 1.8rem auto;">
-      <el-carousel trigger="click" style="margin: 3rem 0">
-        <el-carousel-item v-for="item in 4" :key="item">
-          <el-image
-            style="width: 80rem; height: 20rem;"
-            src="/src/assets/home/banner.svg"
-          />
-        </el-carousel-item>
-      </el-carousel>
-    </div>
+    <globalFullBanner />
 
     <globalFooter />
 
@@ -36,6 +27,7 @@ import globalFooter from '@/components/globalFooter.vue'
 import goodsCardLayout from '@/components/serviceGoods/goodsCardLayout.vue'
 import goodsPlainLayout from '@/components/serviceGoods/goodsPlainLayout.vue'
 import postDemand from '@/components/postDemand/index.vue'
+import globalFullBanner from '@/components/globalFullBanner.vue'
 
 import { getRecommendedCategory, getRecommendedService } from '@/service'
 import { responseUnwrapper } from '@/utils/utils'
@@ -50,7 +42,8 @@ export default defineComponent({
     globalFooter,
     goodsCardLayout,
     goodsPlainLayout,
-    postDemand
+    postDemand,
+    globalFullBanner,
   },
   setup() {
     const showWelcomeBox = ref(true)

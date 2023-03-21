@@ -27,7 +27,7 @@ export default defineComponent({
     category: {
       type: Object,
       required: true
-    }
+    },
   },
   setup() {
     return {}

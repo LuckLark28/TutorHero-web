@@ -7,7 +7,7 @@
 //   }]
 // }, {
 //   label: '作业辅导',
-//   value: 'homework_tutorial'
+//   value: 'homework_help'
 // }, {
 //   label: '考前复习',
 //   value: 'exam_tutorial'
@@ -60,7 +60,7 @@ export const primaryCategoryOptions = [
   },
   {
     label: '作业辅导',
-    value: 'homework_tutorial'
+    value: 'homework_help'
   },
   {
     label: '考前复习',
@@ -98,7 +98,7 @@ export const requestRules = {
 export const primaryCategoryDescriptionMap = {
   couse_tutorial:
     '请详细描述一下需要的课程辅导的学习需求，比如:\n我是计算机大二的学生，有一门算法的课我听不懂，具体的课件内容在附件里，需要老师跟着课件给我讲一下，然后可能还有几个题，也需要讲解一下，也一起上传了。',
-  homework_tutorial:
+  homework_help:
     '请详细描述一下作业辅导的要求，比如：\n我是计算机大二的学生，我有一门算法的作业不会做，具体的作业要求在文件里，需要用到 C++，然后希望老师多写一些注释，不然的话就麻烦老师做完以后给我讲解一下思路。',
   exam_tutorial:
     '请详细描述一下考试辅导的要求：比如：\n我是计算机大二的学生，我有一门算法的考试需要复习，但是平常学的不是很好，听不太懂，然后 past paper 现在也看不懂，希望老师讲解一下 past paper',
@@ -110,7 +110,7 @@ export const primaryCategoryDescriptionMap = {
 export const primaryCategoryAttachmentTipMap = {
   couse_tutorial:
     '请上传需要讲解的课件资料, 最多上传 10 个文件，如果文件多建议打包成压缩包，建议上传 pdf 噢～避免因为格式问题耽误事儿',
-  homework_tutorial:
+  homework_help:
     '请上传作业相关的文档, 最多上传 10 个文件，如果文件多建议打包成压缩包，建议上传 pdf 噢～避免因为格式问题耽误事儿',
   exam_tutorial:
     '请上传考试相关的复习文档或者 pastpaper ，最多上传 10 个文件，如果文件多建议打包成压缩包，建议上传 pdf 噢～避免因为格式问题耽误事儿',
