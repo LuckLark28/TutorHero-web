@@ -11,6 +11,14 @@ const tutorHelpRoutes: RouteRecordRaw[] = [
       title: '作业/学业帮忙'
     }
   },
+  {
+    path: '/service-detail',
+    name: 'service-detail',
+    component: () => import('@/views/serviceDetail/index.vue'),
+    meta: {
+      title: '作业/学业帮忙'
+    }
+  },
   ...oneToOneRoutes,
   ...homeworkHelpRoutes,
 ]

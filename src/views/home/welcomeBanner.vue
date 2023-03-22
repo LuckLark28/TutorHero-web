@@ -21,7 +21,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted } from 'vue'
+import { defineComponent, ref } from 'vue'
 import { getTopCarousel } from '@/service'
 import { responseUnwrapper } from '@/utils/utils'
 import type { Carousel } from '@/dao'

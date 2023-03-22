@@ -27,3 +27,8 @@ export interface Service {
     rate_cnt: number
   }
 }
+
+export interface BreadScrumb {
+  path: String
+  title: String
+}

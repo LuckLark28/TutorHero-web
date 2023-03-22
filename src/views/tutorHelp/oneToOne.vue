@@ -46,12 +46,8 @@ import globalFooter from '@/components/globalFooter.vue';
 import goodsPagination from '@/components/serviceGoods/goodsPagination.vue';
 
 import { getRecommendedCategory } from '@/service';
-import { responseUnwrapper } from '@/utils/utils';
-
-interface BreadScrumb {
-  path: String
-  title: String
-}
+import { responseUnwrapper, routeToScrumb } from '@/utils/utils';
+import type { BreadScrumb } from '@/dao';
 
 export default defineComponent({
   name: 'OneToOne',
@@ -98,23 +94,12 @@ export default defineComponent({
         })
       }
 
-
-      for (let i = 1; i < fullPath.value.length+1; i++) {
-        for (let e of router.getRoutes()) {
-          if (e.path == fullPath.value.slice(0, i).join('/')) {
-              breadCrumbs.value.push({
-                path: e.path,
-                title: e.meta.title as String
-              })
-              break
-            }
-        }
-      }
+      breadCrumbs.value = routeToScrumb(router, pathParams.fullPath)
 
       getRecommendedCategory().then((res) => {
-      categoryGoods.value = responseUnwrapper(res)
-      load.value = true
-    })
+        categoryGoods.value = responseUnwrapper(res)
+        load.value = true
+      })
     },{ immediate: true });
 
     return {
