@@ -1,0 +1,258 @@
+<template>
+  <div style="width: 100%; border-bottom: 1px solid gray;">
+    <div class="header">
+      <div>
+        <el-link class="title" :underline="false">TutorHero</el-link>
+        <el-button text class="subtitle" :underline="false">DashBoard</el-button>
+        <el-button text class="subtitle" :underline="false">公域订单池</el-button>
+
+        <el-dropdown
+          trigger="click"
+          @command="handleCommand"
+          style="height: 100%;"
+          @visible-change="accountManageArrow = !accountManageArrow"
+        >
+          <el-button text class="subtitle" :underline="false">
+            账户管理
+            <el-icon class="el-icon--right">
+              <ArrowDownBold :class="{  'arrowTransform' : accountManageArrow, 'arrowTransformReturn': !accountManageArrow }" />
+            </el-icon>
+          </el-button>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="profile">个人主页</el-dropdown-item>
+              <!-- <el-dropdown-item command="invite">发布的能力</el-dropdown-item> -->
+              <el-dropdown-item command="invite">我的订单</el-dropdown-item>
+              <el-dropdown-item command="becomeTutor" divided>我的收入</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+        <el-dropdown
+          trigger="click"
+          @command="handleCommand"
+          style="height: 100%;"
+          @visible-change="learnArrow = !learnArrow"
+        >
+          <el-button text class="subtitle" :underline="false">
+            学习 & 成长
+            <el-icon class="el-icon--right">
+              <ArrowDownBold :class="{  'arrowTransform' : learnArrow, 'arrowTransformReturn': !learnArrow }" />
+            </el-icon>
+          </el-button>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="profile">线下交流会</el-dropdown-item>
+              <el-dropdown-item command="invite">申请工作证明</el-dropdown-item>
+              <el-dropdown-item command="invite">学习资料免费看</el-dropdown-item>
+              <el-dropdown-item command="becomeTutor" divided>Tutor 等级权益</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+      </div>
+      <div>
+        <div class="navi-group">
+          <el-link class="navi" :underline="false"> 邀请小伙伴 </el-link>
+          <el-popover trigger="click">
+            <template #reference>
+              <span class="navi icon-navi">
+                <el-badge is-dot class="item">
+                  <el-icon size="22px"><Bell /></el-icon>
+                </el-badge>
+              </span>
+            </template>
+
+            消息通知
+          </el-popover>
+          <el-popover trigger="click">
+            <template #reference>
+              <span class="navi icon-navi">
+                <el-icon size="22px"><Message /></el-icon>10
+              </span>
+            </template>
+
+            聊天内容
+          </el-popover>
+          <el-popover trigger="click">
+            <template #reference>
+              <span class="navi icon-navi">
+                <el-icon size="22px"><Headset /></el-icon>
+              </span>
+            </template>
+
+            聊天内容
+          </el-popover>
+          <el-popover
+            trigger="click"
+            placement="bottom"
+            width="16rem"
+          >
+            <template #reference>
+              <span class="navi icon-navi">
+                <el-image class="avatar" :src="'/src/assets/home/banner.svg'" />
+              </span>
+            </template>
+            <slot name="popover-content">
+              <div class="tutor-info">
+                <el-image class="avatar" :src="account.avatar" />
+                <div style="padding-left: 1rem">
+                  <div class="tutor-nickname">
+                    <span>{{ account.nickname }}</span>
+                  </div>
+                  <div class="tutor-rank">{{ account.email }}</div>
+                </div>
+              </div>
+              <el-row>
+                <el-button style="width: 80%; margin: .5rem auto" type="primary">切换到用户端</el-button>
+              </el-row>
+              <el-divider style="margin: 0;" />
+              <el-row>
+                <el-button size="large" text class="popover-item">个人主页</el-button>
+              </el-row>
+              <el-row>
+                <el-button size="large" text class="popover-item">邀请小伙伴</el-button>
+              </el-row>
+              <el-row>
+                <el-button size="large" text class="popover-item">设置</el-button>
+              </el-row>
+              <el-divider style="margin: 0;" />
+              <el-row>
+                <el-button size="large" text class="popover-item">账单记录</el-button>
+              </el-row>
+              <el-row>
+                <el-button size="large" text class="popover-item">货币-CNY</el-button>
+              </el-row>
+              <el-divider style="margin: 0;" />
+              <el-row>
+                <el-button size="large" text class="popover-item">Logout</el-button>
+              </el-row>
+            </slot>
+          </el-popover>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from 'vue'
+import postDemand from '@/views/customerViews/components/postDemand/index.vue'
+
+export default defineComponent({
+  name: 'GlobalHeader',
+  components: {
+    postDemand
+  },
+  setup() {
+    const showPostDemandDialog = ref(false)
+
+    const handleCommand = (command: string) => {
+      switch (command) {
+        case 'account':
+          break
+        case 'invite':
+          break
+        case 'postDemand':
+          showPostDemandDialog.value = true
+          break
+      }
+    }
+
+    const account = ref({
+      avatar: '/src/assets/home/banner.svg',
+      nickname: 'online_tutor',
+      email: 'debug@debug.com',
+      phone: '180xxxxxxx'
+    })
+
+    const accountManageArrow = ref(false)
+    const learnArrow = ref(false)
+
+    return {
+      account,
+      showPostDemandDialog,
+      accountManageArrow,
+      learnArrow,
+      handleCommand
+    }
+  }
+})
+</script>
+
+<style scoped lang="less">
+.header {
+  width: 80rem;
+  margin: .8rem auto;
+  display: flex;
+  justify-content: space-between;
+  .title {
+    height: 100%;
+    vertical-align: middle;
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+  .subtitle {
+    height: 100%;
+    vertical-align: middle;
+    font-size: 1.2rem;
+    margin-left: 2rem;
+  }
+
+  .navi-group {
+    height: 100%;
+    .avatar {
+      width: 2.4rem
+    }
+    .navi {
+      height: 100%;
+      vertical-align: middle;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-right: 1.2rem;
+    }
+    .icon-navi {
+      color: var(--el-text-color-regular);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .icon-navi:hover {
+      color: var(--el-color-primary);
+    }
+  }
+}
+.popover-item {
+  width: 100%;
+  letter-spacing: 2px;
+}
+
+.tutor-info {
+  display: flex;
+  // padding: .7rem 1.4rem;
+  .avatar {
+    width: 3rem;
+  }
+  .tutor-nickname {
+    font-size: 1rem;
+    font-weight: bold;
+  }
+  .tutor-rank {
+    font-size: 1rem;
+    color: orange;
+  }
+
+}
+
+.arrowTransform {
+  transition: 0.2s;
+  transform-origin: center;
+  transform: rotateZ(-180deg);
+}
+.arrowTransformReturn {
+  transition: 0.2s;
+  transform-origin: center;
+  transform: rotateZ(0deg);
+}
+</style>

@@ -1,6 +1,6 @@
 import { HTTPRequest } from '../request'
 import type { ResponseWrapper, TutorObject } from '@/dao'
-import type { Demand } from '@/components/postDemand/model'
+import type { Demand } from '@/views/customerViews/components/postDemand/model'
 
 const httpRequest = new HTTPRequest({
   baseURL: ''

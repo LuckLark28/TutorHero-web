@@ -6,7 +6,7 @@ const tutorHelpRoutes: RouteRecordRaw[] = [
   {
     path: '/tutor-help',
     name: 'tutor-help',
-    component: () => import('@/views/tutorHelp/index.vue'),
+    component: () => import('@/views/customerViews/tutorHelp/index.vue'),
     meta: {
       title: '作业/学业帮忙'
     }
@@ -14,7 +14,7 @@ const tutorHelpRoutes: RouteRecordRaw[] = [
   {
     path: '/service-detail',
     name: 'service-detail',
-    component: () => import('@/views/serviceDetail/index.vue'),
+    component: () => import('@/views/customerViews/serviceDetail/index.vue'),
     meta: {
       title: '作业/学业帮忙'
     }

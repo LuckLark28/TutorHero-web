@@ -1,0 +1,99 @@
+<template>
+  <div style="border-top: 1px solid black;">
+    <div class="footer">
+      <el-row justify="space-between">
+        <el-col :span="4" class="footer-col">
+          <el-space direction="vertical" :size="20">
+            <div class="footer-col-title">学业帮忙</div>
+            <el-link class="footer-col-item">课程辅导</el-link>
+            <el-link class="footer-col-item">作业辅导</el-link>
+            <el-link class="footer-col-item">写申请文书</el-link>
+            <el-link class="footer-col-item">简历修改/润色</el-link>
+            <el-link class="footer-col-item">艺术作品集</el-link>
+          </el-space>
+        </el-col>
+        <el-col :span="4" class="footer-col">
+          <el-space direction="vertical" :size="20">
+            <div class="footer-col-title">留学资料库</div>
+            <el-link class="footer-col-item">学霸笔记</el-link>
+            <el-link class="footer-col-item">past paper</el-link>
+            <el-link class="footer-col-item">选课建议</el-link>
+            <el-link class="footer-col-item">论文写作技巧</el-link>
+            <el-link class="footer-col-item">留学申请DIY攻略</el-link>
+            <el-link class="footer-col-item">精品视频课</el-link>
+          </el-space>
+        </el-col>
+        <el-col :span="4" class="footer-col">
+          <el-space direction="vertical" :size="20">
+            <div class="footer-col-title">官方自营</div>
+            <el-link class="footer-col-item">留学申请全包</el-link>
+            <el-link class="footer-col-item">雅思直通车</el-link>
+            <el-link class="footer-col-item">A level 课程辅导</el-link>
+            <el-link class="footer-col-item">求职规划/内推通道</el-link>
+            <el-link class="footer-col-item">旅游/签证/机票</el-link>
+            <el-link class="footer-col-item">学术科研项目</el-link>
+          </el-space>
+        </el-col>
+        <el-col :span="4" class="footer-col">
+          <el-space direction="vertical" :size="20">
+            <div class="footer-col-title">帮助 & 支持</div>
+            <el-link class="footer-col-item">帮助中心</el-link>
+            <el-link class="footer-col-item">信任 & 安全</el-link>
+            <el-link class="footer-col-item">买家指北</el-link>
+            <el-link class="footer-col-item">tutor 指北</el-link>
+            <el-link class="footer-col-item">客服中心</el-link>
+          </el-space>
+        </el-col>
+        <el-col :span="4" class="footer-col">
+          <el-space direction="vertical" :size="20">
+            <div class="footer-col-title">探索更多</div>
+            <el-link class="footer-col-item">成为 tutor</el-link>
+            <el-link class="footer-col-item">加入我们</el-link>
+            <el-link class="footer-col-item">校园合伙人</el-link>
+            <el-link class="footer-col-item">商务合作</el-link>
+          </el-space>
+        </el-col>
+      </el-row>
+      <el-divider></el-divider>
+      <div style="padding-bottom: 30px">
+        <el-row>
+          <el-col :span="2"></el-col>
+          <el-col :span="20"> xxx网络科技（xx）有限公司 </el-col>
+          <el-col :span="2"></el-col>
+        </el-row>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+  name: 'GlobalFooter',
+  setup() {
+    return {}
+  }
+})
+</script>
+
+<style scoped lang="less">
+.footer {
+  width: 80rem;
+  margin: 1rem auto;
+
+  .footer-col {
+    padding-top: 1.5rem;
+    text-align: center;
+  }
+
+  .footer-col-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  .footer-col-item {
+    font-size: 1rem;
+  }
+}
+</style>
