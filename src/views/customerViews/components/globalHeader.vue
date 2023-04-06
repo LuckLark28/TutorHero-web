@@ -36,6 +36,7 @@
                 <el-dropdown-item command="account">账户信息</el-dropdown-item>
                 <el-dropdown-item command="invite">邀请领现金</el-dropdown-item>
                 <el-dropdown-item command="postDemand">发布需求</el-dropdown-item>
+                <el-dropdown-item command="setting">设置</el-dropdown-item>
                 <el-dropdown-item command="becomeTutor" divided>成为 tutor</el-dropdown-item>
                 <el-dropdown-item command="myWallet">我的钱包</el-dropdown-item>
                 <el-dropdown-item command="helpCentre" divided>帮助中心</el-dropdown-item>
@@ -54,6 +55,7 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
+import { useRouter } from 'vue-router'
 
 export default defineComponent({
   name: 'GlobalHeader',
@@ -62,6 +64,7 @@ export default defineComponent({
   },
   setup() {
     const showPostDemandDialog = ref(false)
+    const router = useRouter()
 
     const handleCommand = (command: string) => {
       switch (command) {
@@ -72,6 +75,9 @@ export default defineComponent({
         case 'postDemand':
           showPostDemandDialog.value = true
           break
+        case 'setting':
+          router.push("/account/setting")
+
       }
       console.log(command)
     }

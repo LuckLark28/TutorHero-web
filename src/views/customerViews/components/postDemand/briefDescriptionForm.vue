@@ -143,7 +143,7 @@ import type { UploadProps, FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { getAllUniversityList } from '@/service'
 import { responseUnwrapper } from '@/utils'
-import type { Attachment, University } from '@/dao'
+import type { Attachment, University } from '@/model'
 import type { BriefInformationForm } from './model'
 
 const emit = defineEmits(['saveBriefDescription'])

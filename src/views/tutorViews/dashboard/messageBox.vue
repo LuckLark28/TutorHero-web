@@ -31,7 +31,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { stringEllipsis } from '@/utils'
-import { type ChatMessage, MessageType } from '@/dao'
+import { type ChatMessage, MessageType } from '@/model'
 
 const chatMessages = ref<ChatMessage[]>([
   {

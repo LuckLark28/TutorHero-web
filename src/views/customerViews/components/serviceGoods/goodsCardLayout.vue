@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
-import type { Service } from '@/dao'
+import type { Service } from '@/model'
 import serviceGood from './serviceGood.vue';
 
 defineProps({

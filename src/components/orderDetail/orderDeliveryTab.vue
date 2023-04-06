@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Delivery } from '@/dao';
+import type { Delivery } from '@/model';
 import { ref } from 'vue'
 import orderDelivery from './orderDelivery.vue';
 

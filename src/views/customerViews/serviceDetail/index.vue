@@ -251,7 +251,7 @@ import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { routeToScrumb } from '@/utils'
 
-import type { BreadScrumb } from '@/dao'
+import type { BreadScrumb } from '@/model'
 
 export default defineComponent({
   name: 'index',

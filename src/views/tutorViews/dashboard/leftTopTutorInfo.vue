@@ -76,7 +76,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { TutorInfo } from '@/dao'
+import type { TutorInfo } from '@/model'
 import { currencyFormat } from '@/utils'
 
 // TODO 这个是要从 global 缓存里面拿到

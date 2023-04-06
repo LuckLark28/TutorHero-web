@@ -42,7 +42,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Service } from '@/dao'
+import type { Service } from '@/model'
 import type { PropType } from 'vue'
 import { stringEllipsis } from '@/utils'
 

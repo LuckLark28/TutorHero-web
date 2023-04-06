@@ -28,9 +28,9 @@
 import { defineComponent, ref, type PropType } from 'vue'
 import tutorCard from '../tutorCard.vue'
 import { getTutorByCategory, postInviteTutor } from '@/service'
-import type { Tutor } from '@/dao'
+import type { Tutor } from '@/model'
 import { responseUnwrapper } from '@/utils'
-import type { Demand } from '@/dao'
+import type { Demand } from '@/model'
 import { ElMessage } from 'element-plus'
 
 export default defineComponent({

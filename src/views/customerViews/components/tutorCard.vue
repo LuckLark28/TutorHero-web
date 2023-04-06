@@ -53,7 +53,7 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from 'vue'
-import type { Tutor } from '@/dao'
+import type { Tutor } from '@/model'
 
 export default defineComponent({
   name: 'TutorCard',

@@ -56,7 +56,7 @@ import globalFullBanner from '@/views/customerViews/components/globalFullBanner.
 import { getRecommendedService } from '@/service'
 import { responseUnwrapper } from '@/utils'
 import { useRouter } from 'vue-router'
-import type { Service } from '@/dao'
+import type { Service } from '@/model'
 
 const recommendedServiceCategory = [{
   categoryCode: '123',

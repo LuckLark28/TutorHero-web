@@ -64,7 +64,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import { formatDate } from '@/utils'
-import type { Delivery } from '@/dao'
+import type { Delivery } from '@/model'
 
 defineProps({
   delivery: {

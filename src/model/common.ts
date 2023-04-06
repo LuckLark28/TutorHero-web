@@ -137,11 +137,13 @@ export interface User {
   userUuid: string
   email?: string
   phone?: string
-  wx_open_id?: string
-  wx_union_id?: string
 
-  nickname: string
-  avatar: string
+  openId?: string
+
+  nickname?: string
+  avatar?: string
+  name?: string
+  inviteCode?: string
 
   isTutor?: boolean
   biography?: string

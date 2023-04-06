@@ -51,7 +51,7 @@ import goodsPagination from '@/views/customerViews/components/serviceGoods/goods
 
 import { getRecommendedService } from '@/service'
 import { responseUnwrapper, routeToScrumb } from '@/utils'
-import type { BreadScrumb } from '@/dao'
+import type { BreadScrumb } from '@/model'
 
 const router = useRouter()
 const title = ref<String>()

@@ -115,7 +115,7 @@
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
 import userPopover from '../userPopover.vue'
-import type { Order, Bill, Demand } from '@/dao';
+import type { Order, Bill, Demand } from '@/model';
 
 defineProps({
   orderDetail: {

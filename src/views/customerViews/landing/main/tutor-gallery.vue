@@ -14,7 +14,7 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 import { getTutorGallery } from '@/service'
-import type { Tutor } from '@/dao'
+import type { Tutor } from '@/model'
 import tutorCard from '@/views/customerViews/components/tutorCard.vue'
 import { responseUnwrapper } from '@/utils'
 

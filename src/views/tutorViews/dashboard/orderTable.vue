@@ -68,7 +68,7 @@
 import { ref } from 'vue'
 import userPopover from '@/components/userPopover.vue'
 import orderDetail from '@/components/orderDetail/index.vue'
-import type { Order } from '@/dao'
+import type { Order } from '@/model'
 import { currencyFormat } from '@/utils'
 
 const currentPage = ref(1)

@@ -1,5 +1,5 @@
 import { HTTPRequest } from '../request'
-import type { ResponseWrapper, TutorObject } from '@/dao'
+import type { ResponseWrapper, TutorObject } from '@/model'
 import type { Demand } from '@/views/customerViews/components/postDemand/model'
 
 const httpRequest = new HTTPRequest({

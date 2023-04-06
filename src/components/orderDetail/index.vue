@@ -105,7 +105,7 @@ import orderDetailVue from './orderDetailTab.vue'
 import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
 import { stringEllipsis, currencyFormat } from '@/utils'
-import type { Order, Service } from '@/dao'
+import type { Order, Service } from '@/model'
 
 defineProps({
   orderId: {

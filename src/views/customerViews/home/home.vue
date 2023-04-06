@@ -31,7 +31,7 @@ import globalFullBanner from '@/views/customerViews/components/globalFullBanner.
 
 import { getRecommendedService } from '@/service'
 import { responseUnwrapper } from '@/utils'
-import type { Service } from '@/dao'
+import type { Service } from '@/model'
 
 const services = ref<Service[]>([])
 

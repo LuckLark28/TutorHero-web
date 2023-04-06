@@ -35,7 +35,7 @@
 import { defineComponent, type PropType } from 'vue'
 import filterInputPopover from '../filterInputPopover.vue'
 
-import type { Service } from '@/dao'
+import type { Service } from '@/model'
 
 export default defineComponent({
   name: 'goodsPagination',

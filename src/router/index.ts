@@ -1,13 +1,15 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
 import publicRoutes from './publicRouter'
-import tutorHelpRoutes from './tutorHelp'
+import tutorHelpRoutes from './customer'
 import tutorRoutes from './tutor'
+import commonRoutes from './common'
 
 const routes: RouteRecordRaw[] = [
   ...tutorHelpRoutes,
   ...publicRoutes,
   ...tutorRoutes,
+  ...commonRoutes,
   {
     path: '/home',
     name: 'home',

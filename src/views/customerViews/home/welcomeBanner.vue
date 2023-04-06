@@ -24,7 +24,7 @@
 import { defineComponent, ref } from 'vue'
 import { getTopCarousel } from '@/service'
 import { responseUnwrapper } from '@/utils'
-import type { Carousel } from '@/dao'
+import type { Carousel } from '@/model'
 
 export default defineComponent({
   name: 'WelcomeBanner',

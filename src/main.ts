@@ -10,6 +10,7 @@ import './assets/main.css'
 import '@/service'
 import 'element-plus/theme-chalk/el-message.css'
 import 'element-plus/theme-chalk/el-message-box.css'
+import 'element-plus/theme-chalk/el-notification.css'
 
 import { GlobalWorkerOptions, version } from 'pdfjs-dist';
 

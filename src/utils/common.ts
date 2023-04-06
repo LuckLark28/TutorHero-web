@@ -1,7 +1,7 @@
-import type { ResponseWrapper } from '@/dao'
+import type { ResponseWrapper } from '@/model'
 import { ElMessage } from 'element-plus'
 import type { Router } from 'vue-router'
-import type { BreadScrumb } from '@/dao'
+import type { BreadScrumb } from '@/model'
 
 export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefined {
   if (response.rc !== 0) {

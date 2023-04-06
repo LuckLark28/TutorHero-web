@@ -104,7 +104,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import advancedInput from './advancedInput.vue'
-import { type OrderTimeLineActivity, type User, ActivityMeta } from '@/dao'
+import { type OrderTimeLineActivity, type User, ActivityMeta } from '@/model'
 import TextActionButton from '../textActionButton.vue';
 import orderDelivery from './orderDelivery.vue';
 

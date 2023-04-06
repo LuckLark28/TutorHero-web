@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import { ref, defineProps } from 'vue'
-import type { User } from '@/dao'
+import type { User } from '@/model'
 
 const props = defineProps({
   userUuid: {

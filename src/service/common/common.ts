@@ -1,5 +1,5 @@
 import { HTTPRequest } from '../request'
-import type { Carousel, ResponseWrapper, University } from '@/dao'
+import type { Carousel, ResponseWrapper, University } from '@/model'
 
 const httpRequest = new HTTPRequest({
   baseURL: ''
