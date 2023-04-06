@@ -20,7 +20,7 @@ const tutorHelpRoutes: RouteRecordRaw[] = [
     }
   },
   ...oneToOneRoutes,
-  ...homeworkHelpRoutes,
+  ...homeworkHelpRoutes
 ]
 
 export default tutorHelpRoutes

@@ -18,7 +18,7 @@
         </el-row>
       </el-col>
       <el-col :span="2">
-        <el-row style="padding: .8rem 0">
+        <el-row style="padding: 0.8rem 0">
           <el-button size="large" class="login-button" round @click="toggleLoginDialog">
             登陆/注册
           </el-button>

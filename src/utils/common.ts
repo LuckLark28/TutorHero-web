@@ -14,25 +14,43 @@ export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefine
 export function routeToScrumb(router: Router, currentRoute: String) {
   const breadCrumbs: BreadScrumb[] = []
 
-  const fromArray = currentRoute!.split("/")
-  for (let i = 1; i < fromArray.length+1; i++) {
+  const fromArray = currentRoute!.split('/')
+  for (let i = 1; i < fromArray.length + 1; i++) {
     for (const e of router.getRoutes()) {
       if (e.path === fromArray.slice(0, i).join('/')) {
-          breadCrumbs.push({
-            path: e.path,
-            title: e.meta.title as String
-          })
-          break
-        }
+        breadCrumbs.push({
+          path: e.path,
+          title: e.meta.title as String
+        })
+        break
+      }
     }
   }
   return breadCrumbs
 }
 
-export const stringEllipsis = (value: string, wordCount: number): string => {
+export function stringEllipsis(value: string, wordCount: number): string {
   if (!value) return ''
   if (value.length > wordCount) {
     return value.slice(0, wordCount) + '...'
   }
   return value
+}
+
+export function fileNameEllipsis(fileName: string, wordCount: number): string {
+  if (!fileName) return ''
+  const fileNameList = fileName.split('.')
+  const fileRealName = fileNameList.slice(0, fileNameList.length-1).join('.')
+  if (fileRealName.length > wordCount) {
+    const fileSuffix = fileNameList[fileNameList.length - 1]
+    return fileRealName.slice(0, wordCount-3) + '...' + fileRealName.slice(fileRealName.length-2, fileRealName.length) + '.' + fileSuffix
+  }
+  return fileName
+}
+
+export function currencyFormat(value: number, currency: string = 'CNY') {
+  return new Intl.NumberFormat('zh', {
+    style: 'currency',
+    currency: currency
+  }).format(value)
 }

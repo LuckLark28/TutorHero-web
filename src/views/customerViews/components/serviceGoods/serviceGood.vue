@@ -2,15 +2,12 @@
   <div class="card-wrapper">
     <el-card :body-style="{ padding: '0px' }" style="height: 100%" shadow="hover">
       <div @click="clickServiceGoods(serviceGood.serviceUuid)">
-        <el-image
-          class="main-image"
-          :src="serviceGood.images[0]"
-        />
+        <el-image class="main-image" :src="serviceGood.images[0]" />
         <div class="tutor-info">
-          <el-image class="avatar" :src="serviceGood.tutor.avatar" />
+          <el-image class="avatar" :src="serviceGood.tutor!.avatar" />
           <div style="padding-left: 1rem">
-            <div class="tutor-nickname">{{ serviceGood.tutor.nickname }}</div>
-            <div class="tutor-authenticated">{{ serviceGood.tutor.tutor_rank }}</div>
+            <div class="tutor-nickname">{{ serviceGood.tutor!.nickname }}</div>
+            <div class="tutor-authenticated">{{ serviceGood.tutor!.tutorRank }}</div>
           </div>
         </div>
         <div class="service-title">
@@ -19,11 +16,11 @@
         <div class="rank-wrapper">
           <div style="height: 100%; vertical-align: middle">
             <StarFilled class="star-filled" />
-            <span class="tutor-rate">{{ serviceGood.rate.average_rate }}</span>
-            <span class="tutor-rate">({{ serviceGood.rate.rate_cnt }})</span>
+            <span class="tutor-rate">{{ serviceGood.rate!.averageRate }}</span>
+            <span class="tutor-rate">({{ serviceGood.rate!.rateCnt }})</span>
           </div>
           <div class="tutor-rank">
-            <el-tag style="font-size: .8rem" type="info">
+            <el-tag style="font-size: 0.8rem" type="info">
               {{ serviceGood.serviceCategory }}
             </el-tag>
           </div>
@@ -36,7 +33,7 @@
         <el-col :span="8" :offset="16">
           <div style="font-size: 1.4rem">
             ¥{{ serviceGood.servicePrice }}
-            <span style="font-size: .8rem"> 起</span>
+            <span style="font-size: 0.8rem"> 起</span>
           </div>
         </el-col>
       </el-row>
@@ -44,32 +41,24 @@
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import type { Service } from '@/dao'
-import { defineComponent, type PropType } from 'vue'
+import type { PropType } from 'vue'
 import { stringEllipsis } from '@/utils'
 
-export default defineComponent({
-  name: 'ServiceGood',
-  props: {
-    serviceGood: {
-      type: Object as PropType<Service>,
-      default() {
-        return {}
-      }
-    }
-  },
-  setup() {
-    const clickServiceGoods = (service_uuid: string) => {
-      console.log(service_uuid)
-    }
-
-    return {
-      stringEllipsis,
-      clickServiceGoods
+defineProps({
+  serviceGood: {
+    type: Object as PropType<Service>,
+    default() {
+      return {}
     }
   }
 })
+
+const clickServiceGoods = (service_uuid: string) => {
+  console.log(service_uuid)
+}
+
 </script>
 
 <style scoped lang="less">
@@ -87,11 +76,11 @@ export default defineComponent({
   }
   .tutor-info {
     display: flex;
-    padding: .7rem 1.4rem;
+    padding: 0.7rem 1.4rem;
   }
 
   .avatar {
-    width: 3rem
+    width: 3rem;
   }
   .tutor-nickname {
     font-size: 1.2rem;
@@ -103,15 +92,16 @@ export default defineComponent({
   }
 
   .service-title {
-    height: 3.3rem; margin: .7rem; font-size: 1.1rem;
+    height: 3.3rem;
+    margin: 0.7rem;
+    font-size: 1.1rem;
   }
 }
-
 
 .rank-wrapper {
   display: flex;
   justify-content: space-between;
-  padding: 0 .5rem;
+  padding: 0 0.5rem;
   .star-filled {
     width: 1.5rem;
     vertical-align: middle;

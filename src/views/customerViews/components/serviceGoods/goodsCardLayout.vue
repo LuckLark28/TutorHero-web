@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 80rem; margin: 1.8rem auto;">
+  <div style="width: 80rem; margin: 1.8rem auto">
     <el-card>
       <template #header>
         <div style="display: flex; justify-content: space-between">
@@ -27,14 +27,13 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, type PropType } from 'vue'
+<script setup lang="ts">
+import type { PropType } from 'vue'
 import type { Service } from '@/dao'
+import serviceGood from './serviceGood.vue';
 
-export default defineComponent({
-  name: 'GoodsCardLayout',
-  props: {
-    title: {
+defineProps({
+  title: {
       type: String,
       required: true
     },
@@ -54,10 +53,6 @@ export default defineComponent({
       type: Array as PropType<Service[]>,
       required: true
     }
-  },
-  setup() {
-    return {}
-  }
 })
 </script>
 

@@ -55,7 +55,7 @@
         :required="requestFormModel.primaryCategory === 'resume_tutorial'"
       >
         <el-upload
-          v-model:file-list="requestFormModel.attachments"
+          v-model:file-list="uploadedFiles"
           class="upload"
           drag
           action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15"
@@ -130,8 +130,8 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, reactive, watch } from 'vue'
+<script setup lang="ts">
+import { ref, reactive, watch } from 'vue'
 import {
   primaryCategoryOptions,
   majorDirectionOptions,
@@ -143,97 +143,91 @@ import type { UploadProps, FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { getAllUniversityList } from '@/service'
 import { responseUnwrapper } from '@/utils'
-import type { University } from '@/dao'
+import type { Attachment, University } from '@/dao'
 import type { BriefInformationForm } from './model'
 
-export default defineComponent({
-  name: 'BriefDescriptionForm',
-  setup(_, { emit }) {
-    const requestFormModel = reactive<BriefInformationForm>({
-      primaryCategory: '',
-      majorDirection: [],
-      demandDetail: '',
-      attachments: [],
-      universityUuid: '',
-      courseCode: ''
-    })
+const emit = defineEmits(['saveBriefDescription'])
 
-    const formRef = ref<FormInstance>()
 
-    // upload 相关
-    const handleUploadChange: UploadProps['onChange'] = (uploadFile, uploadFiles) => {
-      console.log(uploadFile, uploadFiles);
-      requestFormModel.attachments = requestFormModel.attachments.slice(-3)
-    }
-
-    const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
-      if (rawFile.size / 1024 / 1024 > 100) {
-        ElMessage.error('Single attachment size can not exceed 100MB!')
-        return false
-      }
-      return true
-    }
-
-    // university 相关
-    const universityOptions = ref<University[]>([])
-    const universityLoading = ref(false)
-    const remoteMethod = (query: string) => {
-      if (query) {
-        universityLoading.value = true
-        getAllUniversityList(query).then((res) => {
-          universityOptions.value = responseUnwrapper(res) ?? []
-          universityLoading.value = false
-        })
-      } else {
-        universityOptions.value = []
-      }
-    }
-
-    const requestDescriptionPlaceholder = ref('请详细描述一下您的学业需求')
-    const uploadPlaceholder = ref('别忘记上传相关文档噢～')
-
-    watch(
-      () => requestFormModel.primaryCategory,
-      (newValue, oldValue) => {
-        if (newValue) {
-          // 文字描述相关 不同的需求类型对应不同的描述
-          requestDescriptionPlaceholder.value =
-            primaryCategoryDescriptionMap[newValue as keyof typeof primaryCategoryDescriptionMap]
-          // 不同的需求类型对应不同的 upload 描述
-          uploadPlaceholder.value =
-            primaryCategoryAttachmentTipMap[newValue as keyof typeof primaryCategoryDescriptionMap]
-        }
-      },
-      { immediate: true }
-    )
-
-    const nextStep = () => {
-      if (!formRef.value) return
-      formRef.value.validate((valid, fields) => {
-        if (!valid) {
-          return
-        }
-        emit('saveBriefDescription', requestFormModel)
-      })
-    }
-
-    return {
-      requestFormModel,
-      requestRules,
-      requestDescriptionPlaceholder,
-      majorDirectionOptions,
-      primaryCategoryOptions,
-      universityLoading,
-      universityOptions,
-      uploadPlaceholder,
-      formRef,
-      nextStep,
-      handleUploadChange,
-      beforeUpload,
-      remoteMethod
-    }
-  }
+const uploadedFiles = ref([]);
+const requestFormModel = reactive<BriefInformationForm>({
+  primaryCategory: '',
+  majorDirection: [],
+  demandDetail: '',
+  attachments: [],
+  universityUuid: '',
+  courseCode: ''
 })
+
+const formRef = ref<FormInstance>()
+
+// upload 相关
+const handleUploadChange: UploadProps['onChange'] = (uploadFile, uploadFiles) => {
+  console.log(uploadFile, uploadFiles)
+  uploadedFiles.value = uploadedFiles.value.slice(-3)
+}
+
+const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
+  if (rawFile.size / 1024 / 1024 > 100) {
+    ElMessage.error('Single attachment size can not exceed 100MB!')
+    return false
+  }
+  return true
+}
+
+watch(() => uploadedFiles, (newValue) => {
+  requestFormModel.attachments = newValue.value.map((element: string): Attachment => {
+    const fileNameArr = element.split("/");
+    const fileName = fileNameArr[fileNameArr.length - 1]
+    return {
+      fileName,
+      filePath: element
+    }
+  })
+}, { immediate: true })
+
+// university 相关
+const universityOptions = ref<University[]>([])
+const universityLoading = ref(false)
+const remoteMethod = (query: string) => {
+  if (query) {
+    universityLoading.value = true
+    getAllUniversityList(query).then((res) => {
+      universityOptions.value = responseUnwrapper(res) ?? []
+      universityLoading.value = false
+    })
+  } else {
+    universityOptions.value = []
+  }
+}
+
+const requestDescriptionPlaceholder = ref('请详细描述一下您的学业需求')
+const uploadPlaceholder = ref('别忘记上传相关文档噢～')
+
+watch(
+  () => requestFormModel.primaryCategory,
+  (newValue) => {
+    if (newValue) {
+      // 文字描述相关 不同的需求类型对应不同的描述
+      requestDescriptionPlaceholder.value =
+        primaryCategoryDescriptionMap[newValue as keyof typeof primaryCategoryDescriptionMap]
+      // 不同的需求类型对应不同的 upload 描述
+      uploadPlaceholder.value =
+        primaryCategoryAttachmentTipMap[newValue as keyof typeof primaryCategoryDescriptionMap]
+    }
+  },
+  { immediate: true }
+)
+
+const nextStep = () => {
+  if (!formRef.value) return
+  formRef.value.validate((valid) => {
+    if (!valid) {
+      return
+    }
+    emit('saveBriefDescription', requestFormModel)
+  })
+}
 </script>
 
 <style scoped lang="less">

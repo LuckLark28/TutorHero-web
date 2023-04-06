@@ -1,3 +1,5 @@
+import type { Attachment } from "@/dao"
+
 export interface BriefInformationForm {
   primaryCategory: string
 
@@ -8,7 +10,7 @@ export interface BriefInformationForm {
 
   demandDetail: string
 
-  attachments: Array<String>
+  attachments: Array<Attachment>
 }
 
 export interface TimeAndBudgetForm {

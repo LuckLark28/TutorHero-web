@@ -3,7 +3,6 @@ export interface Carousel {
   redirect_url: string
 }
 
-
 export interface BreadScrumb {
   path: String
   title: String

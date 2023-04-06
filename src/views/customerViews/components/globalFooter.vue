@@ -1,5 +1,5 @@
 <template>
-  <div style="border-top: 1px solid black;">
+  <div style="border-top: 1px solid black">
     <div class="footer">
       <el-row justify="space-between">
         <el-col :span="4" class="footer-col">

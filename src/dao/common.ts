@@ -15,18 +15,17 @@ export interface Tutor {
   nickname: string
   avatar: string
   biography: string
-  highest_education: {
+  highestEducation: {
     university: string
     degree: string
     major: string
   }
   rate: {
-    average_rate: number
-    rate_cnt: number
+    averageRate: number
+    rateCnt: number
   }
-  tutor_rank: string
+  tutorRank: string
 }
-
 
 export interface Service {
   serviceUuid: string
@@ -43,21 +42,27 @@ export interface Service {
 
   serviceCategory: string
 
-  tutor: Tutor
+  tutorUuid: string
+  tutor?: Tutor
 
-  rate: {
-    average_rate: number
-    rate_cnt: number
+  rate?: {
+    averageRate: number
+    rateCnt: number
   }
 }
 
+export interface Attachment {
+  fileName: string
+  filePath: string
+}
+
 export interface Demand {
-  demandId?: string
+  demandId: string
 
   // 服务类别
   primaryCategory: string
 
-  majorDirection: Array<string>
+  majorDirection: string[]
 
   universityUuid?: string
   courseCode?: string
@@ -71,34 +76,121 @@ export interface Demand {
 
   demandStatus?: string
 
-  attachments: Array<String>
+  attachments: Attachment[]
 }
 
 export interface Order {
   orderId: string
-  serviceUuid: string
-  demandId: string
+  customerUuid: string
+  customer?: User
+  tutorUuid: string
+  tutor?: Tutor
 
-  timeToDeliverStr: string
+  bidUuid: string
+  bidMessage?: string
+
+  demandId: string
+  // 需求标题
+  demandTitle?: string
+  demandImage?: string
+
+  timeCreatedStr?: string
+  timeCreated?: string
+
+  timeToDeliverStr?: string
   timeToDeliver: number
 
   totalPrice: number
 
+  serviceFee?: number
+
   orderStatus: string
+}
+
+export enum ActivityMeta {
+  ORDER_PLACED, ORDER_STARTED, DELIVERY, MESSAGE, VIDEO_CALL
+}
+
+export interface OrderSingleActivity {
+  datetime: string
+  activityTitle?: string
+  activityContent?: string
+  activityMeta: ActivityMeta
+
+  messageSenderUuid?: string
+  attachments?: Attachment[]
+  meetingRecord?: {
+    duration: string
+    playbackUrl: string
+  }
+
+  deliveryUuid?: string
+}
+
+export interface OrderTimeLineActivity {
+  date: string,
+  activities: OrderSingleActivity[],
 
 }
 
 export interface User {
-  userUuid: string,
-  email?: string,
-  phone?: string,
-  wx_open_id?: string,
-  wx_union_id?: string,
+  userUuid: string
+  email?: string
+  phone?: string
+  wx_open_id?: string
+  wx_union_id?: string
 
-  nickname: string,
-  avatar: string,
+  nickname: string
+  avatar: string
 
-  isTutor: boolean,
-  biography: string,
+  isTutor?: boolean
+  biography?: string
   ability?: Array<string>
+}
+
+export interface TutorInfo {
+  currentRank: string
+  averageRate: number
+  messageRespondTime: number
+  deliveredOnTimeRate: number
+  orderCompletedRate: number
+}
+
+export enum MessageType {
+  TEXT,
+  FOLE,
+  BID,
+  ORDER,
+  DELIVERY
+}
+
+export interface ChatMessage {
+  userUuid: string
+  avatar: string
+  nickname: string
+  message: string
+  messageTimeStr: string
+
+  messageType?: MessageType
+}
+
+export interface Delivery {
+  // 这个 delivery 是这个订单的第几个
+  deliveryIndex: number,
+  deliveryUuid: string,
+  orderId: string,
+  deliveryMessage: string,
+  attachments: Attachment[],
+  timeDeliveredStr: string,
+  timeDelivered?: number
+}
+
+export interface Bill {
+  orderId: string
+  item: string
+  quantity: number
+  duration: number
+  children: string[]
+  serviceFee?: number
+  totalPrice: number
 }

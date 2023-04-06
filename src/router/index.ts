@@ -22,8 +22,9 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/customerViews/login/index.vue')
   },
   {
-    path: '/login',
-    name: 'login',
+    path: '/chatroom',
+    name: 'chatroom',
+    // TODO-page 聊天室, 注意请求参数会带有哪一个聊天对象的userUuid
     component: () => import('@/views/customerViews/login/index.vue')
   }
 ]

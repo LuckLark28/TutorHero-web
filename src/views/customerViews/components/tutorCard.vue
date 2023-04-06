@@ -100,11 +100,12 @@ export default defineComponent({
     font-size: 1.3rem;
     font-weight: bold;
   }
-  .tutor-university, .tutor-degree {
+  .tutor-university,
+  .tutor-degree {
     font-size: 1rem;
   }
   .tutor-authenticated {
-    font-size: .9rem;
+    font-size: 0.9rem;
     color: orange;
   }
 }

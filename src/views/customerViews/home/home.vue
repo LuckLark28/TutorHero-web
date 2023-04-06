@@ -8,7 +8,7 @@
 
     <goodsCardLayout :title="'Just for you!'" :services="services" />
 
-    <goodsPlainLayout :category="category" />
+    <goodsPlainLayout :title="recommendedCategory.categoryTitle" :services="services" />
 
     <globalFullBanner />
 
@@ -18,8 +18,8 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import welcomeBanner from './welcomeBanner.vue'
@@ -29,49 +29,25 @@ import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/good
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 
-import { getRecommendedCategory, getRecommendedService } from '@/service'
+import { getRecommendedService } from '@/service'
 import { responseUnwrapper } from '@/utils'
 import type { Service } from '@/dao'
 
-export default defineComponent({
-  name: 'HomeView',
-  components: {
-    globalHeader,
-    subheader,
-    welcomeBanner,
-    globalFooter,
-    goodsCardLayout,
-    goodsPlainLayout,
-    postDemand,
-    globalFullBanner,
-  },
-  setup() {
-    const showWelcomeBox = ref(true)
-    const applicationCnt = ref(4)
+const services = ref<Service[]>([])
 
-    const category = ref<any>({})
+const showPostDemandDialog = ref(false)
 
-    const services = ref<Service[]>([])
-
-    const showPostDemandDialog = ref(false)
-
-    getRecommendedService().then((res) => {
-      services.value = responseUnwrapper(res) ?? []
-    })
-
-    getRecommendedCategory().then((res) => {
-      category.value = responseUnwrapper(res)
-    })
-
-    return {
-      showWelcomeBox,
-      applicationCnt,
-      category,
-      services,
-      showPostDemandDialog
-    }
-  }
+const recommendedCategory = ref({
+  categoryCode: '123',
+  categoryTitle: '课程辅导'
 })
+
+getRecommendedService(recommendedCategory.value.categoryCode).then((res) => {
+  console.log(res);
+
+  services.value = responseUnwrapper(res) ?? []
+})
+
 </script>
 
 <style scoped lang="less"></style>

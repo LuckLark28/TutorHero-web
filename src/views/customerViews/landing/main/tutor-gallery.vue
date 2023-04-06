@@ -46,14 +46,14 @@ export default defineComponent({
   .our-tutor {
     width: 80rem;
     margin: 0 auto;
-    padding-bottom: 4rem
+    padding-bottom: 4rem;
   }
 
   .title {
     font-size: 2rem;
     font-weight: bold;
     text-align: center;
-    padding: 2rem
+    padding: 2rem;
   }
 }
 </style>

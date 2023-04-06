@@ -7,7 +7,8 @@ const oneToOneRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
       title: '课程一对一',
-      subTitle: '一对一的定制化课程辅导, tutor 会根据同学的具体课程内容和学习情况, 针对性地备课上课。'
+      subTitle:
+        '一对一的定制化课程辅导, tutor 会根据同学的具体课程内容和学习情况, 针对性地备课上课。'
     }
   },
   {

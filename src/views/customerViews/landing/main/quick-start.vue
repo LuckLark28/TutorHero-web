@@ -1,10 +1,15 @@
 <template>
   <div class="quick-start">
     <div class="quick-start-content">
-      <el-row style="height: 100%;">
+      <el-row style="height: 100%">
         <el-col :span="11" :offset="3">
           <div class="quick-start-shadow"></div>
-          <el-space direction="vertical" alignment="start" :size="20" style="margin-top: 2rem; margin-left: 2rem;">
+          <el-space
+            direction="vertical"
+            alignment="start"
+            :size="20"
+            style="margin-top: 2rem; margin-left: 2rem"
+          >
             <el-space wrap :size="20">
               <el-card class="quick-start-card">
                 <div>1</div>
@@ -27,11 +32,9 @@
             </el-space>
           </el-space>
         </el-col>
-        <el-col :span="9" style="height: 100%; vertical-align: middle;">
+        <el-col :span="9" style="height: 100%; vertical-align: middle">
           <div class="right-title">从 4 个简单步骤开始</div>
-          <div class="right-content">
-            2 分钟就可以收到回复！
-          </div>
+          <div class="right-content">2 分钟就可以收到回复！</div>
         </el-col>
       </el-row>
     </div>

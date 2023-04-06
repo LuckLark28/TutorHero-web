@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 100%; border-bottom: 1px solid gray;">
+  <div style="width: 100%; border-bottom: 1px solid gray">
     <div class="header">
       <div>
         <el-link class="title" :underline="false">TutorHero</el-link>
@@ -47,7 +47,6 @@
         </div>
       </div>
     </div>
-
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
@@ -87,7 +86,7 @@ export default defineComponent({
 <style scoped lang="less">
 .header {
   width: 80rem;
-  margin: .8rem auto;
+  margin: 0.8rem auto;
   display: flex;
   justify-content: space-between;
   .title {
@@ -100,7 +99,7 @@ export default defineComponent({
   .navi-group {
     height: 100%;
     .avatar {
-      width: 2.4rem
+      width: 2.4rem;
     }
     .navi {
       height: 100%;

@@ -1,21 +1,26 @@
 <template>
-  <div style="width: 100%; border-bottom: 1px solid gray;">
+  <div style="width: 100%; border-bottom: 1px solid gray">
     <div class="header">
       <div>
-        <el-link class="title" :underline="false">TutorHero</el-link>
+        <el-link class="title" :underline="false" href="/tutor/dashboard">TutorHero</el-link>
         <el-button text class="subtitle" :underline="false">DashBoard</el-button>
         <el-button text class="subtitle" :underline="false">公域订单池</el-button>
 
         <el-dropdown
           trigger="click"
           @command="handleCommand"
-          style="height: 100%;"
+          style="height: 100%"
           @visible-change="accountManageArrow = !accountManageArrow"
         >
           <el-button text class="subtitle" :underline="false">
             账户管理
             <el-icon class="el-icon--right">
-              <ArrowDownBold :class="{  'arrowTransform' : accountManageArrow, 'arrowTransformReturn': !accountManageArrow }" />
+              <ArrowDownBold
+                :class="{
+                  arrowTransform: accountManageArrow,
+                  arrowTransformReturn: !accountManageArrow
+                }"
+              />
             </el-icon>
           </el-button>
           <template #dropdown>
@@ -30,13 +35,15 @@
         <el-dropdown
           trigger="click"
           @command="handleCommand"
-          style="height: 100%;"
+          style="height: 100%"
           @visible-change="learnArrow = !learnArrow"
         >
           <el-button text class="subtitle" :underline="false">
             学习 & 成长
             <el-icon class="el-icon--right">
-              <ArrowDownBold :class="{  'arrowTransform' : learnArrow, 'arrowTransformReturn': !learnArrow }" />
+              <ArrowDownBold
+                :class="{ arrowTransform: learnArrow, arrowTransformReturn: !learnArrow }"
+              />
             </el-icon>
           </el-button>
           <template #dropdown>
@@ -81,11 +88,7 @@
 
             聊天内容
           </el-popover>
-          <el-popover
-            trigger="click"
-            placement="bottom"
-            width="16rem"
-          >
+          <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
               <span class="navi icon-navi">
                 <el-image class="avatar" :src="'/src/assets/home/banner.svg'" />
@@ -102,9 +105,11 @@
                 </div>
               </div>
               <el-row>
-                <el-button style="width: 80%; margin: .5rem auto" type="primary">切换到用户端</el-button>
+                <el-button style="width: 80%; margin: 0.5rem auto" type="primary"
+                  >切换到用户端</el-button
+                >
               </el-row>
-              <el-divider style="margin: 0;" />
+              <el-divider style="margin: 0" />
               <el-row>
                 <el-button size="large" text class="popover-item">个人主页</el-button>
               </el-row>
@@ -114,14 +119,14 @@
               <el-row>
                 <el-button size="large" text class="popover-item">设置</el-button>
               </el-row>
-              <el-divider style="margin: 0;" />
+              <el-divider style="margin: 0" />
               <el-row>
                 <el-button size="large" text class="popover-item">账单记录</el-button>
               </el-row>
               <el-row>
                 <el-button size="large" text class="popover-item">货币-CNY</el-button>
               </el-row>
-              <el-divider style="margin: 0;" />
+              <el-divider style="margin: 0" />
               <el-row>
                 <el-button size="large" text class="popover-item">Logout</el-button>
               </el-row>
@@ -130,7 +135,6 @@
         </div>
       </div>
     </div>
-
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
@@ -183,7 +187,7 @@ export default defineComponent({
 <style scoped lang="less">
 .header {
   width: 80rem;
-  margin: .8rem auto;
+  margin: 0.8rem auto;
   display: flex;
   justify-content: space-between;
   .title {
@@ -202,7 +206,7 @@ export default defineComponent({
   .navi-group {
     height: 100%;
     .avatar {
-      width: 2.4rem
+      width: 2.4rem;
     }
     .navi {
       height: 100%;
@@ -242,7 +246,6 @@ export default defineComponent({
     font-size: 1rem;
     color: orange;
   }
-
 }
 
 .arrowTransform {

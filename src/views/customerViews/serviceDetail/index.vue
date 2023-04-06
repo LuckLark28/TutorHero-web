@@ -4,11 +4,15 @@
 
     <subheader />
     <div class="wrapper">
-      <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+      <div style="display: flex; justify-content: space-between; margin-top: 2rem">
         <div class="left">
           <div class="bread-crumb">
-            <el-breadcrumb :separator-icon="ArrowRight" style="font-size: 1rem;">
-              <el-breadcrumb-item :to="{ path: item.path }" v-for="(item, index) in breadCrumbs" :key="index">
+            <el-breadcrumb :separator-icon="ArrowRight" style="font-size: 1rem">
+              <el-breadcrumb-item
+                :to="{ path: item.path }"
+                v-for="(item, index) in breadCrumbs"
+                :key="index"
+              >
                 {{ item.title }}
               </el-breadcrumb-item>
             </el-breadcrumb>
@@ -44,7 +48,12 @@
             />
             <el-scrollbar class="lazy-container">
               <div style="display: flex">
-                <p v-for="(url, index) in service.imageUrls" :key="index" class="preview-item" @mouseenter="changeMainImage(url)">
+                <p
+                  v-for="(url, index) in service.imageUrls"
+                  :key="index"
+                  class="preview-item"
+                  @mouseenter="changeMainImage(url)"
+                >
                   <el-image class="image-preview" src="/src/assets/home/banner.svg" />
                 </p>
               </div>
@@ -52,8 +61,7 @@
           </div>
           <div class="service-description">
             <h2>关于这个学术服务</h2>
-            <div v-html="service.serviceDescription">
-            </div>
+            <div v-html="service.serviceDescription"></div>
           </div>
           <div class="service-reviews">
             <h2>{{ reviews.allCnt }}条评论</h2>
@@ -62,14 +70,16 @@
                 <el-form label-width="5rem" label-position="left">
                   <el-form-item v-for="(rateCnt, index) in reviews.generalStar" :key="index">
                     <template #label>
-                      <span style="font-size: 1.2rem; font-weight: bold;">{{ 5 - index }}  {{ index !== 4 ? 'Stars' : 'Star'}}</span>
+                      <span style="font-size: 1.2rem; font-weight: bold"
+                        >{{ 5 - index }} {{ index !== 4 ? 'Stars' : 'Star' }}</span
+                      >
                     </template>
                     <el-progress
                       :text-inside="true"
                       :stroke-width="22"
-                      :percentage="rateCnt / reviews.allCnt * 100"
+                      :percentage="(rateCnt / reviews.allCnt) * 100"
                       status="warning"
-                      style="display: inline-block; width: 15rem;"
+                      style="display: inline-block; width: 15rem"
                     >
                       {{ rateCnt }}
                     </el-progress>
@@ -77,11 +87,11 @@
                 </el-form>
               </el-col>
               <el-col :span="12">
-                <div style="font-size: 1.2rem; font-weight: 600;">评分拆解</div>
+                <div style="font-size: 1.2rem; font-weight: 600">评分拆解</div>
                 <el-form class="review-breakdown">
                   <el-form-item v-for="(v, k) in reviews.generalBreakDown" :key="k">
                     <template #label>
-                      <span style="font-size: 1rem;">{{ generalBreakDownMap[k] }}</span>
+                      <span style="font-size: 1rem">{{ generalBreakDownMap[k] }}</span>
                     </template>
                     <el-rate
                       :model-value="v"
@@ -115,7 +125,7 @@
                     disabled
                     show-score
                     text-color="#ff9900"
-                    :score-template="'{value} | ' +  review.createdAt"
+                    :score-template="'{value} | ' + review.createdAt"
                   />
                   <div>{{ review.reviewContent }}</div>
                 </el-col>
@@ -132,7 +142,7 @@
           </div>
         </div>
         <div class="right">
-          <el-card style="position: sticky; top: 2rem;">
+          <el-card style="position: sticky; top: 2rem">
             <div class="tutor-info">
               <el-image class="avatar" :src="tutor.avatar" />
               <div style="padding-left: 1rem">
@@ -216,13 +226,13 @@
                 </span>
                 <el-divider style="margin: 1rem 0" />
                 <div class="top-label">能力标签</div>
-                <el-tag size="large" v-for="index in 5" :key="index" style="margin: 3px;">宏观经济</el-tag>
+                <el-tag size="large" v-for="index in 5" :key="index" style="margin: 3px"
+                  >宏观经济</el-tag
+                >
               </div>
             </div>
-            <div style="display: flex; justify-content: space-around; margin-top: 1rem;">
-              <el-button type="primary" size="large" style="width: 200px;">
-                立刻沟通
-              </el-button>
+            <div style="display: flex; justify-content: space-around; margin-top: 1rem">
+              <el-button type="primary" size="large" style="width: 200px"> 立刻沟通 </el-button>
             </div>
           </el-card>
         </div>
@@ -233,15 +243,15 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, reactive } from 'vue';
-import { useRouter } from 'vue-router';
+import { defineComponent, ref, reactive } from 'vue'
+import { useRouter } from 'vue-router'
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
-import globalFooter from '@/views/customerViews/components/globalFooter.vue';
-import { ArrowRight } from '@element-plus/icons-vue';
-import { routeToScrumb } from '@/utils';
+import globalFooter from '@/views/customerViews/components/globalFooter.vue'
+import { ArrowRight } from '@element-plus/icons-vue'
+import { routeToScrumb } from '@/utils'
 
-import type { BreadScrumb } from '@/dao';
+import type { BreadScrumb } from '@/dao'
 
 export default defineComponent({
   name: 'index',
@@ -256,7 +266,7 @@ export default defineComponent({
       nickname: 'online_tutor',
       tutorRank: 'gold',
       averageRate: 4.7,
-      rate_cnt: 123,
+      rate_cnt: 123
     })
 
     const breadCrumbs = ref<BreadScrumb[]>([])
@@ -272,17 +282,18 @@ export default defineComponent({
         '/src/assets/home/banner.svg',
         '/src/assets/home/banner.svg',
         '/src/assets/home/banner.svg',
-        '/src/assets/home/banner.svg',
+        '/src/assets/home/banner.svg'
       ],
-      serviceTitle: "我可以辅导经济学相关的课程和作业",
-      serviceDescription: '<div class="description-content" data-impression-collected="true"><p>Are you looking for a <strong>flat modern minimalist business logo</strong>?&nbsp;</p><p>You are at the Perfect Place.</p><p><br></p><p>Designs_storm is the world of the creative innovative professional flat modern minimalist logo.</p><p><br></p><p><strong>"Design is the silent ambassador of your brand"</strong>&nbsp;That\'s why we are here to give a creative and unique design, that everything gives your business a unique identity, in a creative way.&nbsp;</p><p><br></p><p><strong>Why us:-&nbsp;</strong></p><p><br></p><ul><li>Logo concept from scratch.</li><li>Copyrights Will Be With The Customer.</li><li>UNLIMITED revisions.</li><li>Assured prompt delivery.</li><li>Reliable and Premium support throughout the order and after-sales as well.</li><li>Flexible Source Formats:- <strong>.AI | .EPS | .SVG | .PDF | .PSD | .JPEG | .PNG</strong></li></ul><p><br></p><p>We have an experienced Certified and Award-winning Designers team working over the last 8 years in logo designing and brand identity.</p><p><br></p><p><strong>Check out my live portfolio and be assured.</strong></p><p><u>Portfolio: https://flic.kr/ps/3QYciN</u></p><p><br></p><p><strong>Go ahead and ORDER NOW!</strong></p><p><br></p><p><strong>Our Expertise :</strong></p><p>Minimalist | Minimal | Flat | Modern | Professional | Text | Vintage | Hand drawn | Feminine | Signature | Custom Logo Design | <strong>NFT Logo design</strong></p><p><br></p><p><br></p><p><strong>Note:</strong></p><p>- Our Display/portfolio Logo Falls Under Standard Or Premium Package. Kindly Order An Appropriate Package According To Your Quality Requirements.</p></div>',
+      serviceTitle: '我可以辅导经济学相关的课程和作业',
+      serviceDescription:
+        '<div class="description-content" data-impression-collected="true"><p>Are you looking for a <strong>flat modern minimalist business logo</strong>?&nbsp;</p><p>You are at the Perfect Place.</p><p><br></p><p>Designs_storm is the world of the creative innovative professional flat modern minimalist logo.</p><p><br></p><p><strong>"Design is the silent ambassador of your brand"</strong>&nbsp;That\'s why we are here to give a creative and unique design, that everything gives your business a unique identity, in a creative way.&nbsp;</p><p><br></p><p><strong>Why us:-&nbsp;</strong></p><p><br></p><ul><li>Logo concept from scratch.</li><li>Copyrights Will Be With The Customer.</li><li>UNLIMITED revisions.</li><li>Assured prompt delivery.</li><li>Reliable and Premium support throughout the order and after-sales as well.</li><li>Flexible Source Formats:- <strong>.AI | .EPS | .SVG | .PDF | .PSD | .JPEG | .PNG</strong></li></ul><p><br></p><p>We have an experienced Certified and Award-winning Designers team working over the last 8 years in logo designing and brand identity.</p><p><br></p><p><strong>Check out my live portfolio and be assured.</strong></p><p><u>Portfolio: https://flic.kr/ps/3QYciN</u></p><p><br></p><p><strong>Go ahead and ORDER NOW!</strong></p><p><br></p><p><strong>Our Expertise :</strong></p><p>Minimalist | Minimal | Flat | Modern | Professional | Text | Vintage | Hand drawn | Feminine | Signature | Custom Logo Design | <strong>NFT Logo design</strong></p><p><br></p><p><br></p><p><strong>Note:</strong></p><p>- Our Display/portfolio Logo Falls Under Standard Or Premium Package. Kindly Order An Appropriate Package According To Your Quality Requirements.</p></div>',
       serviceTags: ['微观经济学', '宏观经济学']
     })
 
     const generalBreakDownMap = {
       communication: 'tutor 沟通很顺畅',
       serviceAsDescription: '服务与描述一致',
-      willRecommendToFriends: '会推荐给朋友',
+      willRecommendToFriends: '会推荐给朋友'
     }
 
     const reviews = reactive({
@@ -290,7 +301,7 @@ export default defineComponent({
       generalBreakDown: {
         communication: 4.7,
         serviceAsDescription: 5.0,
-        willRecommendToFriends: 4.5,
+        willRecommendToFriends: 4.5
       },
       allCnt: 171,
       reviews: [
@@ -299,16 +310,19 @@ export default defineComponent({
           reviewUserNickname: 'Online_tutor',
           reviewUserFrom: 'University of Manchester',
           reviewRate: 5.0,
-          reviewContent: '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
+          reviewContent:
+            '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
           createdAt: '2023-03-22'
-        }, {
+        },
+        {
           reviewUserAvatar: '/src/assets/home/banner.svg',
           reviewUserNickname: 'Online_tutor',
           reviewUserFrom: 'University of Manchester',
           reviewRate: 5.0,
-          reviewContent: '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
+          reviewContent:
+            '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
           createdAt: '2023-03-22'
-        },
+        }
       ]
     })
 
@@ -320,7 +334,6 @@ export default defineComponent({
       mainImageUrl.value = item
     }
 
-
     return {
       tutor,
       breadCrumbs,
@@ -329,7 +342,7 @@ export default defineComponent({
       reviews,
       generalBreakDownMap,
       ArrowRight,
-      changeMainImage,
+      changeMainImage
     }
   }
 })
@@ -348,7 +361,7 @@ export default defineComponent({
 
   .tutor-info {
     .avatar {
-      width: 2rem
+      width: 2rem;
     }
     .tutor-nickname {
       font-size: 1.4rem;
@@ -368,7 +381,8 @@ export default defineComponent({
   .goods-image {
     margin-top: 2rem;
     .main-image {
-      width: 45rem; height: 20rem;
+      width: 45rem;
+      height: 20rem;
       border: solid 1px black;
     }
 
@@ -380,10 +394,11 @@ export default defineComponent({
         cursor: pointer;
       }
       .image-preview {
-        width: 8.1rem; height: 4.5rem;
+        width: 8.1rem;
+        height: 4.5rem;
         border: solid 1px black;
         // margin: 0 3px;
-        margin-right: .5rem;
+        margin-right: 0.5rem;
       }
     }
   }
@@ -404,30 +419,29 @@ export default defineComponent({
         font-weight: bold;
       }
       .review-user-from {
-        padding-top: .5rem;
+        padding-top: 0.5rem;
         color: orange;
       }
     }
     .review-breakdown {
       :deep(.el-rate) {
-      --el-rate-icon-size: 1.3rem;
-      --el-rate-text-color: #f7ba2a;
-      --el-rate-font-size: 1.1rem;
-    }
+        --el-rate-icon-size: 1.3rem;
+        --el-rate-text-color: #f7ba2a;
+        --el-rate-font-size: 1.1rem;
+      }
     }
   }
 
   .service-tag {
     margin: 0 3px;
   }
-
 }
 
 .right {
   width: 30rem;
   .tutor-info {
     display: flex;
-    padding: .7rem 1.4rem;
+    padding: 0.7rem 1.4rem;
     .avatar {
       width: 5rem;
     }
@@ -439,7 +453,6 @@ export default defineComponent({
       font-size: 1.2rem;
       color: orange;
     }
-
   }
   .tutor-detail {
     height: 30rem;
@@ -456,6 +469,5 @@ export default defineComponent({
       font-weight: bold;
     }
   }
-
 }
 </style>

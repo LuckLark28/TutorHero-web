@@ -57,7 +57,7 @@ export default defineComponent({
       vertical-align: middle;
     }
     .main-sub-content {
-      padding-top: .5rem;
+      padding-top: 0.5rem;
       font-size: 1.5rem;
     }
     .btn {

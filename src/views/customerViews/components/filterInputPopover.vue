@@ -8,14 +8,10 @@
       @before-leave="toggleClick"
     >
       <template #reference>
-        <el-button
-          size="large"
-          class="search-bar-item"
-          ref="buttonRef"
-        >
+        <el-button size="large" class="search-bar-item" ref="buttonRef">
           {{ buttonTitle }}
           <el-icon class="el-icon--right">
-            <ArrowDownBold :class="{  'arrowTransform' : status, 'arrowTransformReturn': !status }" />
+            <ArrowDownBold :class="{ arrowTransform: status, arrowTransformReturn: !status }" />
           </el-icon>
         </el-button>
       </template>
@@ -25,25 +21,24 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, ref } from 'vue'
 
 export default defineComponent({
   name: 'filterInputPopover',
   props: {
     popoverTitle: {
       type: String,
-      required: true,
+      required: true
     },
     buttonTitle: {
       type: String,
-      required: true,
-    },
+      required: true
+    }
   },
   setup() {
     const buttonRef = ref()
 
     const status = ref(false)
-
 
     const toggleClick = () => {
       status.value = !status.value
@@ -58,7 +53,7 @@ export default defineComponent({
     return {
       buttonRef,
       status,
-      toggleClick,
+      toggleClick
     }
   }
 })

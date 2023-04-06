@@ -15,7 +15,7 @@ const homeworkHelpRoutes: RouteRecordRaw[] = [
     name: 'homework-help-business',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '商科(Business)',
+      title: '商科(Business)'
     }
   },
   {

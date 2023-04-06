@@ -17,6 +17,15 @@ const tutorRoutes: RouteRecordRaw[] = [
       title: '作业/学业帮忙'
     }
   },
+  {
+    path: '/tutor/tutor-rank',
+    name: 'tutor-tutor-rank',
+    // TODO-page /tutor/tutor-rank 页面
+    component: () => import('@/views/customerViews/serviceDetail/index.vue'),
+    meta: {
+      title: 'Tutor 等级'
+    }
+  }
 ]
 
 export default tutorRoutes
