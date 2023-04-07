@@ -73,7 +73,7 @@ const saveBriefDescription = (data: BriefInformationForm) => {
   demandObject.majorDirection = data.majorDirection
   demandObject.demandDetail = data.demandDetail
   demandObject.attachments = data.attachments
-  demandObject.universityUuid = data.universityUuid
+  demandObject.universityId = data.universityId
   demandObject.courseCode = data.courseCode
   currentStep.value = 1
 }

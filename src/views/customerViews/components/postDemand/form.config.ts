@@ -89,7 +89,7 @@ export const requestRules = {
       trigger: 'blur'
     }
   ],
-  universityUuid: [
+  universityId: [
     { required: true, message: '请选择学校，这样可以帮您更好地配对合适 tutor!', trigger: 'blur' }
   ],
   courseCode: [{ min: 5, max: 15, message: '课程编号在 5-15 个字母之间！', trigger: 'blur' }]

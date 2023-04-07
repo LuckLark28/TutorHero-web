@@ -110,11 +110,11 @@
 </template>
 
 <script setup lang="ts">
-import type { User } from '@/model';
+import type { UserDetail } from '@/model';
 import { ref } from 'vue'
 
-const accountInfo = ref<User>({
-  userUuid: '',
+const accountInfo = ref<UserDetail>({
+  userId: '',
   openId: '123',
   email: 'wangyg0042@163.com',
   phone: '+86 18013561428',

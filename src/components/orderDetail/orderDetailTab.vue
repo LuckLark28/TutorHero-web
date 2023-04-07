@@ -4,7 +4,7 @@
       <div>
         <el-form label-position="top">
           <el-form-item label="辅导需求">
-            {{demand.demandDetail}}
+            {{demand.detail}}
           </el-form-item>
           <el-form-item label="相关附件">
             {{ demand.attachments }}
@@ -33,13 +33,13 @@
         <div>
           <div
             style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem"
-            v-if="currentUserUuid === orderDetail.tutorUuid"
+            v-if="currentUserId !== orderDetail.customerInfo!.id"
           >
             <span class="description-label" style="margin-right: 1rem">买家:</span>
-            <userPopover :user-uuid="orderDetail.customerUuid" />
+            <userPopover :user-id="orderDetail.customerInfo!.id" />
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
-            {{ orderDetail.timeCreatedStr }}
+            {{ tsToStr(orderDetail.timeCreated) }}
           </div>
         </div>
         <div style="text-align: right; margin-top: 0.6rem">
@@ -47,15 +47,15 @@
           <div style="font-size: 1.5rem; font-weight: bold; margin-top: 0.4rem">
             ¥{{
               bill.totalPrice +
-              (orderDetail.customerUuid === currentUserUuid ? bill.serviceFee! : 0)
+              (orderDetail.customerInfo!.id === currentUserId ? bill.serviceFee! : 0)
             }}
           </div>
         </div>
       </div>
       <el-divider />
-      <span class="description-label">订单编号:</span> {{ orderDetail.orderId }}
+      <span class="description-label">订单编号:</span> {{ orderDetail.id }}
       <el-divider />
-      <span>{{ orderDetail.bidMessage }}</span>
+      <span>{{ orderDetail.offerMessage }}</span>
       <div class="order-detail">
         <el-descriptions direction="vertical" :column="4" size="large" border>
           <el-descriptions-item label="商品" width="60%">
@@ -84,7 +84,7 @@
             ¥{{ bill.totalPrice }}
           </el-descriptions-item>
         </el-descriptions>
-        <div class="stripe-line" v-if="orderDetail.customerUuid === currentUserUuid">
+        <div class="stripe-line" v-if="orderDetail.customerInfo!.id === currentUserId">
           <span>
             服务费
             <!-- <el-tooltip
@@ -103,7 +103,7 @@
           <span
             >¥{{
               bill.totalPrice +
-              (orderDetail.customerUuid === currentUserUuid ? bill.serviceFee! : 0)
+              (orderDetail.customerInfo!.id === currentUserId ? bill.serviceFee! : 0)
             }}</span
           >
         </div>
@@ -116,6 +116,7 @@
 import { ref, type PropType } from 'vue'
 import userPopover from '../userPopover.vue'
 import type { Order, Bill, Demand } from '@/model';
+import { tsToStr } from '@/utils';
 
 defineProps({
   orderDetail: {
@@ -125,15 +126,17 @@ defineProps({
 })
 
 // TODO 从 vuex 拿到当前用户 Uuid
-const currentUserUuid = 'xxx'
+const currentUserId = 123
 
 // TODO-API 根据 orderDetail.demandId 拿到 demand
 const demand = ref<Demand>({
-  demandId: 'abc',
-  primaryCategory: 'homework_help',
+  id: 123,
+  userId: 123,
+  category: 'homework_help',
   majorDirection: [],
-  demandDetail: '我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导',
-  timeToDeliverTs: Date.now() + 864000000,
+  title: '',
+  detail: '我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导',
+  timeToDeliver: Date.now() + 864000000,
   budget: 200,
   attachments: []
 })

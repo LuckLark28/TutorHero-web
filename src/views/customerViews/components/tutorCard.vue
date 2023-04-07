@@ -42,7 +42,7 @@
       <el-button
         type="primary"
         size="large"
-        @click="actionButtonCallBack(tutor.tutorUuid)"
+        @click="actionButtonCallBack(tutor.tutorId)"
         :disabled="actionButtonDisabled"
       >
         {{ actionButtonText }}

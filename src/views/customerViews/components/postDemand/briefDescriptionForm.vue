@@ -78,7 +78,7 @@
         <el-col :span="12">
           <el-form-item
             label="就读高校"
-            prop="universityUuid"
+            prop="universityId"
             v-if="
               requestFormModel.primaryCategory !== 'statement_tutorial' &&
               requestFormModel.primaryCategory !== 'resume_tutorial'
@@ -87,7 +87,7 @@
             <el-select
               size="large"
               style="width: 100%"
-              v-model="requestFormModel.universityUuid"
+              v-model="requestFormModel.universityId"
               filterable
               remote
               reserve-keyword
@@ -98,7 +98,7 @@
               <el-option
                 v-for="(item, index) in universityOptions"
                 :key="index"
-                :value="item.university_uuid"
+                :value="item.universityId"
                 :label="item.chinese_name"
               />
             </el-select>
@@ -143,7 +143,7 @@ import type { UploadProps, FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { getAllUniversityList } from '@/service'
 import { responseUnwrapper } from '@/utils'
-import type { Attachment, University } from '@/model'
+import type { Attachment, UniversityBasicInfo } from '@/model'
 import type { BriefInformationForm } from './model'
 
 const emit = defineEmits(['saveBriefDescription'])
@@ -155,7 +155,7 @@ const requestFormModel = reactive<BriefInformationForm>({
   majorDirection: [],
   demandDetail: '',
   attachments: [],
-  universityUuid: '',
+  universityId: '',
   courseCode: ''
 })
 
@@ -187,7 +187,7 @@ watch(() => uploadedFiles, (newValue) => {
 }, { immediate: true })
 
 // university 相关
-const universityOptions = ref<University[]>([])
+const universityOptions = ref<UniversityBasicInfo[]>([])
 const universityLoading = ref(false)
 const remoteMethod = (query: string) => {
   if (query) {

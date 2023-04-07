@@ -21,9 +21,9 @@
               <el-collapse-item name="1">
                 <template #title>
                   <div class="icon-wrapper">
-                    <el-image :src="targetUser.userUuid === activity.messageSenderUuid ? targetUser.avatar : userInfo.avatar" />
+                    <el-image :src="targetUser.userId === activity.messageSenderUuid ? targetUser.avatar : userInfo.avatar" />
                   </div>
-                  <span style="color: var(--el-color-primary); margin-right: .5rem;" v-if="targetUser.userUuid === activity.messageSenderUuid">
+                  <span style="color: var(--el-color-primary); margin-right: .5rem;" v-if="targetUser.userId === activity.messageSenderUuid">
                     {{ targetUser.nickname }}
                   </span>
                   <span v-else>你</span>
@@ -41,7 +41,7 @@
                       <el-icon><VideoCamera /></el-icon>
                     </el-icon>
                   </div>
-                  <span style="color: gray; margin-right: .5rem;" v-if="targetUser.userUuid === activity.messageSenderUuid">
+                  <span style="color: gray; margin-right: .5rem;" v-if="targetUser.userId === activity.messageSenderUuid">
                     你收到一个视频会议邀请
                   </span>
                   <span v-else>你发起了一个视频会议邀请</span>
@@ -70,7 +70,7 @@
                       <el-icon><Present /></el-icon>
                     </el-icon>
                   </div>
-                  <span style="color: gray; margin-right: .5rem;" v-if="targetUser.userUuid === activity.messageSenderUuid">
+                  <span style="color: gray; margin-right: .5rem;" v-if="targetUser.userId === activity.messageSenderUuid">
                     你收到一次交付
                   </span>
                   <span v-else>你发起了一次交付</span>
@@ -96,7 +96,7 @@
         </el-timeline-item>
       </el-timeline>
       <el-divider />
-      <advancedInput v-model="inputValue" :target-user-uuid="targetUser.userUuid" :current-user-uuid="userInfo.userUuid" />
+      <advancedInput v-model="inputValue" :target-user-uuid="targetUser.userId" :current-user-uuid="userInfo.userId" />
     </el-card>
   </div>
 </template>
@@ -104,7 +104,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import advancedInput from './advancedInput.vue'
-import { type OrderTimeLineActivity, type User, ActivityMeta } from '@/model'
+import { type OrderTimeLineActivities, type UserDetail, ActivityMeta } from '@/model'
 import TextActionButton from '../textActionButton.vue';
 import orderDelivery from './orderDelivery.vue';
 
@@ -115,21 +115,21 @@ const headerMessage = {
   messageType: 'success'
 }
 
-// 看 orderDetail.customerUuid 和 orderDetail.tutorUuid 和 当前 user 哪个吻合
+// 看 orderDetail.customerUuid 和 orderDetail.tutorId 和 当前 user 哪个吻合
 // TODO-API, 请求 targetUser
-const targetUser: User = {
-  userUuid: 'abc',
+const targetUser: UserDetail = {
+  userId: 'abc',
   nickname: 'wangyg',
   avatar: '/src/assets/home/banner.svg',
 }
-const userInfo: User = {
-  userUuid: 'tutor',
+const userInfo: UserDetail = {
+  userId: 'tutor',
   nickname: 'online-tutor',
   avatar: '/src/assets/home/banner.svg',
 }
 
 // TODO-API 当前订单的 activity 记录
-const timelineData = ref<OrderTimeLineActivity[]>([
+const timelineData = ref<OrderTimeLineActivities[]>([
   {
     date: '2018-04-12',
     activities: [

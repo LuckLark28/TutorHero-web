@@ -45,11 +45,11 @@
         <el-card style="margin-top: 2rem">
           <div class="right-main-card-title">订单详情:</div>
           <div class="order-info">
-            <el-image class="order-image" :src="service.images[0]" />
+            <el-image class="order-image" :src="service.mainImage" />
             <div style="padding-left: 1rem">
               <div class="order-title">
                 <span>
-                  {{ stringEllipsis(service.serviceTitle!, 20) }}
+                  {{ stringEllipsis(service.title!, 20) }}
                 </span>
               </div>
               <el-tag class="order-status">
@@ -59,23 +59,23 @@
           </div>
           <div class="order-detail-item">
             <div class="order-detail-label" style="height: 2rem; line-height: 2rem">客户</div>
-            <userPopover :user-uuid="orderDetail.customer!.userUuid" class="order-detail-value" />
+            <userPopover :user-id="orderDetail.customerInfo!.id" class="order-detail-value" />
           </div>
           <div class="order-detail-item">
             <span class="order-detail-label">交付时间</span>
             <span class="order-detail-value">
-              {{ orderDetail.timeToDeliverStr }}
+              {{ tsToStr(orderDetail.timeToDeliver) }}
             </span>
           </div>
           <div class="order-detail-item">
             <span class="order-detail-label">总共金额</span>
             <span class="order-detail-value">
-              {{ currencyFormat(orderDetail.totalPrice) }}
+              {{ currencyFormat(orderDetail.price) }}
             </span>
           </div>
           <div class="order-detail-item">
             <span class="order-detail-label">订单号</span>
-            <span class="order-detail-value">#{{ orderDetail.orderId }}</span>
+            <span class="order-detail-value">#{{ orderDetail.id }}</span>
           </div>
           <el-divider />
           <el-timeline style="padding: 0">
@@ -99,13 +99,13 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { Select } from '@element-plus/icons-vue'
-import { calculateTimeDifference } from '@/utils/timeUtils'
+import { calculateTimeDifference, tsToStr } from '@/utils/timeUtils'
 import orderLogTab from './orderActivityTab.vue'
 import orderDetailVue from './orderDetailTab.vue'
 import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
 import { stringEllipsis, currencyFormat } from '@/utils'
-import type { Order, Service } from '@/model'
+import type { Order, ServiceBasicInfo } from '@/model'
 
 defineProps({
   orderId: {
@@ -119,38 +119,40 @@ const activeName = ref('activity')
 
 // TODO-API, 通过 orderId 去请求订单数据
 const orderDetail: Order = {
-  orderId: '#FO71620129F81',
-  customerUuid: 'abc',
-  demandId: '456',
-  tutorUuid: 'qqq',
-  bidUuid: '111',
-
-  timeToDeliverStr: '2023-03-31',
-  timeToDeliver: 1679722674855 + 86400000,
-
-  totalPrice: 50,
-  orderStatus: '进行中',
-  bidMessage: '我可以教你数学',
-
-  timeCreatedStr: '2022-03-31 12:06',
-
-  customer: {
-    userUuid: 'abc',
+  id: 71620129,
+  customerInfo: {
+    id: 123,
+    nickname: 'online-user',
     avatar: '/src/assets/home/banner.svg',
-    nickname: 'online-user'
+    country: '中国',
   },
+  tutorInfo: {
+    id: 123,
+    nickname: 'online-user',
+    avatar: '/src/assets/home/banner.svg',
+    level: '金牌 tutor',
+    country: '中国',
+  },
+  demandId: '456',
+  demandTitle: '计算机科学辅导',
+
+  offerId: 123,
+  offerMessage: '我可以辅导计算机科学',
+
+  timeCreated: 1679722674855,
+  timeToDeliver: 1679722674855 + 86400000 * 100,
+
+  price: 50,
+  orderStatus: 1,
 }
 
 
-// TODO-API 通过 orderDetail 里面的 bidUuid 拿到 service
-const service = ref<Service>({
-  serviceUuid: '123',
-  serviceTitle: '我可以做围观、宏观经济学,我可以做围观、宏观经济学',
-  images: ['/src/assets/service.jpg'],
-  serviceCategory: '',
-  serviceDescription: '',
-  servicePrice: 200,
-  tutorUuid: 'abc',
+// TODO-API 通过 orderDetail 里面的 offerId 拿到 service
+const service = ref<ServiceBasicInfo>({
+  id: 123,
+  title: '我可以做围观、宏观经济学,我可以做围观、宏观经济学',
+  mainImage: '/src/assets/home/banner.svg',
+  tutorId: 'abc',
 })
 
 const countDownValue = ref({

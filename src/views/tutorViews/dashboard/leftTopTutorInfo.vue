@@ -24,7 +24,7 @@
               <el-link href="/tutor-rank">什么是 tutor 的等级？</el-link>
             </el-popover>
           </template>
-          <el-tag>{{ tutorInfo.currentRank }}</el-tag>
+          <el-tag>{{ tutorInfo.currentLevel }}</el-tag>
         </el-form-item>
         <el-form-item label="整体用户评分">
           <el-rate
@@ -35,7 +35,7 @@
             score-template="{value}"
           />
         </el-form-item>
-        <el-form-item label="消息平均回复时间"> {{ tutorInfo.messageRespondTime }}h </el-form-item>
+        <el-form-item label="消息平均回复时间"> {{ tutorInfo.averageRespondTime }}h </el-form-item>
         <el-form-item label="按时交付率">
           <el-progress
             :text-inside="true"
@@ -76,7 +76,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { TutorInfo } from '@/model'
+import type { TutorStatisticsInfo } from '@/model'
 import { currencyFormat } from '@/utils'
 
 // TODO 这个是要从 global 缓存里面拿到
@@ -88,10 +88,12 @@ const account = ref({
 })
 
 // TODO-API 获取当前 tutor 的一些统计数据
-const tutorInfo = ref<TutorInfo>({
-  currentRank: '金牌tutor',
+const tutorInfo = ref<TutorStatisticsInfo>({
+  tutorId: '123',
+  currentLevel: '金牌tutor',
   averageRate: 4.7,
-  messageRespondTime: 2,
+  rateCount: 1234,
+  averageRespondTime: 2,
   deliveredOnTimeRate: 97,
   orderCompletedRate: 100
 })

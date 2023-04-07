@@ -12,7 +12,7 @@
           style="margin: 10px"
           :action-button-text="'立刻邀请'"
           @actionButtonCallBack="inviteNow"
-          :actionButtonDisabled="hasInvitedTutorUuids.indexOf(item.tutorUuid) !== -1"
+          :actionButtonDisabled="hasInvitedTutorUuids.indexOf(item.tutorId) !== -1"
         />
       </div>
     </el-scrollbar>
@@ -58,10 +58,10 @@ export default defineComponent({
       tutorList.value = responseUnwrapper(res) ?? []
     })
 
-    const inviteNow = (tutorUuid: string) => {
-      postInviteTutor(tutorUuid, props.demandObject.demandId!).then((res) => {
+    const inviteNow = (tutorId: string) => {
+      postInviteTutor(tutorId, props.demandObject.demandId!).then((res) => {
         if (res.rc === 0) {
-          hasInvitedTutorUuids.value.push(tutorUuid)
+          hasInvitedTutorUuids.value.push(tutorId)
           ElMessage.success('成功发送邀请！')
         }
       })

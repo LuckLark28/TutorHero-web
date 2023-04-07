@@ -1,16 +1,15 @@
-import type { Attachment } from "@/model"
 
 export interface BriefInformationForm {
   primaryCategory: string
 
-  majorDirection: Array<string>
+  majorDirection: string[]
 
-  universityUuid?: string
+  universityId?: string
   courseCode?: string
 
   demandDetail: string
 
-  attachments: Array<Attachment>
+  attachments: string[]
 }
 
 export interface TimeAndBudgetForm {

@@ -12,7 +12,7 @@ const accountRoutes: RouteRecordRaw[] = [
   {
     path: '/account/profile',
     name: 'account-profile',
-    component: () => import('@/views/account/setting/index.vue'),
+    component: () => import('@/views/account/profile/index.vue'),
     meta: {
       title: '作业/学业帮忙'
     }

@@ -1,7 +1,6 @@
 <template>
   <div>
     <globalHeader />
-
     <subheader />
     <div class="wrapper">
       <div style="display: flex; justify-content: space-between; margin-top: 2rem">
@@ -17,9 +16,9 @@
               </el-breadcrumb-item>
             </el-breadcrumb>
           </div>
-          <h1>
+          <h2>
             {{ service.serviceTitle }}
-          </h1>
+          </h2>
           <div class="tutor-info">
             <el-space :size="10">
               <el-image class="avatar" :src="tutor.avatar" />
@@ -27,14 +26,14 @@
                 {{ tutor.nickname }}
               </div>
               <el-divider direction="vertical" />
-              <div class="tutor-rank">{{ tutor.tutorRank }}</div>
+              <div class="tutor-rank">{{ tutor.level }}</div>
               <el-divider direction="vertical" />
               <div style="height: 100%; vertical-align: middle">
                 <el-rate
-                  :model-value="tutor.averageRate"
+                  :model-value="tutorStatisticsInfo.averageRate"
                   disabled
                   text-color="#ff9900"
-                  :score-template="'{value} (' + tutor.rate_cnt + ')'"
+                  :score-template="'{value} (' + tutorStatisticsInfo.rateCount + ')'"
                   show-score
                 />
               </div>
@@ -68,7 +67,7 @@
             <el-row>
               <el-col :span="12">
                 <el-form label-width="5rem" label-position="left">
-                  <el-form-item v-for="(rateCnt, index) in reviews.generalStar" :key="index">
+                  <el-form-item v-for="(rateCount, index) in reviews.generalStar" :key="index">
                     <template #label>
                       <span style="font-size: 1.2rem; font-weight: bold"
                         >{{ 5 - index }} {{ index !== 4 ? 'Stars' : 'Star' }}</span
@@ -77,11 +76,11 @@
                     <el-progress
                       :text-inside="true"
                       :stroke-width="22"
-                      :percentage="(rateCnt / reviews.allCnt) * 100"
+                      :percentage="(rateCount / reviews.allCnt) * 100"
                       status="warning"
                       style="display: inline-block; width: 15rem"
                     >
-                      {{ rateCnt }}
+                      {{ rateCount }}
                     </el-progress>
                   </el-form-item>
                 </el-form>
@@ -149,9 +148,9 @@
                 <div class="tutor-nickname">
                   <span>{{ tutor.nickname }}</span>
                 </div>
-                <div class="tutor-rank">{{ tutor.tutorRank }}</div>
+                <div class="tutor-rank">{{ tutor.level }}</div>
                 <el-rate
-                  v-model="tutor.averageRate"
+                  v-model="tutorStatisticsInfo.averageRate"
                   disabled
                   show-score
                   text-color="#ff9900"
@@ -186,7 +185,7 @@
                         <template #label>
                           <span class="top-label">平均回复时间</span>
                         </template>
-                        <span class="top-value">1 小时</span>
+                        <span class="top-value">{{ tutorStatisticsInfo.averageRespondTime }} 小时</span>
                       </el-form-item>
                     </el-col>
                     <el-col :span="11" :offset="1">
@@ -194,7 +193,7 @@
                         <template #label>
                           <span class="top-label">上次在线时间</span>
                         </template>
-                        <span class="top-value">2023-03-22 00:54</span>
+                        <span class="top-value">{{ tsToStr(tutorStatisticsInfo.lastOnlineTime!).substring(0, 16) }}</span>
                       </el-form-item>
                     </el-col>
                   </el-row>
@@ -204,30 +203,27 @@
                         <template #label>
                           <span class="top-label">语言</span>
                         </template>
-                        <span class="top-value">中文、英文、法文</span>
+                        <span class="top-value">{{ tutor.languages?.join("、") }}</span>
                       </el-form-item>
                     </el-col>
                     <el-col :span="11" :offset="1">
                       <el-form-item>
                         <template #label>
-                          <span class="top-label">来自国家</span>
+                          <span class="top-label">所在国家</span>
                         </template>
-                        <span class="top-value">中国</span>
+                        <span class="top-value">{{ tutor.country }}</span>
                       </el-form-item>
                     </el-col>
                   </el-row>
                 </el-form>
                 <el-divider style="margin: 0 0 1rem 0" />
                 <span>
-                  作为用户和产品之间的桥梁，社交分享在产品的发展过程中扮演了重要的角色。
-                  尤其是刚上线的产品，很难通过产品的内部体系来实现快速的用户增长，所以会更加依赖于分享来达到广泛的传播，获取目标用户。
-                  我们从分享时机、分享形式、分享动机、分享场景4个维度来聊聊「社交分享」的那些事儿。
-                  用...
+                  {{ tutor.biography }}
                 </span>
                 <el-divider style="margin: 1rem 0" />
                 <div class="top-label">能力标签</div>
-                <el-tag size="large" v-for="index in 5" :key="index" style="margin: 3px"
-                  >宏观经济</el-tag
+                <el-tag size="large" v-for="(item, index) in tutor.abilities" :key="index" style="margin: 3px"
+                  >{{ item }}</el-tag
                 >
               </div>
             </div>
@@ -242,110 +238,105 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, reactive } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import { ArrowRight } from '@element-plus/icons-vue'
-import { routeToScrumb } from '@/utils'
+import { routeToScrumb, tsToStr } from '@/utils'
 
-import type { BreadScrumb } from '@/model'
+import type { BreadScrumb, Tutor, TutorStatisticsInfo } from '@/model'
 
-export default defineComponent({
-  name: 'index',
-  components: {
-    globalHeader,
-    subheader,
-    globalFooter
-  },
-  setup() {
-    const tutor = reactive({
-      avatar: '/src/assets/home/banner.svg',
-      nickname: 'online_tutor',
-      tutorRank: 'gold',
-      averageRate: 4.7,
-      rate_cnt: 123
-    })
-
-    const breadCrumbs = ref<BreadScrumb[]>([])
-
-    const router = useRouter()
-    const { serviceUuid, from } = router.currentRoute.value.query
-
-    breadCrumbs.value = routeToScrumb(router, from!.toString())
-
-    const service = reactive({
-      imageUrls: [
-        '/src/assets/home/banner.svg',
-        '/src/assets/home/banner.svg',
-        '/src/assets/home/banner.svg',
-        '/src/assets/home/banner.svg',
-        '/src/assets/home/banner.svg'
-      ],
-      serviceTitle: '我可以辅导经济学相关的课程和作业',
-      serviceDescription:
-        '<div class="description-content" data-impression-collected="true"><p>Are you looking for a <strong>flat modern minimalist business logo</strong>?&nbsp;</p><p>You are at the Perfect Place.</p><p><br></p><p>Designs_storm is the world of the creative innovative professional flat modern minimalist logo.</p><p><br></p><p><strong>"Design is the silent ambassador of your brand"</strong>&nbsp;That\'s why we are here to give a creative and unique design, that everything gives your business a unique identity, in a creative way.&nbsp;</p><p><br></p><p><strong>Why us:-&nbsp;</strong></p><p><br></p><ul><li>Logo concept from scratch.</li><li>Copyrights Will Be With The Customer.</li><li>UNLIMITED revisions.</li><li>Assured prompt delivery.</li><li>Reliable and Premium support throughout the order and after-sales as well.</li><li>Flexible Source Formats:- <strong>.AI | .EPS | .SVG | .PDF | .PSD | .JPEG | .PNG</strong></li></ul><p><br></p><p>We have an experienced Certified and Award-winning Designers team working over the last 8 years in logo designing and brand identity.</p><p><br></p><p><strong>Check out my live portfolio and be assured.</strong></p><p><u>Portfolio: https://flic.kr/ps/3QYciN</u></p><p><br></p><p><strong>Go ahead and ORDER NOW!</strong></p><p><br></p><p><strong>Our Expertise :</strong></p><p>Minimalist | Minimal | Flat | Modern | Professional | Text | Vintage | Hand drawn | Feminine | Signature | Custom Logo Design | <strong>NFT Logo design</strong></p><p><br></p><p><br></p><p><strong>Note:</strong></p><p>- Our Display/portfolio Logo Falls Under Standard Or Premium Package. Kindly Order An Appropriate Package According To Your Quality Requirements.</p></div>',
-      serviceTags: ['微观经济学', '宏观经济学']
-    })
-
-    const generalBreakDownMap = {
-      communication: 'tutor 沟通很顺畅',
-      serviceAsDescription: '服务与描述一致',
-      willRecommendToFriends: '会推荐给朋友'
-    }
-
-    const reviews = reactive({
-      generalStar: [137, 11, 21, 2, 0],
-      generalBreakDown: {
-        communication: 4.7,
-        serviceAsDescription: 5.0,
-        willRecommendToFriends: 4.5
-      },
-      allCnt: 171,
-      reviews: [
-        {
-          reviewUserAvatar: '/src/assets/home/banner.svg',
-          reviewUserNickname: 'Online_tutor',
-          reviewUserFrom: 'University of Manchester',
-          reviewRate: 5.0,
-          reviewContent:
-            '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-          createdAt: '2023-03-22'
-        },
-        {
-          reviewUserAvatar: '/src/assets/home/banner.svg',
-          reviewUserNickname: 'Online_tutor',
-          reviewUserFrom: 'University of Manchester',
-          reviewRate: 5.0,
-          reviewContent:
-            '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-          createdAt: '2023-03-22'
-        }
-      ]
-    })
-
-    // const imageUrls = ref<String[]>([])
-
-    const mainImageUrl = ref<String>(service.imageUrls[0])
-
-    const changeMainImage = (item: any) => {
-      mainImageUrl.value = item
-    }
-
-    return {
-      tutor,
-      breadCrumbs,
-      mainImageUrl,
-      service,
-      reviews,
-      generalBreakDownMap,
-      ArrowRight,
-      changeMainImage
-    }
-  }
+const tutor = ref<Tutor>({
+  id: 123,
+  nickname: 'online_tutor',
+  avatar: '/src/assets/home/banner.svg',
+  country: '中国',
+  biography: '作为用户和产品之间的桥梁，社交分享在产品的发展过程中扮演了重要的角色。尤其是刚上线的产品，很难通过产品的内部体系来实现快速的用户增长，所以会更加依赖于分享来达到广泛的传播，获取目标用户。我们从分享时机、分享形式、分享动机、分享场景4个维度来聊聊「社交分享」的那些事儿。用...',
+  level: '金牌tutor',
+  languages: ['中文', '英语', '法语'],
+  abilities: ['宏观经济', '微观经济', '金融', '管理', '市场营销'],
 })
+
+const tutorStatisticsInfo = ref<TutorStatisticsInfo>({
+  tutorId: '123',
+  currentLevel: '金牌tutor',
+  averageRate: 4.7,
+  rateCount: 123,
+  averageRespondTime: 1,
+  lastOnlineTime: 1680841260,
+  deliveredOnTimeRate: 100,
+  orderCompletedRate: 100
+
+})
+
+const breadCrumbs = ref<BreadScrumb[]>([])
+
+const router = useRouter()
+const { serviceId, from } = router.currentRoute.value.query
+
+breadCrumbs.value = routeToScrumb(router, from!.toString())
+
+const service = ref({
+  imageUrls: [
+    '/src/assets/home/banner.svg',
+    '/src/assets/home/banner.svg',
+    '/src/assets/home/banner.svg',
+    '/src/assets/home/banner.svg',
+    '/src/assets/home/banner.svg'
+  ],
+  serviceTitle: '我可以辅导经济学相关的课程和作业',
+  serviceDescription:
+    '<div class="description-content" data-impression-collected="true"><p>Are you looking for a <strong>flat modern minimalist business logo</strong>?&nbsp;</p><p>You are at the Perfect Place.</p><p><br></p><p>Designs_storm is the world of the creative innovative professional flat modern minimalist logo.</p><p><br></p><p><strong>"Design is the silent ambassador of your brand"</strong>&nbsp;That\'s why we are here to give a creative and unique design, that everything gives your business a unique identity, in a creative way.&nbsp;</p><p><br></p><p><strong>Why us:-&nbsp;</strong></p><p><br></p><ul><li>Logo concept from scratch.</li><li>Copyrights Will Be With The Customer.</li><li>UNLIMITED revisions.</li><li>Assured prompt delivery.</li><li>Reliable and Premium support throughout the order and after-sales as well.</li><li>Flexible Source Formats:- <strong>.AI | .EPS | .SVG | .PDF | .PSD | .JPEG | .PNG</strong></li></ul><p><br></p><p>We have an experienced Certified and Award-winning Designers team working over the last 8 years in logo designing and brand identity.</p><p><br></p><p><strong>Check out my live portfolio and be assured.</strong></p><p><u>Portfolio: https://flic.kr/ps/3QYciN</u></p><p><br></p><p><strong>Go ahead and ORDER NOW!</strong></p><p><br></p><p><strong>Our Expertise :</strong></p><p>Minimalist | Minimal | Flat | Modern | Professional | Text | Vintage | Hand drawn | Feminine | Signature | Custom Logo Design | <strong>NFT Logo design</strong></p><p><br></p><p><br></p><p><strong>Note:</strong></p><p>- Our Display/portfolio Logo Falls Under Standard Or Premium Package. Kindly Order An Appropriate Package According To Your Quality Requirements.</p></div>',
+  serviceTags: ['微观经济学', '宏观经济学']
+})
+
+const generalBreakDownMap = {
+  communication: 'tutor 沟通很顺畅',
+  serviceAsDescription: '服务与描述一致',
+  willRecommendToFriends: '会推荐给朋友'
+}
+
+const reviews = ref({
+  generalStar: [137, 11, 21, 2, 0],
+  generalBreakDown: {
+    communication: 4.7,
+    serviceAsDescription: 5.0,
+    willRecommendToFriends: 4.5
+  },
+  allCnt: 171,
+  reviews: [
+    {
+      reviewUserAvatar: '/src/assets/home/banner.svg',
+      reviewUserNickname: 'Online_tutor',
+      reviewUserFrom: 'University of Manchester',
+      reviewRate: 5.0,
+      reviewContent:
+        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
+      createdAt: '2023-03-22'
+    },
+    {
+      reviewUserAvatar: '/src/assets/home/banner.svg',
+      reviewUserNickname: 'Online_tutor',
+      reviewUserFrom: 'University of Manchester',
+      reviewRate: 5.0,
+      reviewContent:
+        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
+      createdAt: '2023-03-22'
+    }
+  ]
+})
+
+// const imageUrls = ref<String[]>([])
+
+const mainImageUrl = ref<String>(service.value.imageUrls[0])
+
+const changeMainImage = (item: any) => {
+  mainImageUrl.value = item
+}
+
 </script>
 
 <style scoped lang="less">
@@ -364,17 +355,17 @@ export default defineComponent({
       width: 2rem;
     }
     .tutor-nickname {
-      font-size: 1.4rem;
+      font-size: 1.2rem;
       font-weight: bold;
     }
     .tutor-rank {
-      font-size: 1.4rem;
+      font-size: 1.2rem;
       color: orange;
     }
     :deep(.el-rate) {
-      --el-rate-icon-size: 1.5rem;
+      --el-rate-icon-size: 1.2rem;
       --el-rate-text-color: #f7ba2a;
-      --el-rate-font-size: 1.2rem;
+      --el-rate-font-size: 1rem;
     }
   }
 

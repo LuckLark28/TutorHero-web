@@ -14,24 +14,24 @@
 
 <script setup lang="ts">
 import { ref, defineProps } from 'vue'
-import type { User } from '@/model'
+import type { UserDetail } from '@/model'
 
 const props = defineProps({
-  userUuid: {
-    type: String,
+  userId: {
+    type: Number,
     required: true
   }
 })
 
-// TODO - 通过 userUuid 去拿到用户数据
-const user = ref<User>()
+// TODO - 通过 userId 去拿到用户数据
+const user = ref<UserDetail>()
 
 user.value = {
-  userUuid: 'abc',
+  userId: 123,
   nickname: 'online_user',
   avatar: '/src/assets/home/banner.svg',
   isTutor: false,
-  biography: ''
+  country: '中国',
 }
 </script>
 

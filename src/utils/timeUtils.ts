@@ -23,3 +23,9 @@ export function formatDate(date: Date) {
     ].join(':')
   )
 }
+
+export function tsToStr(ts: number) {
+  // ts 单位是 s
+  const date = new Date(ts * 1000)
+  return formatDate(date)
+}

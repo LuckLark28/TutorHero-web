@@ -1,124 +1,25 @@
+import type { UserDetail } from "./user"
+import type { TutorBasicInfo } from "./tutor"
+
 export interface ResponseWrapper<T = any> {
   data?: T
   rc: number
   message?: string
 }
 
-export interface University {
-  university_uuid: string
-  chinese_name: string
-  english_name: string
-}
-
-export interface Tutor {
-  tutorUuid: string
-  nickname: string
-  avatar: string
-  biography: string
-  highestEducation: {
-    university: string
-    degree: string
-    major: string
-  }
-  rate: {
-    averageRate: number
-    rateCnt: number
-  }
-  tutorRank: string
-}
-
-export interface Service {
-  serviceUuid: string
-  // 这个是主图的 url
-  images: Array<string>
-
-  serviceVideo?: string
-
-  serviceTitle: string
-
-  serviceDescription: string
-
-  servicePrice: number
-
-  serviceCategory: string
-
-  tutorUuid: string
-  tutor?: Tutor
-
-  rate?: {
-    averageRate: number
-    rateCnt: number
-  }
-}
-
-export interface Attachment {
-  fileName: string
-  filePath: string
-}
-
-export interface Demand {
-  demandId: string
-
-  // 服务类别
-  primaryCategory: string
-
-  majorDirection: string[]
-
-  universityUuid?: string
-  courseCode?: string
-
-  demandDetail: string
-
-  timeToDeliverTs: number
-  timeToDeliverStr?: string
-
-  budget: number
-
-  demandStatus?: string
-
-  attachments: Attachment[]
-}
-
-export interface Order {
-  orderId: string
-  customerUuid: string
-  customer?: User
-  tutorUuid: string
-  tutor?: Tutor
-
-  bidUuid: string
-  bidMessage?: string
-
-  demandId: string
-  // 需求标题
-  demandTitle?: string
-  demandImage?: string
-
-  timeCreatedStr?: string
-  timeCreated?: string
-
-  timeToDeliverStr?: string
-  timeToDeliver: number
-
-  totalPrice: number
-
-  serviceFee?: number
-
-  orderStatus: string
-}
 
 export enum ActivityMeta {
   ORDER_PLACED, ORDER_STARTED, DELIVERY, MESSAGE, VIDEO_CALL
 }
 
 export interface OrderSingleActivity {
-  datetime: string
-  activityTitle?: string
-  activityContent?: string
-  activityMeta: ActivityMeta
+  timeCreated: string
+  title?: string
+  content?: string
+  type: ActivityMeta
 
   messageSenderUuid?: string
-  attachments?: Attachment[]
+  attachments?: string[]
   meetingRecord?: {
     duration: string
     playbackUrl: string
@@ -127,35 +28,10 @@ export interface OrderSingleActivity {
   deliveryUuid?: string
 }
 
-export interface OrderTimeLineActivity {
+export interface OrderTimeLineActivities {
   date: string,
   activities: OrderSingleActivity[],
 
-}
-
-export interface User {
-  userUuid: string
-  email?: string
-  phone?: string
-
-  openId?: string
-
-  nickname?: string
-  avatar?: string
-  name?: string
-  inviteCode?: string
-
-  isTutor?: boolean
-  biography?: string
-  ability?: Array<string>
-}
-
-export interface TutorInfo {
-  currentRank: string
-  averageRate: number
-  messageRespondTime: number
-  deliveredOnTimeRate: number
-  orderCompletedRate: number
 }
 
 export enum MessageType {
@@ -167,7 +43,7 @@ export enum MessageType {
 }
 
 export interface ChatMessage {
-  userUuid: string
+  userId: string
   avatar: string
   nickname: string
   message: string
@@ -182,7 +58,7 @@ export interface Delivery {
   deliveryUuid: string,
   orderId: string,
   deliveryMessage: string,
-  attachments: Attachment[],
+  attachments: String[],
   timeDeliveredStr: string,
   timeDelivered?: number
 }

@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, h } from 'vue';
+import { ref } from 'vue';
 import { ElNotification } from 'element-plus';
 
 const chatRoomMessage = ref(true)

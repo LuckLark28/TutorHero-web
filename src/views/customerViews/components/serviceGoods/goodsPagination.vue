@@ -31,44 +31,35 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, type PropType } from 'vue'
+<script setup lang="ts">
+import type { PropType } from 'vue'
 import filterInputPopover from '../filterInputPopover.vue'
+import serviceGood from './serviceGood.vue'
 
 import type { Service } from '@/model'
 
-export default defineComponent({
-  name: 'goodsPagination',
-  components: {
-    filterInputPopover
+defineProps({
+  services: {
+    type: Array as PropType<Service[]>,
+    required: true
   },
-  props: {
-    services: {
-      type: Array as PropType<Service[]>,
-      required: true
-    },
-    page: {
-      type: Number,
-      default() {
-        return 1
-      }
-    },
-    offset: {
-      type: Number,
-      default() {
-        return 24
-      }
+  page: {
+    type: Number,
+    default() {
+      return 1
     }
   },
-  setup() {
-    const handleCurrentChange = (val: number) => {
-      console.log(`current page: ${val}`)
-    }
-    return {
-      handleCurrentChange
+  offset: {
+    type: Number,
+    default() {
+      return 24
     }
   }
 })
+
+const handleCurrentChange = (val: number) => {
+  console.log(`current page: ${val}`)
+}
 </script>
 
 <style scoped lang="less">

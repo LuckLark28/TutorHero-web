@@ -11,7 +11,7 @@
         class="chat-room"
         v-for="(chat, index) in chatMessages.slice(0, 4)"
         :key="index"
-        @click="$router.push('/chatroom?with=' + chat.userUuid)"
+        @click="$router.push('/chatroom?with=' + chat.userId)"
       >
         <el-image class="chat-avatar" :src="chat.avatar" />
         <div style="padding-left: 1rem">
@@ -35,7 +35,7 @@ import { type ChatMessage, MessageType } from '@/model'
 
 const chatMessages = ref<ChatMessage[]>([
   {
-    userUuid: '',
+    userId: '',
     avatar: '/src/assets/home/banner.svg',
     nickname: 'online_tutor',
     message:
@@ -44,7 +44,7 @@ const chatMessages = ref<ChatMessage[]>([
     messageType: MessageType.TEXT
   },
   {
-    userUuid: '',
+    userId: '',
     avatar: '/src/assets/home/banner.svg',
     nickname: 'online_tutor',
     message:
@@ -53,7 +53,7 @@ const chatMessages = ref<ChatMessage[]>([
     messageType: MessageType.TEXT
   },
   {
-    userUuid: '',
+    userId: '',
     avatar: '/src/assets/home/banner.svg',
     nickname: 'online_tutor',
     message:
@@ -62,7 +62,7 @@ const chatMessages = ref<ChatMessage[]>([
     messageType: MessageType.TEXT
   },
   {
-    userUuid: '',
+    userId: '',
     avatar: '/src/assets/home/banner.svg',
     nickname: 'online_tutor',
     message:

@@ -1,13 +1,13 @@
 <template>
   <div class="card-wrapper">
     <el-card :body-style="{ padding: '0px' }" style="height: 100%" shadow="hover">
-      <div @click="clickServiceGoods(serviceGood.serviceUuid)">
+      <div @click="clickServiceGoods(serviceGood.id)">
         <el-image class="main-image" :src="serviceGood.images[0]" />
         <div class="tutor-info">
           <el-image class="avatar" :src="serviceGood.tutor!.avatar" />
           <div style="padding-left: 1rem">
             <div class="tutor-nickname">{{ serviceGood.tutor!.nickname }}</div>
-            <div class="tutor-authenticated">{{ serviceGood.tutor!.tutorRank }}</div>
+            <div class="tutor-authenticated">{{ serviceGood.tutor!.level }}</div>
           </div>
         </div>
         <div class="service-title">
@@ -16,8 +16,8 @@
         <div class="rank-wrapper">
           <div style="height: 100%; vertical-align: middle">
             <StarFilled class="star-filled" />
-            <span class="tutor-rate">{{ serviceGood.rate!.averageRate }}</span>
-            <span class="tutor-rate">({{ serviceGood.rate!.rateCnt }})</span>
+            <span class="tutor-rate">{{ serviceGood.averageRate }}</span>
+            <span class="tutor-rate">({{ serviceGood.rateCount }})</span>
           </div>
           <div class="tutor-rank">
             <el-tag style="font-size: 0.8rem" type="info">
@@ -55,7 +55,7 @@ defineProps({
   }
 })
 
-const clickServiceGoods = (service_uuid: string) => {
+const clickServiceGoods = (service_uuid: number) => {
   console.log(service_uuid)
 }
 

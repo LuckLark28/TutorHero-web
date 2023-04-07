@@ -22,7 +22,7 @@
         <el-table-column label="客户昵称">
           <template #default="scope">
             <div style="display: flex; align-items: center">
-              <userPopover :user-uuid="scope.row.customerUuid" />
+              <userPopover :user-id="scope.row.customerId" />
             </div>
           </template>
         </el-table-column>
@@ -30,7 +30,7 @@
         <el-table-column prop="timeToDeliverStr" label="交付日期" />
         <el-table-column label="成交金额">
           <template #default="scope">
-            <span>{{ currencyFormat(scope.row.totalPrice) }}</span>
+            <span>{{ currencyFormat(scope.row.price) }}</span>
           </template>
         </el-table-column>
         <el-table-column label="操作">
@@ -79,16 +79,23 @@ const tableData = ref<Order[]>([])
 
 for (let i = 0; i < 10; i++) {
   tableData.value.push({
-    orderId: '123',
-    customerUuid: 'abc',
-    tutorUuid: '',
-    bidUuid: '',
+    id: 123,
+    customerInfo: {
+      id: 123,
+      nickname: 'online_user',
+      avatar: '/src/assets/home/banner.svg',
+      country: '中国',
+    },
+    offerId: 123,
+    offerMessage: '我可以做xxx',
+
     demandId: '456',
-    demandTitle: '我可以做xxx',
-    timeToDeliverStr: '2023-03-31',
+    demandTitle: '帮帮我吧，数学真不会了',
+
     timeToDeliver: 1679722674855,
-    totalPrice: 50,
-    orderStatus: '进行中',
+    timeCreated: 1679722674855,
+    price: 50,
+    orderStatus: 1,
   })
 }
 
