@@ -4,8 +4,8 @@ import type { Router } from 'vue-router'
 import type { BreadScrumb } from '@/model'
 
 export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefined {
-  if (response.rc !== 0) {
-    ElMessage.error(response.message)
+  if (!response.success) {
+    ElMessage.error(response.msg)
   } else {
     return response.data
   }

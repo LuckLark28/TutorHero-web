@@ -1,6 +1,6 @@
 export interface Demand {
-  id: number
-  userId: number
+  id: string
+  userId: string
 
   // 服务类别
   category: string
@@ -24,9 +24,9 @@ export interface Demand {
 
 export interface BidOffer {
 
-  offerId: number
-  tutorId: number
-  demandId: number
+  offerId: string
+  tutorId: string
+  demandId: string
 
   price: number
   description: string

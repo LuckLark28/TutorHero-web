@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import router from './router'
 import store from './store'
+import router from './router'
 import 'normalize.css'
 
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
@@ -22,7 +22,26 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
 
-app.use(router)
 app.use(store)
+app.use(router)
+
+router.beforeEach(async (to, from, next) => {
+  store.dispatch('login/loadUserInfo')
+  const userInfo = store.state.login.userInfo;
+  if (!userInfo && to.path !== '/') {
+    next({ path: '/' })
+    return
+  }
+
+  if (to.path === '/' && userInfo && userInfo.id !== '') {
+    next({path: '/home'})
+    return
+  } else if (to.path === '/tutor' && !userInfo.isTutor) {
+    next({path: '/home'})
+    return
+  } else {
+    next()
+  }
+})
 
 app.mount('#app')

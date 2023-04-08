@@ -22,7 +22,10 @@ export class HTTPRequest {
   interceptors?: HTTPRequestInterceptors
 
   constructor(config: HTTPRequestConfig) {
-    this.instance = axios.create(config)
+    this.instance = axios.create({
+      baseURL: import.meta.env.VITE_APP_BASE_URL,
+      ...config
+    })
     this.interceptors = config.interceptors
 
     // 对象维度的 interceptor
@@ -38,6 +41,10 @@ export class HTTPRequest {
     // 全局维度的 interceptor
     this.instance.interceptors.request.use(
       (config) => {
+        const accessToken = localStorage.getItem('accessToken')
+        if (accessToken) {
+          config.headers.Authorization = accessToken
+        }
         return config
       },
       (error) => {

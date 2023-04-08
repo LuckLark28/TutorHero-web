@@ -1,7 +1,7 @@
 import type { UserEducation } from "./user"
 
 export interface Tutor {
-  id: number
+  id: string
   nickname: string
   avatar: string
   country: string
@@ -25,7 +25,7 @@ export interface TutorStatisticsInfo {
 }
 
 export interface TutorBasicInfo {
-  id: number
+  id: string
   nickname: string
   avatar: string
   level: string

@@ -1,12 +1,19 @@
+export enum SystemTypeEnum {
+  WEB = 0,
+  APP = 1,
+  MINI_PROGRAM = 2,
+  PLATFORM = 3
+}
+
 export interface UserBaseInfo {
-  id: number
+  id: string
   nickname: string
   avatar: string
   country: string
 }
 
 export interface UserDetail {
-  userId: number
+  id: string
   email?: string
   phone?: string
 
@@ -23,7 +30,7 @@ export interface UserDetail {
 }
 
 export interface UserEducation {
-  userId: number
+  userId: string
   universityId: number
   universityName: string
   degree: string

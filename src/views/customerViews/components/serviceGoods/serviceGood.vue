@@ -55,8 +55,8 @@ defineProps({
   }
 })
 
-const clickServiceGoods = (service_uuid: number) => {
-  console.log(service_uuid)
+const clickServiceGoods = (serviceId: string) => {
+  console.log(serviceId)
 }
 
 </script>

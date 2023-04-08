@@ -3,13 +3,9 @@ import { createStore } from 'vuex'
 import type { IRootState } from './types'
 import login from './login/login'
 
-const store = createStore<IRootState>({
+const store = createStore<any>({
   state: () => {
-    return {
-      name: 'test',
-      age: 18,
-      height: 181
-    }
+    return {}
   },
   mutations: {},
   getters: {},

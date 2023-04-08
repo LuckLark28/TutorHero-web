@@ -13,7 +13,7 @@
             :score-template="'{value} (' + tutorStatisticsInfo.rateCount + ' 条评论)'"
           />
         </div>
-        <div v-if="userProfile.userId != currentUserInfo.userId" style="margin-top: 1rem;">
+        <div v-if="userProfile.id != currentUserInfo.id" style="margin-top: 1rem;">
           <el-button type="primary" style="width: 150px;">立刻联系</el-button>
           <el-button type="primary" style="width: 150px;">请求报价</el-button>
         </div>
@@ -48,16 +48,15 @@ import { tsToStr } from '@/utils'
 
 // TODO 这个是要从 global 缓存里面拿到, 当前登陆用户的信息
 const currentUserInfo = ref<UserBaseInfo>({
-  userId: 'abcd',
+  id: '123',
   avatar: '/src/assets/home/banner.svg',
   nickname: 'online_tutor',
-  isTutor: true,
   country: '中国',
 })
 
 // TODO-API 这个是要从 API 拿到的, 访问对应用户的信息
 const userProfile = ref<UserDetail>({
-  userId: 'abc',
+  id: '123',
   nickname: 'wangyg',
   avatar: '/src/assets/home/banner.svg',
   timeCreated: 1680777282,

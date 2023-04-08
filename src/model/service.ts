@@ -1,7 +1,7 @@
 import type { TutorBasicInfo } from './tutor'
 
 export interface Service {
-  id: number
+  id: string
   tutorId: string
   // 这个是主图的 url
   images: string[]
@@ -25,7 +25,7 @@ export interface Service {
 }
 
 export interface ServiceBasicInfo {
-  id: number
+  id: string
   tutorId: string
   mainImage: string
   title: string
@@ -35,8 +35,8 @@ export interface ServiceBasicInfo {
  * 服务的案例
  */
 export interface ServiceCase {
-  id: number
-  serviceId: number
+  id: string
+  serviceId: string
   title: string
   description: string
   images: string[]

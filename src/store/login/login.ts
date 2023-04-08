@@ -2,21 +2,61 @@ import type { Module } from 'vuex'
 
 import type { ILoginState } from './types'
 import type { IRootState } from '../types'
+import type { AuthDTO } from '@/service/user/dto'
+import { login } from '@/service/user/auth'
+import { getUserBasicInfo } from '@/service/user/user'
+import { responseUnwrapper } from '@/utils'
 
 const loginModule: Module<ILoginState, IRootState> = {
   namespaced: true,
   state() {
     return {
-      token: '',
-      userInfo: {}
+      userInfo: {
+        id: '',
+        nickname: '',
+        avatar: '',
+        country: ''
+      }
     }
   },
-  getters: {},
-  mutations: {},
+  getters: {
+    userInfo(state) {
+      return state.userInfo
+    }
+  },
+  mutations: {
+    setUserInfo(state, payload) {
+      state.userInfo = payload
+    },
+    clearUserInfo(state) {
+      state.userInfo = {
+        id: '',
+        nickname: '',
+        avatar: '',
+        country: ''
+      }
+    }
+  },
   actions: {
-    accountLoginAction({ commit }, payload: any) {
-      console.log('执行 action ')
-      console.log(payload)
+    async accountLoginAction({ commit }, payload: AuthDTO) {
+      const data = responseUnwrapper(await login(payload))
+      if (data) {
+        localStorage.setItem('accessToken', data.accessToken)
+        localStorage.setItem('refreshToken', data.refreshToken)
+        const userInfo = responseUnwrapper(await getUserBasicInfo())
+        if (userInfo) {
+          localStorage.setItem('userInfo', JSON.stringify(payload))
+          commit('setUserInfo', userInfo)
+        }
+      }
+    },
+    loadUserInfo({ commit }) {
+      const userInfo = localStorage.getItem('userInfo')
+      commit('setUserInfo', userInfo)
+    },
+    clearUserInfo({ commit }) {
+      localStorage.clear()
+      commit('clearUserInfo')
     }
   }
 }

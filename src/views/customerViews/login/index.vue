@@ -29,11 +29,11 @@
               {{ loginTitle }}
             </div>
 
-            <loginWeixin v-if="currentLoginMethod === 'weixin'" />
+            <loginWeixin v-if="currentLoginMethod === 'weixin'" @handleCloseDialog="handleCloseDialog" />
 
-            <loginPhone v-if="currentLoginMethod === 'phone'" />
+            <loginPhone v-if="currentLoginMethod === 'phone'" @handleCloseDialog="handleCloseDialog" />
 
-            <loginEmail v-if="currentLoginMethod === 'email'" />
+            <loginEmail v-if="currentLoginMethod === 'email'" @handleCloseDialog="handleCloseDialog" />
 
             <div class="login-option-wrapper">
               <el-tooltip

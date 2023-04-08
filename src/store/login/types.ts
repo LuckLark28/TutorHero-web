@@ -1,4 +1,5 @@
+import type { UserBaseInfo } from "@/model"
+
 export interface ILoginState {
-  token: string
-  userInfo: any
+  userInfo: UserBaseInfo
 }

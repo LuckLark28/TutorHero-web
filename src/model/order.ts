@@ -1,9 +1,8 @@
 import type { TutorBasicInfo } from "./tutor"
 import type { UserBaseInfo } from "./user"
-import type { ServiceBasicInfo } from "./service"
 
 export interface Order {
-  id: number
+  id: string
 
   customerInfo?: UserBaseInfo
   tutorInfo?: TutorBasicInfo
@@ -12,7 +11,7 @@ export interface Order {
   // 需求标题
   demandTitle?: string
 
-  offerId: number
+  offerId: string
   offerMessage: string
 
   timeCreated: number

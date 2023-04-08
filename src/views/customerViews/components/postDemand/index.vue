@@ -55,12 +55,14 @@ const centerDialogVisible = ref(true)
 const currentStep = ref(0)
 
 const demandObject: Demand = {
-  demandId: '123',
-  primaryCategory: '',
+  id: '123',
+  userId: '123',
+  category: '',
   majorDirection: [],
-  demandDetail: '',
+  title: '',
+  detail: '',
   attachments: [],
-  timeToDeliverTs: 0,
+  timeToDeliver: 0,
   budget: 0
 }
 
@@ -69,9 +71,9 @@ const handleCloseDialog = () => {
 }
 
 const saveBriefDescription = (data: BriefInformationForm) => {
-  demandObject.primaryCategory = data.primaryCategory
+  demandObject.category = data.primaryCategory
   demandObject.majorDirection = data.majorDirection
-  demandObject.demandDetail = data.demandDetail
+  demandObject.detail = data.demandDetail
   demandObject.attachments = data.attachments
   demandObject.universityId = data.universityId
   demandObject.courseCode = data.courseCode
@@ -80,13 +82,13 @@ const saveBriefDescription = (data: BriefInformationForm) => {
 
 const saveTimeAndBudget = (data: TimeAndBudgetForm) => {
   demandObject.budget = data.hasBudget ? 0 : data.budget!
-  demandObject.timeToDeliverTs = data.hasTimeLimit ? 0 : data.timeToDeliverTs
+  demandObject.timeToDeliver = data.hasTimeLimit ? 0 : data.timeToDeliverTs
 
   postDemand(demandObject).then((res) => {
-    if (res.rc === 0) {
-      const resData = responseUnwrapper(res) || {}
-      demandObject.demandId = resData.demandId
-      demandObject.timeToDeliverStr = resData.timeToDeliverStr
+    const resData = responseUnwrapper(res)
+    if (resData) {
+      demandObject.id = resData.id
+      demandObject.timeToDeliver = resData.timeToDeliver
       currentStep.value = 3
     } else {
       ElMessage.error('提交需求失败，请重新提交！')

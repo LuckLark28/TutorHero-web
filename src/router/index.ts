@@ -4,6 +4,7 @@ import publicRoutes from './publicRouter'
 import tutorHelpRoutes from './customer'
 import tutorRoutes from './tutor'
 import commonRoutes from './common'
+import { useStore } from 'vuex'
 
 const routes: RouteRecordRaw[] = [
   ...tutorHelpRoutes,

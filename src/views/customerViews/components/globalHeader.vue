@@ -52,41 +52,40 @@
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
+import { useStore } from 'vuex';
 
-export default defineComponent({
-  name: 'GlobalHeader',
-  components: {
-    postDemand
-  },
-  setup() {
-    const showPostDemandDialog = ref(false)
-    const router = useRouter()
+const showPostDemandDialog = ref(false)
+const router = useRouter()
+const store = useStore()
 
-    const handleCommand = (command: string) => {
-      switch (command) {
-        case 'account':
-          break
-        case 'invite':
-          break
-        case 'postDemand':
-          showPostDemandDialog.value = true
-          break
-        case 'setting':
-          router.push("/account/setting")
+const handleCommand = (command: string) => {
+  switch (command) {
+    case 'account':
+      break
+    case 'invite':
+      break
+    case 'postDemand':
+      showPostDemandDialog.value = true
+      break
+    case 'setting':
+      router.push("/account/setting")
+      break
+    case 'logout':
+      store.dispatch('login/clearUserInfo')
+      router.push('/')
+      break
 
-      }
-      console.log(command)
-    }
-    return {
-      showPostDemandDialog,
-      handleCommand
-    }
   }
-})
+  console.log(command)
+}
+
+const logout = () => {
+
+}
 </script>
 
 <style scoped lang="less">

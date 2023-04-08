@@ -1,10 +1,8 @@
-import type { UserDetail } from "./user"
-import type { TutorBasicInfo } from "./tutor"
-
 export interface ResponseWrapper<T = any> {
-  data?: T
-  rc: number
-  message?: string
+  data: T
+  code: string
+  msg: string
+  success: boolean
 }
 
 
