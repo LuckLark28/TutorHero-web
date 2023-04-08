@@ -7,7 +7,7 @@ import 'normalize.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 import './assets/main.css'
-import '@/service'
+import '@/api'
 import 'element-plus/theme-chalk/el-message.css'
 import 'element-plus/theme-chalk/el-message-box.css'
 import 'element-plus/theme-chalk/el-notification.css'

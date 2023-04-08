@@ -1,6 +1,7 @@
 import type { ResponseWrapper, TokenInfo, UserBaseInfo } from '@/model'
 import { HTTPRequest } from '../request'
 
+
 const httpRequest = new HTTPRequest({})
 
 export function getUserBasicInfo(): Promise<ResponseWrapper<UserBaseInfo>> {
@@ -8,3 +9,5 @@ export function getUserBasicInfo(): Promise<ResponseWrapper<UserBaseInfo>> {
     url: '/user/',
   })
 }
+
+export * from './auth'

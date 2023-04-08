@@ -141,7 +141,7 @@ import {
 } from './form.config'
 import type { UploadProps, FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import { getAllUniversityList } from '@/service'
+import { getAllUniversityList } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { Attachment, UniversityBasicInfo } from '@/model'
 import type { BriefInformationForm } from './model'

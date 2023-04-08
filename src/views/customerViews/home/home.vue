@@ -29,7 +29,7 @@ import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/good
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 
-import { getRecommendedService } from '@/service'
+import { getRecommendedService } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { Service } from '@/model'
 

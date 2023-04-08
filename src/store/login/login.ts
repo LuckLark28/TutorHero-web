@@ -2,9 +2,9 @@ import type { Module } from 'vuex'
 
 import type { ILoginState } from './types'
 import type { IRootState } from '../types'
-import type { AuthDTO } from '@/service/user/dto'
-import { login } from '@/service/user/auth'
-import { getUserBasicInfo } from '@/service/user/user'
+import type { AuthDTO } from '@/api/user/dto'
+import { login } from '@/api/user/auth'
+import { getUserBasicInfo } from '@/api/user'
 import { responseUnwrapper } from '@/utils'
 
 const loginModule: Module<ILoginState, IRootState> = {

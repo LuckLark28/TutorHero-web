@@ -27,7 +27,7 @@
 <script lang="ts">
 import { defineComponent, ref, type PropType } from 'vue'
 import tutorCard from '../tutorCard.vue'
-import { getTutorByCategory, postInviteTutor } from '@/service'
+import { getTutorByCategory, postInviteTutor } from '@/api'
 import type { Tutor } from '@/model'
 import { responseUnwrapper } from '@/utils'
 import type { Demand } from '@/model'

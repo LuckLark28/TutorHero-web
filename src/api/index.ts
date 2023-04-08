@@ -5,6 +5,7 @@ export * from './home/home'
 export * from './common/common'
 
 export * from './postDemand/postDemand'
+export * from './user'
 
 // axios.defaults.baseURL = '/api'
 // axios.defaults.headers =

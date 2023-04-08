@@ -45,7 +45,7 @@ import timeAndBudgetForm from './timeAndBudgetForm.vue'
 import postSuccess from './postSuccess.vue'
 import type { BriefInformationForm, TimeAndBudgetForm } from './model'
 import type { Demand } from '@/model'
-import { postDemand } from '@/service'
+import { postDemand } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { ElMessage } from 'element-plus'
 

@@ -49,7 +49,7 @@ import subheader from '@/views/customerViews/components/subheader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import goodsPagination from '@/views/customerViews/components/serviceGoods/goodsPagination.vue'
 
-import { getRecommendedService } from '@/service'
+import { getRecommendedService } from '@/api'
 import { responseUnwrapper, routeToScrumb } from '@/utils'
 import type { BreadScrumb } from '@/model'
 

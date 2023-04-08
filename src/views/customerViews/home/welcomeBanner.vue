@@ -22,7 +22,7 @@
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
-import { getTopCarousel } from '@/service'
+import { getTopCarousel } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { Carousel } from '@/model'
 
