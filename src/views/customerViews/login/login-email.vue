@@ -1,6 +1,5 @@
 <template>
   <div>
-    <div style="text-align: center; margin: 10px">未注册的邮箱将自动创建账号</div>
     <el-form label-width="80px" :model="account" ref="formRef" class="form">
       <el-form-item label="邮箱" prop="email" :rules="emailRules" ref="emailFormItemRef">
         <el-input v-model="account.email" placeholder="tutor@hero.com" size="large" />
@@ -18,7 +17,9 @@
         </el-row>
       </el-form-item>
       <div style="display: flex; justify-content: center">
-        <el-button style="width: 400px" size="large" type="primary" @click="submitLogin(formRef)">登录/注册</el-button>
+        <el-button style="width: 400px" size="large" type="primary" @click="submitLogin(formRef)">
+          {{ buttonText }}
+        </el-button>
       </div>
     </el-form>
   </div>
@@ -34,6 +35,14 @@ import { useRouter } from 'vue-router'
 import { SystemTypeEnum } from '@/model'
 import { sendVerificationCode } from '@/api'
 import { responseUnwrapper } from '@/utils'
+import { userUpdateUserEmail } from '@/api'
+
+const props = defineProps({
+  buttonText: {
+    type: String,
+    default: '登录/注册'
+  }
+})
 
 const store = useStore()
 const router = useRouter()
@@ -85,19 +94,34 @@ const submitLogin = (formEl: FormInstance | undefined) => {
   if (!formEl) return
   formEl.validate((valid) => {
     if (valid) {
-      store.dispatch('login/accountLoginAction', {
-        email: account.email,
-        verificationCode: account.verificationCode,
-        sysType: SystemTypeEnum.WEB,
-      }).then(res => {
-        console.log(res);
-        emit('handleCloseDialog')
-        ElMessage.success('登录成功')
-        router.push({ path: '/home' })
-      }).catch(err => {
-        console.log(err);
-        ElMessage.error('登录失败')
-      })
+      if (props.buttonText === '登录/注册') {
+        store.dispatch('login/accountLoginAction', {
+          email: account.email,
+          verificationCode: account.verificationCode,
+          sysType: SystemTypeEnum.WEB,
+        }).then(() => {
+          emit('handleCloseDialog')
+          ElMessage.success('登录成功')
+          router.push({ path: '/home' })
+        }).catch(err => {
+          console.log(err);
+          ElMessage.error('登录失败')
+        })
+      } else {
+        userUpdateUserEmail({
+          email: account.email,
+          verificationCode: account.verificationCode,
+          sysType: SystemTypeEnum.WEB,
+        }).then(res => {
+          if (res.success) {
+            ElMessage.success('邮箱绑定成功')
+            emit('handleCloseDialog')
+          } else {
+            ElMessage.error('邮箱绑定失败')
+          }
+        })
+      }
+
     } else {
       ElMessage.error('请检查输入内容是否符合要求噢～')
       return false
@@ -109,6 +133,5 @@ const submitLogin = (formEl: FormInstance | undefined) => {
 <style scoped lang="less">
 .form {
   height: 170px;
-  margin-top: 50px;
 }
 </style>

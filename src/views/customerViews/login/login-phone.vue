@@ -1,6 +1,5 @@
 <template>
   <div>
-    <div style="text-align: center; margin: 10px">未注册的手机号将自动创建账号</div>
     <el-form label-width="80px" :rules="phoneRules" :model="account" ref="formRef" class="form">
       <el-form-item label="手机号" prop="phone">
         <el-input v-model="account.phone" placeholder="Please input" size="large">
@@ -57,6 +56,5 @@ export default defineComponent({
 <style scoped lang="less">
 .form {
   height: 170px;
-  margin-top: 50px;
 }
 </style>

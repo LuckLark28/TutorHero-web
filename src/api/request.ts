@@ -97,4 +97,18 @@ export class HTTPRequest {
       method: 'POST'
     })
   }
+
+  put<T>(config: HTTPRequestConfig<T>): Promise<T> {
+    return this.request({
+      ...config,
+      method: 'PUT'
+    })
+  }
+
+  delete<T>(config: HTTPRequestConfig<T>): Promise<T> {
+    return this.request({
+      ...config,
+      method: 'DELETE'
+    })
+  }
 }

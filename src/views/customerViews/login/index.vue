@@ -29,11 +29,20 @@
               {{ loginTitle }}
             </div>
 
-            <loginWeixin v-if="currentLoginMethod === 'weixin'" @handleCloseDialog="handleCloseDialog" />
+            <div v-if="currentLoginMethod === 'weixin'">
+              <div style="text-align: center; margin: 10px">未注册的微信号将自动创建账号</div>
+              <loginWeixin @handleCloseDialog="handleCloseDialog" />
+            </div>
 
-            <loginPhone v-if="currentLoginMethod === 'phone'" @handleCloseDialog="handleCloseDialog" />
+            <div v-else-if="currentLoginMethod === 'phone'">
+              <div style="text-align: center; margin: 10px">未注册的手机号将自动创建账号</div>
+              <loginPhone @handleCloseDialog="handleCloseDialog" style="margin-top: 50px;" />
+            </div>
 
-            <loginEmail v-if="currentLoginMethod === 'email'" @handleCloseDialog="handleCloseDialog" />
+            <div v-else-if="currentLoginMethod === 'email'">
+              <div style="text-align: center; margin: 10px">未注册的邮箱将自动创建账号</div>
+              <loginEmail @handleCloseDialog="handleCloseDialog" style="margin-top: 50px;" />
+            </div>
 
             <div class="login-option-wrapper">
               <el-tooltip

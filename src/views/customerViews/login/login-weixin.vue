@@ -1,7 +1,6 @@
 <template>
-  <div>
-    <div style="text-align: center; margin: 10px">未注册的微信号将自动创建账号</div>
-    <el-image style="width: 200px; margin: 20px 25% 0 25%" src="src/assets/home/banner.svg" />
+  <div style="display: flex; justify-content: space-around;">
+    <el-image style="width: 200px; margin: 20px auto" src="/src/assets/home/banner.svg" />
   </div>
 </template>
 

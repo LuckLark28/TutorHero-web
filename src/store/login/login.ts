@@ -4,7 +4,7 @@ import type { ILoginState } from './types'
 import type { IRootState } from '../types'
 import type { AuthDTO } from '@/api/user/dto'
 import { login } from '@/api/user/auth'
-import { getUserBasicInfo } from '@/api/user'
+import { userGetUserBasicInfo } from '@/api/user'
 import { responseUnwrapper } from '@/utils'
 
 const loginModule: Module<ILoginState, IRootState> = {
@@ -43,7 +43,7 @@ const loginModule: Module<ILoginState, IRootState> = {
       if (data) {
         localStorage.setItem('accessToken', data.accessToken)
         localStorage.setItem('refreshToken', data.refreshToken)
-        const userInfo = responseUnwrapper(await getUserBasicInfo())
+        const userInfo = responseUnwrapper(await userGetUserBasicInfo())
         if (userInfo) {
           localStorage.setItem('userInfo', JSON.stringify(payload))
           commit('setUserInfo', userInfo)

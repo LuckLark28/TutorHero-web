@@ -250,7 +250,7 @@ import { routeToScrumb, tsToStr } from '@/utils'
 import type { BreadScrumb, Tutor, TutorStatisticsInfo } from '@/model'
 
 const tutor = ref<Tutor>({
-  id: 123,
+  id: '123',
   nickname: 'online_tutor',
   avatar: '/src/assets/home/banner.svg',
   country: '中国',

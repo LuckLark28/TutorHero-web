@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card class="account-info-card">
+    <el-card class="account-info-card" v-loading="loading">
       <template #header>
         <div class="card-header">
           <span></span>
@@ -24,7 +24,7 @@
               <el-tag class="info-content-tag" v-else size="large">已绑定</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-              <el-button v-if="!accountInfo.openId" size="medium" type="primary">绑定微信</el-button>
+              <el-button v-if="!accountInfo.openId" type="primary" @click="handleOpenDialog('wechat')">绑定微信</el-button>
             </el-col>
         </el-row>
         <el-row class="info-row">
@@ -42,7 +42,7 @@
               </el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-              <el-button size="medium" type="primary">
+              <el-button :type="!accountInfo.email ? 'primary' : 'warning'" @click="handleOpenDialog('email')">
                 {{ !accountInfo.email ? '绑定邮箱' : '修改' }}
               </el-button>
             </el-col>
@@ -58,7 +58,7 @@
             <el-tag class="info-content-tag" v-else size="large">{{ accountInfo.phone }}</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-            <el-button size="tiny" type="primary">
+            <el-button type="primary" @click="handleOpenDialog('phone')">
               {{ !accountInfo.phone ? '绑定手机' : '修改' }}
             </el-button>
           </el-col>
@@ -83,11 +83,9 @@
         </el-col>
         <el-col :span="13">
           <el-select style="width: 100%;" placeholder="请选择原因" v-model="leaveReasonSelect">
-            <el-option label="我不想再使用了" value="1"></el-option>
-            <el-option label="我不想再使用了" value="2"></el-option>
-            <el-option label="我不想再使用了" value="3"></el-option>
-            <el-option label="我不想再使用了" value="4"></el-option>
-            <el-option label="我不想再使用了" value="5"></el-option>
+            <el-option-group v-for="group in leaveReasonOptions" :key="group.label" :label="group.label">
+              <el-option :label="item" :value="item" v-for="(item, index) in group.options" :key="index"></el-option>
+            </el-option-group>
           </el-select>
         </el-col>
       </el-row>
@@ -102,28 +100,111 @@
       <el-row>
         <el-col :span="20"></el-col>
         <el-col :span="4">
-          <el-button type="danger" :disabled="!leaveReasonSelect">狠心离开</el-button>
+          <el-button type="danger" :disabled="!leaveReasonSelect" @click="handleUserWriteOff">狠心离开</el-button>
         </el-col>
       </el-row>
     </el-card>
+    <el-dialog
+      v-model="dialogVisible"
+      :title="dialogTitle"
+      width="30%"
+    >
+      <login-email :button-text="'立即绑定'" v-if="openDialogType==='email'" @handleCloseDialog="dialogVisible=false" />
+      <login-weixin v-else-if="openDialogType==='wechat'" @handleCloseDialog="dialogVisible=false"  />
+      <login-phone :button-text="'立即绑定'" v-else-if="openDialogType==='phone'" @handleCloseDialog="dialogVisible=false" />
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { UserDetail } from '@/model';
 import { ref } from 'vue'
+import { userGetUserDetail } from '@/api'
+import { responseUnwrapper } from '@/utils';
+import loginEmail from '@/views/customerViews/login/login-email.vue';
+import loginWeixin from '@/views/customerViews/login/login-weixin.vue';
+import loginPhone from '@/views/customerViews/login/login-phone.vue';
+import { ElMessage, ElMessageBox } from 'element-plus';
+import { userWriteOff } from '@/api';
+import { useStore } from 'vuex';
+import { useRouter } from 'vue-router';
 
+const store = useStore()
+const router = useRouter()
+
+const loading = ref(true)
 const accountInfo = ref<UserDetail>({
-  userId: '',
-  openId: '123',
-  email: 'wangyg0042@163.com',
-  phone: '+86 18013561428',
+  id: '',
+  openId: '',
+  email: '',
+  phone: '',
   nickname: '',
   avatar: '',
+  country: '',
+  isTutor: true
 })
 
+userGetUserDetail().then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    accountInfo.value = data
+    loading.value = false
+  }
+})
+
+const leaveReasonOptions = [{
+  label: '账户问题',
+  options: ['我有别的账户了', '我以后用不到 TutorHeroes 了', '其他'],
+}, {
+  label: '购买服务遇到问题',
+  options: ['我找不到我想要的服务', 'TutorHeroes 太难用了', '我不喜欢 TutorHeroes 的政策', '我对这里的 tutor 有不好的体验'],
+}, {
+  label: '出售服务遇到问题',
+  options: ['没有订单', '太多订单了忙不过来', 'TutorHeroes 太难用了', '我不喜欢 TutorHeroes 的政策', '我对这里的买家有不好的体验'],
+}]
 const leaveReasonSelect = ref('')
 const leaveReason = ref('')
+const handleUserWriteOff = () => {
+  if (leaveReasonSelect.value.length > 0) {
+    ElMessageBox.confirm('你确定要注销账户吗？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    }).then(() => {
+      userWriteOff(leaveReasonSelect.value, leaveReason.value).then(res => {
+        console.log(res);
+        if (res.success) {
+          ElMessage.success('注销成功')
+          store.dispatch('login/clearUserInfo')
+          router.push('/')
+        } else {
+          ElMessage.error('注销失败, 请联系客服！')
+        }
+
+      })
+    }).catch(() => {})
+  }
+}
+
+
+const dialogVisible = ref(false)
+const openDialogType = ref('')
+const dialogTitle = ref('')
+const handleOpenDialog = (type: string) => {
+  openDialogType.value = type
+  switch(type) {
+    case 'email':
+      dialogTitle.value = '绑定邮箱'
+      break
+    case 'phone':
+      dialogTitle.value = '绑定手机'
+      break
+    case 'wechat':
+      dialogTitle.value = '微信扫码一键绑定'
+      break
+  }
+  dialogVisible.value = true
+}
 
 </script>
 
