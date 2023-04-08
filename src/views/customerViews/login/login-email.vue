@@ -6,12 +6,14 @@
         <el-input v-model="account.email" placeholder="tutor@hero.com" size="large" />
       </el-form-item>
       <el-form-item label="验证码" prop="verificationCode" :rules="verificationCodeRules">
-        <el-row>
+        <el-row style="width: 100%;">
           <el-col :span="16">
             <el-input size="large" v-model="account.verificationCode" />
           </el-col>
           <el-col :span="7" :offset="1">
-            <el-button size="large" type="primary" @click="sendCode(emailFormItemRef)">发送验证码</el-button>
+            <el-button style="width: 100%;" size="large" type="primary" @click="sendCode(emailFormItemRef)" :disabled="countDown > 0">
+              {{ countDown == 0 ? '发送验证码' : countDown }}
+            </el-button>
           </el-col>
         </el-row>
       </el-form-item>
@@ -37,6 +39,8 @@ const store = useStore()
 const router = useRouter()
 const emit = defineEmits(['handleCloseDialog'])
 
+const countDown = ref(0)
+
 const account = reactive({
   email: localCache.getCache('email') ?? '',
   verificationCode: '',
@@ -44,11 +48,27 @@ const account = reactive({
 
 const formRef = ref<FormInstance>()
 const emailFormItemRef = ref<FormItemInstance>()
+
+const countDownMethod = () => {
+  setTimeout(() => {
+    if (countDown.value > 0) {
+      countDown.value--
+      countDownMethod()
+    }
+  }, 1000)
+}
+
 const sendCode = (formItemEl: FormItemInstance | undefined) => {
   if (!formItemEl) return
   formItemEl.validate(account.email, (valid) => {
     if (valid) {
-      sendVerificationCode({ email: account.email }).then((res) => {
+      localCache.setCache('email', account.email)
+      countDown.value = 60
+      countDownMethod()
+      sendVerificationCode({
+        email: account.email,
+        sysType: SystemTypeEnum.WEB
+      }).then((res) => {
         const successMessage = responseUnwrapper(res)
         if (successMessage) {
           ElMessage.success('验证码发送成功!')

@@ -4,7 +4,7 @@ import type { AuthDTO } from '@/api/user/dto'
 
 const httpRequest = new HTTPRequest({})
 
-export function sendVerificationCode(data: { email: string }): Promise<ResponseWrapper<String>> {
+export function sendVerificationCode(data: AuthDTO): Promise<ResponseWrapper<String>> {
   return httpRequest.post({
     url: '/auth/sendCode',
     data

@@ -55,7 +55,9 @@ const loginModule: Module<ILoginState, IRootState> = {
       commit('setUserInfo', userInfo)
     },
     clearUserInfo({ commit }) {
-      localStorage.clear()
+      localStorage.removeItem('accessToken')
+      localStorage.removeItem('refreshToken')
+      localStorage.removeItem('userInfo')
       commit('clearUserInfo')
     }
   }
