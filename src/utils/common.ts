@@ -3,9 +3,14 @@ import { ElMessage } from 'element-plus'
 import type { Router } from 'vue-router'
 import type { BreadScrumb } from '@/model'
 
+
 export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefined {
   if (!response.success) {
     ElMessage.error(response.msg)
+  } else if (response.code === 'A00004') {
+    console.log("=========");
+    ElMessage.error('您没有权限！')
+
   } else {
     return response.data
   }

@@ -25,23 +25,35 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 app.use(store)
 app.use(router)
 
-router.beforeEach(async (to, from, next) => {
+router.beforeEach(async (to, _, next) => {
+  console.log(to.path.split('/')[1]);
+
+  const accessToken = localStorage.getItem('accessToken')
+  if (accessToken == null) {
+    // 如果没有 token，跳转到落地页
+    to.path === '/' ? next() : next('/')
+    return
+  }
+  // 如果有 token， 获取用户信息，并加载到 store 中
   store.dispatch('login/loadUserInfo')
   const userInfo = store.state.login.userInfo;
-  if (!userInfo && to.path !== '/') {
-    next({ path: '/' })
+  if (!userInfo) {
+    // 如果没有用户信息，说明 token 有问题
+    // 清除 token，跳转到落地页
+    store.dispatch('login/clearUserInfo')
+    next('/')
     return
-  }
+  } else if (to.path === '/') {
+    // 如果有用户信息，且是落地页，跳转到首页
+    next({ path: '/home' })
+    return
+  } else if (to.path.split('/')[1] === 'tutor' && !userInfo.isTutor) {
 
-  if (to.path === '/' && userInfo && userInfo.id !== '') {
+    // 如果是要访问 tutor 页面，但是不是导师，跳转到首页
     next({path: '/home'})
     return
-  } else if (to.path === '/tutor' && !userInfo.isTutor) {
-    next({path: '/home'})
-    return
-  } else {
-    next()
   }
+  next()
 })
 
 app.mount('#app')

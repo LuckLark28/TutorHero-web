@@ -1,4 +1,4 @@
-import type { ResponseWrapper, UserBaseInfo, UserDetail } from '@/model'
+import type { NotificationSetting, ResponseWrapper, UserBaseInfo, UserDetail } from '@/model'
 import { HTTPRequest } from '../request'
 import type { AuthDTO } from './dto'
 
@@ -35,5 +35,20 @@ export function userWriteOff(leaveReasonSelect: string, leaveReason: string): Pr
   })
 }
 
+export function userGetNotificationSetting(): Promise<ResponseWrapper<NotificationSetting>> {
+  return httpRequest.get({
+    url: '/user/notification-setting'
+  })
+}
+
+export function userUpdateNotificationSetting(key: string, value: boolean): Promise<ResponseWrapper<String>> {
+  return httpRequest.put({
+    url: '/user/notification-setting',
+    data: {
+      notificationField: key,
+      notificationValue: value
+    }
+  })
+}
 
 

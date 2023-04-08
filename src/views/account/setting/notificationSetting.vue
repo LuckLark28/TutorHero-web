@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card>
+    <el-card v-loading="loading">
       <el-row class="info-row">
         <el-col :span="6">
           <div style="font-size: 1rem; font-weight: bold;">消息通知</div>
@@ -19,19 +19,19 @@
         <el-col :span="6">
           <div style="font-size: 1rem; font-weight: bold;">邮件</div>
           <p class="type-item">
-            <el-checkbox v-model="chatRoomMessage" />
+            <el-checkbox v-model="notificationSetting.chatroomNotification" @change="(val: boolean) => handleChangeNotification(val, 'chatroomNotification')" />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="orderMessage" />
+            <el-checkbox v-model="notificationSetting.orderActivityNotification" @change="(val: boolean) => handleChangeNotification(val, 'orderActivityNotification')" />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="orderStatusUpdate" />
+            <el-checkbox v-model="notificationSetting.orderStatusUpdateNotification" @change="(val: boolean) => handleChangeNotification(val, 'orderStatusUpdateNotification')" />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="rateReminder" />
+            <el-checkbox v-model="notificationSetting.rateReminderNotification" @change="(val: boolean) => handleChangeNotification(val, 'rateReminderNotification')" />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="tutorComment" />
+            <el-checkbox v-model="notificationSetting.tutorCommentNotification" @change="(val: boolean) => handleChangeNotification(val, 'tutorCommentNotification')" />
           </p>
         </el-col>
       </el-row>
@@ -52,10 +52,10 @@
         </el-col>
         <el-col :span="6">
           <p class="type-item">
-            <el-switch v-model="allowRealTimeMessage" />
+            <el-switch v-model="notificationSetting.allowRealTimeMessage" @change="(val: boolean) => handleChangeNotification(val, 'allowRealTimeMessage')" />
           </p>
           <p class="type-item">
-            <el-switch v-model="allowSound" />
+            <el-switch v-model="notificationSetting.allowAudio" @change="(val: boolean) => handleChangeNotification(val, 'allowAudio')" />
           </p>
         </el-col>
       </el-row>
@@ -66,21 +66,53 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { ElNotification } from 'element-plus';
+import { ElMessage, ElMessageBox, ElNotification } from 'element-plus';
+import type { NotificationSetting } from '@/model'
+import { userGetNotificationSetting, userUpdateNotificationSetting } from '@/api'
+import { responseUnwrapper } from '@/utils';
 
-const chatRoomMessage = ref(true)
-const orderMessage = ref(true)
-const orderStatusUpdate = ref(true)
-const rateReminder = ref(true)
-const tutorComment = ref(true)
+const loading = ref(false)
+const notificationSetting = ref<NotificationSetting>({
+  chatroomNotification: false,
+  orderActivityNotification: false,
+  orderStatusUpdateNotification: false,
+  rateReminderNotification: false,
+  tutorCommentNotification: false,
+  allowRealTimeMessage: false,
+  allowAudio: false,
+})
 
-const allowRealTimeMessage = ref(true)
-const allowSound = ref(true)
+userGetNotificationSetting().then((res) => {
+  const data = responseUnwrapper(res)
+  console.log(res);
+
+  if (data) {
+    notificationSetting.value = res.data
+    loading.value = false
+  }
+})
+
+const handleChangeNotification = (val: boolean, type: string) => {
+  ElMessageBox.confirm('确认修改吗?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
+  }).then(() => {
+    userUpdateNotificationSetting(type, val).then(res => {
+      if (res.success) {
+        ElMessage.success('修改成功！')
+      } else {
+        ElMessage.error('修改失败, 请重试或联系客服！')
+      }
+    })
+  }).catch(() => {
+    notificationSetting.value[type as keyof typeof notificationSetting.value] = !val
+  })
+}
 
 const showDemoMessage = () => {
   ElNotification({
     title: '哈喽!',
-    // message: h('p', { style: 'color: black' }, '欢迎来到 TutorHeroes!'),
     message: '<img style="width: 40px" src="/src/assets/home/banner.svg"><span style="color: black">欢迎来到 TutorHeroes!</span>',
     duration: 3000,
     dangerouslyUseHTMLString: true,

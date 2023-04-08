@@ -79,14 +79,14 @@ const tableData = ref<Order[]>([])
 
 for (let i = 0; i < 10; i++) {
   tableData.value.push({
-    id: 123,
+    id: '123',
     customerInfo: {
-      id: 123,
+      id: '123',
       nickname: 'online_user',
       avatar: '/src/assets/home/banner.svg',
       country: '中国',
     },
-    offerId: 123,
+    offerId: '123',
     offerMessage: '我可以做xxx',
 
     demandId: '456',

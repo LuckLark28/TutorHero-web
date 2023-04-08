@@ -46,3 +46,14 @@ export interface TokenInfo {
   expiresIn: number
 }
 
+export interface NotificationSetting {
+  chatroomNotification: boolean
+  orderActivityNotification: boolean
+  orderStatusUpdateNotification: boolean
+  rateReminderNotification: boolean
+  tutorCommentNotification: boolean
+
+  allowRealTimeMessage: boolean
+  allowAudio: boolean
+}
+

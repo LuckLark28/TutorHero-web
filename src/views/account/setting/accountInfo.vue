@@ -6,7 +6,7 @@
           <span></span>
           <div>
             <span style="font-size: 14px;">想要修改个人主页？</span>
-            <el-link type="primary" style="font-size: 14px;">前往个人主页</el-link>
+            <el-link type="primary" style="font-size: 14px;" href="/account/profile">前往个人主页</el-link>
           </div>
         </div>
       </template>
@@ -146,10 +146,15 @@ const accountInfo = ref<UserDetail>({
 
 userGetUserDetail().then(res => {
   const data = responseUnwrapper(res)
-  if (data) {
+
+  if (data != null) {
     accountInfo.value = data
-    loading.value = false
+  } else {
+    ElMessage.error('账户异常, 获取用户信息失败')
+    store.dispatch('login/clearUserInfo')
+    router.push('/')
   }
+  loading.value = false
 })
 
 const leaveReasonOptions = [{
