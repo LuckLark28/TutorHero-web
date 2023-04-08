@@ -10,6 +10,7 @@ export interface UserBaseInfo {
   nickname: string
   avatar: string
   country: string
+  isTutor: boolean
 }
 
 export interface UserDetail {

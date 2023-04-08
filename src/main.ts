@@ -26,8 +26,6 @@ app.use(store)
 app.use(router)
 
 router.beforeEach(async (to, _, next) => {
-  console.log(to.path.split('/')[1]);
-
   const accessToken = localStorage.getItem('accessToken')
   if (accessToken == null) {
     // 如果没有 token，跳转到落地页
@@ -48,7 +46,6 @@ router.beforeEach(async (to, _, next) => {
     next({ path: '/home' })
     return
   } else if (to.path.split('/')[1] === 'tutor' && !userInfo.isTutor) {
-
     // 如果是要访问 tutor 页面，但是不是导师，跳转到首页
     next({path: '/home'})
     return

@@ -118,14 +118,18 @@ const headerMessage = {
 // 看 orderDetail.customerUuid 和 orderDetail.tutorId 和 当前 user 哪个吻合
 // TODO-API, 请求 targetUser
 const targetUser: UserDetail = {
-  userId: 'abc',
+  id: 'abc',
   nickname: 'wangyg',
   avatar: '/src/assets/home/banner.svg',
+  country: '中国',
+  isTutor: false
 }
 const userInfo: UserDetail = {
-  userId: 'tutor',
+  id: 'tutor',
   nickname: 'online-tutor',
   avatar: '/src/assets/home/banner.svg',
+  country: '中国',
+  isTutor: false
 }
 
 // TODO-API 当前订单的 activity 记录

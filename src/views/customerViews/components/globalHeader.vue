@@ -33,7 +33,7 @@
             </span>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item command="account">账户信息</el-dropdown-item>
+                <el-dropdown-item command="profile">账户信息</el-dropdown-item>
                 <el-dropdown-item command="invite">邀请领现金</el-dropdown-item>
                 <el-dropdown-item command="postDemand">发布需求</el-dropdown-item>
                 <el-dropdown-item command="setting">设置</el-dropdown-item>
@@ -64,7 +64,8 @@ const store = useStore()
 
 const handleCommand = (command: string) => {
   switch (command) {
-    case 'account':
+    case 'profile':
+      router.push("/account/profile")
       break
     case 'invite':
       break

@@ -18,7 +18,7 @@ import type { UserDetail } from '@/model'
 
 const props = defineProps({
   userId: {
-    type: Number,
+    type: String,
     required: true
   }
 })
@@ -27,7 +27,7 @@ const props = defineProps({
 const user = ref<UserDetail>()
 
 user.value = {
-  userId: 123,
+  id: '123',
   nickname: 'online_user',
   avatar: '/src/assets/home/banner.svg',
   isTutor: false,

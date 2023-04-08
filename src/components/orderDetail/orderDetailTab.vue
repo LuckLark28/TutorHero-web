@@ -126,12 +126,12 @@ defineProps({
 })
 
 // TODO 从 vuex 拿到当前用户 Uuid
-const currentUserId = 123
+const currentUserId = "123"
 
 // TODO-API 根据 orderDetail.demandId 拿到 demand
 const demand = ref<Demand>({
-  id: 123,
-  userId: 123,
+  id: "123",
+  userId: "123",
   category: 'homework_help',
   majorDirection: [],
   title: '',

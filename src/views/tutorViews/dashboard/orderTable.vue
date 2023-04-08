@@ -85,6 +85,7 @@ for (let i = 0; i < 10; i++) {
       nickname: 'online_user',
       avatar: '/src/assets/home/banner.svg',
       country: '中国',
+      isTutor: true,
     },
     offerId: '123',
     offerMessage: '我可以做xxx',

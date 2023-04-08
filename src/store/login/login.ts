@@ -15,7 +15,8 @@ const loginModule: Module<ILoginState, IRootState> = {
         id: '',
         nickname: '',
         avatar: '',
-        country: ''
+        country: '',
+        isTutor: false,
       },
       notificationSetting: {
         chatroomNotification: false,
@@ -34,18 +35,19 @@ const loginModule: Module<ILoginState, IRootState> = {
     }
   },
   mutations: {
-    setUserInfo(state, payload) {
-      state.userInfo = payload
+    setUserInfo(state, payload: string) {
+      state.userInfo = JSON.parse(payload)
     },
-    setNotificationSetting(state, payload) {
-      state.notificationSetting = payload
+    setNotificationSetting(state, payload: string) {
+      state.notificationSetting = JSON.parse(payload)
     },
     clearUserInfo(state) {
       state.userInfo = {
         id: '',
         nickname: '',
         avatar: '',
-        country: ''
+        country: '',
+        isTutor: false,
       }
     },
     clearNotificationSetting(state) {
