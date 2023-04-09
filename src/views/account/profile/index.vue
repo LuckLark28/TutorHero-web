@@ -7,6 +7,7 @@
         <el-aside width="30%">
           <basicProfile />
           <caseGallery style="margin-top: 2rem;" />
+          <biography :tutor-id="userId" style="margin-top: 2rem;" />
         </el-aside>
         <el-main>
 
@@ -17,11 +18,14 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import basicProfile from './basicProfile.vue'
 import caseGallery from './caseGallery.vue'
+import biography from './biography.vue'
 
+const userId = ref('123')
 
 </script>
 

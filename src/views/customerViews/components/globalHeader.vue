@@ -2,7 +2,7 @@
   <div style="width: 100%; border-bottom: 1px solid gray">
     <div class="header">
       <div>
-        <el-link class="title" :underline="false">TutorHero</el-link>
+        <el-link class="title" :underline="false" href="/">TutorHero</el-link>
       </div>
       <div>
         <div class="navi-group">
@@ -82,10 +82,6 @@ const handleCommand = (command: string) => {
 
   }
   console.log(command)
-}
-
-const logout = () => {
-
 }
 </script>
 

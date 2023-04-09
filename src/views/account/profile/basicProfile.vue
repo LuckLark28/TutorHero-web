@@ -52,6 +52,7 @@ const currentUserInfo = ref<UserBaseInfo>({
   avatar: '/src/assets/home/banner.svg',
   nickname: 'online_tutor',
   country: '中国',
+  isTutor: true,
 })
 
 // TODO-API 这个是要从 API 拿到的, 访问对应用户的信息
