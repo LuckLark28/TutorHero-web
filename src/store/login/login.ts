@@ -6,6 +6,7 @@ import type { AuthDTO } from '@/api/user/dto'
 import { login } from '@/api/user/auth'
 import { userGetUserBasicInfo, userGetNotificationSetting } from '@/api/user'
 import { responseUnwrapper } from '@/utils'
+import type { NotificationSetting, UserBaseInfo } from '@/model'
 
 const loginModule: Module<ILoginState, IRootState> = {
   namespaced: true,
@@ -35,11 +36,11 @@ const loginModule: Module<ILoginState, IRootState> = {
     }
   },
   mutations: {
-    setUserInfo(state, payload: string) {
-      state.userInfo = JSON.parse(payload)
+    setUserInfo(state, payload: UserBaseInfo) {
+      state.userInfo = payload
     },
-    setNotificationSetting(state, payload: string) {
-      state.notificationSetting = JSON.parse(payload)
+    setNotificationSetting(state, payload: NotificationSetting) {
+      state.notificationSetting = payload
     },
     clearUserInfo(state) {
       state.userInfo = {
@@ -90,14 +91,14 @@ const loginModule: Module<ILoginState, IRootState> = {
         userInfo = JSON.stringify(responseUnwrapper(await userGetUserBasicInfo()))
         localStorage.setItem('userInfo', userInfo)
       }
-      commit('setUserInfo', userInfo)
+      commit('setUserInfo', JSON.parse(userInfo))
 
       let notificationSetting = localStorage.getItem('notificationSetting')
       if (!notificationSetting) {
         notificationSetting = JSON.stringify(responseUnwrapper(await userGetNotificationSetting()))
         localStorage.setItem('notificationSetting', notificationSetting)
       }
-      commit('setNotificationSetting', notificationSetting)
+      commit('setNotificationSetting', JSON.parse(notificationSetting))
     },
     clearUserInfo({ commit }) {
       // 登出时清除缓存
