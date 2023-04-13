@@ -12,17 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useStore } from 'vuex'
-import { useRouter, RouterView } from 'vue-router'
-
-const store = useStore()
-const userInfo = store.state.login.userInfo
-
-if (userInfo.isTutor) {
-  const router = useRouter()
-  router.push('/tutor/dashboard')
-}
+import { RouterView } from 'vue-router'
 </script>
 
 <style scoped lang="less">

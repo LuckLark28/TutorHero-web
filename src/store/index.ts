@@ -1,7 +1,7 @@
 import { createStore } from 'vuex'
 
-import type { IRootState } from './types'
 import login from './login/login'
+import service from './service'
 
 const store = createStore<any>({
   state: () => {
@@ -10,7 +10,7 @@ const store = createStore<any>({
   mutations: {},
   getters: {},
   actions: {},
-  modules: { login }
+  modules: { login, service }
 })
 
 export default store

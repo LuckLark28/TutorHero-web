@@ -100,6 +100,14 @@ const loginModule: Module<ILoginState, IRootState> = {
       }
       commit('setNotificationSetting', JSON.parse(notificationSetting))
     },
+    async reloadUserInfo({ commit }) {
+      // 重新加载用户信息
+      const userInfo = responseUnwrapper(await userGetUserBasicInfo())
+      if (userInfo) {
+        localStorage.setItem('userInfo', JSON.stringify(userInfo))
+        commit('setUserInfo', userInfo)
+      }
+    },
     clearUserInfo({ commit }) {
       // 登出时清除缓存
       localStorage.removeItem('accessToken')

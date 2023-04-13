@@ -91,7 +91,7 @@
           <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
               <span class="navi icon-navi">
-                <el-image class="avatar" :src="'/src/assets/home/banner.svg'" />
+                <el-avatar :size="30" :src="'/src/assets/home/banner.svg'" />
               </span>
             </template>
             <slot name="popover-content">
@@ -128,7 +128,7 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
-                <el-button size="large" text class="popover-item">Logout</el-button>
+                <el-button size="large" text class="popover-item" @click="logout">Logout</el-button>
               </el-row>
             </slot>
           </el-popover>
@@ -139,49 +139,43 @@
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
+import { useStore } from 'vuex'
+import { useRouter } from 'vue-router'
 
-export default defineComponent({
-  name: 'GlobalHeader',
-  components: {
-    postDemand
-  },
-  setup() {
-    const showPostDemandDialog = ref(false)
+const router = useRouter()
+const store = useStore()
 
-    const handleCommand = (command: string) => {
-      switch (command) {
-        case 'account':
-          break
-        case 'invite':
-          break
-        case 'postDemand':
-          showPostDemandDialog.value = true
-          break
-      }
-    }
+const showPostDemandDialog = ref(false)
 
-    const account = ref({
-      avatar: '/src/assets/home/banner.svg',
-      nickname: 'online_tutor',
-      email: 'debug@debug.com',
-      phone: '180xxxxxxx'
-    })
-
-    const accountManageArrow = ref(false)
-    const learnArrow = ref(false)
-
-    return {
-      account,
-      showPostDemandDialog,
-      accountManageArrow,
-      learnArrow,
-      handleCommand
-    }
+const handleCommand = (command: string) => {
+  switch (command) {
+    case 'account':
+      break
+    case 'invite':
+      break
+    case 'postDemand':
+      showPostDemandDialog.value = true
+      break
   }
+}
+
+const account = ref({
+  avatar: '/src/assets/home/banner.svg',
+  nickname: 'online_tutor',
+  email: 'debug@debug.com',
+  phone: '180xxxxxxx'
 })
+
+const accountManageArrow = ref(false)
+const learnArrow = ref(false)
+
+const logout = () => {
+  store.dispatch('login/clearUserInfo')
+  router.push('/')
+}
 </script>
 
 <style scoped lang="less">

@@ -91,7 +91,6 @@ const sendCode = (formItemEl: FormItemInstance | undefined) => {
           const successMessage = responseUnwrapper(res)
           if (successMessage) {
             ElMessage.success('验证码发送成功!')
-            router.push(props['afterLoginRedirect'])
           }
         })
         .catch((err) => {
@@ -116,6 +115,7 @@ const submitLogin = (formEl: FormInstance | undefined) => {
           .then(() => {
             emit('handleCloseDialog')
             ElMessage.success('登录成功')
+            router.push(props.afterLoginRedirect)
           })
           .catch((err) => {
             console.log(err)

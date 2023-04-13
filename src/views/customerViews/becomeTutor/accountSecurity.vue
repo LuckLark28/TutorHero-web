@@ -114,6 +114,8 @@ const openDialog = (type: string) => {
   }
 }
 
+store.dispatch('login/reloadUserInfo')
+
 const submit = () => {
   let cnt = 0
   if (emailVerifed.value) cnt++
@@ -126,6 +128,7 @@ const submit = () => {
       console.log(res)
     })
     ElMessage.success('认证成功！')
+
     router.push('/tutor/publish-service')
   }
 }

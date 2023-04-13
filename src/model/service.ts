@@ -1,22 +1,17 @@
 import type { TutorBasicInfo } from './tutor'
+import type { CourseCategory } from './university'
 
 export interface Service {
   id: string
-  tutorId: string
+  tutorBasicInfo?: TutorBasicInfo
   // 这个是主图的 url
+
+  title: string
+  description: string
+  price: number
   images: string[]
-
-  serviceVideo?: string
-
-  serviceTitle: string
-
-  serviceDescription: string
-
-  servicePrice: number
-
-  serviceCategory: string
-
-  tutor?: TutorBasicInfo
+  video?: string
+  courseCategory: CourseCategory
 
   averageRate?: number
   rateCount?: number

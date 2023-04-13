@@ -81,6 +81,7 @@ declare module '@vue/runtime-core' {
     ElUpload: typeof import('element-plus/es')['ElUpload']
     FilterInputBox: typeof import('./src/components/filterInputBox.vue')['default']
     FilterInputPopover: typeof import('./src/components/filterInputPopover.vue')['default']
+    FlexStepper: typeof import('./src/components/flexStepper.vue')['default']
     Footer: typeof import('./src/components/footer.vue')['default']
     GlobalFooter: typeof import('./src/components/globalFooter.vue')['default']
     GlobalFullBanner: typeof import('./src/components/globalFullBanner.vue')['default']

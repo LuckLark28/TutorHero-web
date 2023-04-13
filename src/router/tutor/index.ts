@@ -28,6 +28,15 @@ const tutorRoutes: RouteRecordRaw[] = [
       title: 'Tutor 等级',
       needAuth: true
     }
+  },
+  {
+    path: '/tutor/publish-service',
+    name: 'tutor-publish-service',
+    component: () => import('@/views/tutorViews/publishService/index.vue'),
+    meta: {
+      title: '发布服务',
+      needAuth: true
+    }
   }
 ]
 
