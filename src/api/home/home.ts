@@ -11,7 +11,9 @@ export function getTopCarousel(): Promise<ResponseWrapper<Carousel[]>> {
   })
 }
 
-export function getRecommendedService(categoryCode: String = 'general'): Promise<ResponseWrapper<Service[]>> {
+export function getRecommendedService(
+  categoryCode: String = 'general'
+): Promise<ResponseWrapper<Service[]>> {
   return httpRequest.get({
     url: 'https://console-mock.apipost.cn/mock/031a2f63-35d7-46f5-8e6d-d958295f6d9a/ability/recommand-service?apipost_id=df51bc',
     params: {

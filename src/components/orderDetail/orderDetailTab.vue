@@ -1,10 +1,10 @@
 <template>
   <div class="wrapper">
-    <el-card style="margin-bottom: 2rem;">
+    <el-card style="margin-bottom: 2rem">
       <div>
         <el-form label-position="top">
           <el-form-item label="辅导需求">
-            {{demand.detail}}
+            {{ demand.detail }}
           </el-form-item>
           <el-form-item label="相关附件">
             {{ demand.attachments }}
@@ -115,27 +115,28 @@
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
 import userPopover from '../userPopover.vue'
-import type { Order, Bill, Demand } from '@/model';
-import { tsToStr } from '@/utils';
+import type { Order, Bill, Demand } from '@/model'
+import { tsToStr } from '@/utils'
 
 defineProps({
   orderDetail: {
     type: Object as PropType<Order>,
-    required: true,
+    required: true
   }
 })
 
 // TODO 从 vuex 拿到当前用户 Uuid
-const currentUserId = "123"
+const currentUserId = '123'
 
 // TODO-API 根据 orderDetail.demandId 拿到 demand
 const demand = ref<Demand>({
-  id: "123",
-  userId: "123",
+  id: '123',
+  userId: '123',
   category: 'homework_help',
   majorDirection: [],
   title: '',
-  detail: '我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导',
+  detail:
+    '我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导',
   timeToDeliver: Date.now() + 864000000,
   budget: 200,
   attachments: []

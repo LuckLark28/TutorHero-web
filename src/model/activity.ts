@@ -1,5 +1,9 @@
 export enum ActivityMeta {
-  ORDER_PLACED, ORDER_STARTED, DELIVERY, MESSAGE, VIDEO_CALL
+  ORDER_PLACED,
+  ORDER_STARTED,
+  DELIVERY,
+  MESSAGE,
+  VIDEO_CALL
 }
 
 export interface OrderSingleActivity {
@@ -19,6 +23,6 @@ export interface OrderSingleActivity {
 }
 
 export interface OrderTimeLineActivities {
-  date: string,
-  activities: OrderSingleActivity[],
+  date: string
+  activities: OrderSingleActivity[]
 }

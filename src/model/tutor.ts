@@ -1,14 +1,43 @@
-import type { UserEducation } from "./user"
+import type { UniversityBasicInfo } from './university'
 
-export interface Tutor {
+export interface TutorEducation {
   id: string
+  tutorId?: string
+  universityId: string
+  universityBasicInfo: UniversityBasicInfo
+  degree: string
+  major: string
+  startTime: number
+  endTime: number
+  verified: string
+  certificate?: string[]
+}
+
+export interface TutorForm {
   nickname: string
   avatar: string
-  country: string
+  biography: string
+  languages: string[]
+}
+
+export interface EducationBackgroundForm {
+  universityId?: string
+  degree?: number
+  major: string
+  timeDuration: Date[]
+  certificate: string[]
+}
+
+export interface Tutor {
+  id?: string
+  name: string
+  nickname: string
+  avatar: string
+  country?: string
 
   biography?: string
   languages?: string[]
-  educationBackground?: UserEducation[]
+  educationBackground?: TutorEducation[]
   level: string
   abilities?: string[]
 }

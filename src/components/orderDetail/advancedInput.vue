@@ -14,14 +14,31 @@
       <div class="file-list">
         <el-space>
           <el-card
-            shadow="hover" :body-style="{ padding: 0 }" class="file-card" v-for="(file,index) in fileList" :key="index" @click="previewFile(index)">
-            <div style="height: 6.5rem; overflow: hidden;">
-              <el-image :src="file.url" style="width: 100%;" v-if="getFileType(file.name) === 'image'"/>
-              <canvas :id="file.url" style="width: 100%;" v-else-if="getFileType(file.name) === 'pdf'"></canvas>
-              <el-image src="/src/assets/compressed-icon.svg" style="width: 100%;" v-if="getFileType(file.name) === 'zip/rar'" />
-
+            shadow="hover"
+            :body-style="{ padding: 0 }"
+            class="file-card"
+            v-for="(file, index) in fileList"
+            :key="index"
+            @click="previewFile(index)"
+          >
+            <div style="height: 6.5rem; overflow: hidden">
+              <el-image
+                :src="file.url"
+                style="width: 100%"
+                v-if="getFileType(file.name) === 'image'"
+              />
+              <canvas
+                :id="file.url"
+                style="width: 100%"
+                v-else-if="getFileType(file.name) === 'pdf'"
+              ></canvas>
+              <el-image
+                src="/src/assets/compressed-icon.svg"
+                style="width: 100%"
+                v-if="getFileType(file.name) === 'zip/rar'"
+              />
             </div>
-            <div style="text-align: center;">{{ fileNameEllipsis(file.name, 8) }}</div>
+            <div style="text-align: center">{{ fileNameEllipsis(file.name, 8) }}</div>
           </el-card>
         </el-space>
       </div>
@@ -44,11 +61,20 @@
       <div></div>
       <el-button style="width: 5rem" @click="sendMessage">发送</el-button>
     </div>
-    <el-dialog v-model="previewDislogVisible" style="background: rgba(0,0,0,0)" top="5vh" >
-      <iframe :src="fileList[previewFileIndex].url" frameborder="0" width="100%" height="800px" v-if="getFileType(fileList[previewFileIndex].name) === 'pdf'" />
-      <el-image :src="fileList[previewFileIndex].url" v-if="getFileType(fileList[previewFileIndex].name) === 'image'" />
+    <el-dialog v-model="previewDislogVisible" style="background: rgba(0, 0, 0, 0)" top="5vh">
+      <iframe
+        :src="fileList[previewFileIndex].url"
+        frameborder="0"
+        width="100%"
+        height="800px"
+        v-if="getFileType(fileList[previewFileIndex].name) === 'pdf'"
+      />
+      <el-image
+        :src="fileList[previewFileIndex].url"
+        v-if="getFileType(fileList[previewFileIndex].name) === 'image'"
+      />
       <el-empty v-if="getFileType(fileList[previewFileIndex].name) === 'unknown'"></el-empty>
-    </el-dialog >
+    </el-dialog>
   </div>
 </template>
 
@@ -61,12 +87,12 @@ import * as pdfjsLib from 'pdfjs-dist'
 defineProps({
   targetUserUuid: {
     type: String,
-    required: true,
+    required: true
   },
   currentUserUuid: {
     type: String,
-    required: true,
-  },
+    required: true
+  }
 })
 
 const inputValue = ref('')
@@ -79,36 +105,36 @@ const maxLength = 1000
 const startVideoMeeting = () => {
   ElMessageBox.confirm('你确定要发起视频会议吗？', {
     confirmButtonText: '确定',
-    cancelButtonText: '取消',
+    cancelButtonText: '取消'
   }).then(() => {
     // TODO-API 先生成一个 activityMessage，后端再请求 融云
   })
 }
 
 // TODO-API, 发送消息
-const sendMessage = () => {
-
-}
+const sendMessage = () => {}
 
 const fileList = ref<UploadUserFile[]>([
   {
     name: 'element-plus-logo.svg',
-    url: '/src/assets/logo.jpg',
+    url: '/src/assets/logo.jpg'
   },
   {
     name: 'cv.pdf',
-    url: '/src/assets/cv.pdf',
-  },{
-    name: 'test.zip',
-    url: 'https://element-plus.org/images/element-plus-logo.svg',
-  },{
-    name: 'element-plus-logo2.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg',
-  },{
-    name: 'element-plus-logo2.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg',
+    url: '/src/assets/cv.pdf'
   },
-
+  {
+    name: 'test.zip',
+    url: 'https://element-plus.org/images/element-plus-logo.svg'
+  },
+  {
+    name: 'element-plus-logo2.svg',
+    url: 'https://element-plus.org/images/element-plus-logo.svg'
+  },
+  {
+    name: 'element-plus-logo2.svg',
+    url: 'https://element-plus.org/images/element-plus-logo.svg'
+  }
 ])
 
 const handleRemove: UploadProps['onRemove'] = (file, uploadFiles) => {
@@ -128,26 +154,21 @@ const handleExceed: UploadProps['onExceed'] = (files, uploadFiles) => {
 }
 
 const beforeRemove: UploadProps['beforeRemove'] = (uploadFile, uploadFiles) => {
-  return ElMessageBox.confirm(
-    `Cancel the transfert of ${uploadFile.name} ?`
-  ).then(
+  return ElMessageBox.confirm(`Cancel the transfert of ${uploadFile.name} ?`).then(
     () => true,
     () => false
   )
 }
 
-
 // // TODO-API 处理文件上传的逻辑
 const handleUploadFile = (fileList: File[]) => {
-  console.log(fileList);
-
+  console.log(fileList)
 }
 
 const handleFileDrop = (event: DragEvent) => {
-  event.preventDefault();
+  event.preventDefault()
 
-
-  const files = event.dataTransfer?.files;
+  const files = event.dataTransfer?.files
   if (files) {
     if (fileList.value.length + files.length >= 5) {
       ElMessage.error('最多只可以上传 5 个文件噢!')
@@ -186,26 +207,25 @@ const previewFile = (fileIndex: number) => {
 
 // 如果文件中有 pdf，渲染 pdf
 onMounted(() => {
-  fileList.value.forEach(e => {
+  fileList.value.forEach((e) => {
     if (getFileType(e.name) === 'pdf') {
       pdfjsLib.getDocument(e.url!).promise.then((pdf) => {
-      pdf.getPage(1).then((page) => {
-        const pdfFirstPage = page
-        const viewport = pdfFirstPage.getViewport({ scale: .5 })
-        const canvas = document.getElementById(e.url!) as HTMLCanvasElement;
-        canvas.width = viewport.width
-        canvas.height = viewport.height
-        const context = canvas.getContext('2d') as CanvasRenderingContext2D;
-        page.render({
-          canvasContext: context,
-          viewport,
-        }).promise
+        pdf.getPage(1).then((page) => {
+          const pdfFirstPage = page
+          const viewport = pdfFirstPage.getViewport({ scale: 0.5 })
+          const canvas = document.getElementById(e.url!) as HTMLCanvasElement
+          canvas.width = viewport.width
+          canvas.height = viewport.height
+          const context = canvas.getContext('2d') as CanvasRenderingContext2D
+          page.render({
+            canvasContext: context,
+            viewport
+          }).promise
+        })
       })
-    })
     }
   })
 })
-
 </script>
 
 <style scoped lang="less">
@@ -238,7 +258,7 @@ onMounted(() => {
     .file-card {
       width: 8rem;
       height: 8rem;
-      margin: .3rem;
+      margin: 0.3rem;
       cursor: pointer;
     }
   }
@@ -248,14 +268,13 @@ onMounted(() => {
   box-shadow: none;
   padding: 0;
 }
-input[type="file"] {
+input[type='file'] {
   display: none;
 }
 :deep(.el-dialog__header) {
   display: none;
 }
 :deep(.el-dialog) {
-
 }
 :deep(.el-dialog__body) {
   height: 50rem;

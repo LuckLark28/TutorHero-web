@@ -1,5 +1,5 @@
 <template>
-  <div style="display: flex; justify-content: space-around;">
+  <div style="display: flex; justify-content: space-around">
     <el-image style="width: 200px; margin: 20px auto" src="/src/assets/home/banner.svg" />
   </div>
 </template>

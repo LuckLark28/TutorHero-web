@@ -1,5 +1,5 @@
-import type { FormItemRule } from "element-plus"
-import type { Arrayable } from "element-plus/es/utils"
+import type { FormItemRule } from 'element-plus'
+import type { Arrayable } from 'element-plus/es/utils'
 
 export const phoneRules: Partial<Record<string, Arrayable<FormItemRule>>> = {
   phone: [

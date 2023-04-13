@@ -98,7 +98,7 @@
               <el-option
                 v-for="(item, index) in universityOptions"
                 :key="index"
-                :value="item.universityId"
+                :value="item.id"
                 :label="item.chinese_name"
               />
             </el-select>
@@ -141,15 +141,14 @@ import {
 } from './form.config'
 import type { UploadProps, FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import { getAllUniversityList } from '@/api'
+import { universityGetAllUniversityList } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { Attachment, UniversityBasicInfo } from '@/model'
 import type { BriefInformationForm } from './model'
 
 const emit = defineEmits(['saveBriefDescription'])
 
-
-const uploadedFiles = ref([]);
+const uploadedFiles = ref([])
 const requestFormModel = reactive<BriefInformationForm>({
   primaryCategory: '',
   majorDirection: [],
@@ -175,16 +174,20 @@ const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
   return true
 }
 
-watch(() => uploadedFiles, (newValue) => {
-  requestFormModel.attachments = newValue.value.map((element: string): Attachment => {
-    const fileNameArr = element.split("/");
-    const fileName = fileNameArr[fileNameArr.length - 1]
-    return {
-      fileName,
-      filePath: element
-    }
-  })
-}, { immediate: true })
+watch(
+  () => uploadedFiles,
+  (newValue) => {
+    requestFormModel.attachments = newValue.value.map((element: string): Attachment => {
+      const fileNameArr = element.split('/')
+      const fileName = fileNameArr[fileNameArr.length - 1]
+      return {
+        fileName,
+        filePath: element
+      }
+    })
+  },
+  { immediate: true }
+)
 
 // university 相关
 const universityOptions = ref<UniversityBasicInfo[]>([])
@@ -192,7 +195,7 @@ const universityLoading = ref(false)
 const remoteMethod = (query: string) => {
   if (query) {
     universityLoading.value = true
-    getAllUniversityList(query).then((res) => {
+    universityGetAllUniversityList(query).then((res) => {
       universityOptions.value = responseUnwrapper(res) ?? []
       universityLoading.value = false
     })

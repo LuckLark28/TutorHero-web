@@ -15,7 +15,8 @@ const homeworkHelpRoutes: RouteRecordRaw[] = [
     name: 'homework-help-business',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '商科(Business)'
+      title: '商科(Business)',
+      needAuth: true
     }
   },
   {
@@ -23,7 +24,8 @@ const homeworkHelpRoutes: RouteRecordRaw[] = [
     name: 'homework-help-science',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '理工科(Science & Engieering)'
+      title: '理工科(Science & Engieering)',
+      needAuth: true
     }
   },
   {
@@ -31,7 +33,8 @@ const homeworkHelpRoutes: RouteRecordRaw[] = [
     name: 'homework-help-art',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '艺术(Art)'
+      title: '艺术(Art)',
+      needAuth: true
     }
   },
   {
@@ -39,7 +42,8 @@ const homeworkHelpRoutes: RouteRecordRaw[] = [
     name: 'homework-help-programming',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '计算机(Computer Science)'
+      title: '计算机(Computer Science)',
+      needAuth: true
     }
   },
   {
@@ -47,7 +51,8 @@ const homeworkHelpRoutes: RouteRecordRaw[] = [
     name: 'homework-help-humanities',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '社科(Humanties)'
+      title: '社科(Humanties)',
+      needAuth: true
     }
   }
 ]

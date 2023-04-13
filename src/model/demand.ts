@@ -23,7 +23,6 @@ export interface Demand {
 }
 
 export interface BidOffer {
-
   offerId: string
   tutorId: string
   demandId: string

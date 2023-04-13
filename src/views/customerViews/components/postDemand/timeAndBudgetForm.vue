@@ -48,12 +48,7 @@
               style="width: 100%"
               size="large"
             >
-              <el-option
-                :value="item.value"
-                :label="item.label + '(' + item.value + ')'"
-                v-for="(item, index) in supportCurrency"
-                :key="index"
-              >
+              <el-option :value="item.value" v-for="(item, index) in supportCurrency" :key="index">
                 <span style="float: left">{{ item.label }}</span>
                 <span style="float: right; font-size: 13px">{{ item.value }}</span>
               </el-option>

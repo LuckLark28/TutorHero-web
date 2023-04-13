@@ -85,22 +85,20 @@ watch(
     if (1 < fullPath.value.length && fullPath.value.length <= 4) {
       childPath.value = router.getRoutes().filter((e) => {
         return (
-          e.path.length > pathParams.fullPath.length &&
-          e.path.indexOf(pathParams.fullPath) !== -1
+          e.path.length > pathParams.fullPath.length && e.path.indexOf(pathParams.fullPath) !== -1
         )
       })
     }
 
     breadCrumbs.value = routeToScrumb(router, pathParams.fullPath)
 
-    getRecommendedService().then(res => {
+    getRecommendedService().then((res) => {
       services.value = responseUnwrapper(res) ?? []
       load.value = true
     })
   },
   { immediate: true }
 )
-
 </script>
 
 <style scoped lang="less">

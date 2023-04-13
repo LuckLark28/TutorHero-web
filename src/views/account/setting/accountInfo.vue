@@ -5,8 +5,10 @@
         <div class="card-header">
           <span></span>
           <div>
-            <span style="font-size: 14px;">想要修改个人主页？</span>
-            <el-link type="primary" style="font-size: 14px;" href="/account/profile">前往个人主页</el-link>
+            <span style="font-size: 14px">想要修改个人主页？</span>
+            <el-link type="primary" style="font-size: 14px" href="/account/profile"
+              >前往个人主页</el-link
+            >
           </div>
         </div>
       </template>
@@ -17,15 +19,17 @@
           </el-col>
           <el-col :span="13">
             <span v-if="!accountInfo.openId" class="info-content">
-                绑定微信后，可以享受
-                <el-tag class="info-content-tag">微信一键登录</el-tag>、
-                <el-tag class="info-content-tag">留学专属社群</el-tag>
-              </span>
-              <el-tag class="info-content-tag" v-else size="large">已绑定</el-tag>
+              绑定微信后，可以享受
+              <el-tag class="info-content-tag">微信一键登录</el-tag>、
+              <el-tag class="info-content-tag">留学专属社群</el-tag>
+            </span>
+            <el-tag class="info-content-tag" v-else size="large">已绑定</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-              <el-button v-if="!accountInfo.openId" type="primary" @click="handleOpenDialog('wechat')">绑定微信</el-button>
-            </el-col>
+            <el-button v-if="!accountInfo.openId" type="primary" @click="handleOpenDialog('wechat')"
+              >绑定微信</el-button
+            >
+          </el-col>
         </el-row>
         <el-row class="info-row">
           <el-col :span="6">
@@ -37,22 +41,25 @@
               <el-tag class="info-content-tag">邮件通知</el-tag>
               , 重要的消息, 比如 tutor 的排课，订单的状态变化等等，会邮件通知给您！
             </span>
-              <el-tag class="info-content-tag" v-else size="large">
-                {{ accountInfo.email }}
-              </el-tag>
+            <el-tag class="info-content-tag" v-else size="large">
+              {{ accountInfo.email }}
+            </el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-              <el-button :type="!accountInfo.email ? 'primary' : 'warning'" @click="handleOpenDialog('email')">
-                {{ !accountInfo.email ? '绑定邮箱' : '修改' }}
-              </el-button>
-            </el-col>
+            <el-button
+              :type="!accountInfo.email ? 'primary' : 'warning'"
+              @click="handleOpenDialog('email')"
+            >
+              {{ !accountInfo.email ? '绑定邮箱' : '修改' }}
+            </el-button>
+          </el-col>
         </el-row>
         <el-row class="info-row">
           <el-col :span="6">
             <span class="info-label">手机</span>
           </el-col>
           <el-col :span="13">
-            <span v-if="!accountInfo.phone"  class="info-content">
+            <span v-if="!accountInfo.phone" class="info-content">
               绑定手机后，会更方便您的登陆，同时重要消息不会错过！
             </span>
             <el-tag class="info-content-tag" v-else size="large">{{ accountInfo.phone }}</el-tag>
@@ -66,68 +73,92 @@
       </div>
       <el-divider></el-divider>
       <!-- 注销用户 -->
-      <el-row class="info-row" style="margin-bottom: 2rem;">
+      <el-row class="info-row" style="margin-bottom: 2rem">
         <el-col :span="6">
           <span class="info-label">注销用户</span>
         </el-col>
         <el-col :span="18">
-          <span class="info-content" style="font-size: 14px;">注销用户会发生什么?</span>
+          <span class="info-content" style="font-size: 14px">注销用户会发生什么?</span>
           <p class="small-info">- 你的个人主页和发布的"能力"将不再在平台展示</p>
           <p class="small-info">- 所有正在进行的订单将会立刻取消</p>
           <p class="small-info">- 注销后你将不能再重新上架你的"能力"</p>
         </el-col>
       </el-row>
-      <el-row class="info-row" style="margin-bottom: 1rem;">
+      <el-row class="info-row" style="margin-bottom: 1rem">
         <el-col :span="6">
-          <span class="info-label" style="font-size: 14px;">我因为...</span>
+          <span class="info-label" style="font-size: 14px">我因为...</span>
         </el-col>
         <el-col :span="13">
-          <el-select style="width: 100%;" placeholder="请选择原因" v-model="leaveReasonSelect">
-            <el-option-group v-for="group in leaveReasonOptions" :key="group.label" :label="group.label">
-              <el-option :label="item" :value="item" v-for="(item, index) in group.options" :key="index"></el-option>
+          <el-select style="width: 100%" placeholder="请选择原因" v-model="leaveReasonSelect">
+            <el-option-group
+              v-for="group in leaveReasonOptions"
+              :key="group.label"
+              :label="group.label"
+            >
+              <el-option
+                :label="item"
+                :value="item"
+                v-for="(item, index) in group.options"
+                :key="index"
+              ></el-option>
             </el-option-group>
           </el-select>
         </el-col>
       </el-row>
-      <el-row class="info-row" style="margin-bottom: 1rem;" v-if="leaveReasonSelect">
+      <el-row class="info-row" style="margin-bottom: 1rem" v-if="leaveReasonSelect">
         <el-col :span="6">
-          <span class="info-label" style="font-size: 14px;">告诉我们更多...(选填)</span>
+          <span class="info-label" style="font-size: 14px">告诉我们更多...(选填)</span>
         </el-col>
         <el-col :span="13">
-          <el-input type="textarea" :rows="5" v-model="leaveReason" placeholder="帮助我们做得更好" />
+          <el-input
+            type="textarea"
+            :rows="5"
+            v-model="leaveReason"
+            placeholder="帮助我们做得更好"
+          />
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="20"></el-col>
         <el-col :span="4">
-          <el-button type="danger" :disabled="!leaveReasonSelect" @click="handleUserWriteOff">狠心离开</el-button>
+          <el-button type="danger" :disabled="!leaveReasonSelect" @click="handleUserWriteOff"
+            >狠心离开</el-button
+          >
         </el-col>
       </el-row>
     </el-card>
-    <el-dialog
-      v-model="dialogVisible"
-      :title="dialogTitle"
-      width="30%"
-    >
-      <login-email :button-text="'立即绑定'" v-if="openDialogType==='email'" @handleCloseDialog="dialogVisible=false" />
-      <login-weixin v-else-if="openDialogType==='wechat'" @handleCloseDialog="dialogVisible=false"  />
-      <login-phone :button-text="'立即绑定'" v-else-if="openDialogType==='phone'" @handleCloseDialog="dialogVisible=false" />
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="30%">
+      <login-email
+        :after-login-redirect="'/customer/account'"
+        :button-text="'立即绑定'"
+        v-if="openDialogType === 'email'"
+        @handleCloseDialog="dialogVisible = false"
+      />
+      <login-weixin
+        v-else-if="openDialogType === 'wechat'"
+        @handleCloseDialog="dialogVisible = false"
+      />
+      <login-phone
+        :button-text="'立即绑定'"
+        v-else-if="openDialogType === 'phone'"
+        @handleCloseDialog="dialogVisible = false"
+      />
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { UserDetail } from '@/model';
+import type { UserDetail } from '@/model'
 import { ref } from 'vue'
 import { userGetUserDetail } from '@/api'
-import { responseUnwrapper } from '@/utils';
-import loginEmail from '@/views/customerViews/login/login-email.vue';
-import loginWeixin from '@/views/customerViews/login/login-weixin.vue';
-import loginPhone from '@/views/customerViews/login/login-phone.vue';
-import { ElMessage, ElMessageBox } from 'element-plus';
-import { userWriteOff } from '@/api';
-import { useStore } from 'vuex';
-import { useRouter } from 'vue-router';
+import { responseUnwrapper } from '@/utils'
+import loginEmail from '@/views/customerViews/login/login-email.vue'
+import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
+import loginPhone from '@/views/customerViews/login/login-phone.vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { userWriteOff } from '@/api'
+import { useStore } from 'vuex'
+import { useRouter } from 'vue-router'
 
 const store = useStore()
 const router = useRouter()
@@ -144,7 +175,7 @@ const accountInfo = ref<UserDetail>({
   isTutor: true
 })
 
-userGetUserDetail().then(res => {
+userGetUserDetail().then((res) => {
   const data = responseUnwrapper(res)
 
   if (data != null) {
@@ -157,16 +188,31 @@ userGetUserDetail().then(res => {
   loading.value = false
 })
 
-const leaveReasonOptions = [{
-  label: '账户问题',
-  options: ['我有别的账户了', '我以后用不到 TutorHeroes 了', '其他'],
-}, {
-  label: '购买服务遇到问题',
-  options: ['我找不到我想要的服务', 'TutorHeroes 太难用了', '我不喜欢 TutorHeroes 的政策', '我对这里的 tutor 有不好的体验'],
-}, {
-  label: '出售服务遇到问题',
-  options: ['没有订单', '太多订单了忙不过来', 'TutorHeroes 太难用了', '我不喜欢 TutorHeroes 的政策', '我对这里的买家有不好的体验'],
-}]
+const leaveReasonOptions = [
+  {
+    label: '账户问题',
+    options: ['我有别的账户了', '我以后用不到 TutorHeroes 了', '其他']
+  },
+  {
+    label: '购买服务遇到问题',
+    options: [
+      '我找不到我想要的服务',
+      'TutorHeroes 太难用了',
+      '我不喜欢 TutorHeroes 的政策',
+      '我对这里的 tutor 有不好的体验'
+    ]
+  },
+  {
+    label: '出售服务遇到问题',
+    options: [
+      '没有订单',
+      '太多订单了忙不过来',
+      'TutorHeroes 太难用了',
+      '我不喜欢 TutorHeroes 的政策',
+      '我对这里的买家有不好的体验'
+    ]
+  }
+]
 const leaveReasonSelect = ref('')
 const leaveReason = ref('')
 const handleUserWriteOff = () => {
@@ -175,29 +221,29 @@ const handleUserWriteOff = () => {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
       type: 'warning'
-    }).then(() => {
-      userWriteOff(leaveReasonSelect.value, leaveReason.value).then(res => {
-        console.log(res);
-        if (res.success) {
-          ElMessage.success('注销成功')
-          store.dispatch('login/clearUserInfo')
-          router.push('/')
-        } else {
-          ElMessage.error('注销失败, 请联系客服！')
-        }
-
+    })
+      .then(() => {
+        userWriteOff(leaveReasonSelect.value, leaveReason.value).then((res) => {
+          console.log(res)
+          if (res.success) {
+            ElMessage.success('注销成功')
+            store.dispatch('login/clearUserInfo')
+            router.push('/')
+          } else {
+            ElMessage.error('注销失败, 请联系客服！')
+          }
+        })
       })
-    }).catch(() => {})
+      .catch(() => {})
   }
 }
-
 
 const dialogVisible = ref(false)
 const openDialogType = ref('')
 const dialogTitle = ref('')
 const handleOpenDialog = (type: string) => {
   openDialogType.value = type
-  switch(type) {
+  switch (type) {
     case 'email':
       dialogTitle.value = '绑定邮箱'
       break
@@ -210,7 +256,6 @@ const handleOpenDialog = (type: string) => {
   }
   dialogVisible.value = true
 }
-
 </script>
 
 <style scoped lang="less">

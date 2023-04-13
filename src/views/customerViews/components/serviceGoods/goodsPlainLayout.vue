@@ -15,19 +15,19 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from 'vue';
-import serviceGood from './serviceGood.vue';
-import type { Service } from '@/model';
+import type { PropType } from 'vue'
+import serviceGood from './serviceGood.vue'
+import type { Service } from '@/model'
 
 defineProps({
   title: {
     type: String,
-    required: true,
+    required: true
   },
   services: {
     type: Array as PropType<Service[]>,
     required: true
-  },
+  }
 })
 </script>
 

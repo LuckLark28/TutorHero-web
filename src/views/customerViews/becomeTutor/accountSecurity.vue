@@ -1,0 +1,136 @@
+<template>
+  <div>
+    <div>
+      <h1>账号安全</h1>
+      <p>完善账号安全相关配置, 至少需要完善两个认证</p>
+    </div>
+    <el-divider></el-divider>
+    <div class="form">
+      <el-form label-width="50%">
+        <el-form-item class="form-item">
+          <template #label>
+            <el-col>
+              <div class="form-item-label required">邮箱</div>
+              <p class="form-item-tip">通过邮箱给您发送消息通知，有订单不怕错过！</p>
+            </el-col>
+          </template>
+          <el-button size="large" type="primary" @click="openDialog('email')" v-if="!emailVerifed"
+            >立刻认证</el-button
+          >
+          <el-button v-else type="success" disabled size="large">已认证</el-button>
+        </el-form-item>
+        <el-form-item class="form-item">
+          <template #label>
+            <el-col>
+              <div class="form-item-label required">手机号</div>
+              <p class="form-item-tip">通过邮箱给您发送消息通知，有订单不怕错过！</p>
+            </el-col>
+          </template>
+          <el-button size="large" type="primary" @click="openDialog('phone')" v-if="!phoneVerifed"
+            >立刻绑定</el-button
+          >
+          <el-button v-else type="success" disabled size="large">已认证</el-button>
+        </el-form-item>
+        <el-form-item class="form-item">
+          <template #label>
+            <el-col>
+              <div class="form-item-label required">微信</div>
+              <p class="form-item-tip">通过邮箱给您发送消息通知，有订单不怕错过！</p>
+            </el-col>
+          </template>
+          <el-button size="large" type="primary" @click="openDialog('wechat')" v-if="!wechatVerifed"
+            >立刻绑定</el-button
+          >
+          <el-button v-else type="success" disabled size="large">已认证</el-button>
+        </el-form-item>
+        <el-divider></el-divider>
+        <el-form-item>
+          <el-button size="large" type="primary" @click="submit">搞定！去发布商品！</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+  </div>
+  <el-dialog v-model="dialogVisible" :title="dialogTitle" width="30%">
+    <login-email
+      :after-login-redirect="'#'"
+      :button-text="'立即绑定'"
+      v-if="openDialogType === 'email'"
+      @handleCloseDialog="dialogVisible = false"
+    />
+    <login-weixin
+      v-else-if="openDialogType === 'wechat'"
+      @handleCloseDialog="dialogVisible = false"
+    />
+    <login-phone
+      :button-text="'立即绑定'"
+      v-else-if="openDialogType === 'phone'"
+      @handleCloseDialog="dialogVisible = false"
+    />
+  </el-dialog>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import loginEmail from '@/views/customerViews/login/login-email.vue'
+import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
+import loginPhone from '@/views/customerViews/login/login-phone.vue'
+import { useStore } from 'vuex'
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import { tutorFinishRegister } from '@/api'
+
+const store = useStore()
+const userInfo = store.state.login.userInfo
+
+const router = useRouter()
+
+const emailVerifed = ref(true)
+const phoneVerifed = ref(true)
+const wechatVerifed = ref(false)
+
+if (userInfo.email) {
+  emailVerifed.value = true
+}
+if (userInfo.phone) {
+  phoneVerifed.value = true
+}
+if (userInfo.wechat) {
+  wechatVerifed.value = true
+}
+
+const openDialogType = ref('')
+const dialogVisible = ref(false)
+const dialogTitle = ref('')
+
+const openDialog = (type: string) => {
+  openDialogType.value = type
+  dialogVisible.value = true
+  if (type === 'email') {
+    dialogTitle.value = '绑定邮箱'
+  } else if (type === 'phone') {
+    dialogTitle.value = '绑定手机号'
+  } else if (type === 'wechat') {
+    dialogTitle.value = '微信扫码一键绑定'
+  }
+}
+
+const submit = () => {
+  let cnt = 0
+  if (emailVerifed.value) cnt++
+  if (phoneVerifed.value) cnt++
+  if (wechatVerifed.value) cnt++
+  if (cnt < 2) {
+    ElMessage.error('至少需要完成两种认证方式噢～')
+  } else {
+    tutorFinishRegister().then((res) => {
+      console.log(res)
+    })
+    ElMessage.success('认证成功！')
+    router.push('/tutor/publish-service')
+  }
+}
+</script>
+
+<style scoped lang="less">
+@import url('./form.less');
+</style>

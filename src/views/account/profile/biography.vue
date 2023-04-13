@@ -23,19 +23,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import type { Tutor } from '@/model';
+import { ref } from 'vue'
+import type { Tutor } from '@/model'
 
 defineProps({
   tutorId: {
     type: String,
-    required: true,
-  },
+    required: true
+  }
 })
 
 // TODO-API 拿到 tutor 的信息
-const tutor = ref<Tutor>();
-
+const tutor = ref<Tutor>()
 </script>
 
 <style scoped lang="less">

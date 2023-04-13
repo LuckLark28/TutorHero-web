@@ -25,12 +25,12 @@ export interface ChatMessage {
 
 export interface Delivery {
   // 这个 delivery 是这个订单的第几个
-  deliveryIndex: number,
-  deliveryUuid: string,
-  orderId: string,
-  deliveryMessage: string,
-  attachments: String[],
-  timeDeliveredStr: string,
+  deliveryIndex: number
+  deliveryUuid: string
+  orderId: string
+  deliveryMessage: string
+  attachments: String[]
+  timeDeliveredStr: string
   timeDelivered?: number
 }
 

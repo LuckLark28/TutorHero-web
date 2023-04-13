@@ -1,12 +1,12 @@
-
 export interface UniversityBasicInfo {
-  id: number
-  chinese_name: string
-  english_name: string
+  id: string
+  chineseName: string
+  englishName: string
+  abbreviation: string
 }
 
 export interface University {
-  id: number
+  id: string
   chinese_name: string
   english_name: string
 
@@ -19,4 +19,14 @@ export interface University {
   province?: string
   country?: string
   emailDomain?: string
+}
+
+export interface CourseCategory {
+  id: string
+  chineseName: string
+  englishName: string
+  description: string
+  level: number
+  parentId: string
+  children: CourseCategory[]
 }

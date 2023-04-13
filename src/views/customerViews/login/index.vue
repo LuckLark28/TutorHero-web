@@ -36,12 +36,16 @@
 
             <div v-else-if="currentLoginMethod === 'phone'">
               <div style="text-align: center; margin: 10px">未注册的手机号将自动创建账号</div>
-              <loginPhone @handleCloseDialog="handleCloseDialog" style="margin-top: 50px;" />
+              <loginPhone @handleCloseDialog="handleCloseDialog" style="margin-top: 50px" />
             </div>
 
             <div v-else-if="currentLoginMethod === 'email'">
               <div style="text-align: center; margin: 10px">未注册的邮箱将自动创建账号</div>
-              <loginEmail @handleCloseDialog="handleCloseDialog" style="margin-top: 50px;" />
+              <loginEmail
+                @handleCloseDialog="handleCloseDialog"
+                style="margin-top: 50px"
+                :after-login-redirect="afterLoginRedirect"
+              />
             </div>
 
             <div class="login-option-wrapper">
@@ -93,48 +97,41 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import loginWeixin from './login-weixin.vue'
 import loginPhone from './login-phone.vue'
 import loginEmail from './login-email.vue'
 
-export default defineComponent({
-  name: 'LoginIndex',
-  components: {
-    loginWeixin,
-    loginPhone,
-    loginEmail
-  },
-  setup(_, { emit }) {
-    const centerDialogVisible = ref(true)
-    const currentLoginMethod = ref('weixin')
-    const loginTitle = ref('微信扫码一键登录')
-
-    const switchLoginMethod = (method: string): void => {
-      currentLoginMethod.value = method
-      if (method === 'weixin') {
-        loginTitle.value = '微信扫码一键登录'
-      } else if (method === 'email') {
-        loginTitle.value = '邮箱验证码登录'
-      } else {
-        loginTitle.value = '手机验证码登录'
-      }
-    }
-
-    const handleCloseDialog = () => {
-      emit('handleCloseDialog')
-    }
-
-    return {
-      centerDialogVisible,
-      loginTitle,
-      currentLoginMethod,
-      switchLoginMethod,
-      handleCloseDialog
+const props = defineProps({
+  afterLoginRedirect: {
+    type: String,
+    default() {
+      return '/home'
     }
   }
 })
+const emit = defineEmits(['handleCloseDialog'])
+
+const centerDialogVisible = ref(true)
+const currentLoginMethod = ref('weixin')
+const loginTitle = ref('微信扫码一键登录')
+
+const switchLoginMethod = (method: string): void => {
+  currentLoginMethod.value = method
+  if (method === 'weixin') {
+    loginTitle.value = '微信扫码一键登录'
+  } else if (method === 'email') {
+    loginTitle.value = '邮箱验证码登录'
+  } else {
+    loginTitle.value = '手机验证码登录'
+  }
+}
+
+const handleCloseDialog = () => {
+  emit('handleCloseDialog')
+}
 </script>
 
 <style scoped lang="less">
@@ -207,7 +204,7 @@ export default defineComponent({
   padding: 0;
 }
 
-/deep/ .el-dialog {
+:deep(.el-dialog) {
   border-radius: 20px;
 }
 </style>

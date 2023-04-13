@@ -2,10 +2,12 @@
 
 export * from './landing/landing'
 export * from './home/home'
-export * from './common/common'
+export * from './university'
 
 export * from './postDemand/postDemand'
 export * from './user'
+
+export * from './minio'
 
 // axios.defaults.baseURL = '/api'
 // axios.defaults.headers =

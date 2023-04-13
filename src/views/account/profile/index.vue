@@ -2,16 +2,14 @@
   <div>
     <globalHeader />
     <subheader />
-    <div style="width: 80rem; margin: 2rem auto;">
+    <div style="width: 80rem; margin: 2rem auto">
       <el-container>
         <el-aside width="30%">
           <basicProfile />
-          <caseGallery style="margin-top: 2rem;" />
-          <biography :tutor-id="userId" style="margin-top: 2rem;" />
+          <caseGallery style="margin-top: 2rem" />
+          <biography :tutor-id="userId" style="margin-top: 2rem" />
         </el-aside>
-        <el-main>
-
-        </el-main>
+        <el-main> </el-main>
       </el-container>
     </div>
   </div>
@@ -26,10 +24,6 @@ import caseGallery from './caseGallery.vue'
 import biography from './biography.vue'
 
 const userId = ref('123')
-
 </script>
 
-<style scoped lang="less">
-
-
-</style>
+<style scoped lang="less"></style>

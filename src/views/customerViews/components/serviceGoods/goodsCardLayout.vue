@@ -30,29 +30,29 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import type { Service } from '@/model'
-import serviceGood from './serviceGood.vue';
+import serviceGood from './serviceGood.vue'
 
 defineProps({
   title: {
-      type: String,
-      required: true
-    },
-    showActionButton: {
-      type: Boolean,
-      default() {
-        return false
-      }
-    },
-    actionButtonText: {
-      type: String,
-      default() {
-        return '查看更多'
-      }
-    },
-    services: {
-      type: Array as PropType<Service[]>,
-      required: true
+    type: String,
+    required: true
+  },
+  showActionButton: {
+    type: Boolean,
+    default() {
+      return false
     }
+  },
+  actionButtonText: {
+    type: String,
+    default() {
+      return '查看更多'
+    }
+  },
+  services: {
+    type: Array as PropType<Service[]>,
+    required: true
+  }
 })
 </script>
 

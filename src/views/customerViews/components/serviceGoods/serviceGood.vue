@@ -58,7 +58,6 @@ defineProps({
 const clickServiceGoods = (serviceId: string) => {
   console.log(serviceId)
 }
-
 </script>
 
 <style scoped lang="less">

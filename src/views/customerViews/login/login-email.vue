@@ -5,12 +5,18 @@
         <el-input v-model="account.email" placeholder="tutor@hero.com" size="large" />
       </el-form-item>
       <el-form-item label="验证码" prop="verificationCode" :rules="verificationCodeRules">
-        <el-row style="width: 100%;">
+        <el-row style="width: 100%">
           <el-col :span="16">
             <el-input size="large" v-model="account.verificationCode" />
           </el-col>
           <el-col :span="7" :offset="1">
-            <el-button style="width: 100%;" size="large" type="primary" @click="sendCode(emailFormItemRef)" :disabled="countDown > 0">
+            <el-button
+              style="width: 100%"
+              size="large"
+              type="primary"
+              @click="sendCode(emailFormItemRef)"
+              :disabled="countDown > 0"
+            >
               {{ countDown == 0 ? '发送验证码' : countDown }}
             </el-button>
           </el-col>
@@ -31,28 +37,31 @@ import { ElForm, type FormInstance, ElMessage, type FormItemInstance } from 'ele
 import localCache from '@/utils/cache'
 import { emailRules, verificationCodeRules } from './form-rules'
 import { useStore } from 'vuex'
-import { useRouter } from 'vue-router'
 import { SystemTypeEnum } from '@/model'
 import { sendVerificationCode } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { userUpdateUserEmail } from '@/api'
+import router from '@/router'
 
 const props = defineProps({
   buttonText: {
     type: String,
     default: '登录/注册'
+  },
+  afterLoginRedirect: {
+    type: String,
+    required: true
   }
 })
 
 const store = useStore()
-const router = useRouter()
 const emit = defineEmits(['handleCloseDialog'])
 
 const countDown = ref(0)
 
 const account = reactive({
   email: localCache.getCache('email') ?? '',
-  verificationCode: '',
+  verificationCode: ''
 })
 
 const formRef = ref<FormInstance>()
@@ -77,15 +86,18 @@ const sendCode = (formItemEl: FormItemInstance | undefined) => {
       sendVerificationCode({
         email: account.email,
         sysType: SystemTypeEnum.WEB
-      }).then((res) => {
-        const successMessage = responseUnwrapper(res)
-        if (successMessage) {
-          ElMessage.success('验证码发送成功!')
-        }
-      }).catch(err => {
-        console.log(err);
-        ElMessage.error('验证码发送失败!')
       })
+        .then((res) => {
+          const successMessage = responseUnwrapper(res)
+          if (successMessage) {
+            ElMessage.success('验证码发送成功!')
+            router.push(props['afterLoginRedirect'])
+          }
+        })
+        .catch((err) => {
+          console.log(err)
+          ElMessage.error('验证码发送失败!')
+        })
     }
   })
 }
@@ -95,24 +107,26 @@ const submitLogin = (formEl: FormInstance | undefined) => {
   formEl.validate((valid) => {
     if (valid) {
       if (props.buttonText === '登录/注册') {
-        store.dispatch('login/accountLoginAction', {
-          email: account.email,
-          verificationCode: account.verificationCode,
-          sysType: SystemTypeEnum.WEB,
-        }).then(() => {
-          emit('handleCloseDialog')
-          ElMessage.success('登录成功')
-          router.push({ path: '/home' })
-        }).catch(err => {
-          console.log(err);
-          ElMessage.error('登录失败')
-        })
+        store
+          .dispatch('login/accountLoginAction', {
+            email: account.email,
+            verificationCode: account.verificationCode,
+            sysType: SystemTypeEnum.WEB
+          })
+          .then(() => {
+            emit('handleCloseDialog')
+            ElMessage.success('登录成功')
+          })
+          .catch((err) => {
+            console.log(err)
+            ElMessage.error('登录失败')
+          })
       } else {
         userUpdateUserEmail({
           email: account.email,
           verificationCode: account.verificationCode,
-          sysType: SystemTypeEnum.WEB,
-        }).then(res => {
+          sysType: SystemTypeEnum.WEB
+        }).then((res) => {
           if (res.success) {
             ElMessage.success('邮箱绑定成功')
             emit('handleCloseDialog')
@@ -121,7 +135,6 @@ const submitLogin = (formEl: FormInstance | undefined) => {
           }
         })
       }
-
     } else {
       ElMessage.error('请检查输入内容是否符合要求噢～')
       return false

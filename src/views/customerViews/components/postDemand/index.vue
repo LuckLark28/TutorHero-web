@@ -49,7 +49,7 @@ import { postDemand } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { ElMessage } from 'element-plus'
 
-const emit = defineEmits(['closePostDemandDialog']);
+const emit = defineEmits(['closePostDemandDialog'])
 
 const centerDialogVisible = ref(true)
 const currentStep = ref(0)

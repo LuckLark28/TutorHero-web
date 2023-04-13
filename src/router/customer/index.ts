@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router'
 import oneToOneRoutes from './oneToOne'
 import homeworkHelpRoutes from './homeworkHelp'
+import becomeTutorRoutes from './becomeTutor'
 
 const tutorHelpRoutes: RouteRecordRaw[] = [
   {
@@ -8,7 +9,8 @@ const tutorHelpRoutes: RouteRecordRaw[] = [
     name: 'tutor-help',
     component: () => import('@/views/customerViews/tutorHelp/index.vue'),
     meta: {
-      title: '作业/学业帮忙'
+      title: '作业/学业帮忙',
+      needAuth: true
     }
   },
   {
@@ -16,9 +18,11 @@ const tutorHelpRoutes: RouteRecordRaw[] = [
     name: 'service-detail',
     component: () => import('@/views/customerViews/serviceDetail/index.vue'),
     meta: {
-      title: '作业/学业帮忙'
+      title: '作业/学业帮忙',
+      needAuth: true
     }
   },
+  ...becomeTutorRoutes,
   ...oneToOneRoutes,
   ...homeworkHelpRoutes
 ]

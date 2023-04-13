@@ -5,14 +5,14 @@
 </template>
 
 <script setup lang="ts">
-import type { Delivery } from '@/model';
+import type { Delivery } from '@/model'
 import { ref } from 'vue'
-import orderDelivery from './orderDelivery.vue';
+import orderDelivery from './orderDelivery.vue'
 
 defineProps({
   orderId: {
     type: String,
-    required: true,
+    required: true
   }
 })
 
@@ -30,14 +30,14 @@ for (let i = 0; i < 3; i++) {
       },
       {
         fileName: 'test1.pdf',
-        filePath: 'https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png'
+        filePath:
+          'https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png'
       }
     ],
     timeDeliveredStr: '2023-04-02 18:32',
     deliveryMessage: 'abc'
   })
 }
-
 </script>
 
 <style scoped lang="less">

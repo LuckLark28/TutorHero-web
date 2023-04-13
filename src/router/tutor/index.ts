@@ -6,7 +6,8 @@ const tutorRoutes: RouteRecordRaw[] = [
     name: 'tutor',
     component: () => import('@/views/tutorViews/dashboard/index.vue'),
     meta: {
-      title: 'Tutor Dashboard'
+      title: 'Tutor Dashboard',
+      needAuth: true
     }
   },
   {
@@ -14,7 +15,8 @@ const tutorRoutes: RouteRecordRaw[] = [
     name: 'service-detail',
     component: () => import('@/views/customerViews/serviceDetail/index.vue'),
     meta: {
-      title: '作业/学业帮忙'
+      title: '作业/学业帮忙',
+      needAuth: true
     }
   },
   {
@@ -23,7 +25,8 @@ const tutorRoutes: RouteRecordRaw[] = [
     // TODO-page /tutor/tutor-rank 页面
     component: () => import('@/views/customerViews/serviceDetail/index.vue'),
     meta: {
-      title: 'Tutor 等级'
+      title: 'Tutor 等级',
+      needAuth: true
     }
   }
 ]

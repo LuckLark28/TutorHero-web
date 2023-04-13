@@ -31,7 +31,7 @@ user.value = {
   nickname: 'online_user',
   avatar: '/src/assets/home/banner.svg',
   isTutor: false,
-  country: '中国',
+  country: '中国'
 }
 </script>
 

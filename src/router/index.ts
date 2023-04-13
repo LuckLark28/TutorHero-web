@@ -4,7 +4,6 @@ import publicRoutes from './publicRouter'
 import tutorHelpRoutes from './customer'
 import tutorRoutes from './tutor'
 import commonRoutes from './common'
-import { useStore } from 'vuex'
 
 const routes: RouteRecordRaw[] = [
   ...tutorHelpRoutes,
@@ -14,21 +13,21 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/home',
     name: 'home',
-    component: () => import('@/views/customerViews/home/home.vue')
-  },
-  {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (About.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import('@/views/customerViews/login/index.vue')
+    component: () => import('@/views/customerViews/home/home.vue'),
+    meta: {
+      title: '首页',
+      needAuth: true
+    }
   },
   {
     path: '/chatroom',
     name: 'chatroom',
     // TODO-page 聊天室, 注意请求参数会带有哪一个聊天对象的userUuid
-    component: () => import('@/views/customerViews/login/index.vue')
+    component: () => import('@/views/customerViews/login/index.vue'),
+    meta: {
+      title: '聊天室',
+      needAuth: true
+    }
   }
 ]
 

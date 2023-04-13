@@ -43,11 +43,10 @@ const recommendedCategory = ref({
 })
 
 getRecommendedService(recommendedCategory.value.categoryCode).then((res) => {
-  console.log(res);
+  console.log(res)
 
-  services.value = responseUnwrapper(res) ?? []
+  services.value = res.data
 })
-
 </script>
 
 <style scoped lang="less"></style>

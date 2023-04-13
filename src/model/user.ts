@@ -30,17 +30,6 @@ export interface UserDetail {
   timeCreated?: number // 时间戳
 }
 
-export interface UserEducation {
-  userId: string
-  universityId: number
-  universityName: string
-  degree: string
-  major: string
-  startTime?: number
-  endTime?: number
-  verified: boolean
-}
-
 export interface TokenInfo {
   accessToken: string
   refreshToken: string
@@ -57,4 +46,3 @@ export interface NotificationSetting {
   allowRealTimeMessage: boolean
   allowAudio: boolean
 }
-

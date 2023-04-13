@@ -17,4 +17,3 @@ export function login(data: AuthDTO): Promise<ResponseWrapper<TokenInfo>> {
     data
   })
 }
-

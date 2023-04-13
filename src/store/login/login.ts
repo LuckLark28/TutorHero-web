@@ -17,7 +17,7 @@ const loginModule: Module<ILoginState, IRootState> = {
         nickname: '',
         avatar: '',
         country: '',
-        isTutor: false,
+        isTutor: false
       },
       notificationSetting: {
         chatroomNotification: false,
@@ -48,7 +48,7 @@ const loginModule: Module<ILoginState, IRootState> = {
         nickname: '',
         avatar: '',
         country: '',
-        isTutor: false,
+        isTutor: false
       }
     },
     clearNotificationSetting(state) {
@@ -74,7 +74,7 @@ const loginModule: Module<ILoginState, IRootState> = {
         const userInfo = responseUnwrapper(await userGetUserBasicInfo())
         const notificationSetting = responseUnwrapper(await userGetNotificationSetting())
         if (userInfo) {
-          localStorage.setItem('userInfo', JSON.stringify(payload))
+          localStorage.setItem('userInfo', JSON.stringify(userInfo))
           commit('setUserInfo', userInfo)
         }
         if (notificationSetting) {
@@ -107,7 +107,6 @@ const loginModule: Module<ILoginState, IRootState> = {
       localStorage.removeItem('userInfo')
       localStorage.removeItem('notificationSetting')
       commit('clearUserInfo')
-
     }
   }
 }

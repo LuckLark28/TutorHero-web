@@ -3,14 +3,11 @@ import { ElMessage } from 'element-plus'
 import type { Router } from 'vue-router'
 import type { BreadScrumb } from '@/model'
 
-
 export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefined {
   if (!response.success) {
     ElMessage.error(response.msg)
   } else if (response.code === 'A00004') {
-    console.log("=========");
     ElMessage.error('您没有权限！')
-
   } else {
     return response.data
   }
@@ -45,10 +42,16 @@ export function stringEllipsis(value: string, wordCount: number): string {
 export function fileNameEllipsis(fileName: string, wordCount: number): string {
   if (!fileName) return ''
   const fileNameList = fileName.split('.')
-  const fileRealName = fileNameList.slice(0, fileNameList.length-1).join('.')
+  const fileRealName = fileNameList.slice(0, fileNameList.length - 1).join('.')
   if (fileRealName.length > wordCount) {
     const fileSuffix = fileNameList[fileNameList.length - 1]
-    return fileRealName.slice(0, wordCount-3) + '...' + fileRealName.slice(fileRealName.length-2, fileRealName.length) + '.' + fileSuffix
+    return (
+      fileRealName.slice(0, wordCount - 3) +
+      '...' +
+      fileRealName.slice(fileRealName.length - 2, fileRealName.length) +
+      '.' +
+      fileSuffix
+    )
   }
   return fileName
 }

@@ -56,7 +56,7 @@
 import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
-import { useStore } from 'vuex';
+import { useStore } from 'vuex'
 
 const showPostDemandDialog = ref(false)
 const router = useRouter()
@@ -65,7 +65,7 @@ const store = useStore()
 const handleCommand = (command: string) => {
   switch (command) {
     case 'profile':
-      router.push("/account/profile")
+      router.push('/account/profile')
       break
     case 'invite':
       break
@@ -73,13 +73,15 @@ const handleCommand = (command: string) => {
       showPostDemandDialog.value = true
       break
     case 'setting':
-      router.push("/account/setting")
+      router.push('/account/setting')
+      break
+    case 'becomeTutor':
+      router.push('/become-tutor')
       break
     case 'logout':
       store.dispatch('login/clearUserInfo')
       router.push('/')
       break
-
   }
   console.log(command)
 }

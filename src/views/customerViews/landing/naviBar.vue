@@ -13,7 +13,7 @@
             <el-link class="navi" href="/resources">学习资料库</el-link>
           </el-col>
           <el-col :span="4">
-            <el-link class="navi">成为 tutor</el-link>
+            <el-link class="navi" href="/become-tutor">成为 tutor</el-link>
           </el-col>
         </el-row>
       </el-col>
@@ -48,7 +48,7 @@ export default defineComponent({
 @import url('src/assets/styles/variables.less');
 .wrapper {
   height: 100%;
-  background-color: @--color-primary;
+  background-color: white;
   box-shadow: 0px 1px 10px gray;
 }
 .header {

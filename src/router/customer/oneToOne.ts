@@ -8,7 +8,8 @@ const oneToOneRoutes: RouteRecordRaw[] = [
     meta: {
       title: '课程一对一',
       subTitle:
-        '一对一的定制化课程辅导, tutor 会根据同学的具体课程内容和学习情况, 针对性地备课上课。'
+        '一对一的定制化课程辅导, tutor 会根据同学的具体课程内容和学习情况, 针对性地备课上课。',
+      needAuth: true
     }
   },
   {
@@ -16,7 +17,8 @@ const oneToOneRoutes: RouteRecordRaw[] = [
     name: 'course-tutorial-business',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '商科(Business)'
+      title: '商科(Business)',
+      needAuth: true
     }
   },
   {
@@ -24,7 +26,8 @@ const oneToOneRoutes: RouteRecordRaw[] = [
     name: 'course-tutorial-science',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '理工科(Science & Engieering)'
+      title: '理工科(Science & Engieering)',
+      needAuth: true
     }
   },
   {
@@ -32,7 +35,8 @@ const oneToOneRoutes: RouteRecordRaw[] = [
     name: 'course-tutorial-art',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '艺术(Art)'
+      title: '艺术(Art)',
+      needAuth: true
     }
   },
   {
@@ -40,7 +44,8 @@ const oneToOneRoutes: RouteRecordRaw[] = [
     name: 'course-tutorial-programming',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '计算机(Computer Science)'
+      title: '计算机(Computer Science)',
+      needAuth: true
     }
   },
   {
@@ -48,7 +53,8 @@ const oneToOneRoutes: RouteRecordRaw[] = [
     name: 'course-tutorial-humanities',
     component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
     meta: {
-      title: '社科(Humanties)'
+      title: '社科(Humanties)',
+      needAuth: true
     }
   }
 ]

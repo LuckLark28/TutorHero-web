@@ -185,7 +185,9 @@
                         <template #label>
                           <span class="top-label">平均回复时间</span>
                         </template>
-                        <span class="top-value">{{ tutorStatisticsInfo.averageRespondTime }} 小时</span>
+                        <span class="top-value"
+                          >{{ tutorStatisticsInfo.averageRespondTime }} 小时</span
+                        >
                       </el-form-item>
                     </el-col>
                     <el-col :span="11" :offset="1">
@@ -193,7 +195,9 @@
                         <template #label>
                           <span class="top-label">上次在线时间</span>
                         </template>
-                        <span class="top-value">{{ tsToStr(tutorStatisticsInfo.lastOnlineTime!).substring(0, 16) }}</span>
+                        <span class="top-value">{{
+                          tsToStr(tutorStatisticsInfo.lastOnlineTime!).substring(0, 16)
+                        }}</span>
                       </el-form-item>
                     </el-col>
                   </el-row>
@@ -203,7 +207,7 @@
                         <template #label>
                           <span class="top-label">语言</span>
                         </template>
-                        <span class="top-value">{{ tutor.languages?.join("、") }}</span>
+                        <span class="top-value">{{ tutor.languages?.join('、') }}</span>
                       </el-form-item>
                     </el-col>
                     <el-col :span="11" :offset="1">
@@ -222,7 +226,11 @@
                 </span>
                 <el-divider style="margin: 1rem 0" />
                 <div class="top-label">能力标签</div>
-                <el-tag size="large" v-for="(item, index) in tutor.abilities" :key="index" style="margin: 3px"
+                <el-tag
+                  size="large"
+                  v-for="(item, index) in tutor.abilities"
+                  :key="index"
+                  style="margin: 3px"
                   >{{ item }}</el-tag
                 >
               </div>
@@ -254,10 +262,11 @@ const tutor = ref<Tutor>({
   nickname: 'online_tutor',
   avatar: '/src/assets/home/banner.svg',
   country: '中国',
-  biography: '作为用户和产品之间的桥梁，社交分享在产品的发展过程中扮演了重要的角色。尤其是刚上线的产品，很难通过产品的内部体系来实现快速的用户增长，所以会更加依赖于分享来达到广泛的传播，获取目标用户。我们从分享时机、分享形式、分享动机、分享场景4个维度来聊聊「社交分享」的那些事儿。用...',
+  biography:
+    '作为用户和产品之间的桥梁，社交分享在产品的发展过程中扮演了重要的角色。尤其是刚上线的产品，很难通过产品的内部体系来实现快速的用户增长，所以会更加依赖于分享来达到广泛的传播，获取目标用户。我们从分享时机、分享形式、分享动机、分享场景4个维度来聊聊「社交分享」的那些事儿。用...',
   level: '金牌tutor',
   languages: ['中文', '英语', '法语'],
-  abilities: ['宏观经济', '微观经济', '金融', '管理', '市场营销'],
+  abilities: ['宏观经济', '微观经济', '金融', '管理', '市场营销']
 })
 
 const tutorStatisticsInfo = ref<TutorStatisticsInfo>({
@@ -269,7 +278,6 @@ const tutorStatisticsInfo = ref<TutorStatisticsInfo>({
   lastOnlineTime: 1680841260,
   deliveredOnTimeRate: 100,
   orderCompletedRate: 100
-
 })
 
 const breadCrumbs = ref<BreadScrumb[]>([])
@@ -336,7 +344,6 @@ const mainImageUrl = ref<String>(service.value.imageUrls[0])
 const changeMainImage = (item: any) => {
   mainImageUrl.value = item
 }
-
 </script>
 
 <style scoped lang="less">

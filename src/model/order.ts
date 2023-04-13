@@ -1,5 +1,5 @@
-import type { TutorBasicInfo } from "./tutor"
-import type { UserBaseInfo } from "./user"
+import type { TutorBasicInfo } from './tutor'
+import type { UserBaseInfo } from './user'
 
 export interface Order {
   id: string

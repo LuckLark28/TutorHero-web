@@ -3,13 +3,15 @@
     <el-card v-loading="loading">
       <el-row class="info-row">
         <el-col :span="6">
-          <div style="font-size: 1rem; font-weight: bold;">消息通知</div>
-          <p style="line-height: 1.5rem; font-size: 14px; color: var(--el-text-color-primary);">
-            为了保证重要的订单交付信息能够及时通知到您，一些消息提醒是<span style="color: red;">无法关闭</span>的!
+          <div style="font-size: 1rem; font-weight: bold">消息通知</div>
+          <p style="line-height: 1.5rem; font-size: 14px; color: var(--el-text-color-primary)">
+            为了保证重要的订单交付信息能够及时通知到您，一些消息提醒是<span style="color: red"
+              >无法关闭</span
+            >的!
           </p>
         </el-col>
         <el-col :span="8" :offset="4">
-          <div style="font-size: 1rem; font-weight: bold;">类型</div>
+          <div style="font-size: 1rem; font-weight: bold">类型</div>
           <p class="type-item">聊天室信息</p>
           <p class="type-item">订单消息</p>
           <p class="type-item">订单状态更新</p>
@@ -17,27 +19,42 @@
           <p class="type-item">tutor 评语</p>
         </el-col>
         <el-col :span="6">
-          <div style="font-size: 1rem; font-weight: bold;">邮件</div>
+          <div style="font-size: 1rem; font-weight: bold">邮件</div>
           <p class="type-item">
-            <el-checkbox v-model="notificationSetting.chatroomNotification" @change="(val: boolean) => handleChangeNotification(val, 'chatroomNotification')" />
+            <el-checkbox
+              v-model="notificationSetting.chatroomNotification"
+              @change="(val: boolean) => handleChangeNotification(val, 'chatroomNotification')"
+            />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="notificationSetting.orderActivityNotification" @change="(val: boolean) => handleChangeNotification(val, 'orderActivityNotification')" />
+            <el-checkbox
+              v-model="notificationSetting.orderActivityNotification"
+              @change="(val: boolean) => handleChangeNotification(val, 'orderActivityNotification')"
+            />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="notificationSetting.orderStatusUpdateNotification" @change="(val: boolean) => handleChangeNotification(val, 'orderStatusUpdateNotification')" />
+            <el-checkbox
+              v-model="notificationSetting.orderStatusUpdateNotification"
+              @change="(val: boolean) => handleChangeNotification(val, 'orderStatusUpdateNotification')"
+            />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="notificationSetting.rateReminderNotification" @change="(val: boolean) => handleChangeNotification(val, 'rateReminderNotification')" />
+            <el-checkbox
+              v-model="notificationSetting.rateReminderNotification"
+              @change="(val: boolean) => handleChangeNotification(val, 'rateReminderNotification')"
+            />
           </p>
           <p class="type-item">
-            <el-checkbox v-model="notificationSetting.tutorCommentNotification" @change="(val: boolean) => handleChangeNotification(val, 'tutorCommentNotification')" />
+            <el-checkbox
+              v-model="notificationSetting.tutorCommentNotification"
+              @change="(val: boolean) => handleChangeNotification(val, 'tutorCommentNotification')"
+            />
           </p>
         </el-col>
       </el-row>
       <el-divider />
 
-      <div style="font-size: 1rem; font-weight: bold; margin-left: 1rem;">实时消息提醒</div>
+      <div style="font-size: 1rem; font-weight: bold; margin-left: 1rem">实时消息提醒</div>
       <el-row class="info-row">
         <el-col :span="6"></el-col>
         <el-col :span="8" :offset="4">
@@ -52,24 +69,29 @@
         </el-col>
         <el-col :span="6">
           <p class="type-item">
-            <el-switch v-model="notificationSetting.allowRealTimeMessage" @change="(val: boolean) => handleChangeNotification(val, 'allowRealTimeMessage')" />
+            <el-switch
+              v-model="notificationSetting.allowRealTimeMessage"
+              @change="(val: boolean) => handleChangeNotification(val, 'allowRealTimeMessage')"
+            />
           </p>
           <p class="type-item">
-            <el-switch v-model="notificationSetting.allowAudio" @change="(val: boolean) => handleChangeNotification(val, 'allowAudio')" />
+            <el-switch
+              v-model="notificationSetting.allowAudio"
+              @change="(val: boolean) => handleChangeNotification(val, 'allowAudio')"
+            />
           </p>
         </el-col>
       </el-row>
-
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { ElMessage, ElMessageBox, ElNotification } from 'element-plus';
+import { ref } from 'vue'
+import { ElMessage, ElMessageBox, ElNotification } from 'element-plus'
 import type { NotificationSetting } from '@/model'
 import { userGetNotificationSetting, userUpdateNotificationSetting } from '@/api'
-import { responseUnwrapper } from '@/utils';
+import { responseUnwrapper } from '@/utils'
 
 const loading = ref(false)
 const notificationSetting = ref<NotificationSetting>({
@@ -79,12 +101,12 @@ const notificationSetting = ref<NotificationSetting>({
   rateReminderNotification: false,
   tutorCommentNotification: false,
   allowRealTimeMessage: false,
-  allowAudio: false,
+  allowAudio: false
 })
 
 userGetNotificationSetting().then((res) => {
   const data = responseUnwrapper(res)
-  console.log(res);
+  console.log(res)
 
   if (data) {
     notificationSetting.value = res.data
@@ -96,33 +118,35 @@ const handleChangeNotification = (val: boolean, type: string) => {
   ElMessageBox.confirm('确认修改吗?', '提示', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
-    type: 'warning',
-  }).then(() => {
-    userUpdateNotificationSetting(type, val).then(res => {
-      if (res.success) {
-        ElMessage.success('修改成功！')
-      } else {
-        ElMessage.error('修改失败, 请重试或联系客服！')
-      }
-    })
-  }).catch(() => {
-    notificationSetting.value[type as keyof typeof notificationSetting.value] = !val
+    type: 'warning'
   })
+    .then(() => {
+      userUpdateNotificationSetting(type, val).then((res) => {
+        if (res.success) {
+          ElMessage.success('修改成功！')
+        } else {
+          ElMessage.error('修改失败, 请重试或联系客服！')
+        }
+      })
+    })
+    .catch(() => {
+      notificationSetting.value[type as keyof typeof notificationSetting.value] = !val
+    })
 }
 
 const showDemoMessage = () => {
   ElNotification({
     title: '哈喽!',
-    message: '<img style="width: 40px" src="/src/assets/home/banner.svg"><span style="color: black">欢迎来到 TutorHeroes!</span>',
+    message:
+      '<img style="width: 40px" src="/src/assets/home/banner.svg"><span style="color: black">欢迎来到 TutorHeroes!</span>',
     duration: 3000,
-    dangerouslyUseHTMLString: true,
+    dangerouslyUseHTMLString: true
   })
 }
 
 const showDemoAudio = () => {
   new Audio('/src/assets/notification.mp3').play()
 }
-
 </script>
 
 <style scoped lang="less">

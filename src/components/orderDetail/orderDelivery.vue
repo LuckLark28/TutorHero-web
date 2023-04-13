@@ -4,9 +4,7 @@
       <div
         style="display: flex; justify-content: space-between; height: 1.4rem; line-height: 1.4rem"
       >
-        <span style="font-size: 1.4rem; font-weight: bold"
-          >交付 #{{ delivery.deliveryIndex }}</span
-        >
+        <span style="font-size: 1.4rem; font-weight: bold">交付 #{{ delivery.deliveryIndex }}</span>
         <span style="font-size: 1rem; color: var(--el-color-info)">{{
           delivery.timeDeliveredStr
         }}</span>
@@ -42,9 +40,7 @@
             <span style="font-size: 1rem">
               您自交付起有 14 天的时间提出疑问或修改意见。<br />
               如果没有, 订单将于
-              {{
-                formatDate(new Date(Date.parse(delivery.timeDeliveredStr) + 86400 * 14))
-              }}
+              {{ formatDate(new Date(Date.parse(delivery.timeDeliveredStr) + 86400 * 14)) }}
               自动完成并关闭。
             </span>
           </template>

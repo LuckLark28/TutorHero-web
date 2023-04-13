@@ -28,7 +28,12 @@
           艺术作品集
         </el-card>
       </div>
-      <goodsPlainLayout :title="recommendedServiceCategory[index].categoryTitle" :services="services" v-for="(services, index) in categoryServices" :key="index" />
+      <goodsPlainLayout
+        :title="recommendedServiceCategory[index].categoryTitle"
+        :services="services"
+        v-for="(services, index) in categoryServices"
+        :key="index"
+      />
       <!-- <div>
       </div>
       <div>
@@ -58,16 +63,20 @@ import { responseUnwrapper } from '@/utils'
 import { useRouter } from 'vue-router'
 import type { Service } from '@/model'
 
-const recommendedServiceCategory = [{
-  categoryCode: '123',
-  categoryTitle: '课程辅导',
-}, {
-  categoryCode: '123',
-  categoryTitle: '课程辅导',
-}, {
-  categoryCode: '123',
-  categoryTitle: '课程辅导',
-}, ]
+const recommendedServiceCategory = [
+  {
+    categoryCode: '123',
+    categoryTitle: '课程辅导'
+  },
+  {
+    categoryCode: '123',
+    categoryTitle: '课程辅导'
+  },
+  {
+    categoryCode: '123',
+    categoryTitle: '课程辅导'
+  }
+]
 const categoryServices = ref<Service[][]>([])
 const showPostDemandDialog = ref(false)
 
@@ -79,8 +88,6 @@ for (const category of recommendedServiceCategory) {
     categoryServices.value.push(responseUnwrapper(res) ?? [])
   })
 }
-
-
 </script>
 
 <style scoped lang="less">

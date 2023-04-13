@@ -1,4 +1,4 @@
-import type { NotificationSetting, UserBaseInfo } from "@/model"
+import type { NotificationSetting, UserBaseInfo } from '@/model'
 
 export interface ILoginState {
   userInfo: UserBaseInfo

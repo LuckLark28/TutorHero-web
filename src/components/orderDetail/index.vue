@@ -110,7 +110,7 @@ import type { Order, ServiceBasicInfo } from '@/model'
 defineProps({
   orderId: {
     type: String,
-    required: true,
+    required: true
   }
 })
 
@@ -124,14 +124,14 @@ const orderDetail: Order = {
     id: 123,
     nickname: 'online-user',
     avatar: '/src/assets/home/banner.svg',
-    country: '中国',
+    country: '中国'
   },
   tutorInfo: {
     id: 123,
     nickname: 'online-user',
     avatar: '/src/assets/home/banner.svg',
     level: '金牌 tutor',
-    country: '中国',
+    country: '中国'
   },
   demandId: '456',
   demandTitle: '计算机科学辅导',
@@ -143,16 +143,15 @@ const orderDetail: Order = {
   timeToDeliver: 1679722674855 + 86400000 * 100,
 
   price: 50,
-  orderStatus: 1,
+  orderStatus: 1
 }
-
 
 // TODO-API 通过 orderDetail 里面的 offerId 拿到 service
 const service = ref<ServiceBasicInfo>({
   id: 123,
   title: '我可以做围观、宏观经济学,我可以做围观、宏观经济学',
   mainImage: '/src/assets/home/banner.svg',
-  tutorId: 'abc',
+  tutorId: 'abc'
 })
 
 const countDownValue = ref({
@@ -163,7 +162,7 @@ const countDownValue = ref({
 })
 const countDown = () => {
   if (orderDetail.timeToDeliver < Date.now()) {
-    countDownValue.value = {day: 0, hour: 0, minute: 0, second: 0}
+    countDownValue.value = { day: 0, hour: 0, minute: 0, second: 0 }
     return
   }
   const difference = Math.floor((orderDetail.timeToDeliver - Date.now()) / 1000)
