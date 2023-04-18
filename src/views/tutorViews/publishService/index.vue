@@ -15,7 +15,7 @@
         />
         <price @handleNextStep="nextStep" :hidden="stepValue !== 1" @has-changed="freezeStepJump" />
         <description @handleNextStep="nextStep" :hidden="stepValue !== 2" />
-        <!-- <preview v-else-if="stepValue === 3" /> -->
+        <preview v-if="stepValue === 3" />
       </el-card>
     </div>
   </div>

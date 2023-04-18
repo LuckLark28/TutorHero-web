@@ -17,7 +17,8 @@ export const useServiceStore = defineStore({
       pricePackage: {},
       description: '',
       images: []
-    }
+    },
+    serviceGoodsId: <string>''
   }),
   getters: {
     basicInfo(): ServiceBasicInfoForm {
@@ -71,6 +72,9 @@ export const useServiceStore = defineStore({
     setDescription(payload: { description: string; images: string[] }) {
       this.service.description = payload.description
       this.service.images = payload.images
+    },
+    setServiceGoodsId(payload: string) {
+      this.serviceGoodsId = payload
     }
   }
 })

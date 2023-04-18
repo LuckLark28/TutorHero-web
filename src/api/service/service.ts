@@ -1,0 +1,19 @@
+import type { ResponseWrapper } from '@/model'
+import { HTTPRequest } from '../request'
+import type { ServiceDTO } from './dto'
+
+const httpRequest = new HTTPRequest({})
+
+export function serviceSaveServiceGoods(payload: ServiceDTO): Promise<ResponseWrapper<string>> {
+  return httpRequest.post({
+    url: '/service/save',
+    data: payload
+  })
+}
+
+export function servicePublishGoods(serviceGoodsId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/service/publish',
+    params: { id: serviceGoodsId }
+  })
+}

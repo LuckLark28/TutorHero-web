@@ -21,12 +21,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, toRaw } from 'vue'
 import richTextEditor from '@/components/richTextEditor.vue'
 import { useServiceStore } from '@/store'
 import type { ServiceDTO } from '@/api/service/dto'
 import imageUploader from '@/components/imageUploader.vue'
 import { ElMessage } from 'element-plus'
+import { serviceSaveServiceGoods } from '@/api'
+import { responseUnwrapper } from '@/utils'
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 const serviceStore = useServiceStore()
@@ -56,13 +58,17 @@ const save = () => {
         courseCategoryId: courseCategoryId,
         searchTags: searchTags,
         businessType: businessType,
-        pricePackage: servicePricePackage,
+        pricePackage: toRaw(servicePricePackage),
         description: description.value,
         images: res
       }
-      console.log(payload)
-
-      emits('handleNextStep', 3)
+      serviceSaveServiceGoods(payload).then(res => {
+        const serviceGoodsId = responseUnwrapper(res)
+        if (serviceGoodsId) {
+          serviceStore.setServiceGoodsId(serviceGoodsId)
+          emits('handleNextStep', 3)
+        }
+      })
     }
   })
 }

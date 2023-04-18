@@ -9,6 +9,8 @@ export * from './user'
 
 export * from './minio'
 
+export * from './service/service'
+
 // axios.defaults.baseURL = '/api'
 // axios.defaults.headers =
 // axios.defaults.timeout =
