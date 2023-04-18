@@ -92,12 +92,12 @@ for (const category of recommendedServiceCategory) {
 
 <style scoped lang="less">
 .wrapper {
-  width: 80rem;
+  width: 80%;
   margin: 2rem auto;
 }
 .banner {
   height: 20rem;
-  min-width: 80rem;
+  min-width: 80%;
   border: solid 1px black;
   border-radius: 15px;
   text-align: center;

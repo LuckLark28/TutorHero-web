@@ -82,7 +82,7 @@ export default defineComponent({
   background-color: white;
   padding: 3rem 0;
   .student-feedback-content {
-    width: 80rem;
+    width: 80%;
     margin: 0 auto;
     .title {
       text-align: center;

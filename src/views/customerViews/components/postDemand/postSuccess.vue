@@ -6,13 +6,13 @@
     <el-scrollbar>
       <div style="display: flex">
         <tutorCard
-          v-for="(item, index) in tutorList"
+          v-for="(tutor, index) in tutorList"
           :key="index"
-          :tutor="item"
+          :tutor="tutor"
           style="margin: 10px"
           :action-button-text="'立刻邀请'"
           @actionButtonCallBack="inviteNow"
-          :actionButtonDisabled="hasInvitedTutorUuids.indexOf(item.tutorId) !== -1"
+          :actionButtonDisabled="hasInvitedTutorUuids.indexOf(tutor.id!) !== -1"
         />
       </div>
     </el-scrollbar>
@@ -52,15 +52,17 @@ export default defineComponent({
     const hasInvitedTutorUuids = ref<String[]>([])
 
     getTutorByCategory(
-      props.demandObject.primaryCategory,
+      props.demandObject.category,
       props.demandObject.majorDirection.join(',')
     ).then((res) => {
-      tutorList.value = responseUnwrapper(res) ?? []
+      console.log(res)
+
+      tutorList.value = res.data
     })
 
     const inviteNow = (tutorId: string) => {
-      postInviteTutor(tutorId, props.demandObject.demandId!).then((res) => {
-        if (res.rc === 0) {
+      postInviteTutor(tutorId, props.demandObject.id!).then((res) => {
+        if (res.success) {
           hasInvitedTutorUuids.value.push(tutorId)
           ElMessage.success('成功发送邀请！')
         }

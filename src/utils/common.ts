@@ -4,10 +4,12 @@ import type { Router } from 'vue-router'
 import type { BreadScrumb } from '@/model'
 
 export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefined {
-  if (!response.success) {
+  if (!response.success && response.code === 'A00004') {
+    ElMessage.error('登陆已失效')
+    localStorage.clear()
+    window.location.href = '/'
+  } else if (!response.success) {
     ElMessage.error(response.msg)
-  } else if (response.code === 'A00004') {
-    ElMessage.error('您没有权限！')
   } else {
     return response.data
   }

@@ -157,10 +157,10 @@ import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
 import loginPhone from '@/views/customerViews/login/login-phone.vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { userWriteOff } from '@/api'
-import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
+import { useLoginStore } from '@/store'
 
-const store = useStore()
+const loginStore = useLoginStore()
 const router = useRouter()
 
 const loading = ref(true)
@@ -182,7 +182,7 @@ userGetUserDetail().then((res) => {
     accountInfo.value = data
   } else {
     ElMessage.error('账户异常, 获取用户信息失败')
-    store.dispatch('login/clearUserInfo')
+    loginStore.clearAll()
     router.push('/')
   }
   loading.value = false
@@ -227,7 +227,7 @@ const handleUserWriteOff = () => {
           console.log(res)
           if (res.success) {
             ElMessage.success('注销成功')
-            store.dispatch('login/clearUserInfo')
+            loginStore.clearAll()
             router.push('/')
           } else {
             ElMessage.error('注销失败, 请联系客服！')

@@ -43,3 +43,10 @@ export interface Bill {
   serviceFee?: number
   totalPrice: number
 }
+
+export interface Attachment {
+  id?: string
+  fileName: string
+  fileType: string
+  filePath: string
+}

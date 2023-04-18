@@ -74,13 +74,14 @@ import { ref } from 'vue'
 import loginEmail from '@/views/customerViews/login/login-email.vue'
 import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
 import loginPhone from '@/views/customerViews/login/login-phone.vue'
-import { useStore } from 'vuex'
+import { useLoginStore } from '@/store'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
 import { tutorFinishRegister } from '@/api'
 
-const store = useStore()
-const userInfo = store.state.login.userInfo
+const loginStore = useLoginStore()
+// TODO-API 这里应该用请求拿到用户的邮箱手机号等信息
+const userInfo = loginStore.userInfo
 
 const router = useRouter()
 
@@ -114,7 +115,7 @@ const openDialog = (type: string) => {
   }
 }
 
-store.dispatch('login/reloadUserInfo')
+loginStore.reloadUserInfo()
 
 const submit = () => {
   let cnt = 0

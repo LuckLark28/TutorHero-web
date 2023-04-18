@@ -206,7 +206,7 @@ const questions = [
 }
 
 .join-us {
-  width: 80rem;
+  width: 80%;
   margin: 4rem auto;
   .join-us-title {
     font-size: 2rem;
@@ -243,7 +243,7 @@ const questions = [
     text-align: center;
   }
   .how-it-works-content {
-    width: 80rem;
+    width: 80%;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -254,7 +254,7 @@ const questions = [
 }
 
 .q-and-a {
-  width: 80rem;
+  width: 80%;
   margin: 3rem auto;
   .q-and-a-title {
     margin: 1rem 0;

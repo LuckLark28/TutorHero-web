@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 80rem; margin: 1rem auto">
+  <div style="width: 80%; margin: 1rem auto">
     <div class="search-bar">
       <el-space :size="40">
         <filterInputPopover :popover-title="'学校'" :button-title="'学校'">

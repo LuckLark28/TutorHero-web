@@ -35,7 +35,7 @@ export default defineComponent({
 
 <style scoped lang="less">
 .worth-trust {
-  width: 80rem;
+  width: 80%;
   height: 10rem;
   margin: auto;
 }

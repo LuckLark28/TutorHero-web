@@ -36,7 +36,7 @@ import { reactive, ref } from 'vue'
 import { ElForm, type FormInstance, ElMessage, type FormItemInstance } from 'element-plus'
 import localCache from '@/utils/cache'
 import { emailRules, verificationCodeRules } from './form-rules'
-import { useStore } from 'vuex'
+import { useLoginStore } from '@/store'
 import { SystemTypeEnum } from '@/model'
 import { sendVerificationCode } from '@/api'
 import { responseUnwrapper } from '@/utils'
@@ -54,7 +54,7 @@ const props = defineProps({
   }
 })
 
-const store = useStore()
+const loginStore = useLoginStore()
 const emit = defineEmits(['handleCloseDialog'])
 
 const countDown = ref(0)
@@ -106,8 +106,8 @@ const submitLogin = (formEl: FormInstance | undefined) => {
   formEl.validate((valid) => {
     if (valid) {
       if (props.buttonText === '登录/注册') {
-        store
-          .dispatch('login/accountLoginAction', {
+        loginStore
+          .accountLoginAction({
             email: account.email,
             verificationCode: account.verificationCode,
             sysType: SystemTypeEnum.WEB

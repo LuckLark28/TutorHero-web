@@ -62,7 +62,7 @@ const start = () => {
 
 <style scoped lang="less">
 .wrapper {
-  width: 80rem;
+  width: 80%;
   margin: 3rem auto;
 }
 

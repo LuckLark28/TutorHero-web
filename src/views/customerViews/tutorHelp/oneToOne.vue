@@ -103,7 +103,7 @@ watch(
 
 <style scoped lang="less">
 .content-wrapper {
-  width: 80rem;
+  width: 80%;
   margin: 0 auto;
   .bread-crumb {
     margin-top: 3rem;

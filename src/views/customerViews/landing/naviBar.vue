@@ -52,7 +52,7 @@ export default defineComponent({
   box-shadow: 0px 1px 10px gray;
 }
 .header {
-  width: 80rem;
+  width: 80%;
   margin: 0 auto;
   height: 100%;
   line-height: 100%;

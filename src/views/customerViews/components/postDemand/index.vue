@@ -84,16 +84,17 @@ const saveTimeAndBudget = (data: TimeAndBudgetForm) => {
   demandObject.budget = data.hasBudget ? 0 : data.budget!
   demandObject.timeToDeliver = data.hasTimeLimit ? 0 : data.timeToDeliverTs
 
-  postDemand(demandObject).then((res) => {
-    const resData = responseUnwrapper(res)
-    if (resData) {
-      demandObject.id = resData.id
-      demandObject.timeToDeliver = resData.timeToDeliver
-      currentStep.value = 3
-    } else {
-      ElMessage.error('提交需求失败，请重新提交！')
-    }
-  })
+  // postDemand(demandObject).then((res) => {
+  //   const resData = responseUnwrapper(res)
+  //   if (resData) {
+  //     demandObject.id = resData.id
+  //     demandObject.timeToDeliver = resData.timeToDeliver
+  //     currentStep.value = 3
+  //   } else {
+  //     ElMessage.error('提交需求失败，请重新提交！')
+  //   }
+  // })
+  currentStep.value = 3
 }
 </script>
 

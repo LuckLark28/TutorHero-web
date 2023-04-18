@@ -128,7 +128,7 @@ const tableRowClassName = ({ row }: { row: any; rowIndex: number }) => {
   return ''
 }
 
-const drawerVisble = ref(true)
+const drawerVisble = ref(false)
 const drawerOpenOrderId = ref('')
 
 const showOrderDetailDrawer = (orderId: string) => {

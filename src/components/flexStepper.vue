@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { ElMessage } from 'element-plus';
+import { ElMessage } from 'element-plus'
 import { ref, watch } from 'vue'
 
 const props = defineProps({

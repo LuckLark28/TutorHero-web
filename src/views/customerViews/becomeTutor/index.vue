@@ -17,7 +17,7 @@ import { RouterView } from 'vue-router'
 
 <style scoped lang="less">
 .header {
-  width: 80rem;
+  width: 80%;
   margin: 0.8rem auto;
   display: flex;
   justify-content: space-between;

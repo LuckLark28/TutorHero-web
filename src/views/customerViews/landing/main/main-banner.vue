@@ -45,7 +45,7 @@ export default defineComponent({
   background-color: #e4f5eb;
 
   .banner {
-    width: 80rem;
+    width: 80%;
     margin: 0 auto;
     padding: 2rem;
   }

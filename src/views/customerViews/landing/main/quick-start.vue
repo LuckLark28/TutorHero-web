@@ -60,7 +60,7 @@ export default defineComponent({
   background-color: white;
   height: 25rem;
   .quick-start-content {
-    width: 80rem;
+    width: 80%;
     margin: 0 auto;
     .quick-start-shadow {
       position: absolute;

@@ -22,7 +22,7 @@ export default defineComponent({
 
 <style scoped lang="less">
 .sub-header {
-  width: 80rem;
+  width: 80%;
   margin: 0.8rem auto;
   display: flex;
   justify-content: space-around;

@@ -79,7 +79,7 @@ export default defineComponent({
 
 <style scoped lang="less">
 .footer {
-  width: 80rem;
+  width: 80%;
   margin: 1rem auto;
 
   .footer-col {

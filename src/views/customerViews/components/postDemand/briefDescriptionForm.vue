@@ -99,7 +99,7 @@
                 v-for="(item, index) in universityOptions"
                 :key="index"
                 :value="item.id"
-                :label="item.chinese_name"
+                :label="item.chineseName"
               />
             </el-select>
           </el-form-item>
@@ -143,7 +143,7 @@ import type { UploadProps, FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { universityGetAllUniversityList } from '@/api'
 import { responseUnwrapper } from '@/utils'
-import type { Attachment, UniversityBasicInfo } from '@/model'
+import type { UniversityBasicInfo, Attachment } from '@/model'
 import type { BriefInformationForm } from './model'
 
 const emit = defineEmits(['saveBriefDescription'])
@@ -182,6 +182,7 @@ watch(
       const fileName = fileNameArr[fileNameArr.length - 1]
       return {
         fileName,
+        fileType: 'other',
         filePath: element
       }
     })

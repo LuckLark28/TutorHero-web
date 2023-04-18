@@ -2,7 +2,7 @@
   <div>
     <globalHeader />
     <subheader />
-    <div style="width: 80rem; margin: 2rem auto">
+    <div style="width: 80%; margin: 2rem auto">
       <el-container>
         <el-aside width="30%">
           <basicProfile />

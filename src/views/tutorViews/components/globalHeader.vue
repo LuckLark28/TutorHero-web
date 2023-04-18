@@ -3,7 +3,9 @@
     <div class="header">
       <div>
         <el-link class="title" :underline="false" href="/tutor/dashboard">TutorHero</el-link>
-        <el-button text class="subtitle" :underline="false">DashBoard</el-button>
+        <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/dashboard')"
+          >DashBoard</el-button
+        >
         <el-button text class="subtitle" :underline="false">公域订单池</el-button>
 
         <el-dropdown
@@ -111,7 +113,13 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
-                <el-button size="large" text class="popover-item">个人主页</el-button>
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="router.push('/account/profile')"
+                  >个人主页</el-button
+                >
               </el-row>
               <el-row>
                 <el-button size="large" text class="popover-item">邀请小伙伴</el-button>
@@ -142,17 +150,18 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
-import { useStore } from 'vuex'
+import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const store = useStore()
+const loginStore = useLoginStore()
 
 const showPostDemandDialog = ref(false)
 
 const handleCommand = (command: string) => {
   switch (command) {
-    case 'account':
+    case 'profile':
+      router.push('/account/profile')
       break
     case 'invite':
       break
@@ -173,14 +182,14 @@ const accountManageArrow = ref(false)
 const learnArrow = ref(false)
 
 const logout = () => {
-  store.dispatch('login/clearUserInfo')
+  loginStore.clearAll()
   router.push('/')
 }
 </script>
 
 <style scoped lang="less">
 .header {
-  width: 80rem;
+  width: 80%;
   margin: 0.8rem auto;
   display: flex;
   justify-content: space-between;

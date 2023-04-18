@@ -56,11 +56,11 @@
 import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
-import { useStore } from 'vuex'
+import { useLoginStore } from '@/store'
 
 const showPostDemandDialog = ref(false)
 const router = useRouter()
-const store = useStore()
+const loginStore = useLoginStore()
 
 const handleCommand = (command: string) => {
   switch (command) {
@@ -79,7 +79,7 @@ const handleCommand = (command: string) => {
       router.push('/become-tutor')
       break
     case 'logout':
-      store.dispatch('login/clearUserInfo')
+      loginStore.clearAll()
       router.push('/')
       break
   }
@@ -89,7 +89,7 @@ const handleCommand = (command: string) => {
 
 <style scoped lang="less">
 .header {
-  width: 80rem;
+  width: 80%;
   margin: 0.8rem auto;
   display: flex;
   justify-content: space-between;

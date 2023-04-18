@@ -1,3 +1,5 @@
+import type { Attachment } from "@/model"
+
 export interface BriefInformationForm {
   primaryCategory: string
 
@@ -8,7 +10,7 @@ export interface BriefInformationForm {
 
   demandDetail: string
 
-  attachments: string[]
+  attachments: Attachment[]
 }
 
 export interface TimeAndBudgetForm {

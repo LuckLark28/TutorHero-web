@@ -1,7 +1,7 @@
 <template>
   <div>
     <globalHeader />
-    <el-container style="width: 80rem; margin: 0 auto">
+    <el-container style="width: 80%; margin: 0 auto">
       <el-aside width="20rem">
         <leftTopTutorInfo />
         <messageBox />

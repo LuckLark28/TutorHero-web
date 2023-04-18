@@ -24,7 +24,7 @@
       </div>
     </template>
     <div>
-      <span>{{ tutor.biography }}</span>
+      <span class="biography">{{ tutor.biography }}</span>
     </div>
     <br />
     <div class="rank-wrapper">
@@ -93,8 +93,8 @@ export default defineComponent({
 .tutor-card {
   width: 18rem;
   min-width: 18rem;
-  height: 24rem;
-  min-height: 24rem;
+  // height: 24rem;
+  // min-height: 24rem;
   cursor: pointer;
   .tutor-nickname {
     font-size: 1.3rem;
@@ -108,6 +108,12 @@ export default defineComponent({
     font-size: 0.9rem;
     color: orange;
   }
+}
+
+.biography {
+  line-height: 1.2rem;
+  font-size: 0.9rem;
+  color: #606266;
 }
 
 .rank-wrapper {

@@ -44,7 +44,7 @@ export default defineComponent({
   background-color: @--color-primary;
 
   .our-tutor {
-    width: 80rem;
+    width: 80%;
     margin: 0 auto;
     padding-bottom: 4rem;
   }

@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 80rem; margin: 1.8rem auto">
+  <div style="width: 80%; margin: 1.8rem auto">
     <el-card>
       <template #header>
         <div style="display: flex; justify-content: space-between">

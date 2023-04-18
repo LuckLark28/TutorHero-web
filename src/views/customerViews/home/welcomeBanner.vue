@@ -50,7 +50,7 @@ export default defineComponent({
 
 <style scoped lang="less">
 .welcome-box {
-  width: 80rem;
+  width: 80%;
   margin: 1.8rem auto;
   display: flex;
   justify-content: space-between;

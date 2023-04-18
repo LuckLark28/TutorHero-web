@@ -348,7 +348,7 @@ const changeMainImage = (item: any) => {
 
 <style scoped lang="less">
 .wrapper {
-  width: 80rem;
+  width: 80%;
   margin: 0 auto;
   margin-bottom: 2rem;
   position: relative;

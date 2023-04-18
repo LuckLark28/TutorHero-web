@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import store from './store'
+// import store from './store'
+import { createPinia } from 'pinia'
 import router from './router'
 import 'normalize.css'
 
@@ -22,8 +23,11 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(key, component)
 }
 
-app.use(store)
+app.use(createPinia())
 app.use(router)
+
+import { useLoginStore } from './store'
+const loginStore = useLoginStore()
 
 router.beforeEach(async (to, _, next) => {
   if (!to.meta.needAuth && to.path !== '/') {
@@ -42,14 +46,14 @@ router.beforeEach(async (to, _, next) => {
     }
     return
   }
-  // 如果有 token， 获取用户信息，并加载到 store 中
-  store.dispatch('login/loadUserInfo')
-  const userInfo = store.state.login.userInfo
+  // store.dispatch('login/loadUserInfo')
+  loginStore.loadUserInfoFromCache()
+  const userInfo = loginStore.userInfo
 
   if (!userInfo) {
     // 如果没有用户信息，说明 token 有问题
     // 清除 token，跳转到落地页
-    store.dispatch('login/clearUserInfo')
+    loginStore.clearAll()
     next('/')
     return
   } else if (to.path === '/') {
