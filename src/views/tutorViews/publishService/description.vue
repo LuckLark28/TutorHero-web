@@ -52,13 +52,13 @@ const save = () => {
       })
       // TODO-API 保存这个 service
       const { title, courseCategoryId, searchTags, businessType } = serviceStore.basicInfo
-      const servicePricePackage = serviceStore.pricePackage
+      const SingleServicePricePackage = serviceStore.pricePackage
       const payload: ServiceDTO = {
         title: title,
         courseCategoryId: courseCategoryId,
         searchTags: searchTags,
         businessType: businessType,
-        pricePackage: toRaw(servicePricePackage),
+        pricePackage: toRaw(SingleServicePricePackage),
         description: description.value,
         images: res
       }

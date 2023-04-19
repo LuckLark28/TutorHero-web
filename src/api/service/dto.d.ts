@@ -1,4 +1,4 @@
-import type { ServicePricePackage } from '@/model'
+import type { SingleServicePricePackage } from '@/model'
 
 export interface ServiceDTO {
   id?: string
@@ -11,8 +11,8 @@ export interface ServiceDTO {
   businessType: string
 
   pricePackage: {
-    basic?: ServicePricePackage
-    standard?: ServicePricePackage
-    premium?: ServicePricePackage
+    basic?: SingleServicePricePackage
+    standard?: SingleServicePricePackage
+    premium?: SingleServicePricePackage
   }
 }

@@ -2,7 +2,7 @@
   <div>
     <globalHeader />
     <div class="wrapper">
-      <!-- <h1>服务商品</h1> -->
+      <!-- <h2>我的服务商品</h2> -->
       <el-tabs style="margin-top: 1rem" v-model="serviceGoodsStatus" @tab-change="renderTableData">
         <el-tab-pane :name="2">
           <template #label>
@@ -126,9 +126,9 @@
           <template #default="scope">
             <textActionButton @click="preview(scope.row.id)">查看</textActionButton>
             <textActionButton type="warning" @click="preview(scope.row.id)">修改</textActionButton>
-            <textActionButton type="danger" @click="preview(scope.row.id)"
-              >暂停服务</textActionButton
-            >
+            <textActionButton type="danger" @click="preview(scope.row.id)">
+              暂停服务
+            </textActionButton>
             <textActionButton type="warning" @click="preview(scope.row.id)">分享</textActionButton>
           </template>
         </el-table-column>
@@ -186,12 +186,12 @@ const courseCategoryFilterHandler = (
 }
 
 const preview = (id: number) => {
+  window.open('/service/' + id, '_blank')
   console.log(id)
 }
 
 serviceGetServiceGoodsPageByTutor(serviceGoodsStatus.value).then((res) => {
   const data = responseUnwrapper(res)
-
   if (data) {
     allTableData.value = data
     renderTableData()

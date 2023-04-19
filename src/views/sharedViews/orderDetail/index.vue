@@ -59,7 +59,7 @@
           </div>
           <div class="order-detail-item">
             <div class="order-detail-label" style="height: 2rem; line-height: 2rem">客户</div>
-            <userPopover :user-id="orderDetail.customerInfo!.id" class="order-detail-value" />
+            <!-- <userPopover :user-id="orderDetail.customerInfo!.id" class="order-detail-value" /> -->
           </div>
           <div class="order-detail-item">
             <span class="order-detail-label">交付时间</span>
@@ -102,7 +102,7 @@ import { Select } from '@element-plus/icons-vue'
 import { calculateTimeDifference, tsToStr } from '@/utils/timeUtils'
 import orderLogTab from './orderActivityTab.vue'
 import orderDetailVue from './orderDetailTab.vue'
-import userPopover from '../userPopover.vue'
+// import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
 import { stringEllipsis, currencyFormat } from '@/utils'
 import type { Order, ServiceBasicInfo } from '@/model'

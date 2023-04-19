@@ -36,7 +36,7 @@
             v-if="currentUserId !== orderDetail.customerInfo!.id"
           >
             <span class="description-label" style="margin-right: 1rem">买家:</span>
-            <userPopover :user-id="orderDetail.customerInfo!.id" />
+            <!-- <userPopover :user-id="orderDetail.customerInfo!.id" /> -->
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
             {{ tsToStr(orderDetail.timeCreated) }}
@@ -114,7 +114,7 @@
 
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
-import userPopover from '../userPopover.vue'
+// import userPopover from '../userPopover.vue'
 import type { Order, Bill, Demand } from '@/model'
 import { tsToStr } from '@/utils'
 

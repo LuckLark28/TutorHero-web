@@ -83,7 +83,7 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="servicePricePackage.basic"
+                :data="SingleServicePricePackage.basic"
                 ref="basicRef"
                 :title="'基础套餐'"
                 :business-type="basicInfo.businessType"
@@ -94,7 +94,7 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="servicePricePackage.standard"
+                :data="SingleServicePricePackage.standard"
                 ref="standardRef"
                 :title="'标准套餐'"
                 :business-type="basicInfo.businessType"
@@ -105,7 +105,7 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="servicePricePackage.premium"
+                :data="SingleServicePricePackage.premium"
                 ref="premiumRef"
                 :title="'高级套餐'"
                 :business-type="basicInfo.businessType"
@@ -141,10 +141,10 @@ const serviceStore = useServiceStore()
 const { basicInfo } = storeToRefs(serviceStore)
 
 // 如果已经填写过数据
-const servicePricePackage = serviceStore.pricePackage
+const SingleServicePricePackage = serviceStore.pricePackage
 
 const isMorePackage = ref(false)
-if (servicePricePackage.standard != undefined) {
+if (SingleServicePricePackage.standard != undefined) {
   isMorePackage.value = true
 }
 

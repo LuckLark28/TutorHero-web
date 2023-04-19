@@ -58,9 +58,9 @@ export function fileNameEllipsis(fileName: string, wordCount: number): string {
   return fileName
 }
 
-export function currencyFormat(value: number, currency: string = 'CNY') {
+export function currencyFormat(value: string, currency: string = 'CNY') {
   return new Intl.NumberFormat('zh', {
     style: 'currency',
     currency: currency
-  }).format(value)
+  }).format(Number(value))
 }

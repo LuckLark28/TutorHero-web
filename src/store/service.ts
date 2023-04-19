@@ -1,7 +1,5 @@
-import type {
-  ServiceBasicInfoForm,
-  ServicePricePackageForm
-} from '@/views/tutorViews/publishService/form'
+import type { ServiceBasicInfoForm } from '@/views/tutorViews/publishService/form'
+import type { SingleServicePricePackage } from '@/model'
 import { defineStore } from 'pinia'
 import type { ServiceDTO } from '@/api/service/dto'
 
@@ -32,9 +30,9 @@ export const useServiceStore = defineStore({
       }
     },
     pricePackage(): {
-      basic?: ServicePricePackageForm
-      standard?: ServicePricePackageForm
-      premium?: ServicePricePackageForm
+      basic?: SingleServicePricePackage
+      standard?: SingleServicePricePackage
+      premium?: SingleServicePricePackage
     } {
       return {
         basic: this.service.pricePackage.basic,
@@ -61,9 +59,9 @@ export const useServiceStore = defineStore({
       this.service.title = payload.title
     },
     setPricePackage(payload: {
-      basic: ServicePricePackageForm
-      standard?: ServicePricePackageForm
-      premium?: ServicePricePackageForm
+      basic: SingleServicePricePackage
+      standard?: SingleServicePricePackage
+      premium?: SingleServicePricePackage
     }) {
       this.service.pricePackage.basic = payload.basic
       this.service.pricePackage.standard = payload.standard

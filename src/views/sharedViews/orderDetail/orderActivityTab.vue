@@ -150,7 +150,7 @@
 import { ref } from 'vue'
 import advancedInput from './advancedInput.vue'
 import { type OrderTimeLineActivities, type UserDetail, ActivityMeta } from '@/model'
-import TextActionButton from '../textActionButton.vue'
+import TextActionButton from '@/components/textActionButton.vue'
 import orderDelivery from './orderDelivery.vue'
 
 // TODO-API 根据不同的订单状态，拿到推送不同的信息

@@ -57,6 +57,9 @@ export interface TutorBasicInfo {
   id: string
   nickname: string
   avatar: string
-  level: string
+  level: 0 | 1 | 2
   country: string
+
+  averageRate?: number
+  rateCount?: number
 }

@@ -1,0 +1,278 @@
+<template>
+  <div>
+    <!-- <div class="bread-crumb">
+      <el-breadcrumb :separator-icon="ArrowRight" style="font-size: 1rem">
+        <el-breadcrumb-item
+          :to="{ path: item.path }"
+          v-for="(item, index) in breadCrumbs"
+          :key="index"
+        >
+          {{ item.title }}
+        </el-breadcrumb-item>
+      </el-breadcrumb>
+    </div> -->
+    <h2>
+      {{ serviceGoods.title }}
+    </h2>
+    <div class="tutor-info">
+      <el-space :size="10">
+        <el-avatar :src="serviceGoods.tutorBasicInfo!.avatar" fit="fill" />
+        <div class="tutor-nickname">
+          {{ serviceGoods.tutorBasicInfo!.nickname }}
+        </div>
+        <el-divider direction="vertical" />
+        <div class="tutor-rank">{{ TUTOR_LEVEL[serviceGoods.tutorBasicInfo!.level] }}</div>
+        <el-divider direction="vertical" />
+        <div style="height: 100%; vertical-align: middle">
+          <el-rate
+            v-model="tutorStatisticsInfo.averageRate"
+            disabled
+            text-color="#ff9900"
+            :score-template="'{value} (' + tutorStatisticsInfo.rateCount + ')'"
+            show-score
+          />
+        </div>
+      </el-space>
+    </div>
+    <div class="goods-image">
+      <el-image
+        class="main-image"
+        :src="serviceGoods.images[mainImageIndex]"
+        :preview-src-list="serviceGoods.images"
+      />
+      <el-scrollbar class="lazy-container">
+        <div style="display: flex">
+          <p
+            v-for="(url, index) in serviceGoods.images"
+            :key="index"
+            class="preview-item"
+            @mouseenter="changeMainImage(index)"
+          >
+            <el-image class="image-preview" :src="serviceGoods.images[index]" />
+          </p>
+        </div>
+      </el-scrollbar>
+    </div>
+    <div class="service-description">
+      <h2>关于这个学术服务</h2>
+      <div v-html="serviceGoods.description"></div>
+    </div>
+    <div class="service-reviews">
+      <h2>{{ serviceGoods.rateCount }}条评论</h2>
+      <el-row>
+        <el-col :span="12">
+          <el-form label-width="5rem" label-position="left">
+            <el-form-item v-for="(cnt, index) in reviews.generalStar" :key="index">
+              <template #label>
+                <span style="font-size: 1.2rem; font-weight: bold"
+                  >{{ 5 - index }} {{ index !== 4 ? 'Stars' : 'Star' }}</span
+                >
+              </template>
+              <el-progress
+                :text-inside="true"
+                :stroke-width="22"
+                :percentage="(cnt / reviews.allCnt) * 100"
+                status="warning"
+                style="display: inline-block; width: 15rem"
+              >
+                {{ cnt }}
+              </el-progress>
+            </el-form-item>
+          </el-form>
+        </el-col>
+        <el-col :span="12">
+          <div style="font-size: 1.2rem; font-weight: 600">评分拆解</div>
+          <el-form class="review-breakdown">
+            <el-form-item v-for="(v, k) in reviews.generalBreakDown" :key="k">
+              <template #label>
+                <span style="font-size: 1rem">{{ generalRateBreakDownMap[k] }}</span>
+              </template>
+              <el-rate
+                :model-value="v"
+                disabled
+                show-score
+                text-color="#ff9900"
+                score-template="{value}"
+              />
+            </el-form-item>
+          </el-form>
+        </el-col>
+      </el-row>
+      <div v-for="(review, index) in reviews.reviews" :key="index">
+        <el-divider />
+        <el-row class="review-user-info">
+          <el-col :span="2">
+            <el-image class="review-user-avatar" :src="review.reviewUserAvatar" />
+          </el-col>
+          <el-col :span="21">
+            <div class="review-user-nickname">
+              <span>{{ review.reviewUserNickname }}</span>
+            </div>
+            <div class="review-user-from">{{ review.reviewUserFrom }}</div>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="2"></el-col>
+          <el-col :span="21">
+            <el-rate
+              v-model="review.reviewRate"
+              disabled
+              show-score
+              text-color="#ff9900"
+              :score-template="'{value} | ' + review.createdAt"
+            />
+            <div>{{ review.reviewContent }}</div>
+          </el-col>
+        </el-row>
+      </div>
+      <el-divider />
+      <el-button link>+ 查看更多</el-button>
+      <div>
+        <h2>相关标签</h2>
+        <el-tag
+          v-for="(tag, index) in serviceGoods.searchTags"
+          :key="index"
+          class="service-tag"
+          size="large"
+        >
+          {{ tag }}
+        </el-tag>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, type PropType } from 'vue'
+import type { Service } from '@/model'
+import { TUTOR_LEVEL } from '@/constants'
+
+defineProps({
+  serviceGoods: {
+    type: Object as PropType<Service>,
+    required: true
+  }
+})
+
+const mainImageIndex = ref(0)
+const changeMainImage = (index: number) => {
+  mainImageIndex.value = index
+}
+
+const tutorStatisticsInfo = ref({
+  averageRate: 4.7,
+  rateCount: 171
+})
+
+const generalRateBreakDownMap = {
+  communication: 'tutor 沟通很顺畅',
+  serviceAsDescription: '服务与描述一致',
+  willRecommendToFriends: '会推荐给朋友'
+}
+const reviews = ref({
+  generalStar: [137, 11, 21, 2, 0],
+  generalBreakDown: {
+    communication: 4.7,
+    serviceAsDescription: 5.0,
+    willRecommendToFriends: 4.5
+  },
+  allCnt: 171,
+  reviews: [
+    {
+      reviewUserAvatar: '/src/assets/home/banner.svg',
+      reviewUserNickname: 'Online_tutor',
+      reviewUserFrom: 'University of Manchester',
+      reviewRate: 5.0,
+      reviewContent:
+        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
+      createdAt: '2023-03-22'
+    },
+    {
+      reviewUserAvatar: '/src/assets/home/banner.svg',
+      reviewUserNickname: 'Online_tutor',
+      reviewUserFrom: 'University of Manchester',
+      reviewRate: 5.0,
+      reviewContent:
+        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
+      createdAt: '2023-03-22'
+    }
+  ]
+})
+</script>
+
+<style scoped lang="less">
+.tutor-info {
+  .avatar {
+    width: 2rem;
+  }
+  .tutor-nickname {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+  .tutor-rank {
+    font-size: 1rem;
+    color: orange;
+  }
+  :deep(.el-rate) {
+    --el-rate-icon-size: 1.2rem;
+    --el-rate-text-color: #f7ba2a;
+    --el-rate-font-size: 1rem;
+  }
+}
+.goods-image {
+  margin-top: 1rem;
+  .main-image {
+    width: 40.5rem;
+    height: 18rem;
+    border: solid 1px black;
+  }
+
+  .lazy-container {
+    .preview-item {
+      margin-block-start: 0;
+      margin-block-end: 0;
+      cursor: pointer;
+    }
+    .image-preview {
+      width: 8.1rem;
+      height: 4.5rem;
+      border: solid 1px black;
+      // margin: 0 3px;
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+.service-description {
+  margin: 2rem 0;
+}
+
+.service-reviews {
+  margin: 2rem 0;
+  .review-user-info {
+    display: flex;
+    .review-user-avatar {
+      width: 3rem;
+    }
+    .review-user-nickname {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+    .review-user-from {
+      padding-top: 0.5rem;
+      color: orange;
+    }
+  }
+  .review-breakdown {
+    :deep(.el-rate) {
+      --el-rate-icon-size: 1.3rem;
+      --el-rate-text-color: #f7ba2a;
+      --el-rate-font-size: 1.1rem;
+    }
+  }
+}
+
+.service-tag {
+  margin: 0 3px;
+}
+</style>

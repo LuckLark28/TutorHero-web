@@ -173,7 +173,7 @@
 import { ref, type PropType, watch } from 'vue'
 import { ElMessage, type FormInstance } from 'element-plus'
 import { moneyValidator } from '@/utils'
-import type { ServicePricePackageForm } from '../form'
+import type { SingleServicePricePackage } from '@/model'
 
 const props = defineProps({
   businessType: {
@@ -185,7 +185,7 @@ const props = defineProps({
     required: true
   },
   data: {
-    type: Object as PropType<ServicePricePackageForm>,
+    type: Object as PropType<SingleServicePricePackage>,
     default() {
       return {
         name: '',
@@ -218,7 +218,7 @@ const props = defineProps({
 const emits = defineEmits(['hasChanged'])
 
 const formRef = ref<FormInstance>()
-const form = ref<ServicePricePackageForm>(props.data)
+const form = ref<SingleServicePricePackage>(props.data)
 
 const rules = ref({
   name: [

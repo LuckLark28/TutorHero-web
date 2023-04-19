@@ -5,7 +5,6 @@
     :underline="underline"
     :class="{ 'text-action-button': true, [color]: true }"
     :style="{ 'font-size': size }"
-    @click="$emit('click')"
   >
     <slot></slot>
   </el-link>

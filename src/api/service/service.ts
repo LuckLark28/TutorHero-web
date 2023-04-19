@@ -1,4 +1,4 @@
-import type { ResponseWrapper, ServiceBasicInfo } from '@/model'
+import type { ResponseWrapper, Service, ServiceBasicInfo } from '@/model'
 import { HTTPRequest } from '../request'
 import type { ServiceDTO } from './dto'
 
@@ -24,5 +24,12 @@ export function serviceGetServiceGoodsPageByTutor(
   return httpRequest.get({
     url: '/service/list-by-tutor',
     params: { status }
+  })
+}
+
+export function serviceGetServiceGoods(serviceGoodsId: string): Promise<ResponseWrapper<Service>> {
+  return httpRequest.get({
+    url: '/service',
+    params: { id: serviceGoodsId }
   })
 }
