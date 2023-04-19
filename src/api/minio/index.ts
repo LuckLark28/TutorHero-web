@@ -1,6 +1,5 @@
 import { HTTPRequest } from '../request'
-import type { ResponseWrapper } from '@/model'
-import type { Oss } from '@/model'
+import type { ResponseWrapper, Oss } from '@/model'
 
 const httpRequest = new HTTPRequest({})
 

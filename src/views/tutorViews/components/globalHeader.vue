@@ -28,7 +28,7 @@
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item command="profile">个人主页</el-dropdown-item>
-              <!-- <el-dropdown-item command="invite">发布的能力</el-dropdown-item> -->
+              <el-dropdown-item command="serviceGoods">我的商品</el-dropdown-item>
               <el-dropdown-item command="invite">我的订单</el-dropdown-item>
               <el-dropdown-item command="becomeTutor" divided>我的收入</el-dropdown-item>
             </el-dropdown-menu>
@@ -164,6 +164,9 @@ const handleCommand = (command: string) => {
       router.push('/account/profile')
       break
     case 'invite':
+      break
+    case 'serviceGoods':
+      router.push('/tutor/service-goods')
       break
     case 'postDemand':
       showPostDemandDialog.value = true

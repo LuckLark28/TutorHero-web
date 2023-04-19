@@ -1,0 +1,232 @@
+<template>
+  <div>
+    <globalHeader />
+    <div class="wrapper">
+      <!-- <h1>服务商品</h1> -->
+      <el-tabs style="margin-top: 1rem" v-model="serviceGoodsStatus" @tab-change="renderTableData">
+        <el-tab-pane :name="2">
+          <template #label>
+            <span class="custom-tabs-label">
+              <span>在售中</span>
+              <el-badge
+                v-if="serviceGoodsCount.onSale !== 0"
+                :value="serviceGoodsCount.onSale"
+                class="item"
+                :type="serviceGoodsStatus === 2 ? 'primary' : 'info'"
+              />
+            </span>
+          </template>
+        </el-tab-pane>
+        <el-tab-pane :name="1">
+          <template #label>
+            <span class="custom-tabs-label">
+              <span>审核中</span>
+              <el-badge
+                v-if="serviceGoodsCount.auditing !== 0"
+                :value="serviceGoodsCount.auditing"
+                class="item"
+                :type="serviceGoodsStatus === 1 ? 'primary' : 'info'"
+              />
+            </span>
+          </template>
+        </el-tab-pane>
+        <el-tab-pane>
+          <template #label>
+            <span class="custom-tabs-label">
+              <span>审核驳回</span>
+              <el-badge
+                v-if="serviceGoodsCount.rejected !== 0"
+                :value="serviceGoodsCount.rejected"
+                class="item"
+                :type="serviceGoodsStatus === 3 ? 'primary' : 'info'"
+              />
+            </span>
+          </template>
+        </el-tab-pane>
+        <el-tab-pane :name="0">
+          <template #label>
+            <span class="custom-tabs-label">
+              <span>草稿箱</span>
+              <el-badge
+                v-if="serviceGoodsCount.draft !== 0"
+                :value="serviceGoodsCount.draft"
+                class="item"
+                :type="serviceGoodsStatus === 0 ? 'primary' : 'info'"
+              />
+            </span>
+          </template>
+        </el-tab-pane>
+        <el-tab-pane>
+          <template #label>
+            <span class="custom-tabs-label">
+              <span>违规商品</span>
+              <el-badge
+                v-if="serviceGoodsCount.violation !== 0"
+                :value="serviceGoodsCount.violation"
+                class="item"
+                :type="serviceGoodsStatus === 4 ? 'primary' : 'info'"
+              />
+            </span>
+          </template>
+        </el-tab-pane>
+        <el-tab-pane>
+          <template #label>
+            <span class="custom-tabs-label">
+              <span>暂停中</span>
+              <el-badge
+                v-if="serviceGoodsCount.paused !== 0"
+                :value="serviceGoodsCount.paused"
+                class="item"
+                :type="serviceGoodsStatus === 5 ? 'primary' : 'info'"
+              />
+            </span>
+          </template>
+        </el-tab-pane>
+      </el-tabs>
+      <el-table
+        :data="tableData"
+        stripe
+        style="width: 100%"
+        max-height="800"
+        size="large"
+        :highlight-current-row="false"
+      >
+        <el-table-column type="index" width="50" />
+        <el-table-column label="服务商品" width="280" align="center">
+          <template #default="scope">
+            <div style="display: flex; align-items: center">
+              <el-image :src="scope.row.image" style="min-width: 100px; max-width: 100px" />
+              <span style="margin-left: 10px">{{ stringEllipsis(scope.row.title, 25) }}</span>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="专业类别"
+          :filters="courseCategoryFilters"
+          :filter-method="courseCategoryFilterHandler"
+          prop="courseCategoryChineseName"
+        >
+          <template #default="scope">
+            <el-tag>{{ scope.row.courseCategoryChineseName }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="评价数" sortable>
+          <template #default="scope">
+            <span>{{ scope.row.rateCount ?? 0 }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="平均评分" sortable>
+          <template #default="scope">
+            <el-tag type="info">
+              {{ scope.row.averageRate ?? '暂无评分' }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" fixed="right">
+          <template #default="scope">
+            <textActionButton @click="preview(scope.row.id)">查看</textActionButton>
+            <textActionButton type="warning" @click="preview(scope.row.id)">修改</textActionButton>
+            <textActionButton type="danger" @click="preview(scope.row.id)"
+              >暂停服务</textActionButton
+            >
+            <textActionButton type="warning" @click="preview(scope.row.id)">分享</textActionButton>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { TableColumnCtx } from 'element-plus'
+import globalHeader from '../components/globalHeader.vue'
+import type { ServiceBasicInfo } from '@/model'
+import { responseUnwrapper, stringEllipsis } from '@/utils'
+import { serviceGetServiceGoodsPageByTutor } from '@/api'
+import textActionButton from '@/components/textActionButton.vue'
+
+const allTableData = ref<ServiceBasicInfo[]>([])
+const tableData = ref<ServiceBasicInfo[]>([])
+const courseCategoryFilters = ref<{ text: string; value: string }[]>([])
+
+const serviceGoodsStatus = ref(2)
+const serviceGoodsCount = ref({
+  onSale: 0,
+  auditing: 0,
+  rejected: 0,
+  draft: 0,
+  violation: 0,
+  paused: 0
+})
+
+const renderTableData = () => {
+  tableData.value = allTableData.value.filter((item) => item.status === serviceGoodsStatus.value)
+  console.log(allTableData.value)
+
+  courseCategoryFilters.value = []
+  tableData.value.forEach((e) => {
+    if (courseCategoryFilters.value.find((f) => f.value === e.courseCategoryChineseName)) {
+      return
+    }
+    courseCategoryFilters.value.push({
+      text: e.courseCategoryChineseName,
+      value: e.courseCategoryChineseName
+    })
+  })
+}
+
+const courseCategoryFilterHandler = (
+  value: string,
+  row: ServiceBasicInfo,
+  column: TableColumnCtx<ServiceBasicInfo>
+) => {
+  const property = column['property']
+  return row[property as keyof ServiceBasicInfo] === value
+}
+
+const preview = (id: number) => {
+  console.log(id)
+}
+
+serviceGetServiceGoodsPageByTutor(serviceGoodsStatus.value).then((res) => {
+  const data = responseUnwrapper(res)
+
+  if (data) {
+    allTableData.value = data
+    renderTableData()
+    data.forEach((e) => {
+      switch (e.status) {
+        case 0:
+          serviceGoodsCount.value.draft++
+          break
+        case 1:
+          serviceGoodsCount.value.auditing++
+          break
+        case 2:
+          serviceGoodsCount.value.onSale++
+          break
+        case 3:
+          serviceGoodsCount.value.rejected++
+          break
+        case 4:
+          serviceGoodsCount.value.violation++
+          break
+        case 5:
+          serviceGoodsCount.value.paused++
+          break
+      }
+    })
+  }
+})
+</script>
+
+<style scoped lang="less">
+.wrapper {
+  width: 80%;
+  margin: 0 auto;
+}
+:deep(.el-tabs__item) {
+  font-size: 1.2rem;
+}
+</style>

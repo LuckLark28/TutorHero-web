@@ -5,6 +5,12 @@ export interface ResponseWrapper<T = any> {
   success: boolean
 }
 
+export interface PageWrapper<T = any> {
+  current: number
+  total: number
+  list: T[]
+}
+
 export enum MessageType {
   TEXT,
   FOLE,

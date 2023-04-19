@@ -57,9 +57,14 @@ export interface Service {
 
 export interface ServiceBasicInfo {
   id: string
-  tutorId: string
-  mainImage: string
+  tutorBasicInfo: TutorBasicInfo
   title: string
+  image: string
+  courseCategoryChineseName: string
+  rateCount: number
+  averageRate: number
+  price: string
+  status: number
 }
 
 /**

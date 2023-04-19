@@ -11,6 +11,11 @@ const tutorRoutes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/tutor/service-goods',
+    name: 'tutor-service-goods',
+    component: () => import('@/views/tutorViews/serviceGoods/index.vue')
+  },
+  {
     path: '/service-detail',
     name: 'service-detail',
     component: () => import('@/views/customerViews/serviceDetail/index.vue'),

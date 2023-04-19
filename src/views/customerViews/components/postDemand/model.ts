@@ -1,4 +1,4 @@
-import type { Attachment } from "@/model"
+import type { Attachment } from '@/model'
 
 export interface BriefInformationForm {
   primaryCategory: string

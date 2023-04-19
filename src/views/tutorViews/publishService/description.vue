@@ -62,7 +62,7 @@ const save = () => {
         description: description.value,
         images: res
       }
-      serviceSaveServiceGoods(payload).then(res => {
+      serviceSaveServiceGoods(payload).then((res) => {
         const serviceGoodsId = responseUnwrapper(res)
         if (serviceGoodsId) {
           serviceStore.setServiceGoodsId(serviceGoodsId)
