@@ -285,7 +285,9 @@ const breadCrumbs = ref<BreadScrumb[]>([])
 const router = useRouter()
 const { serviceId, from } = router.currentRoute.value.query
 
+console.log(from!.toString())
 breadCrumbs.value = routeToScrumb(router, from!.toString())
+
 
 const service = ref({
   imageUrls: [

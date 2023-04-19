@@ -29,4 +29,5 @@ export interface CourseCategory {
   level: number
   parentId: string
   children: CourseCategory[]
+  parent: CourseCategory
 }

@@ -5,7 +5,7 @@
     <div class="wrapper">
       <div style="display: flex; justify-content: space-between; margin-top: 2rem">
         <div class="left">
-          <serviceDetail :service-goods="serviceGoods" />
+          <serviceDetail v-if="serviceGoods.title" :service-goods="serviceGoods" />
         </div>
         <div class="right">
           <pricePackage

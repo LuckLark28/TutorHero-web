@@ -5,5 +5,5 @@ export interface Carousel {
 
 export interface BreadScrumb {
   path: String
-  title: String
+  name: String
 }

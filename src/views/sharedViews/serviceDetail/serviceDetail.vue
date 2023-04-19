@@ -1,16 +1,16 @@
 <template>
   <div>
-    <!-- <div class="bread-crumb">
+    <div class="bread-crumb">
       <el-breadcrumb :separator-icon="ArrowRight" style="font-size: 1rem">
         <el-breadcrumb-item
           :to="{ path: item.path }"
-          v-for="(item, index) in breadCrumbs"
+          v-for="(item, index) in breadScrumb"
           :key="index"
         >
-          {{ item.title }}
+          {{ item.name }}
         </el-breadcrumb-item>
       </el-breadcrumb>
-    </div> -->
+    </div>
     <h2>
       {{ serviceGoods.title }}
     </h2>
@@ -62,7 +62,7 @@
       <el-row>
         <el-col :span="12">
           <el-form label-width="5rem" label-position="left">
-            <el-form-item v-for="(cnt, index) in reviews.generalStar" :key="index">
+            <el-form-item v-for="(cnt, index) in reviews.generalStarCount" :key="index">
               <template #label>
                 <span style="font-size: 1.2rem; font-weight: bold"
                   >{{ 5 - index }} {{ index !== 4 ? 'Stars' : 'Star' }}</span
@@ -71,7 +71,7 @@
               <el-progress
                 :text-inside="true"
                 :stroke-width="22"
-                :percentage="(cnt / reviews.allCnt) * 100"
+                :percentage="(cnt / reviews.reviewCount) * 100"
                 status="warning"
                 style="display: inline-block; width: 15rem"
               >
@@ -83,7 +83,7 @@
         <el-col :span="12">
           <div style="font-size: 1.2rem; font-weight: 600">评分拆解</div>
           <el-form class="review-breakdown">
-            <el-form-item v-for="(v, k) in reviews.generalBreakDown" :key="k">
+            <el-form-item v-for="(v, k) in reviews.generalRateBreakDown" :key="k">
               <template #label>
                 <span style="font-size: 1rem">{{ generalRateBreakDownMap[k] }}</span>
               </template>
@@ -102,26 +102,26 @@
         <el-divider />
         <el-row class="review-user-info">
           <el-col :span="2">
-            <el-image class="review-user-avatar" :src="review.reviewUserAvatar" />
+            <el-avatar :src="review.user.avatar" />
           </el-col>
           <el-col :span="21">
             <div class="review-user-nickname">
-              <span>{{ review.reviewUserNickname }}</span>
+              <span>{{ review.user.nickname }}</span>
             </div>
-            <div class="review-user-from">{{ review.reviewUserFrom }}</div>
+            <div class="review-user-from">{{ review.user.country }}</div>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="2"></el-col>
           <el-col :span="21">
             <el-rate
-              v-model="review.reviewRate"
+              v-model="review.rate"
               disabled
               show-score
               text-color="#ff9900"
-              :score-template="'{value} | ' + review.createdAt"
+              :score-template="'{value} | ' + tsToStr(review.timeCreated)"
             />
-            <div>{{ review.reviewContent }}</div>
+            <div class="review-comment">{{ review.comment }}</div>
           </el-col>
         </el-row>
       </div>
@@ -144,14 +144,44 @@
 
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
-import type { Service } from '@/model'
+import type { Service, BreadScrumb, CourseCategory, ServiceGoodsReview } from '@/model'
 import { TUTOR_LEVEL } from '@/constants'
+import { ArrowRight } from '@element-plus/icons-vue'
+import { lowerCase } from 'lodash';
+import { tsToStr } from '@/utils';
 
-defineProps({
+const props = defineProps({
   serviceGoods: {
     type: Object as PropType<Service>,
     required: true
   }
+})
+
+const breadScrumb = ref<BreadScrumb[]>([{
+  name: props.serviceGoods.businessType,
+  path: 'application'
+}])
+const getCourseCategoryFullPath = (courseCategory: CourseCategory): string => {
+  if (courseCategory.parent) {
+    const fullPath = getCourseCategoryFullPath(courseCategory.parent) + '/' + lowerCase(courseCategory.englishName).split(' ').join('_')
+    breadScrumb.value.push({
+      name: courseCategory.chineseName,
+      path: fullPath
+    })
+    return fullPath
+  } else {
+    const fullPath = lowerCase(courseCategory.englishName).split(' ').join('_')
+    breadScrumb.value.push({
+      name: courseCategory.chineseName,
+      path: fullPath
+    })
+    return fullPath
+  }
+}
+getCourseCategoryFullPath(props.serviceGoods.courseCategory!)
+breadScrumb.value.push({
+  name: '当前位置',
+  path: ''
 })
 
 const mainImageIndex = ref(0)
@@ -169,33 +199,38 @@ const generalRateBreakDownMap = {
   serviceAsDescription: '服务与描述一致',
   willRecommendToFriends: '会推荐给朋友'
 }
-const reviews = ref({
-  generalStar: [137, 11, 21, 2, 0],
-  generalBreakDown: {
+const reviews = ref<ServiceGoodsReview>({
+  generalStarCount: [137, 11, 21, 2, 0],
+  generalRateBreakDown: {
     communication: 4.7,
     serviceAsDescription: 5.0,
     willRecommendToFriends: 4.5
   },
-  allCnt: 171,
+  reviewCount: 171,
   reviews: [
     {
-      reviewUserAvatar: '/src/assets/home/banner.svg',
-      reviewUserNickname: 'Online_tutor',
-      reviewUserFrom: 'University of Manchester',
-      reviewRate: 5.0,
-      reviewContent:
+      user: {
+        id: '1',
+        avatar: '/src/assets/home/banner.svg',
+        nickname: 'Online_tutor',
+        country: '中国',
+      },
+      rate: 5.0,
+      comment:
         '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-      createdAt: '2023-03-22'
+        timeCreated: 1681909781
+    }, {
+      user: {
+        id: '1',
+        avatar: '/src/assets/home/banner.svg',
+        nickname: 'Online_tutor',
+        country: '中国',
+      },
+      rate: 5.0,
+      comment:
+        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
+        timeCreated: 1681909781
     },
-    {
-      reviewUserAvatar: '/src/assets/home/banner.svg',
-      reviewUserNickname: 'Online_tutor',
-      reviewUserFrom: 'University of Manchester',
-      reviewRate: 5.0,
-      reviewContent:
-        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-      createdAt: '2023-03-22'
-    }
   ]
 })
 </script>
@@ -251,15 +286,13 @@ const reviews = ref({
   margin: 2rem 0;
   .review-user-info {
     display: flex;
-    .review-user-avatar {
-      width: 3rem;
-    }
     .review-user-nickname {
       font-size: 1rem;
       font-weight: bold;
     }
     .review-user-from {
-      padding-top: 0.5rem;
+      font-size: .9rem;
+      padding-top: 0.3rem;
       color: orange;
     }
   }
@@ -270,8 +303,12 @@ const reviews = ref({
       --el-rate-font-size: 1.1rem;
     }
   }
+  .review-comment {
+    margin-top: .5rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
 }
-
 .service-tag {
   margin: 0 3px;
 }

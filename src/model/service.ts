@@ -1,3 +1,4 @@
+import type { OrderReview } from './order'
 import type { TutorBasicInfo } from './tutor'
 import type { CourseCategory } from './university'
 
@@ -64,6 +65,17 @@ export interface ServiceBasicInfo {
   averageRate: number
   price: string
   status: number
+}
+
+export interface ServiceGoodsReview {
+  generalStarCount: number[]
+  generalRateBreakDown: {
+    communication: number,
+    serviceAsDescription: number,
+    willRecommendToFriends: number
+  },
+  reviewCount: number,
+  reviews: OrderReview[]
 }
 
 /**

@@ -24,3 +24,10 @@ export interface Order {
 
   orderStatus: number
 }
+
+export interface OrderReview {
+  user: UserBaseInfo
+  rate: number
+  comment: string
+  timeCreated: number
+}
