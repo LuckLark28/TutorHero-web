@@ -83,7 +83,7 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="SingleServicePricePackage.basic"
+                :data="pricePackage.basic"
                 ref="basicRef"
                 :title="'基础套餐'"
                 :business-type="basicInfo.businessType"
@@ -94,7 +94,7 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="SingleServicePricePackage.standard"
+                :data="pricePackage.standard"
                 ref="standardRef"
                 :title="'标准套餐'"
                 :business-type="basicInfo.businessType"
@@ -105,7 +105,7 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="SingleServicePricePackage.premium"
+                :data="pricePackage.premium"
                 ref="premiumRef"
                 :title="'高级套餐'"
                 :business-type="basicInfo.businessType"
@@ -123,7 +123,7 @@
       </div>
       <div style="display: flex; justify-content: space-between; margin-top: 1rem">
         <el-button size="large" @click="handleLastStep">上一步</el-button>
-        <el-button size="large" type="primary" @click="saveAndNextStep">保存 & 下一步</el-button>
+        <el-button size="large" type="primary" @click="saveAndNextStep">下一步</el-button>
       </div>
     </div>
   </div>
@@ -138,13 +138,10 @@ import priceColumn from './components/priceColumn.vue'
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 
 const serviceStore = useServiceStore()
-const { basicInfo } = storeToRefs(serviceStore)
-
-// 如果已经填写过数据
-const SingleServicePricePackage = serviceStore.pricePackage
+const { basicInfo, pricePackage } = storeToRefs(serviceStore)
 
 const isMorePackage = ref(false)
-if (SingleServicePricePackage.standard != undefined) {
+if (pricePackage.value.standard != undefined) {
   isMorePackage.value = true
 }
 

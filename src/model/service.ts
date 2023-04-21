@@ -70,11 +70,11 @@ export interface ServiceBasicInfo {
 export interface ServiceGoodsReview {
   generalStarCount: number[]
   generalRateBreakDown: {
-    communication: number,
-    serviceAsDescription: number,
+    communication: number
+    serviceAsDescription: number
     willRecommendToFriends: number
-  },
-  reviewCount: number,
+  }
+  reviewCount: number
   reviews: OrderReview[]
 }
 

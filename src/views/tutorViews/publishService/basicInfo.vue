@@ -93,7 +93,7 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
+        <el-button type="primary" size="large" @click="save(formRef)">下一步</el-button>
       </el-form-item>
     </el-form>
   </div>

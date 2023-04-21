@@ -5,7 +5,7 @@
     <div class="wrapper">
       <div style="display: flex; justify-content: space-between; margin-top: 2rem">
         <div class="left">
-          <div class="bread-crumb">
+          <!-- <div class="bread-crumb">
             <el-breadcrumb :separator-icon="ArrowRight" style="font-size: 1rem">
               <el-breadcrumb-item
                 :to="{ path: item.path }"
@@ -15,7 +15,7 @@
                 {{ item.title }}
               </el-breadcrumb-item>
             </el-breadcrumb>
-          </div>
+          </div> -->
           <h2>
             {{ service.serviceTitle }}
           </h2>
@@ -247,6 +247,7 @@
 </template>
 
 <script setup lang="ts">
+// decprecated
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
@@ -287,7 +288,6 @@ const { serviceId, from } = router.currentRoute.value.query
 
 console.log(from!.toString())
 breadCrumbs.value = routeToScrumb(router, from!.toString())
-
 
 const service = ref({
   imageUrls: [

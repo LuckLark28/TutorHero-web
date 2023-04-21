@@ -3,31 +3,42 @@
     <el-card style="position: sticky; top: 2rem">
       <div>
         <el-tabs type="border-card">
-          <el-tab-pane :label="['基础套餐', '标准套餐', '高级套餐'][index]" v-for="(item, index) in packages" :key="index">
+          <el-tab-pane
+            :label="['基础套餐', '标准套餐', '高级套餐'][index]"
+            v-for="(item, index) in packages"
+            :key="index"
+          >
             <div class="package-wrapper">
-              <div style="display: flex; justify-content: space-between;">
+              <div style="display: flex; justify-content: space-between">
                 <span class="title">{{ item.name }}</span>
                 <span class="price">{{ currencyFormat(item.price) }}</span>
               </div>
               <p class="detail">{{ item.detail }}</p>
-              <div style="display: flex;">
+              <div style="display: flex">
                 <span class="field-with-icon">
-                  <el-icon style="margin-right: .3rem;"><Clock /></el-icon>{{ item.deliveryTime }} 天交付
+                  <el-icon style="margin-right: 0.3rem"><Clock /></el-icon
+                  >{{ item.deliveryTime }} 天交付
                 </span>
                 <span class="field-with-icon" v-if="item.revisionTimes">
-                  <el-icon style="margin-right: .3rem;"><Refresh /></el-icon>{{ item.revisionTimes }} 次修改
+                  <el-icon style="margin-right: 0.3rem"><Refresh /></el-icon
+                  >{{ item.revisionTimes }} 次修改
                 </span>
                 <span class="field-with-icon" v-if="item.includingPlayback">
-                  <el-icon style="margin-right: .3rem;"><RefreshRight /></el-icon>无限次回放
+                  <el-icon style="margin-right: 0.3rem"><RefreshRight /></el-icon>无限次回放
                 </span>
               </div>
               <div>
                 <el-collapse v-model="activeCollapse">
                   <el-collapse-item apse-item title="服务包括" name="1">
-                    <p v-for="key in APPLICATION_EXTRA_FIELDS" :key="key" :class="activateExtraFieldClass(item[key as keyof SingleServicePricePackage])">
+                    <p
+                      v-for="key in APPLICATION_EXTRA_FIELDS"
+                      :key="key"
+                      :class="activateExtraFieldClass(item[key as keyof SingleServicePricePackage])"
+                    >
                       <el-icon><Check /></el-icon>
                       <span class="extra-field" v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) !== -1">
-                        {{ item[key as keyof SingleServicePricePackage] }} 篇 {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
+                        {{ item[key as keyof SingleServicePricePackage] }} 篇
+                        {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
                       </span>
                       <span class="extra-field" v-else>
                         {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
@@ -48,21 +59,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import type { PropType } from 'vue';
-import type { ServicePricePakcages, SingleServicePricePackage } from '@/model';
-import { currencyFormat } from '@/utils';
-import {PRICE_PACKAGE_EXTRA_FIELD_MAP, EXTRA_FIELD_IN_NUMBER, APPLICATION_EXTRA_FIELDS } from '@/constants'
+import { ref } from 'vue'
+import type { PropType } from 'vue'
+import type { ServicePricePakcages, SingleServicePricePackage } from '@/model'
+import { currencyFormat } from '@/utils'
+import {
+  PRICE_PACKAGE_EXTRA_FIELD_MAP,
+  EXTRA_FIELD_IN_NUMBER,
+  APPLICATION_EXTRA_FIELDS
+} from '@/constants'
 
 const props = defineProps({
   pricePakcages: {
     type: Object as PropType<ServicePricePakcages>,
-    required: true,
-  },
+    required: true
+  }
 })
 
 const activateExtraFieldClass = (value: any) => {
-  return (value !== false && value !== 0) ? 'active-extra-field' : 'inactive-extra-field'
+  return value !== false && value !== 0 ? 'active-extra-field' : 'inactive-extra-field'
 }
 
 const activeCollapse = ref<string[]>([])
@@ -87,25 +102,25 @@ if (props.pricePakcages.standard) {
     line-height: 1.2rem;
   }
   .detail {
-    color: var(--el-text-color-regular)
+    color: var(--el-text-color-regular);
   }
   .field-with-icon {
     display: flex;
     margin-right: 1rem;
   }
   .extra-field {
-    margin-left: .3rem;
+    margin-left: 0.3rem;
   }
   .active-extra-field {
     color: var(--el-color-primary);
   }
   .inactive-extra-field {
-    color: var(--el-color-info)
+    color: var(--el-color-info);
   }
 }
 
 :deep(.el-tabs__nav) {
-  width: 100%
+  width: 100%;
 }
 :deep(.el-tabs__item) {
   width: 33.4%;

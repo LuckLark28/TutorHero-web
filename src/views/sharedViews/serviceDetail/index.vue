@@ -2,8 +2,27 @@
   <div>
     <tutorGlobalHeader v-if="userInfo.isTutor" />
     <customerGlobalHeader v-else />
+    <!-- <navigator /> -->
     <div class="wrapper">
-      <div style="display: flex; justify-content: space-between; margin-top: 2rem">
+      <el-skeleton v-if="loading" :rows="10" animated style="margin-top: 2rem">
+        <template #template>
+          <div style="display: flex; justify-content: space-between; margin-top: 2rem">
+            <div class="left">
+              <el-skeleton-item variant="image" style="width: 40.5rem; height: 18rem" />
+              <div style="padding: 1rem 0 0" v-for="item in 5" :key="item">
+                <el-skeleton-item variant="h1" />
+              </div>
+            </div>
+            <div class="right">
+              <el-skeleton-item variant="rect" style="width: 100%; height: 20rem" />
+              <div style="padding: 1rem 0 0" v-for="item in 1" :key="item">
+                <el-skeleton-item variant="h1" style="height: 5rem" />
+              </div>
+            </div>
+          </div>
+        </template>
+      </el-skeleton>
+      <div v-else style="display: flex; justify-content: space-between; margin-top: 2rem">
         <div class="left">
           <serviceDetail v-if="serviceGoods.title" :service-goods="serviceGoods" />
         </div>
@@ -11,7 +30,7 @@
           <pricePackage
             v-if="serviceGoods.pricePackages.basic.name"
             :price-pakcages="serviceGoods.pricePackages"
-            style="position: sticky; top: 2rem;"
+            style="position: sticky; top: 2rem"
           />
         </div>
       </div>
@@ -31,6 +50,7 @@ import { useRouter } from 'vue-router'
 import { serviceGetServiceGoods } from '@/api'
 import serviceDetail from './serviceDetail.vue'
 import pricePackage from './pricePackage.vue'
+// import navigator from './navigator.vue'
 
 const router = useRouter()
 
@@ -64,10 +84,14 @@ const serviceGoods = ref<Service>({
   },
   searchTags: []
 })
+
+const loading = ref(true)
 serviceGetServiceGoods(serviceGoodsId).then((res) => {
   const data = res.data
   if (data) {
     serviceGoods.value = data
+    loading.value = false
+    console.log(data)
   }
 })
 </script>

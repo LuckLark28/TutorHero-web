@@ -125,7 +125,7 @@
         <el-table-column label="操作" fixed="right">
           <template #default="scope">
             <textActionButton @click="preview(scope.row.id)">查看</textActionButton>
-            <textActionButton type="warning" @click="preview(scope.row.id)">修改</textActionButton>
+            <textActionButton type="warning" @click="edit(scope.row.id)">修改</textActionButton>
             <textActionButton type="danger" @click="preview(scope.row.id)">
               暂停服务
             </textActionButton>
@@ -187,7 +187,10 @@ const courseCategoryFilterHandler = (
 
 const preview = (id: number) => {
   window.open('/service/' + id, '_blank')
-  console.log(id)
+}
+
+const edit = (id: number) => {
+  window.open('publish-service?id=' + id, '_blank')
 }
 
 serviceGetServiceGoodsPageByTutor(serviceGoodsStatus.value).then((res) => {

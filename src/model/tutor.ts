@@ -30,7 +30,7 @@ export interface EducationBackgroundForm {
 
 export interface Tutor {
   id?: string
-  name: string
+  name?: string
   nickname: string
   avatar: string
   country?: string

@@ -215,7 +215,7 @@ const props = defineProps({
     }
   }
 })
-const emits = defineEmits(['hasChanged'])
+const emits = defineEmits(['hasChanged', 'update:data'])
 
 const formRef = ref<FormInstance>()
 const form = ref<SingleServicePricePackage>(props.data)
@@ -274,6 +274,7 @@ const validateForm = () => {
 watch(
   form,
   () => {
+    emits('update:data', form.value)
     emits('hasChanged', true)
   },
   {

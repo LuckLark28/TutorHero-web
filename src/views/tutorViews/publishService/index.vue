@@ -7,7 +7,10 @@
       </div>
     </div>
     <div class="wrapper">
-      <el-card style="width: 60rem; margin: 2rem auto; padding: 1rem 2rem">
+      <el-card
+        style="width: 60rem; margin: 2rem auto; padding: 1rem 2rem"
+        v-if="!serviceGoodsId || loaded"
+      >
         <basicInfo
           @handleNextStep="nextStep"
           :hidden="stepValue !== 0"
@@ -29,13 +32,46 @@ import basicInfo from './basicInfo.vue'
 import description from './description.vue'
 import price from './price.vue'
 import preview from './preview.vue'
+import { useRouter } from 'vue-router'
+import { serviceGetServiceGoods } from '@/api'
+import { useLoginStore, useServiceStore } from '@/store'
+import { responseUnwrapper } from '@/utils'
+
+const router = useRouter()
+const serviceGoodsId = router.currentRoute.value.query.id as string
+
+const store = useServiceStore()
+const loaded = ref(false)
+const userStore = useLoginStore()
+
+if (serviceGoodsId) {
+  serviceGetServiceGoods(serviceGoodsId).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data && data?.tutorBasicInfo?.id === userStore.userInfo.id) {
+      store.setBasicInfo({
+        title: data.title,
+        courseCategory: data.courseCategory!.chineseName,
+        courseCategoryId: data.courseCategory!.id,
+        searchTags: data.searchTags,
+        businessType: data.businessType
+      })
+      store.setPricePackage({
+        ...data.pricePackages
+      })
+      store.setDescription({
+        description: data.description,
+        images: data.images
+      })
+      loaded.value = true
+    }
+  })
+}
 
 const stepValue = ref(0)
 const stepTitles = ref(['基础信息', '配置价格', '商品详情', '立即发布'])
 const nextStep = (step: number) => {
   stepValue.value = step
 }
-
 const stepJumpEnabeld = ref(true)
 const freezeStepJump = (isChanged: boolean) => {
   stepJumpEnabeld.value = !isChanged

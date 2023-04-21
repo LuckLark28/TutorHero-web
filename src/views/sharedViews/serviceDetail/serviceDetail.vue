@@ -53,7 +53,7 @@
         </div>
       </el-scrollbar>
     </div>
-    <div class="service-description">
+    <div class="service-description" id="service-description">
       <h2>关于这个学术服务</h2>
       <div v-html="serviceGoods.description"></div>
     </div>
@@ -147,8 +147,8 @@ import { ref, type PropType } from 'vue'
 import type { Service, BreadScrumb, CourseCategory, ServiceGoodsReview } from '@/model'
 import { TUTOR_LEVEL } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
-import { lowerCase } from 'lodash';
-import { tsToStr } from '@/utils';
+import { lowerCase } from 'lodash'
+import { tsToStr } from '@/utils'
 
 const props = defineProps({
   serviceGoods: {
@@ -157,13 +157,18 @@ const props = defineProps({
   }
 })
 
-const breadScrumb = ref<BreadScrumb[]>([{
-  name: props.serviceGoods.businessType,
-  path: 'application'
-}])
+const breadScrumb = ref<BreadScrumb[]>([
+  {
+    name: props.serviceGoods.businessType,
+    path: 'application'
+  }
+])
 const getCourseCategoryFullPath = (courseCategory: CourseCategory): string => {
   if (courseCategory.parent) {
-    const fullPath = getCourseCategoryFullPath(courseCategory.parent) + '/' + lowerCase(courseCategory.englishName).split(' ').join('_')
+    const fullPath =
+      getCourseCategoryFullPath(courseCategory.parent) +
+      '/' +
+      lowerCase(courseCategory.englishName).split(' ').join('_')
     breadScrumb.value.push({
       name: courseCategory.chineseName,
       path: fullPath
@@ -213,24 +218,25 @@ const reviews = ref<ServiceGoodsReview>({
         id: '1',
         avatar: '/src/assets/home/banner.svg',
         nickname: 'Online_tutor',
-        country: '中国',
+        country: '中国'
       },
       rate: 5.0,
       comment:
         '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-        timeCreated: 1681909781
-    }, {
+      timeCreated: 1681909781
+    },
+    {
       user: {
         id: '1',
         avatar: '/src/assets/home/banner.svg',
         nickname: 'Online_tutor',
-        country: '中国',
+        country: '中国'
       },
       rate: 5.0,
       comment:
         '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-        timeCreated: 1681909781
-    },
+      timeCreated: 1681909781
+    }
   ]
 })
 </script>
@@ -291,7 +297,7 @@ const reviews = ref<ServiceGoodsReview>({
       font-weight: bold;
     }
     .review-user-from {
-      font-size: .9rem;
+      font-size: 0.9rem;
       padding-top: 0.3rem;
       color: orange;
     }
@@ -304,7 +310,7 @@ const reviews = ref<ServiceGoodsReview>({
     }
   }
   .review-comment {
-    margin-top: .5rem;
+    margin-top: 0.5rem;
     font-size: 1rem;
     line-height: 1.5rem;
   }
