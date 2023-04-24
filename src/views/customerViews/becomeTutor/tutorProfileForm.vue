@@ -77,9 +77,10 @@
             <el-option label="英语" value="英文" />
           </el-select>
         </el-form-item>
-        <el-form-item>
+        <div style="display: flex; justify-content: center;">
+          <el-button size="large" @click="lastStep">上一步</el-button>
           <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
-        </el-form-item>
+        </div>
       </el-form>
     </div>
   </div>
@@ -94,7 +95,8 @@ import 'element-plus/theme-chalk/el-select.css'
 import imageUploader from '@/components/imageUploader.vue'
 import { tutorSaveProfile, tutorGetProfile } from '@/api'
 import { responseUnwrapper } from '@/utils'
-import router from '@/router'
+
+const emits = defineEmits(['lastStep', 'nextStep'])
 
 // form 表单逻辑
 const uploadRef = ref()
@@ -140,6 +142,10 @@ tutorGetProfile().then((res) => {
   loading.value = false
 })
 
+const lastStep = () => {
+  emits('lastStep')
+}
+
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {
   if (!formEl) return
@@ -157,7 +163,7 @@ const save = (formEl: FormInstance | undefined) => {
           const data = responseUnwrapper(res)
           if (data) {
             ElMessage.success('保存成功')
-            router.push('/become-tutor-progress/step3')
+            emits('nextStep')
           }
         })
       } else {

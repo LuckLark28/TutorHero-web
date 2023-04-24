@@ -14,7 +14,11 @@
         height="800px"
         v-if="getFileType(file.name) === 'pdf'"
       />
-      <el-image :src="file.url" v-if="getFileType(file.name) === 'image'" style="display: flex; align-self: center;" />
+      <el-image
+        :src="file.url"
+        v-if="getFileType(file.name) === 'image'"
+        style="display: flex; align-self: center"
+      />
       <el-empty v-if="getFileType(file.name) === 'unknown'"></el-empty>
     </el-dialog>
   </div>

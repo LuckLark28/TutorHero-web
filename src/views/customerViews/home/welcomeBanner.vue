@@ -4,7 +4,7 @@
       <span class="welcome-title">Hi {{ 'username' }}</span>
       <br />
       <span class="welcome-message">课程跟不上? 快去配对专属你的tutor!</span>
-      <el-button class="welcome-btn" type="primary" size="large" @click="postDemand">
+      <el-button class="welcome-btn" type="primary" size="large" @click="postDemand" disabled>
         发布需求
       </el-button>
     </el-card>

@@ -135,6 +135,8 @@ const handleAction = () => {
   if (!userInfo.id) {
     showLoginDialog.value = true
   } else {
+    console.log(router.getRoutes());
+
     router.push('/become-tutor-progress')
   }
 }

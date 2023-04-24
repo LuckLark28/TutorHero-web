@@ -1,5 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
+
 const publicRoutes: RouteRecordRaw[] = [
   {
     path: '/',

@@ -194,7 +194,7 @@ const save = (formEl: FormInstance | undefined) => {
 </script>
 
 <style scoped lang="less">
-@import url('../../customerViews/becomeTutor/form.less');
+@import url('@/views/customerViews/becomeTutor/form.less');
 :deep(.el-form-item__label) {
   height: auto;
 }

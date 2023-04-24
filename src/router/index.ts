@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
-import publicRoutes from './publicRouter'
+import publicRoutes from './public'
 import tutorHelpRoutes from './customer'
 import tutorRoutes from './tutor'
 import commonRoutes from './common'

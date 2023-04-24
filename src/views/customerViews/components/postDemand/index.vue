@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, defineEmits } from 'vue'
+import { ref } from 'vue'
 import { Edit, Calendar, SuccessFilled } from '@element-plus/icons-vue'
 import briefDescriptionForm from './briefDescriptionForm.vue'
 import timeAndBudgetForm from './timeAndBudgetForm.vue'

@@ -1,5 +1,5 @@
 <template>
-  <div class="wrapper">
+  <div>
     <div>
       <h1>学历背景</h1>
       <p>完善你的学历背景</p>
@@ -164,16 +164,16 @@
           @change="handleChangeAbilities"
         />
       </el-form-item>
-      <el-form-item>
+      <div style="display: flex; justify-content: center;">
+        <el-button size="large" @click="lastStep()">上一步</el-button>
         <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
-      </el-form-item>
+      </div>
     </el-form>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
-import { useRouter } from 'vue-router'
 import type {
   EducationBackgroundForm,
   TutorEducation,
@@ -195,7 +195,7 @@ import { responseUnwrapper, tsToStr } from '@/utils'
 import imageUploader from '@/components/imageUploader.vue'
 import type { TutorEducationDTO } from '@/api/user/dto'
 
-const router = useRouter()
+const emits = defineEmits(['lastStep', 'nextStep'])
 
 // 表单信息
 const formRef = ref<FormInstance>()
@@ -364,6 +364,12 @@ const handleChangeAbilities = () => {
   console.log(educationBackground.abilities)
 }
 
+const lastStep = () => {
+  console.log('lastStep');
+
+  emits('lastStep')
+}
+
 // 最后的完成按钮
 const save = (formRef: any) => {
   formRef.validate((valid: boolean) => {
@@ -378,7 +384,7 @@ const save = (formRef: any) => {
         const data = responseUnwrapper(res)
         if (data) {
           ElMessage.success('保存成功')
-          router.push('/become-tutor-progress/step4')
+          emits('nextStep')
         }
       })
     } else {

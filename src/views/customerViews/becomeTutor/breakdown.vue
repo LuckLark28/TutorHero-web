@@ -1,8 +1,8 @@
 <template>
   <div class="wrapper">
     <el-container>
-      <el-aside width="50%">
-        <el-image src="/src/assets/home/banner.svg"></el-image>
+      <el-aside width="50%" style="height: 100%; margin: auto;">
+        <el-image src="/src/assets/becomeTutor/breakdown-banner.jpg" style="margin-right: 3rem;" />
       </el-aside>
       <el-main>
         <h1>准备好成为 tutor hero 了吗？</h1>
@@ -12,7 +12,7 @@
           <div v-for="(item, index) in steps" :key="index">
             <el-row>
               <el-col :span="2">
-                <el-icon size="35">
+                <el-icon size="25">
                   <Edit v-if="item.icon === 'edit'" />
                   <Document v-else-if="item.icon === 'document'" />
                   <Present v-else-if="item.icon === 'present'" />
@@ -33,9 +33,9 @@
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
 
-const router = useRouter()
+const emits = defineEmits(['nextStep'])
+
 
 const steps = [
   {
@@ -45,7 +45,7 @@ const steps = [
   },
   {
     title: '了解平台规约',
-    description: '了解平台规约，了解怎么样才能成为一个优秀的 tutor hero',
+    description: '了解怎么样才能成为一个优秀的 tutor hero',
     icon: 'document'
   },
   {
@@ -56,15 +56,11 @@ const steps = [
 ]
 
 const start = () => {
-  router.push('/become-tutor-progress/step2')
+  emits('nextStep')
 }
 </script>
 
 <style scoped lang="less">
-.wrapper {
-  width: 80%;
-  margin: 3rem auto;
-}
 
 .step-title {
   font-size: 1.2rem;

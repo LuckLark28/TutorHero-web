@@ -67,8 +67,6 @@ const uploadRef = ref<UploadInstance>()
 
 props.savedImages.forEach((element) => {
   if (element) {
-    console.log('========')
-
     renderImages.value.push({
       url: element.toString(),
       name: ''
@@ -114,35 +112,41 @@ const startUpload = () => {
   }
 
   // 获取 minio 上传地址
+
   const newImages = renderImages.value.filter((e) => !e.url!.startsWith('http'))
+  console.log(newImages);
   const oldImages = renderImages.value.filter((e) => e.url!.startsWith('http'))
   return new Promise((resolve) => {
-    minioGetUploadUrl(newImages.length).then((res) => {
-      const data = responseUnwrapper(res)
-      if (data) {
-        const promises = []
-        for (let index = 0; index < newImages.length; index++) {
-          promises.push(
-            new Promise((resolve2) => {
-              const image = newImages[index]
-              const uploadUrl = data[index].actionUrl
-              const downloadUrl =
-                import.meta.env.VITE_APP_MINIO_URL + data[index].dir + data[index].fileName
-              minioUploadFile(uploadUrl, image.raw!).then(() => {
-                renderImages.value.filter((e) => e.raw === image.raw)[0].url = downloadUrl
-                resolve2(downloadUrl)
+    if (newImages.length == 0) {
+      resolve(oldImages.map((e) => e.url))
+    } else {
+      minioGetUploadUrl(newImages.length).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          const promises = []
+          for (let index = 0; index < newImages.length; index++) {
+            promises.push(
+              new Promise((resolve2) => {
+                const image = newImages[index]
+                const uploadUrl = data[index].actionUrl
+                const downloadUrl =
+                  import.meta.env.VITE_APP_MINIO_URL + data[index].dir + data[index].fileName
+                minioUploadFile(uploadUrl, image.raw!).then(() => {
+                  renderImages.value.filter((e) => e.raw === image.raw)[0].url = downloadUrl
+                  resolve2(downloadUrl)
+                })
               })
+            )
+          }
+          Promise.all(promises).then((res) => {
+            oldImages.forEach((e) => {
+              res.push(e.url)
             })
-          )
-        }
-        Promise.all(promises).then((res) => {
-          oldImages.forEach((e) => {
-            res.push(e.url)
+            resolve(res)
           })
-          resolve(res)
-        })
-      }
-    })
+        }
+      })
+    }
   })
 }
 defineExpose({ startUpload })

@@ -44,29 +44,30 @@
           <el-button v-else type="success" disabled size="large">已认证</el-button>
         </el-form-item>
         <el-divider></el-divider>
-        <el-form-item>
+        <div style="display: flex; justify-content: center;">
+          <el-button size="large" @click="lastStep"> 上一步</el-button>
           <el-button size="large" type="primary" @click="submit">搞定！去发布商品！</el-button>
-        </el-form-item>
+        </div>
       </el-form>
     </div>
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="30%">
+      <login-email
+        :after-login-redirect="'#'"
+        :button-text="'立即绑定'"
+        v-if="openDialogType === 'email'"
+        @handleCloseDialog="dialogVisible = false"
+      />
+      <login-weixin
+        v-else-if="openDialogType === 'wechat'"
+        @handleCloseDialog="dialogVisible = false"
+      />
+      <login-phone
+        :button-text="'立即绑定'"
+        v-else-if="openDialogType === 'phone'"
+        @handleCloseDialog="dialogVisible = false"
+      />
+    </el-dialog>
   </div>
-  <el-dialog v-model="dialogVisible" :title="dialogTitle" width="30%">
-    <login-email
-      :after-login-redirect="'#'"
-      :button-text="'立即绑定'"
-      v-if="openDialogType === 'email'"
-      @handleCloseDialog="dialogVisible = false"
-    />
-    <login-weixin
-      v-else-if="openDialogType === 'wechat'"
-      @handleCloseDialog="dialogVisible = false"
-    />
-    <login-phone
-      :button-text="'立即绑定'"
-      v-else-if="openDialogType === 'phone'"
-      @handleCloseDialog="dialogVisible = false"
-    />
-  </el-dialog>
 </template>
 
 <script setup lang="ts">
@@ -116,6 +117,11 @@ const openDialog = (type: string) => {
 }
 
 loginStore.reloadUserInfo()
+
+const emits = defineEmits(['lastStep'])
+const lastStep = () => {
+  emits('lastStep')
+}
 
 const submit = () => {
   let cnt = 0
