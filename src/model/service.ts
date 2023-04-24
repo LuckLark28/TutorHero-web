@@ -39,7 +39,7 @@ export interface PricePackageExtraFields {
 
 export interface Service {
   id: string
-  tutorBasicInfo?: TutorBasicInfo
+  tutorId: string
   // 这个是主图的 url
 
   title: string

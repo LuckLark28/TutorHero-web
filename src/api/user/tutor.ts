@@ -13,9 +13,21 @@ export function tutorSaveTutorEducation(
   })
 }
 
-export function tutorGetTutorEducation(): Promise<ResponseWrapper<TutorEducation[]>> {
+export function tutorGetTutorEducation(tutorId?: string): Promise<ResponseWrapper<TutorEducation[]>> {
   return httpRequest.get({
-    url: '/tutor/tutor-education-by-user'
+    url: '/tutor/tutor-education-by-user',
+    params: {
+      tutorId
+    }
+  })
+}
+
+export function tutorGetTutorHighestEducation(tutorId?: string): Promise<ResponseWrapper<TutorEducation>> {
+  return httpRequest.get({
+    url: '/tutor/tutor-highest-education',
+    params: {
+      tutorId
+    }
   })
 }
 
@@ -38,7 +50,7 @@ export function tutorSaveProfile(payload: TutorDTO): Promise<ResponseWrapper<Tut
 }
 
 export function tutorGetProfile(
-  tutorId: string | undefined = undefined
+  tutorId: string | undefined
 ): Promise<ResponseWrapper<Tutor>> {
   return httpRequest.get({
     url: '/tutor',

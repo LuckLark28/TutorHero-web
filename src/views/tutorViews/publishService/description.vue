@@ -4,14 +4,14 @@
       <span class="title">商品主图</span>
     </div>
     <p>图片 宽高比 为 9:5, 第一张主图尤其重要噢～</p>
-    <imageUploader :max-count="5" :saved-images="images" ref="imageRef" />
+    <imageUploader :max-count="1000" :saved-images="images" ref="imageRef" />
     <el-divider />
     <div>
       <span class="title">商品详情</span>
-      <el-button type="primary" link @click="dialogVisible = true">查看事例</el-button>
+      <!-- <el-button type="primary" link @click="dialogVisible = true">查看事例</el-button> -->
     </div>
     <p>详细介绍一下你要发布的服务商品吧！</p>
-    <richTextEditor v-model="description" />
+    <richTextEditor :max-words="12" ref="rickTextEditorRef" v-model="description" />
     <div style="display: flex; justify-content: space-between; margin-top: 1rem">
       <el-button size="large" @click="handleLastStep">上一步</el-button>
       <el-button type="primary" size="large" @click="save"> 保存 & 下一步 </el-button>
@@ -34,11 +34,16 @@ const emits = defineEmits(['handleNextStep', 'hasChanged'])
 const serviceStore = useServiceStore()
 
 const images = ref([...serviceStore.description.images])
+const rickTextEditorRef = ref()
 const description = ref(serviceStore.description.description)
 const imageRef = ref()
 const save = () => {
   if (description.value === '') {
     ElMessage.warning('请填写商品详情')
+    return
+  } else if (rickTextEditorRef.value.editorPureText.length < 50) {
+    ElMessage.warning('商品详情至少需要 50 字')
+    console.log(rickTextEditorRef.value.editorPureText.length);
     return
   }
   imageRef.value.startUpload().then((res: string[]) => {

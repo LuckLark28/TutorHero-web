@@ -13,12 +13,15 @@
       :mode="mode"
       @onCreated="handleCreated"
     />
+    <div style="padding: 10px; display: flex; justify-content: right;">
+      <span>{{ editorPureText.length }} / {{ maxWords }}</span>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import '@wangeditor/editor/dist/css/style.css' // 引入 css
-import { onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
 import type { IDomEditor } from '@wangeditor/editor'
 
@@ -26,6 +29,12 @@ const props = defineProps({
   modelValue: {
     type: String,
     required: true
+  },
+  maxWords: {
+    type: Number,
+    default() {
+      return 10000
+    }
   }
 })
 const emit = defineEmits(['update:modelValue'])
@@ -33,25 +42,29 @@ const emit = defineEmits(['update:modelValue'])
 // 编辑器实例，必须用 shallowRef
 const editorRef = shallowRef()
 
+// 获取纯文本
+const editorPureText = ref('')
+
 // 内容 HTML
 const valueHtml = ref(props.modelValue)
 
 watch(
   valueHtml,
   (newVal) => {
+    if (editorRef.value.getText().length > props.maxWords) {
+      nextTick(() => {
+        valueHtml.value = props.modelValue
+      })
+      return
+    }
+
     emit('update:modelValue', newVal)
+    editorPureText.value = editorRef.value.getText()
   },
   {
     deep: true
   }
 )
-
-// 模拟 ajax 异步获取内容
-// onMounted(() => {
-//     setTimeout(() => {
-//         valueHtml.value = '<p>模拟 Ajax 异步设置内容</p>'
-//     }, 1500)
-// })
 
 const toolbarKeys = [
   {
@@ -86,7 +99,6 @@ const toolbarKeys = [
 ]
 
 const toolbarConfig = {
-  // toolbar: ['fullscreen']
   toolbarKeys
 }
 const editorConfig = { placeholder: '请输入内容...' }
@@ -103,6 +115,10 @@ const handleCreated = (editor: IDomEditor) => {
 }
 
 const mode = 'simple'
+
+defineExpose({
+  editorPureText
+})
 </script>
 
 <style scoped lang="less"></style>

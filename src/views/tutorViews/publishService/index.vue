@@ -47,7 +47,7 @@ const userStore = useLoginStore()
 if (serviceGoodsId) {
   serviceGetServiceGoods(serviceGoodsId).then((res) => {
     const data = responseUnwrapper(res)
-    if (data && data?.tutorBasicInfo?.id === userStore.userInfo.id) {
+    if (data && data?.tutorId === userStore.userInfo.id) {
       store.setBasicInfo({
         title: data.title,
         courseCategory: data.courseCategory!.chineseName,
@@ -67,7 +67,7 @@ if (serviceGoodsId) {
   })
 }
 
-const stepValue = ref(0)
+const stepValue = ref(2)
 const stepTitles = ref(['基础信息', '配置价格', '商品详情', '立即发布'])
 const nextStep = (step: number) => {
   stepValue.value = step

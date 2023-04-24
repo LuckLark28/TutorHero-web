@@ -16,12 +16,12 @@
     </h2>
     <div class="tutor-info">
       <el-space :size="10">
-        <el-avatar :src="serviceGoods.tutorBasicInfo!.avatar" fit="fill" />
+        <el-avatar :src="tutor?.avatar" fit="fill" />
         <div class="tutor-nickname">
-          {{ serviceGoods.tutorBasicInfo!.nickname }}
+          {{ tutor?.nickname }}
         </div>
         <el-divider direction="vertical" />
-        <div class="tutor-rank">{{ TUTOR_LEVEL[serviceGoods.tutorBasicInfo!.level] }}</div>
+        <div class="tutor-rank">{{ tutor && TUTOR_LEVEL[tutor.level] }}</div>
         <el-divider direction="vertical" />
         <div style="height: 100%; vertical-align: middle">
           <el-rate
@@ -57,7 +57,53 @@
       <h2>关于这个学术服务</h2>
       <div v-html="serviceGoods.description"></div>
     </div>
-    <div class="service-reviews">
+    <div class="about-tutor">
+      <h2>关于这个 tutor</h2>
+      <div class="about-tutor__title">
+        <el-avatar :src="tutor?.avatar" :size="100" />
+        <div class="about-tutor__title__nickname">
+          <div style="margin: .7rem 0;">
+            {{ tutor?.nickname }}
+          </div>
+          <el-button size="large" type="primary">联系我</el-button>
+        </div>
+      </div>
+      <el-card class="about-tutor__content">
+        <el-row>
+          <el-col :span="12">
+            <span class="tutor-item-label">最高学历: </span>
+            <p class="tutor-item-value">
+              {{ tutorEducation?.universityBasicInfo.chineseName }} -
+              {{ tutorEducation && DEGREE_MAP[tutorEducation.degree] }} -
+              {{ tutorEducation && (tutorEducation.endTime * 1000 > Date.now()) ? '在读' : '毕业' }}
+            </p>
+          </el-col>
+          <el-col :span="12">
+            <span class="tutor-item-label">所在国家: </span>
+            <p class="tutor-item-value">{{ tutor?.country }}</p>
+          </el-col>
+          <el-col :span="12">
+            <span class="tutor-item-label">tutor注册时间: </span>
+            <p class="tutor-item-value">{{  tutor && tsToStr(tutor.timeCreated).substring(0, 7) }}</p>
+          </el-col>
+          <el-col :span="12">
+            <span class="tutor-item-label">可使用语言: </span>
+            <p class="tutor-item-value">{{ tutor?.languages!.join(', ') }}</p>
+          </el-col>
+          <el-col :span="12">
+            <span class="tutor-item-label">平均回复时间: </span>
+            <p class="tutor-item-value">中国</p>
+          </el-col>
+          <el-col :span="12">
+            <span class="tutor-item-label">上次交付时间: </span>
+            <p class="tutor-item-value">中国</p>
+          </el-col>
+        </el-row>
+        <el-divider />
+        <p>{{ tutor?.biography }}</p>
+      </el-card>
+    </div>
+    <div class="service-reviews" v-if="serviceGoods.rateCount! > 0">
       <h2>{{ serviceGoods.rateCount }}条评论</h2>
       <el-row>
         <el-col :span="12">
@@ -144,16 +190,37 @@
 
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
-import type { Service, BreadScrumb, CourseCategory, ServiceGoodsReview } from '@/model'
-import { TUTOR_LEVEL } from '@/constants'
+import type { Service, BreadScrumb, CourseCategory, ServiceGoodsReview, Tutor, TutorEducation } from '@/model'
+import { TUTOR_LEVEL, DEGREE_MAP } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
-import { tsToStr } from '@/utils'
+import { responseUnwrapper, tsToStr } from '@/utils'
+import { tutorGetProfile, tutorGetTutorHighestEducation } from '@/api'
 
 const props = defineProps({
   serviceGoods: {
     type: Object as PropType<Service>,
     required: true
+  }
+})
+
+const tutor = ref<Tutor>()
+
+const tutorEducation = ref<TutorEducation> ()
+
+// 获取 tutor 的信息
+tutorGetProfile(props.serviceGoods.tutorId).then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    console.log(data);
+    tutor.value = data
+  }
+})
+tutorGetTutorHighestEducation(props.serviceGoods.tutorId).then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    console.log(data);
+    tutorEducation.value = data
   }
 })
 
@@ -278,7 +345,6 @@ const reviews = ref<ServiceGoodsReview>({
       width: 8.1rem;
       height: 4.5rem;
       border: solid 1px black;
-      // margin: 0 3px;
       margin-right: 0.5rem;
     }
   }
@@ -313,6 +379,24 @@ const reviews = ref<ServiceGoodsReview>({
     margin-top: 0.5rem;
     font-size: 1rem;
     line-height: 1.5rem;
+  }
+}
+.about-tutor {
+  .about-tutor__title {
+    display: flex;
+    .about-tutor__title__nickname {
+      font-weight: bold;
+      font-size: 1.4rem;
+      margin-left: 1rem;
+    }
+  }
+  .about-tutor__content {
+    .tutor-item-label {
+      color: var(--el-color-info-dark-2);
+    }
+    .tutor-item-value {
+      font-weight: bold;
+    }
   }
 }
 .service-tag {
