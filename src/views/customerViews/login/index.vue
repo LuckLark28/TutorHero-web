@@ -99,12 +99,11 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 import loginWeixin from './login-weixin.vue'
 import loginPhone from './login-phone.vue'
 import loginEmail from './login-email.vue'
 
-const props = defineProps({
+defineProps({
   afterLoginRedirect: {
     type: String,
     default() {

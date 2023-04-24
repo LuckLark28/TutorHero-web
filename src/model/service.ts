@@ -13,6 +13,9 @@ export interface SingleServicePricePackage {
   detail: string
   deliveryTime: string
   price: string
+}
+
+export interface PricePackageExtraFields {
   // 课程辅导相关的字段
   lessonCount?: number
   includingPlayback?: boolean
@@ -23,7 +26,7 @@ export interface SingleServicePricePackage {
   personalStatementCount?: number // ps
   resumeCount?: number // cv
   recommendLetterCount?: number // rl
-  researchProposalCount?: number // 是否
+  researchProposalCount?: number // RP
   includingDraft?: boolean // 是否提供初稿
   revisionTimes?: number // 提供修改次数
   country?: string[]
@@ -57,14 +60,15 @@ export interface Service {
 
 export interface ServiceBasicInfo {
   id: string
-  tutorBasicInfo: TutorBasicInfo
+  tutorBasicInfo?: TutorBasicInfo
   title: string
   image: string
   courseCategoryChineseName: string
-  rateCount: number
-  averageRate: number
+  rateCount?: number
+  averageRate?: number
   price: string
   status: number
+  businessType: string
 }
 
 export interface ServiceGoodsReview {

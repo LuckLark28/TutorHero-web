@@ -173,7 +173,8 @@
 import { ref, type PropType, watch } from 'vue'
 import { ElMessage, type FormInstance } from 'element-plus'
 import { moneyValidator } from '@/utils'
-import type { SingleServicePricePackage } from '@/model'
+import type { SingleServicePricePackage, PricePackageExtraFields } from '@/model'
+import { countryOptions, degreeOptions, deliveryTimeOptions } from '@/constants'
 
 const props = defineProps({
   businessType: {
@@ -185,7 +186,7 @@ const props = defineProps({
     required: true
   },
   data: {
-    type: Object as PropType<SingleServicePricePackage>,
+    type: Object as PropType<SingleServicePricePackage & PricePackageExtraFields>,
     default() {
       return {
         name: '',
@@ -218,7 +219,7 @@ const props = defineProps({
 const emits = defineEmits(['hasChanged', 'update:data'])
 
 const formRef = ref<FormInstance>()
-const form = ref<SingleServicePricePackage>(props.data)
+const form = ref<SingleServicePricePackage & PricePackageExtraFields>(props.data)
 
 const rules = ref({
   name: [
@@ -286,64 +287,6 @@ defineExpose({
   validateForm,
   form
 })
-
-const countryOptions = [
-  '美国',
-  '英国',
-  '加拿大',
-  '澳大利亚',
-  '新西兰',
-  '日本',
-  '香港',
-  '台湾',
-  '韩国',
-  '新加坡',
-  '马来西亚',
-  '其他'
-]
-const degreeOptions = ['本科', '硕士', '博士']
-const deliveryTimeOptions = [
-  {
-    label: '1天',
-    value: 1
-  },
-  {
-    label: '2天',
-    value: 2
-  },
-  {
-    label: '3天',
-    value: 3
-  },
-  {
-    label: '4天',
-    value: 4
-  },
-  {
-    label: '5天',
-    value: 5
-  },
-  {
-    label: '7天',
-    value: 7
-  },
-  {
-    label: '10天',
-    value: 10
-  },
-  {
-    label: '14天',
-    value: 14
-  },
-  {
-    label: '30天',
-    value: 30
-  },
-  {
-    label: '60天',
-    value: 60
-  }
-]
 </script>
 
 <style scoped lang="less">

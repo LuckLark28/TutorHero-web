@@ -141,6 +141,7 @@
         v-model="inputValue"
         :target-user-uuid="targetUser.userId"
         :current-user-uuid="userInfo.userId"
+        :allow-video-meeting="true"
       />
     </el-card>
   </div>
@@ -148,7 +149,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import advancedInput from './advancedInput.vue'
+import advancedInput from '../../../components/advancedInput.vue'
 import { type OrderTimeLineActivities, type UserDetail, ActivityMeta } from '@/model'
 import TextActionButton from '@/components/textActionButton.vue'
 import orderDelivery from './orderDelivery.vue'

@@ -9,7 +9,7 @@ export {}
 
 declare module '@vue/runtime-core' {
   export interface GlobalComponents {
-    AdvancedInput: typeof import('./src/components/orderDetail/advancedInput.vue')['default']
+    AdvancedInput: typeof import('./src/components/advancedInput.vue')['default']
     BriefDescriptionForm: typeof import('./src/components/postDemand/briefDescriptionForm.vue')['default']
     CardLayout: typeof import('./src/components/serviceGoods/cardLayout.vue')['default']
     ElAffix: typeof import('element-plus/es')['ElAffix']
@@ -20,7 +20,6 @@ declare module '@vue/runtime-core' {
     ElBreadcrumb: typeof import('element-plus/es')['ElBreadcrumb']
     ElBreadcrumbItem: typeof import('element-plus/es')['ElBreadcrumbItem']
     ElButton: typeof import('element-plus/es')['ElButton']
-    ElButtonext: typeof import('element-plus/es')['ElButtonext']
     ElCard: typeof import('element-plus/es')['ElCard']
     ElCarousel: typeof import('element-plus/es')['ElCarousel']
     ElCarouselItem: typeof import('element-plus/es')['ElCarouselItem']
@@ -87,6 +86,7 @@ declare module '@vue/runtime-core' {
     ElTransfer: typeof import('element-plus/es')['ElTransfer']
     ElTree: typeof import('element-plus/es')['ElTree']
     ElUpload: typeof import('element-plus/es')['ElUpload']
+    FilePreviewDialog: typeof import('./src/components/filePreviewDialog.vue')['default']
     FilterInputBox: typeof import('./src/components/filterInputBox.vue')['default']
     FilterInputPopover: typeof import('./src/components/filterInputPopover.vue')['default']
     FlexStepper: typeof import('./src/components/flexStepper.vue')['default']

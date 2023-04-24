@@ -5,7 +5,7 @@
         type="textarea"
         placeholder="输入你的消息"
         :maxlength="maxLength"
-        :rows="8"
+        :rows="inputRows"
         resize="none"
         ref="inputRef"
         v-model="inputValue"
@@ -50,31 +50,29 @@
             <el-icon><Paperclip /></el-icon>
             <input ref="uploadButton" type="file" />
           </el-button>
-          <el-button text round class="video-button" @click="startVideoMeeting">
+          <el-button
+            text
+            round
+            class="video-button"
+            @click="startVideoMeeting"
+            v-if="allowVideoMeeting"
+          >
             <el-icon style="margin-right: 3px"><VideoCamera /></el-icon>
             发起视频会议
           </el-button>
+          <el-button text round @click="showCustomOffer = true" v-if="allowCustomerOffer">
+            发起报价
+          </el-button>
+          <el-button style="width: 5rem" @click="sendMessage">发送</el-button>
         </div>
       </div>
     </div>
-    <div style="display: flex; justify-content: space-between; margin-top: 1rem">
-      <div></div>
-      <el-button style="width: 5rem" @click="sendMessage">发送</el-button>
-    </div>
-    <el-dialog v-model="previewDislogVisible" style="background: rgba(0, 0, 0, 0)" top="5vh">
-      <iframe
-        :src="fileList[previewFileIndex].url"
-        frameborder="0"
-        width="100%"
-        height="800px"
-        v-if="getFileType(fileList[previewFileIndex].name) === 'pdf'"
-      />
-      <el-image
-        :src="fileList[previewFileIndex].url"
-        v-if="getFileType(fileList[previewFileIndex].name) === 'image'"
-      />
-      <el-empty v-if="getFileType(fileList[previewFileIndex].name) === 'unknown'"></el-empty>
-    </el-dialog>
+    <customOffer v-if="showCustomOffer" @handle-close-dialog="showCustomOffer = false" />
+    <filePreviewDialog
+      v-if="previewDialogVisible"
+      @handle-close-dialog="previewDialogVisible = false"
+      :file="fileList[previewFileIndex]"
+    />
   </div>
 </template>
 
@@ -83,6 +81,8 @@ import { ref, onMounted } from 'vue'
 import { ElMessageBox, ElMessage, type UploadProps, type UploadUserFile } from 'element-plus'
 import { fileNameEllipsis, getFileType } from '@/utils'
 import * as pdfjsLib from 'pdfjs-dist'
+import customOffer from '@/views/tutorViews/customOffer/index.vue'
+import filePreviewDialog from '@/components/filePreviewDialog.vue'
 
 defineProps({
   targetUserUuid: {
@@ -92,8 +92,22 @@ defineProps({
   currentUserUuid: {
     type: String,
     required: true
+  },
+  inputRows: {
+    type: Number,
+    default: 8
+  },
+  allowVideoMeeting: {
+    type: Boolean,
+    default: false
+  },
+  allowCustomerOffer: {
+    type: Boolean,
+    default: false
   }
 })
+
+const showCustomOffer = ref(false)
 
 const inputValue = ref('')
 const inputRef = ref()
@@ -198,10 +212,10 @@ const uploadFile = () => {
   input.click()
 }
 
-const previewDislogVisible = ref(false)
+const previewDialogVisible = ref(false)
 const previewFileIndex = ref(0)
 const previewFile = (fileIndex: number) => {
-  previewDislogVisible.value = true
+  previewDialogVisible.value = true
   previewFileIndex.value = fileIndex
 }
 
@@ -230,6 +244,7 @@ onMounted(() => {
 
 <style scoped lang="less">
 .input-box {
+  background-color: white;
   cursor: text;
   box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color));
   border-radius: var(--el-input-border-radius, var(--el-border-radius-base));
@@ -270,15 +285,5 @@ onMounted(() => {
 }
 input[type='file'] {
   display: none;
-}
-:deep(.el-dialog__header) {
-  display: none;
-}
-:deep(.el-dialog) {
-}
-:deep(.el-dialog__body) {
-  height: 50rem;
-  height: 100%;
-  padding: 0;
 }
 </style>

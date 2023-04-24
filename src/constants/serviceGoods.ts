@@ -20,3 +20,62 @@ export const APPLICATION_EXTRA_FIELDS = [
   'researchProposalCount',
   'resumeCount'
 ]
+
+export const countryOptions = [
+  '美国',
+  '英国',
+  '加拿大',
+  '澳大利亚',
+  '新西兰',
+  '日本',
+  '香港',
+  '台湾',
+  '韩国',
+  '新加坡',
+  '马来西亚',
+  '其他'
+]
+
+export const degreeOptions = ['本科', '硕士', '博士']
+export const deliveryTimeOptions = [
+  {
+    label: '1天',
+    value: 1
+  },
+  {
+    label: '2天',
+    value: 2
+  },
+  {
+    label: '3天',
+    value: 3
+  },
+  {
+    label: '4天',
+    value: 4
+  },
+  {
+    label: '5天',
+    value: 5
+  },
+  {
+    label: '7天',
+    value: 7
+  },
+  {
+    label: '10天',
+    value: 10
+  },
+  {
+    label: '14天',
+    value: 14
+  },
+  {
+    label: '30天',
+    value: 30
+  },
+  {
+    label: '60天',
+    value: 60
+  }
+]
