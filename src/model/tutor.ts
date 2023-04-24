@@ -1,4 +1,4 @@
-import type { UniversityBasicInfo } from './university'
+import type { CourseCategory, UniversityBasicInfo } from './university'
 
 export interface TutorEducation {
   id: string
@@ -37,9 +37,9 @@ export interface Tutor {
 
   biography?: string
   languages?: string[]
-  // educationBackground?: TutorEducation[]
+  educationBackground?: TutorEducation[]
   level: 0 | 1 | 2
-  abilities?: string[]
+  abilities?: CourseCategory[]
   timeCreated: number
 }
 

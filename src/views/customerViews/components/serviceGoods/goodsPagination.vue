@@ -36,11 +36,11 @@ import type { PropType } from 'vue'
 import filterInputPopover from '../filterInputPopover.vue'
 import serviceGood from './serviceGood.vue'
 
-import type { Service } from '@/model'
+import type { ServiceBasicInfo } from '@/model'
 
 defineProps({
   services: {
-    type: Array as PropType<Service[]>,
+    type: Array as PropType<ServiceBasicInfo[]>,
     required: true
   },
   page: {

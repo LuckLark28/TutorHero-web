@@ -2,17 +2,29 @@
   <div>
     <el-card>
       <div class="block-title">个人详情</div>
-      <div v-if="tutor">
-        <p>{{ tutor.biography }}</p>
+      <div v-if="currentProfileTutor">
+        <p>{{ currentProfileTutor.biography }}</p>
         <el-divider />
         <div class="block-title">可使用语言</div>
-        <p v-for="item in tutor.languages" :key="item">{{ item }}</p>
+        <p>
+          <el-tag v-for="item in currentProfileTutor.languages" :key="item" size="large" class="language-tag">{{ item }}</el-tag>
+        </p>
         <div class="block-title">个人能力标签</div>
-        <el-tag v-for="item in tutor.abilities" :key="item">{{ item }}</el-tag>
+        <p>
+          <el-tag v-for="item in currentProfileTutor.abilities" :key="item" size="large" class="language-tag">{{ item.chineseName }}</el-tag>
+        </p>
         <div class="block-title">学历背景</div>
-        <div v-for="(background, index) in tutor.educationBackground" :key="index">
-          <p>{{ background.degree }}-{{ background.major }}</p>
-          <p>{{ background.universityName }}</p>
+        <div v-for="(background, index) in currentProfileTutor.educationBackground" :key="index">
+          <h4>
+            {{ background.universityBasicInfo.chineseName }}
+            <el-tag type="warning" v-if="background.verified">
+              已认证
+            </el-tag>
+          </h4>
+          <p class="tutor-item-value">
+            {{ DEGREE_MAP[background.degree] }} -
+            {{ (background.endTime * 1000 > Date.now()) ? '在读' : '毕业' }}
+          </p>
         </div>
       </div>
       <el-empty v-else>
@@ -23,23 +35,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import type { Tutor } from '@/model'
+import type { PropType } from 'vue'
+import { DEGREE_MAP } from '@/constants'
+import type { Tutor } from '@/model';
 
 defineProps({
-  tutorId: {
-    type: String,
-    required: true
+  currentProfileTutor: {
+    type: Object as PropType<Tutor>,
   }
 })
 
-// TODO-API 拿到 tutor 的信息
-const tutor = ref<Tutor>()
 </script>
 
 <style scoped lang="less">
 .block-title {
   font-size: 1.3rem;
   font-weight: bold;
+}
+.language-tag {
+  margin: .5rem .5rem .5rem 0;
 }
 </style>

@@ -67,7 +67,7 @@ if (serviceGoodsId) {
   })
 }
 
-const stepValue = ref(2)
+const stepValue = ref(0)
 const stepTitles = ref(['基础信息', '配置价格', '商品详情', '立即发布'])
 const nextStep = (step: number) => {
   stepValue.value = step

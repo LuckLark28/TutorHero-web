@@ -11,6 +11,7 @@ export interface UserBaseInfo {
   avatar: string
   country: string
   isTutor?: boolean
+  timeCreated: number
 }
 
 export interface UserDetail {

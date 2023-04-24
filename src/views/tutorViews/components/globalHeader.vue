@@ -161,7 +161,7 @@ const showPostDemandDialog = ref(false)
 const handleCommand = (command: string) => {
   switch (command) {
     case 'profile':
-      router.push('/account/profile')
+      router.push('/account/profile/' + loginStore.userInfo.id)
       break
     case 'invite':
       break

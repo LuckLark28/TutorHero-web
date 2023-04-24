@@ -2,26 +2,29 @@
   <div class="card-wrapper">
     <el-card :body-style="{ padding: '0px' }" style="height: 100%" shadow="hover">
       <div @click="clickServiceGoods(serviceGood.id)">
-        <el-image class="main-image" :src="serviceGood.images[0]" />
-        <div class="tutor-info">
-          <el-image class="avatar" :src="serviceGood.tutor!.avatar" />
+        <el-image class="main-image" :src="serviceGood.image" />
+        <div class="tutor-info" v-if="serviceGood.tutorBasicInfo">
+          <el-image class="avatar" :src="serviceGood.tutorBasicInfo.avatar" />
           <div style="padding-left: 1rem">
-            <div class="tutor-nickname">{{ serviceGood.tutor!.nickname }}</div>
-            <div class="tutor-authenticated">{{ serviceGood.tutor!.level }}</div>
+            <div class="tutor-nickname">{{ serviceGood.tutorBasicInfo.nickname }}</div>
+            <div class="tutor-authenticated">{{ serviceGood.tutorBasicInfo.level }}</div>
           </div>
         </div>
         <div class="service-title">
-          <span>{{ stringEllipsis(serviceGood.serviceTitle, 25) }}</span>
+          <span>{{ stringEllipsis(serviceGood.title, 25) }}</span>
         </div>
         <div class="rank-wrapper">
           <div style="height: 100%; vertical-align: middle">
-            <StarFilled class="star-filled" />
-            <span class="tutor-rate">{{ serviceGood.averageRate }}</span>
-            <span class="tutor-rate">({{ serviceGood.rateCount }})</span>
+            <div v-if="(serviceGood.rateCount || 0) > 0">
+              <StarFilled class="star-filled" />
+              <span class="tutor-rate">{{ serviceGood.averageRate }}</span>
+              <span class="tutor-rate">({{ serviceGood.rateCount }})</span>
+            </div>
+            <el-tag v-else>暂无评分</el-tag>
           </div>
           <div class="tutor-rank">
             <el-tag style="font-size: 0.8rem" type="info">
-              {{ serviceGood.serviceCategory }}
+              {{ serviceGood.courseCategoryChineseName }}
             </el-tag>
           </div>
         </div>
@@ -29,29 +32,23 @@
 
       <el-divider style="margin: 5px 0 10px 0" />
 
-      <el-row>
-        <el-col :span="8" :offset="16">
-          <div style="font-size: 1.4rem">
-            ¥{{ serviceGood.servicePrice }}
-            <span style="font-size: 0.8rem"> 起</span>
-          </div>
-        </el-col>
-      </el-row>
+      <div style="height: 3rem; line-height: 3rem; margin-right: 1rem; display: flex; justify-content: right;">
+        <span style="font-size: 1.4rem;">¥{{ serviceGood.price }}</span>
+        <span style="font-size: 0.8rem; margin-left: .4rem;"> 起</span>
+      </div>
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Service } from '@/model'
+import type { ServiceBasicInfo } from '@/model'
 import type { PropType } from 'vue'
 import { stringEllipsis } from '@/utils'
 
 defineProps({
   serviceGood: {
-    type: Object as PropType<Service>,
-    default() {
-      return {}
-    }
+    type: Object as PropType<ServiceBasicInfo>,
+    required: true
   }
 })
 
@@ -65,8 +62,6 @@ const clickServiceGoods = (serviceId: string) => {
   cursor: pointer;
   width: 18rem;
   min-width: 18rem;
-  height: 24rem;
-  min-height: 24rem;
 
   .main-image {
     width: 18rem;

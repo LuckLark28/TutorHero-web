@@ -3,13 +3,15 @@
     <globalHeader />
     <subheader />
     <div style="width: 80%; margin: 2rem auto">
-      <el-container>
+      <el-container v-if="currentProfileUser">
         <el-aside width="30%">
-          <basicProfile />
-          <caseGallery style="margin-top: 2rem" />
-          <biography :tutor-id="userId" style="margin-top: 2rem" />
+          <basicProfile :current-profile-user="currentProfileUser" />
+          <!-- <caseGallery style="margin-top: 2rem" /> -->
+          <biography :current-profile-tutor="currentProfiletutor" style="margin-top: 2rem" />
         </el-aside>
-        <el-main> </el-main>
+        <el-main style="margin-left: 2rem;">
+          <serviceGoods :current-profile-user-id="currentProfileUser.id" :service-goods-list="serviceGoodsList || []" />
+        </el-main>
       </el-container>
     </div>
   </div>
@@ -20,10 +22,48 @@ import { ref } from 'vue'
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import basicProfile from './basicProfile.vue'
-import caseGallery from './caseGallery.vue'
+// import caseGallery from './caseGallery.vue'
+import serviceGoods from './serviceGoods.vue'
 import biography from './biography.vue'
+import { useRouter } from 'vue-router'
+import type { Tutor, UserBaseInfo, ServiceBasicInfo } from '@/model'
+import { tutorGetProfile, userGetUserBasicInfo, serviceGetServiceGoodsByTutor } from '@/api'
+import { responseUnwrapper } from '@/utils';
 
-const userId = ref('123')
+const router = useRouter()
+
+const currentProfileUserId = router.currentRoute.value.params.id as string
+
+const currentProfileUser = ref<UserBaseInfo>()
+const currentProfiletutor = ref<Tutor>()
+const serviceGoodsList = ref<ServiceBasicInfo[]>()
+
+userGetUserBasicInfo(currentProfileUserId).then(res => {
+
+  const data = responseUnwrapper(res)
+  console.log(data);
+  if (data) {
+    currentProfileUser.value = data
+    if (data.isTutor) {
+      tutorGetProfile(currentProfileUserId).then((tutorRes) => {
+        const tutorData = responseUnwrapper(tutorRes)
+        if (tutorData) {
+          currentProfiletutor.value = tutorData
+        }
+      })
+      serviceGetServiceGoodsByTutor(currentProfileUserId).then(res => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          serviceGoodsList.value = data
+        }
+      })
+    }
+  }
+})
+
+
 </script>
 
-<style scoped lang="less"></style>
+<style scoped lang="less">
+
+</style>

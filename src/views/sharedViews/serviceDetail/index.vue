@@ -24,11 +24,11 @@
       </el-skeleton>
       <div v-else style="display: flex; justify-content: space-between; margin-top: 2rem">
         <div class="left">
-          <serviceDetail v-if="serviceGoods.title" :service-goods="serviceGoods" />
+          <serviceDetail v-if="serviceGoods?.title" :service-goods="serviceGoods" />
         </div>
         <div class="right">
           <pricePackage
-            v-if="serviceGoods.pricePackages.basic.name"
+            v-if="serviceGoods?.pricePackages.basic.name"
             :price-pakcages="serviceGoods.pricePackages"
             style="position: sticky; top: 2rem"
           />
@@ -59,31 +59,7 @@ const serviceGoodsId = router.currentRoute.value.params.id as string
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
 
-const serviceGoods = ref<Service>({
-  id: '',
-  title: '',
-  description: '',
-  pricePackages: {
-    basic: {
-      name: '',
-      price: '',
-      detail: '',
-      deliveryTime: ''
-    }
-  },
-  images: [],
-  averageRate: 0,
-  rateCount: 0,
-  businessType: '',
-  tutorBasicInfo: {
-    id: '',
-    avatar: '',
-    nickname: '',
-    level: 0,
-    country: ''
-  },
-  searchTags: []
-})
+const serviceGoods = ref<Service>()
 
 const loading = ref(true)
 serviceGetServiceGoods(serviceGoodsId).then((res) => {

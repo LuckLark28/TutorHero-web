@@ -18,12 +18,12 @@ export function servicePublishGoods(serviceGoodsId: string): Promise<ResponseWra
   })
 }
 
-export function serviceGetServiceGoodsPageByTutor(
-  status: number
+export function serviceGetServiceGoodsByTutor(
+  tutorId?: string
 ): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
     url: '/service/list-by-tutor',
-    params: { status }
+    params: { tutorId }
   })
 }
 

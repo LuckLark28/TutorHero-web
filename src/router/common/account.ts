@@ -11,7 +11,7 @@ const accountRoutes: RouteRecordRaw[] = [
     }
   },
   {
-    path: '/account/profile',
+    path: '/account/profile/:id',
     name: 'account-profile',
     component: () => import('@/views/account/profile/index.vue'),
     meta: {

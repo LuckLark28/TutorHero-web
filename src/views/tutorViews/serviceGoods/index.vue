@@ -143,7 +143,7 @@ import type { TableColumnCtx } from 'element-plus'
 import globalHeader from '../components/globalHeader.vue'
 import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper, stringEllipsis } from '@/utils'
-import { serviceGetServiceGoodsPageByTutor } from '@/api'
+import { serviceGetServiceGoodsByTutor } from '@/api'
 import textActionButton from '@/components/textActionButton.vue'
 
 const allTableData = ref<ServiceBasicInfo[]>([])
@@ -193,7 +193,7 @@ const edit = (id: number) => {
   window.open('publish-service?id=' + id, '_blank')
 }
 
-serviceGetServiceGoodsPageByTutor(serviceGoodsStatus.value).then((res) => {
+serviceGetServiceGoodsByTutor().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     allTableData.value = data
