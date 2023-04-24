@@ -18,7 +18,7 @@ export interface Order {
 
   timeToDeliver: number
 
-  price: number
+  price: string
 
   serviceFee?: number
 

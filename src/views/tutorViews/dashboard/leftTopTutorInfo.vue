@@ -2,12 +2,9 @@
   <div>
     <el-card :body-style="{ padding: '1rem' }" style="margin-top: 2rem">
       <div class="tutor-info" @click="$router.push('/tutor/profile')">
-        <el-image class="avatar" :src="account.avatar" />
-        <div style="padding-left: 1rem">
-          <div class="tutor-nickname">
-            <span>{{ account.nickname }}</span>
-          </div>
-          <div class="tutor-rank">{{ account.email }}</div>
+        <el-image class="avatar" :src="userInfo.avatar" />
+        <div class="tutor-nickname">
+          <span>{{ userInfo.nickname }}</span>
         </div>
       </div>
       <el-divider style="margin: 1rem 0" />
@@ -78,14 +75,10 @@
 import { ref } from 'vue'
 import type { TutorStatisticsInfo } from '@/model'
 import { currencyFormat } from '@/utils'
+import { useLoginStore } from '@/store';
 
-// TODO 这个是要从 global 缓存里面拿到
-const account = ref({
-  avatar: '/src/assets/home/banner.svg',
-  nickname: 'online_tutor',
-  email: 'debug@debug.com',
-  phone: '180xxxxxxx'
-})
+const loginStore = useLoginStore()
+const userInfo = loginStore.userInfo
 
 // TODO-API 获取当前 tutor 的一些统计数据
 const tutorInfo = ref<TutorStatisticsInfo>({
@@ -100,8 +93,8 @@ const tutorInfo = ref<TutorStatisticsInfo>({
 
 // TODO-API 获取当前 tutor 的当月收益
 const revenue = ref({
-  futureRevenueThisMonth: 2300,
-  receivedRevenueThisMonth: 1200
+  futureRevenueThisMonth: '23000',
+  receivedRevenueThisMonth: '12000'
 })
 
 const progressStatus = (percentage: number): string => {
@@ -120,6 +113,8 @@ const progressStatus = (percentage: number): string => {
     width: 3rem;
   }
   .tutor-nickname {
+    line-height: 3rem;
+    padding-left: 1rem;
     font-size: 1rem;
     font-weight: bold;
   }

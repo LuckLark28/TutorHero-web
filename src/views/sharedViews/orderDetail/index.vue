@@ -106,6 +106,7 @@ import orderDetailVue from './orderDetailTab.vue'
 import orderDelivery from './orderDeliveryTab.vue'
 import { stringEllipsis, currencyFormat } from '@/utils'
 import type { Order, ServiceBasicInfo } from '@/model'
+import { ElMessage } from 'element-plus';
 
 defineProps({
   orderId: {
@@ -114,41 +115,46 @@ defineProps({
   }
 })
 
+
+
+ElMessage.warning('该页面还在开发中，均为假数据，欢迎您提出宝贵意见！')
+
 // page 有 activity, detail, delivery
 const activeName = ref('activity')
 
 // TODO-API, 通过 orderId 去请求订单数据
 const orderDetail: Order = {
-  id: 71620129,
+  id: '71620129',
   customerInfo: {
-    id: 123,
+    id: '123',
     nickname: 'online-user',
     avatar: '/src/assets/home/banner.svg',
-    country: '中国'
+    country: '中国',
+    timeCreated: 1679722674855
   },
   tutorInfo: {
-    id: 123,
+    id: '123',
     nickname: 'online-user',
     avatar: '/src/assets/home/banner.svg',
-    level: '金牌 tutor',
+    level: 2,
     country: '中国'
   },
   demandId: '456',
   demandTitle: '计算机科学辅导',
 
-  offerId: 123,
+  offerId: '123',
   offerMessage: '我可以辅导计算机科学',
 
   timeCreated: 1679722674855,
   timeToDeliver: 1679722674855 + 86400000 * 100,
 
-  price: 50,
+  price: '50',
   orderStatus: 1
 }
 
 // TODO-API 通过 orderDetail 里面的 offerId 拿到 service
 const service = ref<ServiceBasicInfo>({
-  id: 123,
+  id: '123',
   title: '我可以做围观、宏观经济学,我可以做围观、宏观经济学',
   mainImage: '/src/assets/home/banner.svg',
   tutorId: 'abc'

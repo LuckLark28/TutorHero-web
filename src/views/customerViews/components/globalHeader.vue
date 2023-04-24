@@ -37,7 +37,7 @@
           >
           <el-dropdown trigger="click" style="cursor: pointer" @command="handleCommand">
             <span>
-              <el-image class="avatar" :src="'/src/assets/home/banner.svg'" />
+              <el-image class="avatar" :src="userInfo.avatar" />
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -97,7 +97,6 @@ const handleCommand = (command: string) => {
       router.push('/')
       break
   }
-  console.log(command)
 }
 </script>
 

@@ -58,7 +58,7 @@
         </el-col>
       </el-row>
     </el-card>
-    <el-drawer v-model="drawerVisble" direction="ltr" size="70%" :with-header="false">
+    <el-drawer v-if="drawerVisble" v-model="drawerVisble" direction="ltr" size="70%" :with-header="false">
       <orderDetail :order-id="drawerOpenOrderId" />
     </el-drawer>
   </div>
@@ -85,7 +85,8 @@ for (let i = 0; i < 10; i++) {
       nickname: 'online_user',
       avatar: '/src/assets/home/banner.svg',
       country: '中国',
-      isTutor: true
+      isTutor: true,
+      timeCreated: 1679722674855
     },
     offerId: '123',
     offerMessage: '我可以做xxx',
@@ -95,7 +96,7 @@ for (let i = 0; i < 10; i++) {
 
     timeToDeliver: 1679722674855,
     timeCreated: 1679722674855,
-    price: 50,
+    price: '50',
     orderStatus: 1
   })
 }

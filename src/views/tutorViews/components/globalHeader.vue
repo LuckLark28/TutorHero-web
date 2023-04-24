@@ -93,17 +93,14 @@
           <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
               <span class="navi icon-navi">
-                <el-avatar :size="30" :src="'/src/assets/home/banner.svg'" />
+                <el-avatar :size="30" :src="userInfo.avatar" />
               </span>
             </template>
             <slot name="popover-content">
               <div class="tutor-info">
-                <el-image class="avatar" :src="account.avatar" />
-                <div style="padding-left: 1rem">
-                  <div class="tutor-nickname">
-                    <span>{{ account.nickname }}</span>
-                  </div>
-                  <div class="tutor-rank">{{ account.email }}</div>
+                <el-image class="avatar" :src="userInfo.avatar" />
+                <div class="tutor-nickname">
+                  <span>{{ userInfo.nickname }}</span>
                 </div>
               </div>
               <el-row>
@@ -156,12 +153,14 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 const loginStore = useLoginStore()
 
+const userInfo = loginStore.userInfo
+
 const showPostDemandDialog = ref(false)
 
 const handleCommand = (command: string) => {
   switch (command) {
     case 'profile':
-      router.push('/account/profile/' + loginStore.userInfo.id)
+      router.push('/account/profile/' + userInfo.id)
       break
     case 'invite':
       break
@@ -173,13 +172,6 @@ const handleCommand = (command: string) => {
       break
   }
 }
-
-const account = ref({
-  avatar: '/src/assets/home/banner.svg',
-  nickname: 'online_tutor',
-  email: 'debug@debug.com',
-  phone: '180xxxxxxx'
-})
 
 const accountManageArrow = ref(false)
 const learnArrow = ref(false)
@@ -240,11 +232,14 @@ const logout = () => {
 
 .tutor-info {
   display: flex;
+  justify-content: center;
   // padding: .7rem 1.4rem;
   .avatar {
     width: 3rem;
   }
   .tutor-nickname {
+    line-height: 3rem;
+    padding-left: 1rem;
     font-size: 1rem;
     font-weight: bold;
   }
