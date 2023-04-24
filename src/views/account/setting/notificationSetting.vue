@@ -106,7 +106,6 @@ const notificationSetting = ref<NotificationSetting>({
 
 userGetNotificationSetting().then((res) => {
   const data = responseUnwrapper(res)
-  console.log(res)
 
   if (data) {
     notificationSetting.value = res.data

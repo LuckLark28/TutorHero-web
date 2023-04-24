@@ -34,14 +34,6 @@
         v-for="(services, index) in categoryServices"
         :key="index"
       />
-      <!-- <div>
-      </div>
-      <div>
-        <goodsPlainLayout :category="categoryGoods" />
-      </div>
-      <div>
-        <goodsPlainLayout :category="categoryGoods" />
-      </div> -->
     </div>
     <globalFullBanner />
     <globalFooter />

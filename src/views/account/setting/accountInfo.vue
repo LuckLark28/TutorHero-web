@@ -6,7 +6,7 @@
           <span></span>
           <div>
             <span style="font-size: 14px">想要修改个人主页？</span>
-            <el-link type="primary" style="font-size: 14px" href="/account/profile"
+            <el-link type="primary" style="font-size: 14px" :href="'/account/profile/' + accountInfo?.id"
               >前往个人主页</el-link
             >
           </div>
@@ -18,7 +18,7 @@
             <span class="info-label">微信</span>
           </el-col>
           <el-col :span="13">
-            <span v-if="!accountInfo.openId" class="info-content">
+            <span v-if="!accountInfo?.openId" class="info-content">
               绑定微信后，可以享受
               <el-tag class="info-content-tag">微信一键登录</el-tag>、
               <el-tag class="info-content-tag">留学专属社群</el-tag>
@@ -26,7 +26,7 @@
             <el-tag class="info-content-tag" v-else size="large">已绑定</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-            <el-button v-if="!accountInfo.openId" type="primary" @click="handleOpenDialog('wechat')"
+            <el-button v-if="!accountInfo?.openId" type="primary" @click="handleOpenDialog('wechat')"
               >绑定微信</el-button
             >
           </el-col>
@@ -36,7 +36,7 @@
             <span class="info-label">邮箱</span>
           </el-col>
           <el-col :span="13">
-            <span v-if="!accountInfo.email" class="info-content">
+            <span v-if="!accountInfo?.email" class="info-content">
               绑定邮箱后, 即可开启
               <el-tag class="info-content-tag">邮件通知</el-tag>
               , 重要的消息, 比如 tutor 的排课，订单的状态变化等等，会邮件通知给您！
@@ -47,10 +47,10 @@
           </el-col>
           <el-col :span="4" :offset="1">
             <el-button
-              :type="!accountInfo.email ? 'primary' : 'warning'"
+              :type="!accountInfo?.email ? 'primary' : 'warning'"
               @click="handleOpenDialog('email')"
             >
-              {{ !accountInfo.email ? '绑定邮箱' : '修改' }}
+              {{ !accountInfo?.email ? '绑定邮箱' : '修改' }}
             </el-button>
           </el-col>
         </el-row>
@@ -59,14 +59,14 @@
             <span class="info-label">手机</span>
           </el-col>
           <el-col :span="13">
-            <span v-if="!accountInfo.phone" class="info-content">
+            <span v-if="!accountInfo?.phone" class="info-content">
               绑定手机后，会更方便您的登陆，同时重要消息不会错过！
             </span>
             <el-tag class="info-content-tag" v-else size="large">{{ accountInfo.phone }}</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
             <el-button type="primary" @click="handleOpenDialog('phone')">
-              {{ !accountInfo.phone ? '绑定手机' : '修改' }}
+              {{ !accountInfo?.phone ? '绑定手机' : '修改' }}
             </el-button>
           </el-col>
         </el-row>
@@ -127,7 +127,7 @@
         </el-col>
       </el-row>
     </el-card>
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="30%">
+    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="30%" center>
       <login-email
         :after-login-redirect="'/customer/account'"
         :button-text="'立即绑定'"
@@ -164,21 +164,11 @@ const loginStore = useLoginStore()
 const router = useRouter()
 
 const loading = ref(true)
-const accountInfo = ref<UserDetail>({
-  id: '',
-  openId: '',
-  email: '',
-  phone: '',
-  nickname: '',
-  avatar: '',
-  country: '',
-  isTutor: true
-})
+const accountInfo = ref<UserDetail>()
 
 userGetUserDetail().then((res) => {
   const data = responseUnwrapper(res)
-
-  if (data != null) {
+  if (data) {
     accountInfo.value = data
   } else {
     ElMessage.error('账户异常, 获取用户信息失败')
@@ -224,7 +214,6 @@ const handleUserWriteOff = () => {
     })
       .then(() => {
         userWriteOff(leaveReasonSelect.value, leaveReason.value).then((res) => {
-          console.log(res)
           if (res.success) {
             ElMessage.success('注销成功')
             loginStore.clearAll()

@@ -46,11 +46,10 @@ router.beforeEach(async (to, _, next) => {
     }
     return
   }
-  // store.dispatch('login/loadUserInfo')
   loginStore.loadUserInfoFromCache()
   const userInfo = loginStore.userInfo
 
-  if (!userInfo) {
+  if (!userInfo.id) {
     // 如果没有用户信息，说明 token 有问题
     // 清除 token，跳转到落地页
     loginStore.clearAll()

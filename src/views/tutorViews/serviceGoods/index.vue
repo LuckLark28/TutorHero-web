@@ -2,8 +2,12 @@
   <div>
     <globalHeader />
     <div class="wrapper">
-      <!-- <h2>我的服务商品</h2> -->
-      <el-tabs style="margin-top: 1rem" v-model="serviceGoodsStatus" @tab-change="renderTableData">
+      <div style="display: flex; justify-content: right;">
+        <el-button size="large" type="primary" :icon="CirclePlus" @click="handleCreateNew">
+          新增商品
+        </el-button>
+      </div>
+      <el-tabs v-model="serviceGoodsStatus" @tab-change="renderTableData">
         <el-tab-pane :name="2">
           <template #label>
             <span class="custom-tabs-label">
@@ -12,7 +16,7 @@
                 v-if="serviceGoodsCount.onSale !== 0"
                 :value="serviceGoodsCount.onSale"
                 class="item"
-                :type="serviceGoodsStatus === 2 ? 'primary' : 'info'"
+                :type="serviceGoodsStatus === SERVICE_GOODS_STATUS.ON_SALE ? 'primary' : 'info'"
               />
             </span>
           </template>
@@ -25,7 +29,7 @@
                 v-if="serviceGoodsCount.auditing !== 0"
                 :value="serviceGoodsCount.auditing"
                 class="item"
-                :type="serviceGoodsStatus === 1 ? 'primary' : 'info'"
+                :type="serviceGoodsStatus === SERVICE_GOODS_STATUS.AUDITING ? 'primary' : 'info'"
               />
             </span>
           </template>
@@ -38,7 +42,7 @@
                 v-if="serviceGoodsCount.rejected !== 0"
                 :value="serviceGoodsCount.rejected"
                 class="item"
-                :type="serviceGoodsStatus === 3 ? 'primary' : 'info'"
+                :type="serviceGoodsStatus === SERVICE_GOODS_STATUS.REJECTED ? 'primary' : 'info'"
               />
             </span>
           </template>
@@ -51,7 +55,7 @@
                 v-if="serviceGoodsCount.draft !== 0"
                 :value="serviceGoodsCount.draft"
                 class="item"
-                :type="serviceGoodsStatus === 0 ? 'primary' : 'info'"
+                :type="serviceGoodsStatus === SERVICE_GOODS_STATUS.DRAFT ? 'primary' : 'info'"
               />
             </span>
           </template>
@@ -64,7 +68,7 @@
                 v-if="serviceGoodsCount.violation !== 0"
                 :value="serviceGoodsCount.violation"
                 class="item"
-                :type="serviceGoodsStatus === 4 ? 'primary' : 'info'"
+                :type="serviceGoodsStatus === SERVICE_GOODS_STATUS.VIOLATION ? 'primary' : 'info'"
               />
             </span>
           </template>
@@ -77,7 +81,7 @@
                 v-if="serviceGoodsCount.paused !== 0"
                 :value="serviceGoodsCount.paused"
                 class="item"
-                :type="serviceGoodsStatus === 5 ? 'primary' : 'info'"
+                :type="serviceGoodsStatus === SERVICE_GOODS_STATUS.PAUSED ? 'primary' : 'info'"
               />
             </span>
           </template>
@@ -145,12 +149,14 @@ import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper, stringEllipsis } from '@/utils'
 import { serviceGetServiceGoodsByTutor } from '@/api'
 import textActionButton from '@/components/textActionButton.vue'
+import { CirclePlus } from '@element-plus/icons-vue'
+import { SERVICE_GOODS_STATUS } from '@/constants'
 
 const allTableData = ref<ServiceBasicInfo[]>([])
 const tableData = ref<ServiceBasicInfo[]>([])
 const courseCategoryFilters = ref<{ text: string; value: string }[]>([])
 
-const serviceGoodsStatus = ref(2)
+const serviceGoodsStatus = ref(SERVICE_GOODS_STATUS.ON_SALE)
 const serviceGoodsCount = ref({
   onSale: 0,
   auditing: 0,
@@ -162,7 +168,6 @@ const serviceGoodsCount = ref({
 
 const renderTableData = () => {
   tableData.value = allTableData.value.filter((item) => item.status === serviceGoodsStatus.value)
-  console.log(allTableData.value)
 
   courseCategoryFilters.value = []
   tableData.value.forEach((e) => {
@@ -191,6 +196,10 @@ const preview = (id: number) => {
 
 const edit = (id: number) => {
   window.open('publish-service?id=' + id, '_blank')
+}
+
+const handleCreateNew = () => {
+  window.open('/tutor/publish-service', '_blank')
 }
 
 serviceGetServiceGoodsByTutor().then((res) => {
@@ -228,6 +237,7 @@ serviceGetServiceGoodsByTutor().then((res) => {
 .wrapper {
   width: 80%;
   margin: 0 auto;
+  margin-top: 1rem
 }
 :deep(.el-tabs__item) {
   font-size: 1.2rem;

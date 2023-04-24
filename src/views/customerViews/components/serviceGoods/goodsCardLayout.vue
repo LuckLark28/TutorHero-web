@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
-import type { Service } from '@/model'
+import type { ServiceBasicInfo } from '@/model'
 import serviceGood from './serviceGood.vue'
 
 defineProps({
@@ -50,7 +50,7 @@ defineProps({
     }
   },
   services: {
-    type: Array as PropType<Service[]>,
+    type: Array as PropType<ServiceBasicInfo[]>,
     required: true
   }
 })

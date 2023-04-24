@@ -361,12 +361,9 @@ const handleChangeAbilities = () => {
     ElMessage.error('最多只能选择10个专业能力')
     educationBackground.abilities = educationBackground.abilities.slice(0, 8)
   }
-  console.log(educationBackground.abilities)
 }
 
 const lastStep = () => {
-  console.log('lastStep')
-
   emits('lastStep')
 }
 

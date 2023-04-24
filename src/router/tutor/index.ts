@@ -13,7 +13,11 @@ const tutorRoutes: RouteRecordRaw[] = [
   {
     path: '/tutor/service-goods',
     name: 'tutor-service-goods',
-    component: () => import('@/views/tutorViews/serviceGoods/index.vue')
+    component: () => import('@/views/tutorViews/serviceGoods/index.vue'),
+    meta: {
+      title: 'Service Goods',
+      needAuth: true
+    }
   },
   {
     path: '/service-detail',

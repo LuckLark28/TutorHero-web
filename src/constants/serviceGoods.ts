@@ -79,3 +79,12 @@ export const deliveryTimeOptions = [
     value: 60
   }
 ]
+
+export const SERVICE_GOODS_STATUS = {
+  DRAFT: 0,
+  AUDITING: 1,
+  ON_SALE: 2,
+  REJECTED: 3,
+  VIOLATION: 4,
+  PAUSED: 5,
+}

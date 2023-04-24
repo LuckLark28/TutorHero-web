@@ -30,10 +30,9 @@ import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 
 import { getRecommendedService } from '@/api'
-import { responseUnwrapper } from '@/utils'
-import type { Service } from '@/model'
+import type { ServiceBasicInfo } from '@/model'
 
-const services = ref<Service[]>([])
+const services = ref<ServiceBasicInfo[]>([])
 
 const showPostDemandDialog = ref(false)
 
@@ -43,8 +42,6 @@ const recommendedCategory = ref({
 })
 
 getRecommendedService(recommendedCategory.value.categoryCode).then((res) => {
-  console.log(res)
-
   services.value = res.data
 })
 </script>

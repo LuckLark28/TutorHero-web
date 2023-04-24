@@ -114,7 +114,7 @@
                   size="large"
                   text
                   class="popover-item"
-                  @click="router.push('/account/profile')"
+                  @click="router.push('/account/profile/' + userInfo.id)"
                   >个人主页</el-button
                 >
               </el-row>
@@ -122,7 +122,7 @@
                 <el-button size="large" text class="popover-item">邀请小伙伴</el-button>
               </el-row>
               <el-row>
-                <el-button size="large" text class="popover-item">设置</el-button>
+                <el-button size="large" text class="popover-item" @click="router.push('/account/setting')">设置</el-button>
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>

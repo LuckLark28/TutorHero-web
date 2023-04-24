@@ -94,7 +94,6 @@ const userInfo = ref<UserAccountSecuritySetting>({
 userGetAccountSecuritySetting().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    console.log(data)
     userInfo.value = data
   }
 })
@@ -131,7 +130,6 @@ const submit = () => {
     ElMessage.error('至少需要完成一种认证方式噢～')
   } else {
     tutorFinishRegister().then((res) => {
-      console.log(res)
       ElMessage.success('认证成功！')
       router.push('/tutor/publish-service')
     })

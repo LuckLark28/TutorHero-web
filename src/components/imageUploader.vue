@@ -107,14 +107,12 @@ const startUpload = () => {
   if (toBackendDelete.value.length > 0) {
     minioDeleteFile(toBackendDelete.value.join(',')).then((res) => {
       toBackendDelete.value = []
-      console.log(res)
     })
   }
 
   // 获取 minio 上传地址
 
   const newImages = renderImages.value.filter((e) => !e.url!.startsWith('http'))
-  console.log(newImages)
   const oldImages = renderImages.value.filter((e) => e.url!.startsWith('http'))
   return new Promise((resolve) => {
     if (newImages.length == 0) {

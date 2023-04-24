@@ -55,8 +55,6 @@ export default defineComponent({
       props.demandObject.category,
       props.demandObject.majorDirection.join(',')
     ).then((res) => {
-      console.log(res)
-
       tutorList.value = res.data
     })
 

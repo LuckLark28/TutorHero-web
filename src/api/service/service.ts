@@ -1,6 +1,7 @@
 import type { ResponseWrapper, Service, ServiceBasicInfo } from '@/model'
 import { HTTPRequest } from '../request'
 import type { ServiceDTO } from './dto'
+import { SERVICE_GOODS_STATUS } from '@/constants'
 
 const httpRequest = new HTTPRequest({})
 
@@ -19,11 +20,12 @@ export function servicePublishGoods(serviceGoodsId: string): Promise<ResponseWra
 }
 
 export function serviceGetServiceGoodsByTutor(
-  tutorId?: string
+  tutorId?: string,
+  status?: number,
 ): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
     url: '/service/list-by-tutor',
-    params: { tutorId }
+    params: { status, tutorId }
   })
 }
 
