@@ -77,8 +77,7 @@
             <el-option label="英语" value="英文" />
           </el-select>
         </el-form-item>
-        <div style="display: flex; justify-content: center;">
-          <el-button size="large" @click="lastStep">上一步</el-button>
+        <div style="display: flex; justify-content: center">
           <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
         </div>
       </el-form>
@@ -96,7 +95,7 @@ import imageUploader from '@/components/imageUploader.vue'
 import { tutorSaveProfile, tutorGetProfile } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
-const emits = defineEmits(['lastStep', 'nextStep'])
+const emits = defineEmits(['nextStep'])
 
 // form 表单逻辑
 const uploadRef = ref()
@@ -141,10 +140,6 @@ tutorGetProfile().then((res) => {
   }
   loading.value = false
 })
-
-const lastStep = () => {
-  emits('lastStep')
-}
 
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {

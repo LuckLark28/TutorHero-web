@@ -1,40 +1,46 @@
 <template>
-  <div class="wrapper">
-    <el-container>
-      <el-aside width="50%" style="height: 100%; margin: auto;">
-        <el-image src="/src/assets/becomeTutor/breakdown-banner.jpg" style="margin-right: 3rem;" />
-      </el-aside>
-      <el-main>
-        <h1>准备好成为 tutor hero 了吗？</h1>
-        <h4>以下是注册步骤</h4>
-        <el-divider />
-        <div>
-          <div v-for="(item, index) in steps" :key="index">
-            <el-row>
-              <el-col :span="2">
-                <el-icon size="25">
-                  <Edit v-if="item.icon === 'edit'" />
-                  <Document v-else-if="item.icon === 'document'" />
-                  <Present v-else-if="item.icon === 'present'" />
-                </el-icon>
-              </el-col>
-              <el-col :span="20">
-                <div class="step-title">{{ item.title }}</div>
-                <div class="step-description">{{ item.description }}</div>
-              </el-col>
-            </el-row>
-            <el-divider />
+  <div>
+    <div style="width: 100%; border-bottom: 1px solid gray">
+      <div class="header">
+        <el-link class="title" :underline="false" href="/">TutorHero</el-link>
+      </div>
+    </div>
+    <div class="wrapper">
+      <el-container>
+        <el-aside width="50%" style="height: 100%; margin: auto">
+          <el-image src="/src/assets/becomeTutor/breakdown-banner.jpg" style="margin-right: 3rem" />
+        </el-aside>
+        <el-main>
+          <h1>准备好成为 tutor hero 了吗？</h1>
+          <h4>以下是注册步骤</h4>
+          <el-divider />
+          <div>
+            <div v-for="(item, index) in steps" :key="index">
+              <el-row>
+                <el-col :span="2">
+                  <el-icon size="25">
+                    <Edit v-if="item.icon === 'edit'" />
+                    <Document v-else-if="item.icon === 'document'" />
+                    <Present v-else-if="item.icon === 'present'" />
+                  </el-icon>
+                </el-col>
+                <el-col :span="20">
+                  <div class="step-title">{{ item.title }}</div>
+                  <div class="step-description">{{ item.description }}</div>
+                </el-col>
+              </el-row>
+              <el-divider />
+            </div>
           </div>
-        </div>
-        <el-button class="start-btn" type="primary" @click="start">开始吧！</el-button>
-      </el-main>
-    </el-container>
+          <el-button class="start-btn" type="primary" @click="start">开始吧！</el-button>
+        </el-main>
+      </el-container>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-
-const emits = defineEmits(['nextStep'])
+import { useRouter } from 'vue-router';
 
 
 const steps = [
@@ -55,13 +61,28 @@ const steps = [
   }
 ]
 
+const router = useRouter()
 const start = () => {
-  emits('nextStep')
+  router.push('/become-tutor-progress')
 }
 </script>
 
 <style scoped lang="less">
-
+.header {
+  width: 80%;
+  margin: 0 auto;
+  display: flex;
+  .title {
+    line-height: 4rem;
+    vertical-align: middle;
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+}
+.wrapper {
+  width: 80%;
+  margin: 3rem auto;
+}
 .step-title {
   font-size: 1.2rem;
   font-weight: 900;

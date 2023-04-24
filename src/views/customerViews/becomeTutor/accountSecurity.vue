@@ -38,13 +38,17 @@
               <p class="form-item-tip">关注微信公众号，大事动态不错过！</p>
             </el-col>
           </template>
-          <el-button size="large" type="primary" @click="openDialog('wechat')" v-if="!userInfo.wechat"
+          <el-button
+            size="large"
+            type="primary"
+            @click="openDialog('wechat')"
+            v-if="!userInfo.wechat"
             >立刻绑定</el-button
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
         </el-form-item>
         <el-divider></el-divider>
-        <div style="display: flex; justify-content: center;">
+        <div style="display: flex; justify-content: center">
           <el-button size="large" @click="lastStep"> 上一步</el-button>
           <el-button size="large" type="primary" @click="submit">搞定！去发布商品！</el-button>
         </div>
@@ -85,16 +89,15 @@ import type { UserAccountSecuritySetting } from '@/model'
 const userInfo = ref<UserAccountSecuritySetting>({
   email: false,
   phone: false,
-  wechat: true,
+  wechat: true
 })
 userGetAccountSecuritySetting().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    console.log(data);
+    console.log(data)
     userInfo.value = data
   }
 })
-
 
 const router = useRouter()
 
@@ -132,7 +135,6 @@ const submit = () => {
       ElMessage.success('认证成功！')
       router.push('/tutor/publish-service')
     })
-
   }
 }
 </script>

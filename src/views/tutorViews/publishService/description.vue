@@ -43,7 +43,7 @@ const save = () => {
     return
   } else if (rickTextEditorRef.value.editorPureText.length < 50) {
     ElMessage.warning('商品详情至少需要 50 字')
-    console.log(rickTextEditorRef.value.editorPureText.length);
+    console.log(rickTextEditorRef.value.editorPureText.length)
     return
   }
   imageRef.value.startUpload().then((res: string[]) => {

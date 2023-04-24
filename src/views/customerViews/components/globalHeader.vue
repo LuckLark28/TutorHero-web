@@ -45,8 +45,12 @@
                 <el-dropdown-item command="invite">邀请领现金</el-dropdown-item>
                 <el-dropdown-item command="postDemand">发布需求</el-dropdown-item>
                 <el-dropdown-item command="setting">设置</el-dropdown-item>
-                <el-dropdown-item command="becomeTutor" v-if="!userInfo.isTutor" divided>成为 tutor</el-dropdown-item>
-                <el-dropdown-item command="myWallet" :divided="userInfo.isTutor">我的钱包</el-dropdown-item>
+                <el-dropdown-item command="becomeTutor" v-if="!userInfo.isTutor" divided
+                  >成为 tutor</el-dropdown-item
+                >
+                <el-dropdown-item command="myWallet" :divided="userInfo.isTutor"
+                  >我的钱包</el-dropdown-item
+                >
                 <el-dropdown-item command="helpCentre" divided>帮助中心</el-dropdown-item>
                 <el-dropdown-item command="customerService">联系客服</el-dropdown-item>
                 <el-dropdown-item command="logout" divided>Logout</el-dropdown-item>

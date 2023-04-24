@@ -13,7 +13,7 @@
       :mode="mode"
       @onCreated="handleCreated"
     />
-    <div style="padding: 10px; display: flex; justify-content: right;">
+    <div style="padding: 10px; display: flex; justify-content: right">
       <span>{{ editorPureText.length }} / {{ maxWords }}</span>
     </div>
   </div>

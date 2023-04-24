@@ -13,7 +13,9 @@ export function tutorSaveTutorEducation(
   })
 }
 
-export function tutorGetTutorEducation(tutorId?: string): Promise<ResponseWrapper<TutorEducation[]>> {
+export function tutorGetTutorEducation(
+  tutorId?: string
+): Promise<ResponseWrapper<TutorEducation[]>> {
   return httpRequest.get({
     url: '/tutor/tutor-education-by-user',
     params: {
@@ -22,7 +24,9 @@ export function tutorGetTutorEducation(tutorId?: string): Promise<ResponseWrappe
   })
 }
 
-export function tutorGetTutorHighestEducation(tutorId?: string): Promise<ResponseWrapper<TutorEducation>> {
+export function tutorGetTutorHighestEducation(
+  tutorId?: string
+): Promise<ResponseWrapper<TutorEducation>> {
   return httpRequest.get({
     url: '/tutor/tutor-highest-education',
     params: {
@@ -49,9 +53,7 @@ export function tutorSaveProfile(payload: TutorDTO): Promise<ResponseWrapper<Tut
   })
 }
 
-export function tutorGetProfile(
-  tutorId: string | undefined
-): Promise<ResponseWrapper<Tutor>> {
+export function tutorGetProfile(tutorId?: string): Promise<ResponseWrapper<Tutor>> {
   return httpRequest.get({
     url: '/tutor',
     params: tutorId ? { tutorId } : {}

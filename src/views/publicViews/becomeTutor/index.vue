@@ -109,7 +109,7 @@
   </div>
   <login
     @handleCloseDialog="handleLoginDialogClosed"
-    :after-login-redirect="'/become-tutor-progress'"
+    :after-login-redirect="'/become-tutor-breakdown'"
     v-if="showLoginDialog"
   />
 </template>
@@ -135,9 +135,7 @@ const handleAction = () => {
   if (!userInfo.id) {
     showLoginDialog.value = true
   } else {
-    console.log(router.getRoutes());
-
-    router.push('/become-tutor-progress')
+    router.push('/become-tutor-breakdown')
   }
 }
 

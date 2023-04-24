@@ -32,9 +32,17 @@
 
       <el-divider style="margin: 5px 0 10px 0" />
 
-      <div style="height: 3rem; line-height: 3rem; margin-right: 1rem; display: flex; justify-content: right;">
-        <span style="font-size: 1.4rem;">¥{{ serviceGood.price }}</span>
-        <span style="font-size: 0.8rem; margin-left: .4rem;"> 起</span>
+      <div
+        style="
+          height: 3rem;
+          line-height: 3rem;
+          margin-right: 1rem;
+          display: flex;
+          justify-content: right;
+        "
+      >
+        <span style="font-size: 1.4rem">¥{{ serviceGood.price }}</span>
+        <span style="font-size: 0.8rem; margin-left: 0.4rem"> 起</span>
       </div>
     </el-card>
   </div>

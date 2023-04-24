@@ -4,18 +4,25 @@
       <div class="title">
         {{ currentProfileUserId === loginStore.userInfo.id ? '我' : 'ta ' }}的服务商品
       </div>
-      <serviceGood class="service-card" v-for="item in serviceGoodsList" :key="item.id" :service-good="item" />
+      <serviceGood
+        class="service-card"
+        v-for="item in serviceGoodsList"
+        :key="item.id"
+        :service-good="item"
+      />
     </div>
     <el-empty v-else>
-      <el-button type="primary" v-if="currentProfileUserId === loginStore.userInfo.id">立即完善</el-button>
+      <el-button type="primary" v-if="currentProfileUserId === loginStore.userInfo.id"
+        >立即完善</el-button
+      >
     </el-empty>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { ServiceBasicInfo } from '@/model';
-import serviceGood from '@/views/customerViews/components/serviceGoods/serviceGood.vue';
-import { useLoginStore } from '@/store';
+import type { ServiceBasicInfo } from '@/model'
+import serviceGood from '@/views/customerViews/components/serviceGoods/serviceGood.vue'
+import { useLoginStore } from '@/store'
 
 const loginStore = useLoginStore()
 
@@ -29,7 +36,6 @@ defineProps({
     required: true
   }
 })
-
 </script>
 
 <style scoped lang="less">
@@ -40,6 +46,6 @@ defineProps({
 .service-card {
   display: inline-block;
   margin-top: 1rem;
-  margin-right: .4rem;
+  margin-right: 0.4rem;
 }
 </style>

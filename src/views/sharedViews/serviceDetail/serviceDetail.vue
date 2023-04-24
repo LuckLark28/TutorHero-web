@@ -62,7 +62,7 @@
       <div class="about-tutor__title">
         <el-avatar :src="tutor?.avatar" :size="100" />
         <div class="about-tutor__title__nickname">
-          <div style="margin: .7rem 0;">
+          <div style="margin: 0.7rem 0">
             {{ tutor?.nickname }}
           </div>
           <el-button size="large" type="primary">联系我</el-button>
@@ -75,7 +75,7 @@
             <p class="tutor-item-value">
               {{ tutorEducation?.universityBasicInfo.chineseName }} -
               {{ tutorEducation && DEGREE_MAP[tutorEducation.degree] }} -
-              {{ tutorEducation && (tutorEducation.endTime * 1000 > Date.now()) ? '在读' : '毕业' }}
+              {{ tutorEducation && tutorEducation.endTime * 1000 > Date.now() ? '在读' : '毕业' }}
             </p>
           </el-col>
           <el-col :span="12">
@@ -84,7 +84,9 @@
           </el-col>
           <el-col :span="12">
             <span class="tutor-item-label">tutor注册时间: </span>
-            <p class="tutor-item-value">{{  tutor && tsToStr(tutor.timeCreated).substring(0, 7) }}</p>
+            <p class="tutor-item-value">
+              {{ tutor && tsToStr(tutor.timeCreated).substring(0, 7) }}
+            </p>
           </el-col>
           <el-col :span="12">
             <span class="tutor-item-label">可使用语言: </span>
@@ -190,7 +192,14 @@
 
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
-import type { Service, BreadScrumb, CourseCategory, ServiceGoodsReview, Tutor, TutorEducation } from '@/model'
+import type {
+  Service,
+  BreadScrumb,
+  CourseCategory,
+  ServiceGoodsReview,
+  Tutor,
+  TutorEducation
+} from '@/model'
 import { TUTOR_LEVEL, DEGREE_MAP } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
@@ -206,20 +215,20 @@ const props = defineProps({
 
 const tutor = ref<Tutor>()
 
-const tutorEducation = ref<TutorEducation> ()
+const tutorEducation = ref<TutorEducation>()
 
 // 获取 tutor 的信息
-tutorGetProfile(props.serviceGoods.tutorId).then(res => {
+tutorGetProfile(props.serviceGoods.tutorId).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    console.log(data);
+    console.log(data)
     tutor.value = data
   }
 })
-tutorGetTutorHighestEducation(props.serviceGoods.tutorId).then(res => {
+tutorGetTutorHighestEducation(props.serviceGoods.tutorId).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    console.log(data);
+    console.log(data)
     tutorEducation.value = data
   }
 })

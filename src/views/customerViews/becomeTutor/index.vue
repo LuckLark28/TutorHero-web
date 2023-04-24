@@ -9,29 +9,29 @@
       <el-step v-for="item in stepTitles" :key="item" :title="item" />
     </el-steps>
     <div class="wrapper">
-      <breakdown v-if="activeStep === 0" @next-step="activeStep = 1" />
-      <tutorProfileForm :hidden="activeStep !== 1" @next-step="activeStep = 2" @last-step="activeStep = 0" />
-      <educationBackground :hidden="activeStep !== 2" @next-step="activeStep = 3" @last-step="activeStep = 1" />
-      <accountSecurity :hidden="activeStep !== 3" @last-step="activeStep = 2" />
+      <tutorProfileForm
+        :hidden="activeStep !== 0"
+        @next-step="activeStep = 1"
+      />
+      <educationBackground
+        :hidden="activeStep !== 1"
+        @next-step="activeStep = 2"
+        @last-step="activeStep = 0"
+      />
+      <accountSecurity :hidden="activeStep !== 2" @last-step="activeStep = 1" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
-import breakdown from './breakdown.vue';
-import tutorProfileForm from './tutorProfileForm.vue';
-import educationBackground from './educationBackground.vue';
-import accountSecurity from './accountSecurity.vue';
+import tutorProfileForm from './tutorProfileForm.vue'
+import educationBackground from './educationBackground.vue'
+import accountSecurity from './accountSecurity.vue'
 
 const activeStep = ref(0)
 
-const stepTitles = ref([
-  '准备',
-  '完善个人资料',
-  '了解平台规约',
-  '账户安全'
-])
+const stepTitles = ref(['完善个人资料', '了解平台规约', '账户安全'])
 
 // 监听浏览器刷新事件, 如果数据被修改，则提醒用户
 window.onbeforeunload = (event) => {
@@ -41,7 +41,6 @@ window.onbeforeunload = (event) => {
 onUnmounted(() => {
   window.onbeforeunload = null
 })
-
 </script>
 
 <style scoped lang="less">

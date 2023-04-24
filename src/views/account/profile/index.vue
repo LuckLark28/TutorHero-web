@@ -9,8 +9,11 @@
           <!-- <caseGallery style="margin-top: 2rem" /> -->
           <biography :current-profile-tutor="currentProfiletutor" style="margin-top: 2rem" />
         </el-aside>
-        <el-main style="margin-left: 2rem;">
-          <serviceGoods :current-profile-user-id="currentProfileUser.id" :service-goods-list="serviceGoodsList || []" />
+        <el-main style="margin-left: 2rem">
+          <serviceGoods
+            :current-profile-user-id="currentProfileUser.id"
+            :service-goods-list="serviceGoodsList || []"
+          />
         </el-main>
       </el-container>
     </div>
@@ -28,7 +31,7 @@ import biography from './biography.vue'
 import { useRouter } from 'vue-router'
 import type { Tutor, UserBaseInfo, ServiceBasicInfo } from '@/model'
 import { tutorGetProfile, userGetUserBasicInfo, serviceGetServiceGoodsByTutor } from '@/api'
-import { responseUnwrapper } from '@/utils';
+import { responseUnwrapper } from '@/utils'
 
 const router = useRouter()
 
@@ -38,10 +41,9 @@ const currentProfileUser = ref<UserBaseInfo>()
 const currentProfiletutor = ref<Tutor>()
 const serviceGoodsList = ref<ServiceBasicInfo[]>()
 
-userGetUserBasicInfo(currentProfileUserId).then(res => {
-
+userGetUserBasicInfo(currentProfileUserId).then((res) => {
   const data = responseUnwrapper(res)
-  console.log(data);
+  console.log(data)
   if (data) {
     currentProfileUser.value = data
     if (data.isTutor) {
@@ -51,7 +53,7 @@ userGetUserBasicInfo(currentProfileUserId).then(res => {
           currentProfiletutor.value = tutorData
         }
       })
-      serviceGetServiceGoodsByTutor(currentProfileUserId).then(res => {
+      serviceGetServiceGoodsByTutor(currentProfileUserId).then((res) => {
         const data = responseUnwrapper(res)
         if (data) {
           serviceGoodsList.value = data
@@ -60,10 +62,6 @@ userGetUserBasicInfo(currentProfileUserId).then(res => {
     }
   }
 })
-
-
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

@@ -164,7 +164,7 @@
           @change="handleChangeAbilities"
         />
       </el-form-item>
-      <div style="display: flex; justify-content: center;">
+      <div style="display: flex; justify-content: center">
         <el-button size="large" @click="lastStep()">上一步</el-button>
         <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
       </div>
@@ -365,7 +365,7 @@ const handleChangeAbilities = () => {
 }
 
 const lastStep = () => {
-  console.log('lastStep');
+  console.log('lastStep')
 
   emits('lastStep')
 }

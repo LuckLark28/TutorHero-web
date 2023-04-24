@@ -1,4 +1,10 @@
-import type { NotificationSetting, ResponseWrapper, UserBaseInfo, UserDetail, UserAccountSecuritySetting } from '@/model'
+import type {
+  NotificationSetting,
+  ResponseWrapper,
+  UserBaseInfo,
+  UserDetail,
+  UserAccountSecuritySetting
+} from '@/model'
 import { HTTPRequest } from '../request'
 import type { AuthDTO } from './dto'
 
@@ -61,7 +67,9 @@ export function userUpdateNotificationSetting(
   })
 }
 
-export function userGetAccountSecuritySetting(): Promise<ResponseWrapper<UserAccountSecuritySetting>> {
+export function userGetAccountSecuritySetting(): Promise<
+  ResponseWrapper<UserAccountSecuritySetting>
+> {
   return httpRequest.get({
     url: '/user/account-security-setting'
   })

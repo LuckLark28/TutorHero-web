@@ -49,7 +49,7 @@ export interface NotificationSetting {
 }
 
 export interface UserAccountSecuritySetting {
-  email: boolean,
-  phone: boolean,
+  email: boolean
+  phone: boolean
   wechat: boolean
 }

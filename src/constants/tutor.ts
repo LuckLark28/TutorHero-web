@@ -7,5 +7,5 @@ export const TUTOR_LEVEL = {
 export const DEGREE_MAP = {
   0: '本科',
   1: '硕士',
-  2: '博士',
+  2: '博士'
 }

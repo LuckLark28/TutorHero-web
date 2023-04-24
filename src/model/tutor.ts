@@ -5,7 +5,7 @@ export interface TutorEducation {
   tutorId?: string
   universityId: string
   universityBasicInfo: UniversityBasicInfo
-  degree: 0 | 1| 2
+  degree: 0 | 1 | 2
   major: string
   startTime: number
   endTime: number
