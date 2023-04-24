@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onUnmounted } from 'vue'
 import breakdown from './breakdown.vue';
 import tutorProfileForm from './tutorProfileForm.vue';
 import educationBackground from './educationBackground.vue';
@@ -32,6 +32,15 @@ const stepTitles = ref([
   '了解平台规约',
   '账户安全'
 ])
+
+// 监听浏览器刷新事件, 如果数据被修改，则提醒用户
+window.onbeforeunload = (event) => {
+  event.preventDefault()
+  event.returnValue = ''
+}
+onUnmounted(() => {
+  window.onbeforeunload = null
+})
 
 </script>
 

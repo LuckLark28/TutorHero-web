@@ -124,15 +124,15 @@ const submit = () => {
   if (userInfo.value.email) cnt++
   if (userInfo.value.phone) cnt++
   if (userInfo.value.wechat) cnt++
-  if (cnt < 2) {
-    ElMessage.error('至少需要完成两种认证方式噢～')
+  if (cnt < 1) {
+    ElMessage.error('至少需要完成一种认证方式噢～')
   } else {
     tutorFinishRegister().then((res) => {
       console.log(res)
+      ElMessage.success('认证成功！')
+      router.push('/tutor/publish-service')
     })
-    ElMessage.success('认证成功！')
 
-    router.push('/tutor/publish-service')
   }
 }
 </script>
