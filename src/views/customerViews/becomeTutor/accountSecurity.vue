@@ -14,7 +14,7 @@
               <p class="form-item-tip">通过邮箱给您发送消息通知，有订单不怕错过！</p>
             </el-col>
           </template>
-          <el-button size="large" type="primary" @click="openDialog('email')" v-if="!emailVerifed"
+          <el-button size="large" type="primary" @click="openDialog('email')" v-if="!userInfo.email"
             >立刻认证</el-button
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
@@ -23,10 +23,10 @@
           <template #label>
             <el-col>
               <div class="form-item-label required">手机号</div>
-              <p class="form-item-tip">通过邮箱给您发送消息通知，有订单不怕错过！</p>
+              <p class="form-item-tip">通过手机短信给您发送消息通知，有订单不怕错过！</p>
             </el-col>
           </template>
-          <el-button size="large" type="primary" @click="openDialog('phone')" v-if="!phoneVerifed"
+          <el-button size="large" type="primary" @click="openDialog('phone')" v-if="!userInfo.phone"
             >立刻绑定</el-button
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
@@ -35,10 +35,10 @@
           <template #label>
             <el-col>
               <div class="form-item-label required">微信</div>
-              <p class="form-item-tip">通过邮箱给您发送消息通知，有订单不怕错过！</p>
+              <p class="form-item-tip">关注微信公众号，大事动态不错过！</p>
             </el-col>
           </template>
-          <el-button size="large" type="primary" @click="openDialog('wechat')" v-if="!wechatVerifed"
+          <el-button size="large" type="primary" @click="openDialog('wechat')" v-if="!userInfo.wechat"
             >立刻绑定</el-button
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
@@ -75,30 +75,28 @@ import { ref } from 'vue'
 import loginEmail from '@/views/customerViews/login/login-email.vue'
 import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
 import loginPhone from '@/views/customerViews/login/login-phone.vue'
-import { useLoginStore } from '@/store'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
-import { tutorFinishRegister } from '@/api'
+import { tutorFinishRegister, userGetAccountSecuritySetting } from '@/api'
+import { responseUnwrapper } from '@/utils'
+import type { UserAccountSecuritySetting } from '@/model'
 
-const loginStore = useLoginStore()
 // TODO-API 这里应该用请求拿到用户的邮箱手机号等信息
-const userInfo = loginStore.userInfo
+const userInfo = ref<UserAccountSecuritySetting>({
+  email: false,
+  phone: false,
+  wechat: true,
+})
+userGetAccountSecuritySetting().then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    console.log(data);
+    userInfo.value = data
+  }
+})
+
 
 const router = useRouter()
-
-const emailVerifed = ref(true)
-const phoneVerifed = ref(true)
-const wechatVerifed = ref(false)
-
-if (userInfo.email) {
-  emailVerifed.value = true
-}
-if (userInfo.phone) {
-  phoneVerifed.value = true
-}
-if (userInfo.wechat) {
-  wechatVerifed.value = true
-}
 
 const openDialogType = ref('')
 const dialogVisible = ref(false)
@@ -116,8 +114,6 @@ const openDialog = (type: string) => {
   }
 }
 
-loginStore.reloadUserInfo()
-
 const emits = defineEmits(['lastStep'])
 const lastStep = () => {
   emits('lastStep')
@@ -125,9 +121,9 @@ const lastStep = () => {
 
 const submit = () => {
   let cnt = 0
-  if (emailVerifed.value) cnt++
-  if (phoneVerifed.value) cnt++
-  if (wechatVerifed.value) cnt++
+  if (userInfo.value.email) cnt++
+  if (userInfo.value.phone) cnt++
+  if (userInfo.value.wechat) cnt++
   if (cnt < 2) {
     ElMessage.error('至少需要完成两种认证方式噢～')
   } else {

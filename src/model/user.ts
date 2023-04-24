@@ -46,3 +46,9 @@ export interface NotificationSetting {
   allowRealTimeMessage: boolean
   allowAudio: boolean
 }
+
+export interface UserAccountSecuritySetting {
+  email: boolean,
+  phone: boolean,
+  wechat: boolean
+}
