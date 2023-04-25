@@ -6,7 +6,10 @@
           <span></span>
           <div>
             <span style="font-size: 14px">想要修改个人主页？</span>
-            <el-link type="primary" style="font-size: 14px" :href="'/account/profile/' + accountInfo?.id"
+            <el-link
+              type="primary"
+              style="font-size: 14px"
+              :href="'/account/profile/' + accountInfo?.id"
               >前往个人主页</el-link
             >
           </div>
@@ -26,7 +29,10 @@
             <el-tag class="info-content-tag" v-else size="large">已绑定</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-            <el-button v-if="!accountInfo?.openId" type="primary" @click="handleOpenDialog('wechat')"
+            <el-button
+              v-if="!accountInfo?.openId"
+              type="primary"
+              @click="handleOpenDialog('wechat')"
               >绑定微信</el-button
             >
           </el-col>

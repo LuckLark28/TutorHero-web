@@ -9,10 +9,7 @@
       <el-step v-for="item in stepTitles" :key="item" :title="item" />
     </el-steps>
     <div class="wrapper">
-      <tutorProfileForm
-        :hidden="activeStep !== 0"
-        @next-step="activeStep = 1"
-      />
+      <tutorProfileForm :hidden="activeStep !== 0" @next-step="activeStep = 1" />
       <educationBackground
         :hidden="activeStep !== 1"
         @next-step="activeStep = 2"

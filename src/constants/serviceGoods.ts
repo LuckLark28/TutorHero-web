@@ -1,16 +1,26 @@
 const PRICE_PACKAGE_EXTRA_FIELD_MAP = new Map()
 PRICE_PACKAGE_EXTRA_FIELD_MAP.set('includingDraft', '提供初稿')
-PRICE_PACKAGE_EXTRA_FIELD_MAP.set('personalStatementCount', 'Personal Statement')
-PRICE_PACKAGE_EXTRA_FIELD_MAP.set('recommendLetterCount', 'Recommend Letter')
-PRICE_PACKAGE_EXTRA_FIELD_MAP.set('researchProposalCount', 'Research Proposal')
-PRICE_PACKAGE_EXTRA_FIELD_MAP.set('resumeCount', 'CV/Resume')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('personalStatementCount', '篇 Personal Statement')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('recommendLetterCount', '篇 Recommend Letter')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('researchProposalCount', '篇 Research Proposal')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('resumeCount', '篇 CV/Resume')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('lessonCount', '小时课程辅导')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('includingPlayback', '视频回放')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('isFreeAnswer', '免费答疑')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('isCustomize', '定制化备课')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('isExplainQuestion', '可以讲题')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('homeworkCount', '次作业辅导')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('includingOriginal', '提供原稿')
+PRICE_PACKAGE_EXTRA_FIELD_MAP.set('includingTutorial', '提供讲解')
 export { PRICE_PACKAGE_EXTRA_FIELD_MAP }
 
 export const EXTRA_FIELD_IN_NUMBER = [
   'personalStatementCount',
   'recommendLetterCount',
   'researchProposalCount',
-  'resumeCount'
+  'resumeCount',
+  'lessonCount',
+  'homeworkCount'
 ]
 
 export const APPLICATION_EXTRA_FIELDS = [
@@ -20,6 +30,16 @@ export const APPLICATION_EXTRA_FIELDS = [
   'researchProposalCount',
   'resumeCount'
 ]
+
+export const TUTORIAL_EXTRA_FIELDS = [
+  'lessonCount',
+  'includingPlayback',
+  'isFreeAnswer',
+  'isCustomize',
+  'isExplainQuestion'
+]
+
+export const HOMEWORK_EXTRA_FIELDS = ['homeworkCount', 'includingOriginal', 'includingTutorial']
 
 export const countryOptions = [
   '美国',
@@ -86,5 +106,5 @@ export const SERVICE_GOODS_STATUS = {
   ON_SALE: 2,
   REJECTED: 3,
   VIOLATION: 4,
-  PAUSED: 5,
+  PAUSED: 5
 }

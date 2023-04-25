@@ -29,6 +29,7 @@
         <div class="right">
           <pricePackage
             v-if="serviceGoods?.pricePackages.basic.name"
+            :business-type="serviceGoods.businessType"
             :price-pakcages="serviceGoods.pricePackages"
             style="position: sticky; top: 2rem"
           />
@@ -64,6 +65,8 @@ const serviceGoods = ref<Service>()
 const loading = ref(true)
 serviceGetServiceGoods(serviceGoodsId).then((res) => {
   const data = res.data
+  console.log(res)
+
   if (data) {
     serviceGoods.value = data
     loading.value = false

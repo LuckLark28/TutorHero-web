@@ -23,21 +23,21 @@
                   <el-icon style="margin-right: 0.3rem"><Refresh /></el-icon
                   >{{ item.revisionTimes }} 次修改
                 </span>
-                <span class="field-with-icon" v-if="item.includingPlayback">
+                <!-- <span class="field-with-icon" v-if="item.revisionTimes">
                   <el-icon style="margin-right: 0.3rem"><RefreshRight /></el-icon>无限次回放
-                </span>
+                </span> -->
               </div>
               <div>
                 <el-collapse v-model="activeCollapse">
                   <el-collapse-item apse-item title="服务包括" name="1">
                     <p
-                      v-for="key in APPLICATION_EXTRA_FIELDS"
+                      v-for="key in businessTypeExtraFieldsMap[businessType]"
                       :key="key"
                       :class="activateExtraFieldClass(item[key as keyof SingleServicePricePackage])"
                     >
                       <el-icon><Check /></el-icon>
                       <span class="extra-field" v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) !== -1">
-                        {{ item[key as keyof SingleServicePricePackage] }} 篇
+                        {{ item[key as keyof SingleServicePricePackage] }}
                         {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
                       </span>
                       <span class="extra-field" v-else>
@@ -61,28 +61,46 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { PropType } from 'vue'
-import type { ServicePricePakcages, SingleServicePricePackage } from '@/model'
+import type {
+  ServicePricePakcages,
+  SingleServicePricePackage,
+  PricePackageExtraFields
+} from '@/model'
 import { currencyFormat } from '@/utils'
 import {
   PRICE_PACKAGE_EXTRA_FIELD_MAP,
   EXTRA_FIELD_IN_NUMBER,
-  APPLICATION_EXTRA_FIELDS
+  APPLICATION_EXTRA_FIELDS,
+  TUTORIAL_EXTRA_FIELDS,
+  HOMEWORK_EXTRA_FIELDS
 } from '@/constants'
 
 const props = defineProps({
   pricePakcages: {
     type: Object as PropType<ServicePricePakcages>,
     required: true
+  },
+  businessType: {
+    type: String as PropType<'课程辅导' | '留学申请' | '作业辅导'>,
+    required: true
   }
 })
 
-const activateExtraFieldClass = (value: any) => {
-  return value !== false && value !== 0 ? 'active-extra-field' : 'inactive-extra-field'
+const businessTypeExtraFieldsMap = {
+  留学申请: APPLICATION_EXTRA_FIELDS,
+  课程辅导: TUTORIAL_EXTRA_FIELDS,
+  作业辅导: HOMEWORK_EXTRA_FIELDS
 }
 
-const activeCollapse = ref<string[]>([])
+const activateExtraFieldClass = (value: any) => {
+  return value && value !== false && value !== 0 ? 'active-extra-field' : 'inactive-extra-field'
+}
 
-const packages = ref<SingleServicePricePackage[]>([props.pricePakcages.basic])
+const activeCollapse = ref<string[]>(['1'])
+
+const packages = ref<(SingleServicePricePackage & PricePackageExtraFields)[]>([
+  props.pricePakcages.basic
+])
 if (props.pricePakcages.standard) {
   packages.value.push(props.pricePakcages.standard!)
   packages.value.push(props.pricePakcages.premium!)

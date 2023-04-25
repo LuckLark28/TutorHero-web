@@ -11,7 +11,7 @@
       <!-- <el-button type="primary" link @click="dialogVisible = true">查看事例</el-button> -->
     </div>
     <p>详细介绍一下你要发布的服务商品吧！</p>
-    <richTextEditor :max-words="12" ref="rickTextEditorRef" v-model="description" />
+    <richTextEditor :max-words="1000" ref="rickTextEditorRef" v-model="description" />
     <div style="display: flex; justify-content: space-between; margin-top: 1rem">
       <el-button size="large" @click="handleLastStep">上一步</el-button>
       <el-button type="primary" size="large" @click="save"> 保存 & 下一步 </el-button>
@@ -55,25 +55,38 @@ const save = () => {
         description: description.value,
         images: res
       })
-      // TODO-API 保存这个 service
       const { title, courseCategoryId, searchTags, businessType } = serviceStore.basicInfo
-      const SingleServicePricePackage = serviceStore.pricePackage
+      const servicePricePackage = serviceStore.pricePackage
       const payload: ServiceDTO = {
         title: title,
         courseCategoryId: courseCategoryId,
         searchTags: searchTags,
         businessType: businessType,
-        pricePackage: toRaw(SingleServicePricePackage),
+        pricePackage: toRaw(servicePricePackage),
         description: description.value,
         images: res
       }
-      serviceSaveServiceGoods(payload).then((res) => {
-        const serviceGoodsId = responseUnwrapper(res)
-        if (serviceGoodsId) {
-          serviceStore.setServiceGoodsId(serviceGoodsId)
-          emits('handleNextStep', 3)
-        }
-      })
+      // 查看是不是修改
+      if (serviceStore.serviceGoodsId) {
+        // 修改
+        payload.id = serviceStore.serviceGoodsId
+        console.log(payload)
+        serviceSaveServiceGoods(payload).then((res) => {
+          const serviceGoodsId = responseUnwrapper(res)
+          if (serviceGoodsId) {
+            emits('handleNextStep', 3)
+          }
+        })
+      } else {
+        // 新增
+        serviceSaveServiceGoods(payload).then((res) => {
+          const serviceGoodsId = responseUnwrapper(res)
+          if (serviceGoodsId) {
+            serviceStore.setServiceGoodsId(serviceGoodsId)
+            emits('handleNextStep', 3)
+          }
+        })
+      }
     }
   })
 }

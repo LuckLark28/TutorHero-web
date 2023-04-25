@@ -42,11 +42,11 @@ const emit = defineEmits(['update:modelValue'])
 // 编辑器实例，必须用 shallowRef
 const editorRef = shallowRef()
 
-// 获取纯文本
-const editorPureText = ref('')
-
 // 内容 HTML
 const valueHtml = ref(props.modelValue)
+
+// 获取纯文本
+const editorPureText = ref('')
 
 watch(
   valueHtml,
@@ -112,6 +112,7 @@ onBeforeUnmount(() => {
 
 const handleCreated = (editor: IDomEditor) => {
   editorRef.value = editor // 记录 editor 实例，重要！
+  editorPureText.value = editor.getText()
 }
 
 const mode = 'simple'

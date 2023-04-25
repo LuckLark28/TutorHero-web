@@ -58,7 +58,13 @@
         </el-col>
       </el-row>
     </el-card>
-    <el-drawer v-if="drawerVisble" v-model="drawerVisble" direction="ltr" size="70%" :with-header="false">
+    <el-drawer
+      v-if="drawerVisble"
+      v-model="drawerVisble"
+      direction="ltr"
+      size="70%"
+      :with-header="false"
+    >
       <orderDetail :order-id="drawerOpenOrderId" />
     </el-drawer>
   </div>

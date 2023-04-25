@@ -49,7 +49,6 @@ const currentProfileUser = ref<UserBaseInfo>()
 const currentProfiletutor = ref<Tutor>()
 const serviceGoodsList = ref<ServiceBasicInfo[]>()
 
-
 userGetUserBasicInfo(currentProfileUserId).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
@@ -61,12 +60,14 @@ userGetUserBasicInfo(currentProfileUserId).then((res) => {
           currentProfiletutor.value = tutorData
         }
       })
-      serviceGetServiceGoodsByTutor(currentProfileUserId, SERVICE_GOODS_STATUS.ON_SALE).then((res) => {
-        const data = responseUnwrapper(res)
-        if (data) {
-          serviceGoodsList.value = data
+      serviceGetServiceGoodsByTutor(currentProfileUserId, SERVICE_GOODS_STATUS.ON_SALE).then(
+        (res) => {
+          const data = responseUnwrapper(res)
+          if (data) {
+            serviceGoodsList.value = data
+          }
         }
-      })
+      )
     }
   }
 })

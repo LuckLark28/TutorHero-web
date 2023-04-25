@@ -9,6 +9,7 @@ export interface ServicePricePakcages {
 }
 
 export interface SingleServicePricePackage {
+  id?: string
   name: string
   detail: string
   deliveryTime: string
@@ -52,7 +53,7 @@ export interface Service {
   averageRate?: number
   rateCount?: number
 
-  businessType: string
+  businessType: '留学申请' | '课程辅导' | '作业辅导'
   timeCreated?: number // 时间戳
 
   searchTags: string[]

@@ -106,7 +106,7 @@ import orderDetailVue from './orderDetailTab.vue'
 import orderDelivery from './orderDeliveryTab.vue'
 import { stringEllipsis, currencyFormat } from '@/utils'
 import type { Order, ServiceBasicInfo } from '@/model'
-import { ElMessage } from 'element-plus';
+import { ElMessage } from 'element-plus'
 
 defineProps({
   orderId: {
@@ -114,8 +114,6 @@ defineProps({
     required: true
   }
 })
-
-
 
 ElMessage.warning('该页面还在开发中，均为假数据，欢迎您提出宝贵意见！')
 

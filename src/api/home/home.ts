@@ -1,5 +1,5 @@
 import { HTTPRequest } from '../request'
-import type { Carousel, ResponseWrapper, Service, ServiceBasicInfo } from '@/model'
+import type { Carousel, ResponseWrapper, ServiceBasicInfo } from '@/model'
 
 const httpRequest = new HTTPRequest({
   baseURL: ''
@@ -22,9 +22,3 @@ export function getRecommendedService(
     }
   })
 }
-
-// export function getRecommendedCategory(): Promise<ResponseWrapper> {
-//   return httpRequest.get({
-//     url: 'https://console-mock.apipost.cn/mock/031a2f63-35d7-46f5-8e6d-d958295f6d9a/home/recommand-category'
-//   })
-// }

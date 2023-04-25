@@ -155,6 +155,10 @@
             v-model="form.includingTutorial"
           />
         </el-form-item>
+        <el-form-item prop="homeworkCount">
+          <el-input-number size="large" v-model="form.homeworkCount" :min="0" :max="10" />
+          <span style="margin-left: 1rem">次</span>
+        </el-form-item>
         <el-form-item prop="revisionTimes">
           <el-input-number size="large" v-model="form.revisionTimes" :min="0" :max="10" />
           <span style="margin-left: 1rem">次</span>

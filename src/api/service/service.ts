@@ -1,7 +1,6 @@
 import type { ResponseWrapper, Service, ServiceBasicInfo } from '@/model'
 import { HTTPRequest } from '../request'
 import type { ServiceDTO } from './dto'
-import { SERVICE_GOODS_STATUS } from '@/constants'
 
 const httpRequest = new HTTPRequest({})
 
@@ -12,6 +11,11 @@ export function serviceSaveServiceGoods(payload: ServiceDTO): Promise<ResponseWr
   })
 }
 
+/**
+ * 发布服务商品，发布后需要后台做审核
+ * @param serviceGoodsId
+ * @returns
+ */
 export function servicePublishGoods(serviceGoodsId: string): Promise<ResponseWrapper<string>> {
   return httpRequest.put({
     url: '/service/publish',
@@ -19,9 +23,15 @@ export function servicePublishGoods(serviceGoodsId: string): Promise<ResponseWra
   })
 }
 
+/**
+ * 拿到某一个 tutor 用户的所有服务商品
+ * @param tutorId
+ * @param status 服务商品的状态，@see SERVICE_GOODS_STATUS
+ * @returns
+ */
 export function serviceGetServiceGoodsByTutor(
   tutorId?: string,
-  status?: number,
+  status?: number
 ): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
     url: '/service/list-by-tutor',
@@ -29,9 +39,38 @@ export function serviceGetServiceGoodsByTutor(
   })
 }
 
+/**
+ * 根据 id 拿到服务商品的详情
+ * @param serviceGoodsId
+ * @returns
+ */
 export function serviceGetServiceGoods(serviceGoodsId: string): Promise<ResponseWrapper<Service>> {
   return httpRequest.get({
     url: '/service',
+    params: { id: serviceGoodsId }
+  })
+}
+
+/**
+ * 暂停已经上架的服务
+ * @param serviceGoodsId
+ * @returns
+ */
+export function servicePauseGoods(serviceGoodsId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/service/pause',
+    params: { id: serviceGoodsId }
+  })
+}
+
+/**
+ * 重新上架已经暂停的服务，这个上架不需要审核
+ * @param serviceGoodsId
+ * @returns
+ */
+export function serviceOnSaleGoods(serviceGoodsId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/service/on-sale',
     params: { id: serviceGoodsId }
   })
 }

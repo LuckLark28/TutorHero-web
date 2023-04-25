@@ -78,7 +78,13 @@
           @keyup.enter="handleInputConfirm"
           @blur="handleInputConfirm"
         />
-        <el-button v-else class="button-new-tag ml-1" @click="showTagInput"> + 新增 </el-button>
+        <el-button
+          v-else-if="form.searchTags.length < 5"
+          class="button-new-tag ml-1"
+          @click="showTagInput"
+        >
+          + 新增
+        </el-button>
         <el-input style="display: none"></el-input>
       </el-form-item>
       <el-form-item class="form-item" prop="businessType">
@@ -88,7 +94,11 @@
             <p class="form-item-tip">该商品属于什么业务类型呢？</p>
           </el-col>
         </template>
-        <el-select v-model="form.businessType" size="large">
+        <el-select
+          v-model="form.businessType"
+          size="large"
+          :disabled="serviceStore.serviceGoodsId != ''"
+        >
           <el-option :label="item" :value="item" v-for="item in businessTypeOptions" :key="item" />
         </el-select>
       </el-form-item>
@@ -166,7 +176,12 @@ const showTagInput = () => {
   })
 }
 const addTag = (tag: string) => {
-  form.value.searchTags!.push(tag)
+  if (form.value.searchTags!.includes(tag)) {
+    form.value.searchTags!.splice(form.value.searchTags!.indexOf(tag), 1)
+  } else {
+    if (form.value.searchTags!.length >= 5) return
+    form.value.searchTags!.push(tag)
+  }
 }
 
 // 业务类型的相关参数

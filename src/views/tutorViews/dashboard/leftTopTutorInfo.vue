@@ -75,7 +75,7 @@
 import { ref } from 'vue'
 import type { TutorStatisticsInfo } from '@/model'
 import { currencyFormat } from '@/utils'
-import { useLoginStore } from '@/store';
+import { useLoginStore } from '@/store'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo

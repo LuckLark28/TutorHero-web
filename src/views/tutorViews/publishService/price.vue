@@ -76,6 +76,8 @@
             <div v-else-if="basicInfo.businessType === '作业辅导'">
               <div class="row-title">提供原稿</div>
               <div class="row-title">提供讲解</div>
+              <div class="row-title">作业数量</div>
+              <div class="row-title">修改次数</div>
             </div>
             <div class="row-title">价格</div>
           </el-col>

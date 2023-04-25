@@ -62,6 +62,7 @@ if (serviceGoodsId) {
         description: data.description,
         images: data.images
       })
+      store.setServiceGoodsId(data.id)
       loaded.value = true
     }
   })

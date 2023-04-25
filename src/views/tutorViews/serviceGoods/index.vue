@@ -2,13 +2,13 @@
   <div>
     <globalHeader />
     <div class="wrapper">
-      <div style="display: flex; justify-content: right;">
+      <div style="display: flex; justify-content: right">
         <el-button size="large" type="primary" :icon="CirclePlus" @click="handleCreateNew">
           新增商品
         </el-button>
       </div>
       <el-tabs v-model="serviceGoodsStatus" @tab-change="renderTableData">
-        <el-tab-pane :name="2">
+        <el-tab-pane :name="SERVICE_GOODS_STATUS.ON_SALE">
           <template #label>
             <span class="custom-tabs-label">
               <span>在售中</span>
@@ -21,7 +21,7 @@
             </span>
           </template>
         </el-tab-pane>
-        <el-tab-pane :name="1">
+        <el-tab-pane :name="SERVICE_GOODS_STATUS.AUDITING">
           <template #label>
             <span class="custom-tabs-label">
               <span>审核中</span>
@@ -34,7 +34,7 @@
             </span>
           </template>
         </el-tab-pane>
-        <el-tab-pane>
+        <el-tab-pane :name="SERVICE_GOODS_STATUS.REJECTED">
           <template #label>
             <span class="custom-tabs-label">
               <span>审核驳回</span>
@@ -47,7 +47,7 @@
             </span>
           </template>
         </el-tab-pane>
-        <el-tab-pane :name="0">
+        <el-tab-pane :name="SERVICE_GOODS_STATUS.DRAFT">
           <template #label>
             <span class="custom-tabs-label">
               <span>草稿箱</span>
@@ -60,7 +60,7 @@
             </span>
           </template>
         </el-tab-pane>
-        <el-tab-pane>
+        <el-tab-pane :name="SERVICE_GOODS_STATUS.VIOLATION">
           <template #label>
             <span class="custom-tabs-label">
               <span>违规商品</span>
@@ -73,7 +73,7 @@
             </span>
           </template>
         </el-tab-pane>
-        <el-tab-pane>
+        <el-tab-pane :name="SERVICE_GOODS_STATUS.PAUSED">
           <template #label>
             <span class="custom-tabs-label">
               <span>暂停中</span>
@@ -129,11 +129,39 @@
         <el-table-column label="操作" fixed="right">
           <template #default="scope">
             <textActionButton @click="preview(scope.row.id)">查看</textActionButton>
-            <textActionButton type="warning" @click="edit(scope.row.id)">修改</textActionButton>
-            <textActionButton type="danger" @click="preview(scope.row.id)">
+            <textActionButton
+              type="warning"
+              @click="edit(scope.row.id)"
+              v-if="scope.row.status !== SERVICE_GOODS_STATUS.AUDITING"
+              >修改</textActionButton
+            >
+            <textActionButton
+              type="danger"
+              @click="pause(scope.row.id)"
+              v-if="scope.row.status === SERVICE_GOODS_STATUS.ON_SALE"
+            >
               暂停服务
             </textActionButton>
-            <textActionButton type="warning" @click="preview(scope.row.id)">分享</textActionButton>
+            <textActionButton
+              type="danger"
+              @click="publish(scope.row.id)"
+              v-if="scope.row.status === SERVICE_GOODS_STATUS.DRAFT"
+            >
+              发布服务
+            </textActionButton>
+            <textActionButton
+              type="success"
+              @click="onSale(scope.row.id)"
+              v-if="scope.row.status === SERVICE_GOODS_STATUS.PAUSED"
+            >
+              恢复上架
+            </textActionButton>
+            <!-- <textActionButton
+              type="warning"
+              @click="share(scope.row.id)"
+              v-if="scope.row.status === SERVICE_GOODS_STATUS.ON_SALE"
+              >分享</textActionButton
+            > -->
           </template>
         </el-table-column>
       </el-table>
@@ -143,11 +171,16 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { TableColumnCtx } from 'element-plus'
+import { ElMessage, ElMessageBox, type TableColumnCtx } from 'element-plus'
 import globalHeader from '../components/globalHeader.vue'
 import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper, stringEllipsis } from '@/utils'
-import { serviceGetServiceGoodsByTutor } from '@/api'
+import {
+  serviceGetServiceGoodsByTutor,
+  servicePauseGoods,
+  serviceOnSaleGoods,
+  servicePublishGoods
+} from '@/api'
 import textActionButton from '@/components/textActionButton.vue'
 import { CirclePlus } from '@element-plus/icons-vue'
 import { SERVICE_GOODS_STATUS } from '@/constants'
@@ -168,7 +201,6 @@ const serviceGoodsCount = ref({
 
 const renderTableData = () => {
   tableData.value = allTableData.value.filter((item) => item.status === serviceGoodsStatus.value)
-
   courseCategoryFilters.value = []
   tableData.value.forEach((e) => {
     if (courseCategoryFilters.value.find((f) => f.value === e.courseCategoryChineseName)) {
@@ -190,54 +222,123 @@ const courseCategoryFilterHandler = (
   return row[property as keyof ServiceBasicInfo] === value
 }
 
-const preview = (id: number) => {
+const preview = (id: string) => {
   window.open('/service/' + id, '_blank')
 }
 
-const edit = (id: number) => {
+const edit = (id: string) => {
   window.open('publish-service?id=' + id, '_blank')
+}
+
+const pause = (id: string) => {
+  ElMessageBox.confirm('确定暂停该服务商品吗？暂停后客户将不能访问到该商品', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    servicePauseGoods(id).then((res) => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success(data)
+        loadData()
+      }
+    })
+  })
+}
+
+const publish = (id: string) => {
+  ElMessageBox.confirm('确定发布该服务商品吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    servicePublishGoods(id).then((res) => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success(data)
+        loadData()
+      }
+    })
+  })
+}
+
+const onSale = (id: string) => {
+  ElMessageBox.confirm('确定恢复上架该服务商品吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    serviceOnSaleGoods(id).then((res) => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success(data)
+        loadData()
+      }
+    })
+  })
+}
+
+const share = (id: string) => {
+  console.log(id)
 }
 
 const handleCreateNew = () => {
   window.open('/tutor/publish-service', '_blank')
 }
 
-serviceGetServiceGoodsByTutor().then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    allTableData.value = data
-    renderTableData()
-    data.forEach((e) => {
-      switch (e.status) {
-        case 0:
-          serviceGoodsCount.value.draft++
-          break
-        case 1:
-          serviceGoodsCount.value.auditing++
-          break
-        case 2:
-          serviceGoodsCount.value.onSale++
-          break
-        case 3:
-          serviceGoodsCount.value.rejected++
-          break
-        case 4:
-          serviceGoodsCount.value.violation++
-          break
-        case 5:
-          serviceGoodsCount.value.paused++
-          break
-      }
-    })
+const resetAll = () => {
+  serviceGoodsStatus.value = SERVICE_GOODS_STATUS.ON_SALE
+  serviceGoodsCount.value = {
+    onSale: 0,
+    auditing: 0,
+    rejected: 0,
+    draft: 0,
+    violation: 0,
+    paused: 0
   }
-})
+}
+
+const loadData = () => {
+  resetAll()
+  serviceGetServiceGoodsByTutor().then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      allTableData.value = data
+      renderTableData()
+      data.forEach((e) => {
+        switch (e.status) {
+          case 0:
+            serviceGoodsCount.value.draft++
+            break
+          case 1:
+            serviceGoodsCount.value.auditing++
+            break
+          case 2:
+            serviceGoodsCount.value.onSale++
+            break
+          case 3:
+            serviceGoodsCount.value.rejected++
+            break
+          case 4:
+            serviceGoodsCount.value.violation++
+            break
+          case 5:
+            serviceGoodsCount.value.paused++
+            break
+        }
+      })
+    }
+  })
+}
+
+loadData()
 </script>
 
 <style scoped lang="less">
 .wrapper {
   width: 80%;
   margin: 0 auto;
-  margin-top: 1rem
+  margin-top: 1rem;
 }
 :deep(.el-tabs__item) {
   font-size: 1.2rem;

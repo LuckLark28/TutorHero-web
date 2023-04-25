@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { ElMessage } from 'element-plus';
+import { ElMessage } from 'element-plus'
 import { ref } from 'vue'
 
 ElMessage.warning('该页面还在开发中，数据均为假数据！')
