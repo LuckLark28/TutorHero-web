@@ -8,8 +8,6 @@
 
     <goodsCardLayout :title="'Just for you!'" :services="services" />
 
-    <goodsPlainLayout :title="recommendedCategory.categoryTitle" :services="services" />
-
     <globalFullBanner />
 
     <globalFooter />
@@ -25,7 +23,6 @@ import subheader from '@/views/customerViews/components/subheader.vue'
 import welcomeBanner from './welcomeBanner.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import goodsCardLayout from '@/views/customerViews/components/serviceGoods/goodsCardLayout.vue'
-import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/goodsPlainLayout.vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 
@@ -36,11 +33,6 @@ import { responseUnwrapper } from '@/utils'
 const services = ref<ServiceBasicInfo[]>([])
 
 const showPostDemandDialog = ref(false)
-
-const recommendedCategory = ref({
-  categoryCode: '123',
-  categoryTitle: '课程辅导'
-})
 
 serviceGetHomeRecommendedService().then((res) => {
   const data = responseUnwrapper(res)

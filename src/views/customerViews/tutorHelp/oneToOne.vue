@@ -41,7 +41,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { useRouter, type RouteRecordNormalized } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { ArrowRight } from '@element-plus/icons-vue'
 
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
