@@ -4,14 +4,14 @@
     <subheader />
     <div class="wrapper">
       <div class="banner">
-        <div class="banner-title">学业帮忙</div>
-        <div class="banner-subtitle">2000+ tutor 在线帮忙</div>
+        <div class="banner-title">{{ title }}</div>
+        <div class="banner-subtitle">{{ subTitle }}</div>
         <el-button class="banner-btn" type="primary" @click="showPostDemandDialog = true"
           >发布学业需求</el-button
         >
       </div>
-      <h1>您需要什么帮忙？</h1>
-      <div style="display: flex; justify-content: space-between">
+      <!-- <h1>您需要什么帮忙？</h1> -->
+      <!-- <div style="display: flex; justify-content: space-between">
         <el-card class="category-card" @click="router.push({ path: '/tutor-help/homework-help' })">
           作业帮忙
         </el-card>
@@ -27,11 +27,12 @@
         <el-card class="category-card" @click="router.push({ path: '/tutor-help/one-to-one' })">
           艺术作品集
         </el-card>
-      </div>
+      </div> -->
       <goodsPlainLayout
-        :title="recommendedServiceCategory[index].categoryTitle"
-        :services="services"
-        v-for="(services, index) in categoryServices"
+        :courseCategoryId="randomCategories[index].id"
+        :title="randomCategories[index].chineseName"
+        :services="categoryIdSeriveGoodsMap.get(randomCategories[index].id) || []"
+        v-for="(services, index) in randomCategories"
         :key="index"
       />
     </div>
@@ -50,36 +51,46 @@ import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/good
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 
-import { getRecommendedService } from '@/api'
-import { responseUnwrapper } from '@/utils'
+import {
+  courseGetCourseCategoriesByLevel,
+  serviceGetRecommendedServiceByCourseCategoryAndBusinessType
+} from '@/api'
+import { responseUnwrapper, getRandomArr } from '@/utils'
 import { useRouter } from 'vue-router'
-import type { Service } from '@/model'
-
-const recommendedServiceCategory = [
-  {
-    categoryCode: '123',
-    categoryTitle: '课程辅导'
-  },
-  {
-    categoryCode: '123',
-    categoryTitle: '课程辅导'
-  },
-  {
-    categoryCode: '123',
-    categoryTitle: '课程辅导'
-  }
-]
-const categoryServices = ref<Service[][]>([])
-const showPostDemandDialog = ref(false)
+import type { ServiceBasicInfo, CourseCategory } from '@/model'
 
 const router = useRouter()
+const pathParams = router.currentRoute.value
 
-// TODO-API 根据 recommendedServiceCategory 去拿 services，需要遍历 recommendedServiceCategory
-for (const category of recommendedServiceCategory) {
-  getRecommendedService(category.categoryCode).then((res) => {
-    categoryServices.value.push(responseUnwrapper(res) ?? [])
-  })
-}
+const title = ref<string>(pathParams.meta.title as string)
+const subTitle = ref<string>(pathParams.meta.subTitle as string)
+
+// const randomCategoryIds = ref<string[]>()
+const randomCategories = ref<CourseCategory[]>([])
+const categoryIdSeriveGoodsMap = ref(new Map())
+courseGetCourseCategoriesByLevel(1).then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    randomCategories.value = getRandomArr(data, 3)
+    const randomCategoryIds = randomCategories.value.map((e) => e.id)
+    randomCategoryIds.forEach((element) => {
+      serviceGetRecommendedServiceByCourseCategoryAndBusinessType(element, title.value).then(
+        (res) => {
+          const serviceGoodsData = res.data
+          // 由于是用 course category id 去拿 service，所以 service goods 里面没有带 course category 的中文名字
+          // 所以需要把 course category id 对应的中文名字加到 service 里面
+          const courseCategory = randomCategories.value.filter((e) => e.id === element)[0]
+          serviceGoodsData.forEach((element: ServiceBasicInfo) => {
+            element.courseCategoryChineseName = courseCategory.chineseName
+          })
+          categoryIdSeriveGoodsMap.value.set(element, res.data as ServiceBasicInfo[])
+        }
+      )
+    })
+  }
+})
+
+const showPostDemandDialog = ref(false)
 </script>
 
 <style scoped lang="less">
@@ -93,7 +104,7 @@ for (const category of recommendedServiceCategory) {
   border: solid 1px black;
   border-radius: 15px;
   text-align: center;
-  background: url(src/assets/home/banner.svg);
+  // background: url(src/assets/home/banner.svg);
 
   .banner-title {
     margin-top: 5rem;
@@ -109,7 +120,7 @@ for (const category of recommendedServiceCategory) {
   .banner-btn {
     width: 10rem;
     height: 3rem;
-    margin-top: 1rem;
+    margin-top: 2rem;
   }
 }
 

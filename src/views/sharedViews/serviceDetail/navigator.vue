@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+// import { ref } from 'vue'
 
 const handleSelect = (selector: string) => {
   document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' })

@@ -74,3 +74,25 @@ export function serviceOnSaleGoods(serviceGoodsId: string): Promise<ResponseWrap
     params: { id: serviceGoodsId }
   })
 }
+
+/**
+ * 拿到用户的首页推荐商品
+ */
+export function serviceGetHomeRecommendedService(): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+  return httpRequest.get({
+    url: '/service/home-recommend'
+  })
+}
+
+export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
+  courseCategoryId: string,
+  businessType: string
+): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+  return httpRequest.get({
+    url: '/service/list-by-course-category-and-business-type',
+    params: {
+      courseCategoryId,
+      businessType
+    }
+  })
+}

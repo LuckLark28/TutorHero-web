@@ -1,7 +1,7 @@
 <template>
   <div class="welcome-box">
     <el-card class="welcome-left" v-if="showWelcomeLeft">
-      <span class="welcome-title">Hi {{ 'username' }}</span>
+      <span class="welcome-title">Hi, {{ userInfo.nickname }}</span>
       <br />
       <span class="welcome-message">课程跟不上? 快去配对专属你的tutor!</span>
       <el-button class="welcome-btn" type="primary" size="large" @click="postDemand" disabled>
@@ -20,32 +20,28 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 import { getTopCarousel } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { Carousel } from '@/model'
+import { useLoginStore } from '@/store'
 
-export default defineComponent({
-  name: 'WelcomeBanner',
-  setup(_, { emit }) {
-    const showWelcomeLeft = ref(true)
-    const topCarousel = ref<Carousel[]>([])
+const loginStore = useLoginStore()
+const userInfo = loginStore.userInfo
 
-    getTopCarousel().then((res) => {
-      topCarousel.value = responseUnwrapper(res) ?? []
-    })
+const emit = defineEmits(['openPostDemandDialog'])
 
-    const postDemand = () => {
-      emit('openPostDemandDialog')
-    }
-    return {
-      showWelcomeLeft,
-      topCarousel,
-      postDemand
-    }
-  }
+const showWelcomeLeft = ref(true)
+const topCarousel = ref<Carousel[]>([])
+
+getTopCarousel().then((res) => {
+  topCarousel.value = responseUnwrapper(res) ?? []
 })
+
+const postDemand = () => {
+  emit('openPostDemandDialog')
+}
 </script>
 
 <style scoped lang="less">

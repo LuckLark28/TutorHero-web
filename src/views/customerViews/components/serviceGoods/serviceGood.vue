@@ -7,7 +7,9 @@
           <el-image class="avatar" :src="serviceGood.tutorBasicInfo.avatar" />
           <div style="padding-left: 1rem">
             <div class="tutor-nickname">{{ serviceGood.tutorBasicInfo.nickname }}</div>
-            <div class="tutor-authenticated">{{ serviceGood.tutorBasicInfo.level }}</div>
+            <div class="tutor-authenticated">
+              {{ TUTOR_LEVEL[serviceGood.tutorBasicInfo.level] }}
+            </div>
           </div>
         </div>
         <div class="service-title">
@@ -52,6 +54,8 @@
 import type { ServiceBasicInfo } from '@/model'
 import type { PropType } from 'vue'
 import { stringEllipsis } from '@/utils'
+import { TUTOR_LEVEL } from '@/constants'
+import { useRouter } from 'vue-router'
 
 defineProps({
   serviceGood: {
@@ -60,8 +64,10 @@ defineProps({
   }
 })
 
+const router = useRouter()
+
 const clickServiceGoods = (serviceId: string) => {
-  console.log(serviceId)
+  router.push(`/service/${serviceId}`)
 }
 </script>
 
@@ -85,11 +91,12 @@ const clickServiceGoods = (serviceId: string) => {
     width: 3rem;
   }
   .tutor-nickname {
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: bold;
   }
   .tutor-authenticated {
-    font-size: 1rem;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
     color: orange;
   }
 

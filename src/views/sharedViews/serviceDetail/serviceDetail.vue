@@ -105,7 +105,7 @@
         <p>{{ tutor?.biography }}</p>
       </el-card>
     </div>
-    <div class="service-reviews" v-if="serviceGoods.rateCount! > 0">
+    <div class="service-reviews" v-if="reviews">
       <h2>{{ serviceGoods.rateCount }}条评论</h2>
       <el-row>
         <el-col :span="12">
@@ -200,7 +200,7 @@ import type {
   Tutor,
   TutorEducation
 } from '@/model'
-import { TUTOR_LEVEL, DEGREE_MAP } from '@/constants'
+import { TUTOR_LEVEL, DEGREE_MAP, SERVICE_TYPE_URL_MAP } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
 import { responseUnwrapper, tsToStr } from '@/utils'
@@ -236,7 +236,7 @@ tutorGetTutorHighestEducation(props.serviceGoods.tutorId).then((res) => {
 const breadScrumb = ref<BreadScrumb[]>([
   {
     name: props.serviceGoods.businessType,
-    path: 'application'
+    path: SERVICE_TYPE_URL_MAP[props.serviceGoods.businessType]
   }
 ])
 const getCourseCategoryFullPath = (courseCategory: CourseCategory): string => {
@@ -280,41 +280,7 @@ const generalRateBreakDownMap = {
   serviceAsDescription: '服务与描述一致',
   willRecommendToFriends: '会推荐给朋友'
 }
-const reviews = ref<ServiceGoodsReview>({
-  generalStarCount: [137, 11, 21, 2, 0],
-  generalRateBreakDown: {
-    communication: 4.7,
-    serviceAsDescription: 5.0,
-    willRecommendToFriends: 4.5
-  },
-  reviewCount: 171,
-  reviews: [
-    {
-      user: {
-        id: '1',
-        avatar: '/src/assets/home/banner.svg',
-        nickname: 'Online_tutor',
-        country: '中国'
-      },
-      rate: 5.0,
-      comment:
-        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-      timeCreated: 1681909781
-    },
-    {
-      user: {
-        id: '1',
-        avatar: '/src/assets/home/banner.svg',
-        nickname: 'Online_tutor',
-        country: '中国'
-      },
-      rate: 5.0,
-      comment:
-        '这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐,这个老师很推荐',
-      timeCreated: 1681909781
-    }
-  ]
-})
+const reviews = ref<ServiceGoodsReview>()
 </script>
 
 <style scoped lang="less">

@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 80%; margin: 1rem auto">
+  <div>
     <div class="search-bar">
       <el-space :size="40">
         <filterInputPopover :popover-title="'学校'" :button-title="'学校'">
@@ -16,8 +16,13 @@
         </filterInputPopover>
       </el-space>
     </div>
-    <div style="display: flex; justify-content: space-between; flex-wrap: wrap">
-      <serviceGood v-for="(item, index) in services" :key="index" :serviceGood="item" />
+    <div class="service-goods">
+      <serviceGood
+        v-for="(item, index) in services"
+        :key="index"
+        :serviceGood="item"
+        style="margin: 1rem 0"
+      />
     </div>
     <el-pagination
       background
@@ -63,6 +68,12 @@ const handleCurrentChange = (val: number) => {
 </script>
 
 <style scoped lang="less">
+.service-goods {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
 .pagination {
   justify-content: center;
   margin-top: 1.2rem;

@@ -29,8 +29,9 @@ import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/good
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 
-import { getRecommendedService } from '@/api'
+import { serviceGetHomeRecommendedService } from '@/api'
 import type { ServiceBasicInfo } from '@/model'
+import { responseUnwrapper } from '@/utils'
 
 const services = ref<ServiceBasicInfo[]>([])
 
@@ -41,8 +42,11 @@ const recommendedCategory = ref({
   categoryTitle: '课程辅导'
 })
 
-getRecommendedService(recommendedCategory.value.categoryCode).then((res) => {
-  services.value = res.data
+serviceGetHomeRecommendedService().then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    services.value = data.slice(0, 4)
+  }
 })
 </script>
 

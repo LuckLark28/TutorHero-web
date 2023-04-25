@@ -1,9 +1,9 @@
 <template>
   <div style="border-bottom: 1px solid gray">
     <div class="sub-header">
-      <el-link class="navi-tab" :underline="false" href="/tutor-help">留学申请</el-link>
-      <el-link class="navi-tab" :underline="false">作业辅导</el-link>
-      <el-link class="navi-tab" :underline="false">课程辅导</el-link>
+      <el-link class="navi-tab" :underline="false" href="/application">留学申请</el-link>
+      <el-link class="navi-tab" :underline="false" href="/homework">作业辅导</el-link>
+      <el-link class="navi-tab" :underline="false" href="/tutorial">课程辅导</el-link>
       <el-link class="navi-tab" :underline="false">求职规划</el-link>
     </div>
   </div>

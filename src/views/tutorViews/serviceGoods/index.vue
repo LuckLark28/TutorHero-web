@@ -287,7 +287,6 @@ const handleCreateNew = () => {
 }
 
 const resetAll = () => {
-  serviceGoodsStatus.value = SERVICE_GOODS_STATUS.ON_SALE
   serviceGoodsCount.value = {
     onSale: 0,
     auditing: 0,

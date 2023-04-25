@@ -108,3 +108,15 @@ export const SERVICE_GOODS_STATUS = {
   VIOLATION: 4,
   PAUSED: 5
 }
+
+export const SERVICE_TYPE_URL_MAP = {
+  留学申请: '/application',
+  课程辅导: '/tutorial',
+  作业辅导: '/homework'
+}
+
+export const URL_SERVICE_TYPE_MAP = {
+  '/application': '留学申请',
+  '/tutorial': '课程辅导',
+  '/homework': '作业辅导'
+}

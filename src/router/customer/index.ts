@@ -1,30 +1,14 @@
 import type { RouteRecordRaw } from 'vue-router'
-import oneToOneRoutes from './oneToOne'
-import homeworkHelpRoutes from './homeworkHelp'
+import oneToOneRoutes from './tutorialRoutes'
+import homeworkHelpRoutes from './homeworkRoutes'
 import becomeTutorRoutes from './becomeTutor'
+import applicationRoutes from './applicationRoutes'
 
 const tutorHelpRoutes: RouteRecordRaw[] = [
-  {
-    path: '/tutor-help',
-    name: 'tutor-help',
-    component: () => import('@/views/customerViews/tutorHelp/index.vue'),
-    meta: {
-      title: '作业/学业帮忙',
-      needAuth: true
-    }
-  },
-  {
-    path: '/service-detail',
-    name: 'service-detail',
-    component: () => import('@/views/customerViews/serviceDetail/index.vue'),
-    meta: {
-      title: '作业/学业帮忙',
-      needAuth: true
-    }
-  },
   ...becomeTutorRoutes,
   ...oneToOneRoutes,
-  ...homeworkHelpRoutes
+  ...homeworkHelpRoutes,
+  ...applicationRoutes
 ]
 
 export default tutorHelpRoutes

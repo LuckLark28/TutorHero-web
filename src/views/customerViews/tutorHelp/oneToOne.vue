@@ -10,7 +10,7 @@
             v-for="(item, index) in breadCrumbs"
             :key="index"
           >
-            {{ item.title }}
+            {{ item.name }}
           </el-breadcrumb-item>
         </el-breadcrumb>
       </div>
@@ -22,7 +22,7 @@
           {{ subTitle }}
         </div>
       </div>
-      <div style="display: flex; justify-content: space-between" v-if="fullPath.length == 3">
+      <!-- <div style="display: flex; justify-content: space-between">
         <el-card
           class="category-card"
           @click="router.push({ path: item.path })"
@@ -31,9 +31,9 @@
         >
           {{ item.meta.title }}
         </el-card>
-      </div>
+      </div> -->
       <el-divider />
-      <goodsPagination :services="services" />
+      <goodsPagination :services="services" style="margin: 1rem 0 3rem" />
     </div>
     <globalFooter />
   </div>
@@ -49,9 +49,12 @@ import subheader from '@/views/customerViews/components/subheader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import goodsPagination from '@/views/customerViews/components/serviceGoods/goodsPagination.vue'
 
-import { getRecommendedService } from '@/api'
-import { responseUnwrapper, routeToScrumb } from '@/utils'
-import type { BreadScrumb } from '@/model'
+import {
+  courseGetCourseCategoryById,
+  serviceGetRecommendedServiceByCourseCategoryAndBusinessType
+} from '@/api'
+import { responseUnwrapper } from '@/utils'
+import type { BreadScrumb, ServiceBasicInfo } from '@/model'
 
 const router = useRouter()
 const title = ref<String>()
@@ -59,15 +62,12 @@ const subTitle = ref<String>()
 const breadCrumbs = ref<BreadScrumb[]>([])
 const load = ref(true)
 
-const services = ref<any>({})
-const fullPath = ref<String[]>([])
-const childPath = ref<RouteRecordNormalized[]>([])
+const services = ref<ServiceBasicInfo[]>([])
 
 const reload = () => {
   load.value = false
   breadCrumbs.value = []
   services.value = []
-  childPath.value = []
 }
 
 watch(
@@ -77,24 +77,35 @@ watch(
 
     const pathParams = router.currentRoute.value
 
-    title.value = pathParams.meta.title as String
-    subTitle.value = pathParams.meta.subTitle as String
+    const courseCategoryId = router.currentRoute.value.params.courseCategoryId as string
 
-    fullPath.value = pathParams.fullPath.split('/')
+    const businessType = pathParams.meta.title as string
 
-    if (1 < fullPath.value.length && fullPath.value.length <= 4) {
-      childPath.value = router.getRoutes().filter((e) => {
-        return (
-          e.path.length > pathParams.fullPath.length && e.path.indexOf(pathParams.fullPath) !== -1
-        )
-      })
-    }
+    breadCrumbs.value.push({
+      name: businessType,
+      path: pathParams.path.split('/')[1]
+    })
 
-    breadCrumbs.value = routeToScrumb(router, pathParams.fullPath)
-
-    getRecommendedService().then((res) => {
-      services.value = responseUnwrapper(res) ?? []
-      load.value = true
+    courseGetCourseCategoryById(courseCategoryId).then((res) => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        title.value = data.chineseName
+        subTitle.value = data.description
+        breadCrumbs.value.push({
+          name: data.chineseName,
+          path: ''
+        })
+        serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
+          courseCategoryId,
+          businessType
+        ).then((res) => {
+          services.value = responseUnwrapper(res) ?? []
+          load.value = true
+          services.value.forEach((e) => {
+            e.courseCategoryChineseName = data.chineseName
+          })
+        })
+      }
     })
   },
   { immediate: true }

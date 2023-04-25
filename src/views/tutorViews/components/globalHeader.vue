@@ -104,7 +104,10 @@
                 </div>
               </div>
               <el-row>
-                <el-button style="width: 80%; margin: 0.5rem auto" type="primary"
+                <el-button
+                  style="width: 80%; margin: 0.5rem auto"
+                  type="primary"
+                  @click="router.push('/home')"
                   >切换到用户端</el-button
                 >
               </el-row>

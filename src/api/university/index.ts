@@ -1,5 +1,7 @@
 import { HTTPRequest } from '../request'
-import type { CourseCategory, ResponseWrapper, UniversityBasicInfo } from '@/model'
+import type { ResponseWrapper, UniversityBasicInfo } from '@/model'
+
+export * from './courseCategory'
 
 const httpRequest = new HTTPRequest({})
 
@@ -22,11 +24,5 @@ export function universityGetBasicInfo(
     params: {
       universityId
     }
-  })
-}
-
-export function universityGetAllCourseCategories(): Promise<ResponseWrapper<CourseCategory[]>> {
-  return httpRequest.get({
-    url: '/university/course-category/tree'
   })
 }
