@@ -50,6 +50,9 @@ export const useLoginStore = defineStore('login', {
       const userInfo = localStorage.getItem('userInfo')
       if (userInfo) {
         this.userInfo = JSON.parse(userInfo)
+        if (this.userInfo.avatar === '') {
+          this.userInfo.avatar = '/src/assets/globalStatic/default-avatar.png'
+        }
       }
     },
     async reloadUserInfo() {

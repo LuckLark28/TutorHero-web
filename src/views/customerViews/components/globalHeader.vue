@@ -116,7 +116,7 @@ const handleCommand = (command: string) => {
   .navi-group {
     height: 100%;
     .avatar {
-      width: 2.4rem;
+      width: 2rem;
     }
     .navi {
       height: 100%;

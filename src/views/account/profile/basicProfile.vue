@@ -41,6 +41,24 @@
         </p>
       </div>
     </el-card>
+    <el-dialog v-model="updateBasicInfoDialogVisible" title="修改信息" center width="30%">
+      <el-form>
+        <el-form-item>
+          <imageUploader
+            :saved-images="[avatar]"
+            :max-count="1"
+            :shape="'circle'"
+            ref="uploadRef"
+          />
+        </el-form-item>
+        <el-form-item style="margin-top: 1rem;">
+          <el-input style="width: 200px;" v-model="nickname" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary">确定修改</el-button>
+        </el-form-item>
+      </el-form>
+    </el-dialog>
   </div>
 </template>
 
@@ -51,6 +69,7 @@ import { tsToStr } from '@/utils'
 import type { PropType } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
+import imageUploader from '@/components/imageUploader.vue'
 
 defineProps({
   currentProfileUser: {
@@ -61,10 +80,18 @@ defineProps({
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
+const avatar = ref(userInfo.avatar)
+const nickname = ref(userInfo.nickname)
+
+const updateBasicInfoDialogVisible = ref(false)
 
 const router = useRouter()
 const handleUpdate = () => {
-  router.push('/become-tutor-progress')
+  if (userInfo.isTutor) {
+    router.push('/become-tutor-progress')
+  } else {
+    updateBasicInfoDialogVisible.value = true
+  }
 }
 
 const handleContact = () => {
@@ -84,4 +111,9 @@ const tutorStatisticsInfo = ref<TutorStatisticsInfo>({
 })
 </script>
 
-<style scoped lang="less"></style>
+<style scoped lang="less">
+:deep(.el-form-item__content) {
+  display: flex;
+  justify-content: center;
+}
+</style>
