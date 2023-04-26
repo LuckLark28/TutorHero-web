@@ -25,7 +25,7 @@ for (let i = 0; i < 3; i++) {
     orderId: '123',
     attachments: [
       {
-        fileName: 'test1.pdf',
+        fil: 'test1.pdf',
         filePath: '/src/assets/service.jpg'
       },
       {

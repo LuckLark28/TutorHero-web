@@ -14,7 +14,7 @@ const homeworkRoutes: RouteRecordRaw[] = [
   {
     path: '/homework/:courseCategoryId',
     name: 'homework-courseCategory',
-    component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
+    component: () => import('@/views/customerViews/tutorHelp/business.vue'),
     meta: {
       title: '作业辅导',
       needAuth: true

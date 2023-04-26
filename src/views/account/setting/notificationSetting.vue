@@ -144,7 +144,7 @@ const showDemoMessage = () => {
 }
 
 const showDemoAudio = () => {
-  new Audio('/src/assets/notification.mp3').play()
+  new Audio('/src/assets/globalStatic/notification.mp3').play()
 }
 </script>
 

@@ -40,6 +40,9 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * 这个页面是 业务类别 下面的二级页面，会按照专业类别进行商品的分类展示
+ */
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight } from '@element-plus/icons-vue'

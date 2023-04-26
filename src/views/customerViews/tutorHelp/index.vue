@@ -65,7 +65,6 @@ const pathParams = router.currentRoute.value
 const title = ref<string>(pathParams.meta.title as string)
 const subTitle = ref<string>(pathParams.meta.subTitle as string)
 
-// const randomCategoryIds = ref<string[]>()
 const randomCategories = ref<CourseCategory[]>([])
 const categoryIdSeriveGoodsMap = ref(new Map())
 courseGetCourseCategoriesByLevel(1).then((res) => {

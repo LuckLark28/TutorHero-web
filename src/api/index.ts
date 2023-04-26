@@ -1,7 +1,6 @@
 // import axios from 'axios'
 
 export * from './landing/landing'
-export * from './home/home'
 export * from './university'
 
 export * from './postDemand/postDemand'

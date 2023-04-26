@@ -14,7 +14,7 @@ const tutorialRoutes: RouteRecordRaw[] = [
   {
     path: '/tutorial/:courseCategoryId',
     name: 'tutorial-courseCategory',
-    component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
+    component: () => import('@/views/customerViews/tutorHelp/business.vue'),
     meta: {
       title: '课程辅导',
       needAuth: true

@@ -14,7 +14,7 @@ const applicationRoutes: RouteRecordRaw[] = [
   {
     path: '/application/:courseCategoryId',
     name: 'application-courseCategory',
-    component: () => import('@/views/customerViews/tutorHelp/oneToOne.vue'),
+    component: () => import('@/views/customerViews/tutorHelp/business.vue'),
     meta: {
       title: '留学申请',
       needAuth: true

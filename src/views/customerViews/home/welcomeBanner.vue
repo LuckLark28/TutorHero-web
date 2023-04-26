@@ -1,9 +1,8 @@
 <template>
   <div class="welcome-box">
     <el-card class="welcome-left" v-if="showWelcomeLeft">
-      <span class="welcome-title">Hi, {{ userInfo.nickname }}</span>
-      <br />
-      <span class="welcome-message">课程跟不上? 快去配对专属你的tutor!</span>
+      <div class="welcome-title">Hi, {{ userInfo.nickname }}</div>
+      <div class="welcome-message">课程跟不上? 快去配对专属你的tutor!</div>
       <el-button class="welcome-btn" type="primary" size="large" @click="postDemand" disabled>
         发布需求
       </el-button>
@@ -22,7 +21,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { getTopCarousel } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { Carousel } from '@/model'
 import { useLoginStore } from '@/store'
@@ -35,9 +33,15 @@ const emit = defineEmits(['openPostDemandDialog'])
 const showWelcomeLeft = ref(true)
 const topCarousel = ref<Carousel[]>([])
 
-getTopCarousel().then((res) => {
-  topCarousel.value = responseUnwrapper(res) ?? []
-})
+topCarousel.value = [
+  {
+    image_src: '/src/assets/home/banner.svg',
+    redirect_url: '/'
+  }
+]
+// getTopCarousel().then((res) => {
+//   topCarousel.value = responseUnwrapper(res) ?? []
+// })
 
 const postDemand = () => {
   emit('openPostDemandDialog')
@@ -52,20 +56,18 @@ const postDemand = () => {
   justify-content: space-between;
 
   .welcome-left {
-    position: relative;
-    width: 20rem;
+    width: 25%;
     text-align: center;
+    // padding: auto 0;
 
     .welcome-title {
       font-size: 1.4rem;
       font-weight: bold;
-      display: inline-block;
       margin-top: 1.3rem;
     }
 
     .welcome-message {
       font-size: 1.2rem;
-      display: inline-block;
       margin: 1.3rem;
     }
 
@@ -76,10 +78,7 @@ const postDemand = () => {
   }
 
   .welcome-right {
-    width: 54rem;
-    height: 15rem;
-    min-width: 54rem;
-    min-height: 15rem;
+    width: 70%;
   }
 }
 

@@ -33,7 +33,7 @@
                 v-else-if="getFileType(file.name) === 'pdf'"
               ></canvas>
               <el-image
-                src="/src/assets/compressed-icon.svg"
+                src="/src/assets/globalStatic/compressed-icon.svg"
                 style="width: 100%"
                 v-if="getFileType(file.name) === 'zip/rar'"
               />
@@ -129,26 +129,22 @@ const startVideoMeeting = () => {
 const sendMessage = () => {}
 
 const fileList = ref<UploadUserFile[]>([
-  {
-    name: 'element-plus-logo.svg',
-    url: '/src/assets/logo.jpg'
-  },
-  {
-    name: 'cv.pdf',
-    url: '/src/assets/cv.pdf'
-  },
-  {
-    name: 'test.zip',
-    url: 'https://element-plus.org/images/element-plus-logo.svg'
-  },
-  {
-    name: 'element-plus-logo2.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg'
-  },
-  {
-    name: 'element-plus-logo2.svg',
-    url: 'https://element-plus.org/images/element-plus-logo.svg'
-  }
+  // {
+  //   name: 'cv.pdf',
+  //   url: '/src/assets/cv.pdf'
+  // },
+  // {
+  //   name: 'test.zip',
+  //   url: 'https://element-plus.org/images/element-plus-logo.svg'
+  // },
+  // {
+  //   name: 'element-plus-logo2.svg',
+  //   url: 'https://element-plus.org/images/element-plus-logo.svg'
+  // },
+  // {
+  //   name: 'element-plus-logo2.svg',
+  //   url: 'https://element-plus.org/images/element-plus-logo.svg'
+  // }
 ])
 
 const handleRemove: UploadProps['onRemove'] = (file, uploadFiles) => {
