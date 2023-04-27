@@ -79,7 +79,7 @@ const userInfo = loginStore.userInfo
 const handleCommand = (command: string) => {
   switch (command) {
     case 'profile':
-      router.push('/account/profile')
+      router.push('/account/profile/' + userInfo.id)
       break
     case 'invite':
       break

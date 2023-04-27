@@ -44,18 +44,13 @@
     <el-dialog v-model="updateBasicInfoDialogVisible" title="修改信息" center width="30%">
       <el-form>
         <el-form-item>
-          <imageUploader
-            :saved-images="[avatar]"
-            :max-count="1"
-            :shape="'circle'"
-            ref="uploadRef"
-          />
+          <imgUploader v-model="avatar" :max-count="1" :shape="'circle'" ref="uploadRef" />
         </el-form-item>
-        <el-form-item style="margin-top: 1rem;">
-          <el-input style="width: 200px;" v-model="nickname" />
+        <el-form-item style="margin-top: 1rem">
+          <el-input style="width: 200px" v-model="nickname" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary">确定修改</el-button>
+          <el-button type="primary" @click="updateUserNicknameAndAvatar">确定修改</el-button>
         </el-form-item>
       </el-form>
     </el-dialog>
@@ -69,7 +64,7 @@ import { tsToStr } from '@/utils'
 import type { PropType } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
-import imageUploader from '@/components/imageUploader.vue'
+import imgUploader from '@/components/imgUploader.vue'
 
 defineProps({
   currentProfileUser: {
@@ -92,6 +87,14 @@ const handleUpdate = () => {
   } else {
     updateBasicInfoDialogVisible.value = true
   }
+}
+
+const updateUserNicknameAndAvatar = () => {
+  const payload = {
+    nickname: nickname.value,
+    avatar: avatar.value
+  }
+  console.log(payload)
 }
 
 const handleContact = () => {

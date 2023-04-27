@@ -109,6 +109,7 @@ declare module '@vue/runtime-core' {
     IconSupport: typeof import('./src/components/icons/IconSupport.vue')['default']
     IconTooling: typeof import('./src/components/icons/IconTooling.vue')['default']
     ImageUploader: typeof import('./src/components/imageUploader.vue')['default']
+    ImgUploader: typeof import('./src/components/imgUploader.vue')['default']
     OrderActivityTab: typeof import('./src/components/orderDetail/orderActivityTab.vue')['default']
     OrderDelivery: typeof import('./src/components/orderDetail/orderDelivery.vue')['default']
     OrderDeliveryTab: typeof import('./src/components/orderDetail/orderDeliveryTab.vue')['default']

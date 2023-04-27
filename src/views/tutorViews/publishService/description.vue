@@ -4,7 +4,7 @@
       <span class="title">商品主图</span>
     </div>
     <p>图片 宽高比 为 9:5, 第一张主图尤其重要噢～</p>
-    <imageUploader :max-count="1000" :saved-images="images" ref="imageRef" />
+    <imgUploader :max-count="5" v-model="images" ref="imageRef" />
     <el-divider />
     <div>
       <span class="title">商品详情</span>
@@ -25,10 +25,10 @@ import { ref, toRaw } from 'vue'
 import richTextEditor from '@/components/richTextEditor.vue'
 import { useServiceStore } from '@/store'
 import type { ServiceDTO } from '@/api/service/dto'
-import imageUploader from '@/components/imageUploader.vue'
 import { ElMessage } from 'element-plus'
 import { serviceSaveServiceGoods } from '@/api'
 import { responseUnwrapper } from '@/utils'
+import imgUploader from '@/components/imgUploader.vue'
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 const serviceStore = useServiceStore()
@@ -36,7 +36,7 @@ const serviceStore = useServiceStore()
 const images = ref([...serviceStore.description.images])
 const rickTextEditorRef = ref()
 const description = ref(serviceStore.description.description)
-const imageRef = ref()
+// const imageRef = ref()
 const save = () => {
   if (description.value === '') {
     ElMessage.warning('请填写商品详情')
@@ -46,49 +46,50 @@ const save = () => {
     console.log(rickTextEditorRef.value.editorPureText.length)
     return
   }
-  imageRef.value.startUpload().then((res: string[]) => {
-    if (res.length === 0) {
-      ElMessage.warning('请上传商品主图')
-      return
-    } else {
-      serviceStore.setDescription({
-        description: description.value,
-        images: res
-      })
-      const { title, courseCategoryId, searchTags, businessType } = serviceStore.basicInfo
-      const servicePricePackage = serviceStore.pricePackage
-      const payload: ServiceDTO = {
-        title: title,
-        courseCategoryId: courseCategoryId,
-        searchTags: searchTags,
-        businessType: businessType,
-        pricePackage: toRaw(servicePricePackage),
-        description: description.value,
-        images: res
-      }
-      // 查看是不是修改
-      if (serviceStore.serviceGoodsId) {
-        // 修改
-        payload.id = serviceStore.serviceGoodsId
-        console.log(payload)
-        serviceSaveServiceGoods(payload).then((res) => {
-          const serviceGoodsId = responseUnwrapper(res)
-          if (serviceGoodsId) {
-            emits('handleNextStep', 3)
-          }
-        })
-      } else {
-        // 新增
-        serviceSaveServiceGoods(payload).then((res) => {
-          const serviceGoodsId = responseUnwrapper(res)
-          if (serviceGoodsId) {
-            serviceStore.setServiceGoodsId(serviceGoodsId)
-            emits('handleNextStep', 3)
-          }
-        })
-      }
-    }
+  serviceStore.setDescription({
+    description: description.value,
+    images: images.value
   })
+  const { title, courseCategoryId, searchTags, businessType } = serviceStore.basicInfo
+  const servicePricePackage = serviceStore.pricePackage
+  const payload: ServiceDTO = {
+    title: title,
+    courseCategoryId: courseCategoryId,
+    searchTags: searchTags,
+    businessType: businessType,
+    pricePackage: toRaw(servicePricePackage),
+    description: description.value,
+    images: images.value
+  }
+  // 查看是不是修改
+  if (serviceStore.serviceGoodsId) {
+    // 修改
+    payload.id = serviceStore.serviceGoodsId
+    console.log(payload)
+    serviceSaveServiceGoods(payload).then((res) => {
+      const serviceGoodsId = responseUnwrapper(res)
+      if (serviceGoodsId) {
+        emits('handleNextStep', 3)
+      }
+    })
+  } else {
+    // 新增
+    serviceSaveServiceGoods(payload).then((res) => {
+      const serviceGoodsId = responseUnwrapper(res)
+      if (serviceGoodsId) {
+        serviceStore.setServiceGoodsId(serviceGoodsId)
+        emits('handleNextStep', 3)
+      }
+    })
+  }
+  // imageRef.value.startUpload().then((res: string[]) => {
+  //   if (res.length === 0) {
+  //     ElMessage.warning('请上传商品主图')
+  //     return
+  //   } else {
+
+  //   }
+  // })
 }
 
 const handleLastStep = () => {

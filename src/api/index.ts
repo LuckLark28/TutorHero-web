@@ -6,9 +6,9 @@ export * from './university'
 export * from './postDemand/postDemand'
 export * from './user'
 
-export * from './minio'
-
 export * from './service/service'
+
+export * from './qiniu'
 
 // axios.defaults.baseURL = '/api'
 // axios.defaults.headers =

@@ -125,7 +125,7 @@
               />
             </el-form-item>
             <el-form-item label="学位证书" prop="certificate">
-              <image-uploader ref="uploadRef" :saved-images="backgroundSubForm.certificate" />
+              <imgUploader v-model="backgroundSubForm.certificate" :max-count="2" />
             </el-form-item>
             <el-form-item>
               <el-button type="primary" size="large" @click="addBackground(subFormRef)"
@@ -192,7 +192,7 @@ import {
   tutorGetTutorName
 } from '@/api'
 import { responseUnwrapper, tsToStr } from '@/utils'
-import imageUploader from '@/components/imageUploader.vue'
+import imgUploader from '@/components/imgUploader.vue'
 import type { TutorEducationDTO } from '@/api/user/dto'
 
 const emits = defineEmits(['lastStep', 'nextStep'])
@@ -271,41 +271,37 @@ const removeTutorEducation = (tutorEducationId: string) => {
 }
 
 // 新增学历背景
-const uploadRef = ref<typeof imageUploader>()
 const showNewBackground = ref(false)
 const addBackground = (formEl: FormInstance | undefined) => {
   if (!formEl) return
-  uploadRef.value!.startUpload().then((res: string[]) => {
-    backgroundSubForm.certificate = res
-    formEl.validate((valid) => {
-      if (valid) {
-        const payload: TutorEducationDTO = {
-          universityId: backgroundSubForm.universityId!,
-          degree: backgroundSubForm.degree!,
-          major: backgroundSubForm.major,
-          startTime: backgroundSubForm.timeDuration[0].getTime() / 1000,
-          endTime: backgroundSubForm.timeDuration[1].getTime() / 1000,
-          certificate: backgroundSubForm.certificate
-        }
-
-        tutorSaveTutorEducation(payload).then((res) => {
-          const data = responseUnwrapper(res)
-          if (data) {
-            ElMessage.success('保存成功')
-            tutorEducationBackground.value.push(data)
-            showNewBackground.value = false
-            backgroundSubForm.universityId = undefined
-            backgroundSubForm.degree = undefined
-            backgroundSubForm.major = ''
-            backgroundSubForm.timeDuration = []
-            backgroundSubForm.certificate = []
-          }
-        })
-      } else {
-        ElMessage.error('保存失败, 请检查填写是否正确')
-        return false
+  formEl.validate((valid) => {
+    if (valid) {
+      const payload: TutorEducationDTO = {
+        universityId: backgroundSubForm.universityId!,
+        degree: backgroundSubForm.degree!,
+        major: backgroundSubForm.major,
+        startTime: backgroundSubForm.timeDuration[0].getTime() / 1000,
+        endTime: backgroundSubForm.timeDuration[1].getTime() / 1000,
+        certificate: backgroundSubForm.certificate
       }
-    })
+
+      tutorSaveTutorEducation(payload).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          ElMessage.success('保存成功')
+          tutorEducationBackground.value.push(data)
+          showNewBackground.value = false
+          backgroundSubForm.universityId = undefined
+          backgroundSubForm.degree = undefined
+          backgroundSubForm.major = ''
+          backgroundSubForm.timeDuration = []
+          backgroundSubForm.certificate = []
+        }
+      })
+    } else {
+      ElMessage.error('保存失败, 请检查填写是否正确')
+      return false
+    }
   })
 }
 

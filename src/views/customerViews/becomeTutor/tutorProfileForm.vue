@@ -27,11 +27,10 @@
               <p class="form-item-tip">建议使用真实的个人照片，能够极大的提高信任感噢～</p>
             </el-col>
           </template>
-          <imageUploader
-            :saved-images="[tutorProfile.avatar]"
+          <imgUploader
+            v-model="tutorProfile.avatar"
             :max-count="1"
             :shape="'circle'"
-            ref="uploadRef"
             v-if="!loading"
           />
         </el-form-item>
@@ -91,14 +90,13 @@ import type { TutorForm } from '@/model'
 import { ElMessage, type FormRules, type FormInstance } from 'element-plus'
 import 'element-plus/theme-chalk/el-input.css'
 import 'element-plus/theme-chalk/el-select.css'
-import imageUploader from '@/components/imageUploader.vue'
+import imgUploader from '@/components/imgUploader.vue'
 import { tutorSaveProfile, tutorGetProfile } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 const emits = defineEmits(['nextStep'])
 
 // form 表单逻辑
-const uploadRef = ref()
 const formRef = ref<FormInstance>()
 const tutorProfile = ref<TutorForm>({
   nickname: '',
@@ -107,7 +105,6 @@ const tutorProfile = ref<TutorForm>({
   biography: ''
 })
 
-// imageUploader 需要传一个 []
 const formRules = reactive<FormRules>({
   nickname: [
     {
@@ -144,28 +141,27 @@ tutorGetProfile().then((res) => {
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {
   if (!formEl) return
-  uploadRef.value!.startUpload().then((res: string[]) => {
-    tutorProfile.value.avatar = res[0]
-    formEl.validate((valid: boolean) => {
-      if (valid) {
-        const payload = {
-          nickname: tutorProfile.value.nickname,
-          biography: tutorProfile.value.biography,
-          avatar: tutorProfile.value.avatar,
-          languages: tutorProfile.value.languages
-        }
-        tutorSaveProfile(payload).then((res) => {
-          const data = responseUnwrapper(res)
-          if (data) {
-            ElMessage.success('保存成功')
-            emits('nextStep')
-          }
-        })
-      } else {
-        ElMessage.error('保存失败, 请检查填写是否正确')
-        return false
+  console.log(tutorProfile.value.avatar)
+
+  formEl.validate((valid: boolean) => {
+    if (valid) {
+      const payload = {
+        nickname: tutorProfile.value.nickname,
+        biography: tutorProfile.value.biography,
+        avatar: tutorProfile.value.avatar,
+        languages: tutorProfile.value.languages
       }
-    })
+      tutorSaveProfile(payload).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          ElMessage.success('保存成功')
+          emits('nextStep')
+        }
+      })
+    } else {
+      ElMessage.error('保存失败, 请检查填写是否正确')
+      return false
+    }
   })
 }
 </script>
