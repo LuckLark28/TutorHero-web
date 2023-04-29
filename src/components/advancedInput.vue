@@ -33,7 +33,7 @@
                 v-else-if="getFileType(file.name) === 'pdf'"
               ></canvas>
               <el-image
-                src="/src/assets/globalStatic/compressed-icon.svg"
+                :src="getAssetsFile('globalStatic/compressed-icon.svg')"
                 style="width: 100%"
                 v-if="getFileType(file.name) === 'zip/rar'"
               />
@@ -79,7 +79,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { ElMessageBox, ElMessage, type UploadProps, type UploadUserFile } from 'element-plus'
-import { fileNameEllipsis, getFileType } from '@/utils'
+import { fileNameEllipsis, getFileType, getAssetsFile } from '@/utils'
 import * as pdfjsLib from 'pdfjs-dist'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import filePreviewDialog from '@/components/filePreviewDialog.vue'

@@ -194,8 +194,12 @@ import {
 import { responseUnwrapper, tsToStr } from '@/utils'
 import imgUploader from '@/components/imgUploader.vue'
 import type { TutorEducationDTO } from '@/api/user/dto'
+import { useLoginStore } from '@/store'
 
 const emits = defineEmits(['lastStep', 'nextStep'])
+
+const loginStore = useLoginStore()
+const userInfo = loginStore.userInfo
 
 // 表单信息
 const formRef = ref<FormInstance>()
@@ -236,22 +240,33 @@ const subFormRules = reactive<FormRules>({
   certificate: [{ required: true, message: '请上传学位证书', trigger: 'blur' }]
 })
 
-// 加载用户已经填写的用户名
-tutorGetTutorName().then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    educationBackground.name = data
-  }
-})
-
-// 加载已经填写的学历背景
 const tutorEducationBackground = ref<TutorEducation[]>([])
-tutorGetTutorEducation().then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    tutorEducationBackground.value = data
-  }
-})
+
+if (userInfo.isTutor) {
+  // 加载用户已经填写的用户名
+  tutorGetTutorName().then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      educationBackground.name = data
+    }
+  })
+  // 加载已经填写的学历背景
+  tutorGetTutorEducation().then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      tutorEducationBackground.value = data
+    }
+  })
+  tutorGetSelfAbilities().then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      educationBackground.abilities = data.map((item) => {
+        return [item.parentId, item.id]
+      })
+    }
+  })
+}
+
 const removeTutorEducation = (tutorEducationId: string) => {
   ElMessageBox.confirm('此操作将删除该学历背景, 是否继续?', '提示', {
     confirmButtonText: '确定',
@@ -315,8 +330,6 @@ const queryUniversity = (query: string) => {
     loading.value = false
   })
 }
-// 默认填充一些学校
-// queryUniversity('')
 
 // 专业能力多选框
 const treeData = ref<CourseCategory[]>([])
@@ -326,14 +339,7 @@ universityGetAllCourseCategories().then((res) => {
     treeData.value = data
   }
 })
-tutorGetSelfAbilities().then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    educationBackground.abilities = data.map((item) => {
-      return [item.parentId, item.id]
-    })
-  }
-})
+
 const defaultProps = {
   label: 'chineseName',
   children: 'children',

@@ -68,7 +68,7 @@ export interface ServiceBasicInfo {
   rateCount?: number
   averageRate?: number
   price: string
-  status: number
+  status?: number
   businessType: string
 }
 

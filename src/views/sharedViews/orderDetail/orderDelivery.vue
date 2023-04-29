@@ -22,9 +22,9 @@
             v-for="(attachment, index) in delivery.attachments"
             :key="index"
           >
-            <img :src="attachment.filePath" class="image" style="width: 12rem; height: 10rem" />
+            <img :src="attachment" class="image" style="width: 12rem; height: 10rem" />
             <div style="display: flex; justify-content: space-between; margin: 0 2rem">
-              <span>{{ attachment.fileName }}</span>
+              <span>{{ attachment }}</span>
               <el-icon><Download /></el-icon>
             </div>
           </el-card>

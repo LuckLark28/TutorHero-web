@@ -11,11 +11,11 @@
               <span class="tutor-nickname">{{ tutor.nickname }}</span>
             </div>
             <div style="margin-top: 5px">
-              <span class="tutor-university">{{ tutor.highest_education.university }}</span>
+              <span class="tutor-university">{{ tutorHighsetEducation.university }}</span>
             </div>
             <div>
               <span class="tutor-degree">
-                {{ tutor.highest_education.degree }} in {{ tutor.highest_education.major }}
+                {{ tutorHighsetEducation.degree }} in {{ tutorHighsetEducation.major }}
               </span>
             </div>
             <span class="tutor-authenticated">已认证</span>
@@ -27,7 +27,7 @@
       <span class="biography">{{ tutor.biography }}</span>
     </div>
     <br />
-    <div class="rank-wrapper">
+    <!-- <div class="rank-wrapper">
       <div>
         <StarFilled class="star-filled" />
         <span class="tutor-rate">{{
@@ -35,14 +35,14 @@
         }}</span>
       </div>
       <div class="tutor-rank">{{ tutor.tutor_rank }}</div>
-    </div>
+    </div> -->
     <el-divider style="margin: 5px 0 10px 0" />
     <div class="card-footer">
       <div></div>
       <el-button
         type="primary"
         size="large"
-        @click="actionButtonCallBack(tutor.tutorId)"
+        @click="actionButtonCallBack(tutor.id!)"
         :disabled="actionButtonDisabled"
       >
         {{ actionButtonText }}
@@ -51,41 +51,38 @@
   </el-card>
 </template>
 
-<script lang="ts">
-import { defineComponent, type PropType } from 'vue'
-import type { Tutor } from '@/model'
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { PropType } from 'vue'
+import type { Tutor, TutorBasicInfo } from '@/model'
 
-export default defineComponent({
-  name: 'TutorCard',
-  props: {
-    tutor: {
-      type: Object as PropType<Tutor>,
-      default() {
-        return {}
-      }
-    },
-    actionButtonText: {
-      type: String,
-      default() {
-        return '立即沟通'
-      }
-    },
-    actionButtonDisabled: {
-      type: Boolean,
-      default() {
-        return false
-      }
+defineProps({
+  tutor: {
+    type: Object as PropType<Tutor>,
+    default() {
+      return {}
     }
   },
-  setup(_, { emit }) {
-    const actionButtonCallBack = (tutor_uuid: string) => {
-      emit('actionButtonCallBack', tutor_uuid)
+  actionButtonText: {
+    type: String,
+    default() {
+      return '立即沟通'
     }
-
-    return {
-      actionButtonCallBack
+  },
+  actionButtonDisabled: {
+    type: Boolean,
+    default() {
+      return false
     }
   }
+})
+
+const actionButtonCallBack = (tutorId: string) => {}
+
+const tutorHighsetEducation = ref({
+  university: '',
+  degree: '',
+  major: ''
 })
 </script>
 

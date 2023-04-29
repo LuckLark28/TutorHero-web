@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { responseUnwrapper } from '@/utils'
+import { getAssetsFile } from '@/utils'
 import type { Carousel } from '@/model'
 import { useLoginStore } from '@/store'
 
@@ -35,7 +35,7 @@ const topCarousel = ref<Carousel[]>([])
 
 topCarousel.value = [
   {
-    image_src: '/src/assets/home/banner.svg',
+    image_src: getAssetsFile('home/banner.svg'),
     redirect_url: '/'
   }
 ]

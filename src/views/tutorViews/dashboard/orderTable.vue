@@ -75,7 +75,7 @@ import { ref } from 'vue'
 import userPopover from '@/components/userPopover.vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order } from '@/model'
-import { currencyFormat } from '@/utils'
+import { currencyFormat, getAssetsFile } from '@/utils'
 
 const currentPage = ref(1)
 const pageSize = 10
@@ -89,7 +89,7 @@ for (let i = 0; i < 10; i++) {
     customerInfo: {
       id: '123',
       nickname: 'online_user',
-      avatar: '/src/assets/home/banner.svg',
+      avatar: getAssetsFile('home/banner.svg'),
       country: '中国',
       isTutor: true,
       timeCreated: 1679722674855

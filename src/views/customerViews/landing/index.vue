@@ -23,8 +23,8 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 import naviBar from './naviBar.vue'
 import mainBanner from './main/main-banner.vue'
 import worthTrust from './main/worth-trust.vue'
@@ -34,35 +34,14 @@ import studentFeedback from './main/student-feedback.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import login from '@/views/customerViews/login/index.vue'
 
-export default defineComponent({
-  name: 'LandingIndex',
-  components: {
-    naviBar,
-    mainBanner,
-    worthTrust,
-    quickStart,
-    tutorGallery,
-    studentFeedback,
-    globalFooter,
-    login
-  },
-  setup() {
-    const showLoginDialog = ref(false)
-    const toggleLoginDialog = () => {
-      showLoginDialog.value = true
-    }
-    const handleLoginDialogClosed = () => {
-      showLoginDialog.value = false
-    }
-    return {
-      toggleLoginDialog,
-      showLoginDialog,
-      handleLoginDialogClosed
-    }
-  }
-})
+const showLoginDialog = ref(false)
+const toggleLoginDialog = () => {
+  showLoginDialog.value = true
+}
+const handleLoginDialogClosed = () => {
+  showLoginDialog.value = false
+}
 </script>
-
 <style scoped lang="less">
 .header {
   position: sticky;

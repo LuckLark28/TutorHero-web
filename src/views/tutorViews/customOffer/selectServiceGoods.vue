@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import type { ServiceBasicInfo } from '@/model'
-import { currencyFormat, stringEllipsis } from '@/utils'
+import { currencyFormat, stringEllipsis, getAssetsFile } from '@/utils'
 import { ref } from 'vue'
 
 const emits = defineEmits(['nextStep'])
@@ -36,7 +36,7 @@ for (let i = 0; i < 5; i++) {
   serviceGoods.value.push({
     id: i + '',
     title: 'title title title title title title title title ' + i,
-    image: '/src/assets/home/banner.svg',
+    image: getAssetsFile('home/banner.svg'),
     courseCategoryChineseName: '计算机',
     price: '100.00',
     status: 1,

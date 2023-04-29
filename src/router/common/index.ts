@@ -3,7 +3,7 @@ import accountRoutes from './account'
 import serviceRoutes from './serviceGoods'
 
 /**
- * tutor 和 customer 公用的一些页面，都需要登陆鉴权
+ * tutor 和 customer 公用的一些页面，都需要登录鉴权
  */
 const commonRoutes: RouteRecordRaw[] = [...accountRoutes, ...serviceRoutes]
 

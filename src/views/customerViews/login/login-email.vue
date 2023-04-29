@@ -115,6 +115,7 @@ const submitLogin = (formEl: FormInstance | undefined) => {
           .then(() => {
             emit('handleCloseDialog')
             ElMessage.success('登录成功')
+
             router.push(props.afterLoginRedirect)
           })
           .catch((err) => {

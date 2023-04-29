@@ -29,7 +29,7 @@
           <el-col :span="14">
             <div class="chatroom-card__title chatroom-card__title-height">
               <div class="current-user-nickname">{{ currentUserInfo.nickname }}</div>
-              <span class="current-user-last-login">上次登陆: {{ currentUserInfo.lastLogin }}</span>
+              <span class="current-user-last-login">上次登录: {{ currentUserInfo.lastLogin }}</span>
               <el-divider direction="vertical" />
               <span class="current-user-last-login">当地时间: {{ currentUserInfo.localTime }}</span>
             </div>
@@ -83,7 +83,7 @@ import { ref } from 'vue'
 import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
 import tutorGlobalHeader from '@/views/tutorViews/components/globalHeader.vue'
 import { useLoginStore } from '@/store'
-import { stringEllipsis } from '@/utils'
+import { getAssetsFile, stringEllipsis } from '@/utils'
 import advancedInput from '../../../components/advancedInput.vue'
 
 const loginStore = useLoginStore()
@@ -114,7 +114,7 @@ const chatroomItems = ref<
 
 for (let i = 0; i < 20; i++) {
   chatroomItems.value.push({
-    avatar: '/src/assets/home/banner.svg',
+    avatar: getAssetsFile('home/banner.svg'),
     nickname: 'Nickname',
     time: 1682243654346,
     message: '这是一条消息，请注意查收, 这是一条系统通知，请注意查收'

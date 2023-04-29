@@ -71,10 +71,12 @@ if (props.modelValue instanceof Array) {
     }
   })
 } else {
-  renderImages.value.push({
-    url: props.modelValue,
-    name: ''
-  })
+  if (props.modelValue != '') {
+    renderImages.value.push({
+      url: props.modelValue,
+      name: ''
+    })
+  }
 }
 
 const isAvatar = ref(false)
@@ -155,6 +157,8 @@ const handlePreview: UploadProps['onPreview'] = (uploadFile: UploadFile) => {
 
 const imagePreviewVisible = ref(false)
 const dialogImageUrl = ref('')
+
+// TODO 图片上传成功以后，但是没有确定提交，此时需要删除图片
 </script>
 
 <style scoped lang="less">

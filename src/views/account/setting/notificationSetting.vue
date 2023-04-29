@@ -91,7 +91,7 @@ import { ref } from 'vue'
 import { ElMessage, ElMessageBox, ElNotification } from 'element-plus'
 import type { NotificationSetting } from '@/model'
 import { userGetNotificationSetting, userUpdateNotificationSetting } from '@/api'
-import { responseUnwrapper } from '@/utils'
+import { responseUnwrapper, getAssetsFile } from '@/utils'
 
 const loading = ref(false)
 const notificationSetting = ref<NotificationSetting>({
@@ -136,15 +136,16 @@ const handleChangeNotification = (val: boolean, type: string) => {
 const showDemoMessage = () => {
   ElNotification({
     title: '哈喽!',
-    message:
-      '<img style="width: 40px" src="/src/assets/home/banner.svg"><span style="color: black">欢迎来到 TutorHeroes!</span>',
+    message: `<img style="width: 40px" src=${getAssetsFile(
+      'home/banner.svg'
+    )}><span style="color: black">欢迎来到 TutorHeroes!</span>`,
     duration: 3000,
     dangerouslyUseHTMLString: true
   })
 }
 
 const showDemoAudio = () => {
-  new Audio('/src/assets/globalStatic/notification.mp3').play()
+  new Audio(getAssetsFile('globalStatic/notification.mp3')).play()
 }
 </script>
 

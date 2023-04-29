@@ -2,7 +2,7 @@
   <div class="banner-wrapper">
     <el-container class="banner">
       <el-aside width="40%">
-        <el-image :src="'src/assets/home/banner.svg'" />
+        <el-image :src="getAssetsFile('home/banner.svg')" />
       </el-aside>
       <el-main class="banner-main">
         <div class="banner-main-content">
@@ -24,20 +24,13 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
+import { getAssetsFile } from '@/utils'
+const emit = defineEmits(['toggleLoginDialog'])
 
-export default defineComponent({
-  name: 'MainBanner',
-  setup(props, { emit }) {
-    const showLoginDialog = () => {
-      emit('toggleLoginDialog')
-    }
-    return {
-      showLoginDialog
-    }
-  }
-})
+const showLoginDialog = () => {
+  emit('toggleLoginDialog')
+}
 </script>
 
 <style scoped lang="less">

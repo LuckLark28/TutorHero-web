@@ -35,7 +35,7 @@ export interface Delivery {
   deliveryUuid: string
   orderId: string
   deliveryMessage: string
-  attachments: String[]
+  attachments: string[]
   timeDeliveredStr: string
   timeDelivered?: number
 }

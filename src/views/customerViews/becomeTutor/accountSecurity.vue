@@ -91,6 +91,7 @@ const userInfo = ref<UserAccountSecuritySetting>({
   phone: false,
   wechat: true
 })
+
 userGetAccountSecuritySetting().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
@@ -129,7 +130,7 @@ const submit = () => {
   if (cnt < 1) {
     ElMessage.error('至少需要完成一种认证方式噢～')
   } else {
-    tutorFinishRegister().then((res) => {
+    tutorFinishRegister().then(() => {
       ElMessage.success('认证成功！')
       router.push('/tutor/publish-service')
     })

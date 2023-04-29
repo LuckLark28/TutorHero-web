@@ -45,7 +45,7 @@
         <el-card style="margin-top: 2rem">
           <div class="right-main-card-title">订单详情:</div>
           <div class="order-info">
-            <el-image class="order-image" :src="service.mainImage" />
+            <el-image class="order-image" :src="service.image" />
             <div style="padding-left: 1rem">
               <div class="order-title">
                 <span>
@@ -104,7 +104,7 @@ import orderLogTab from './orderActivityTab.vue'
 import orderDetailVue from './orderDetailTab.vue'
 // import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
-import { stringEllipsis, currencyFormat } from '@/utils'
+import { stringEllipsis, currencyFormat, getAssetsFile } from '@/utils'
 import type { Order, ServiceBasicInfo } from '@/model'
 import { ElMessage } from 'element-plus'
 
@@ -126,14 +126,14 @@ const orderDetail: Order = {
   customerInfo: {
     id: '123',
     nickname: 'online-user',
-    avatar: '/src/assets/home/banner.svg',
+    avatar: getAssetsFile('home/banner.svg'),
     country: '中国',
     timeCreated: 1679722674855
   },
   tutorInfo: {
     id: '123',
     nickname: 'online-user',
-    avatar: '/src/assets/home/banner.svg',
+    avatar: getAssetsFile('home/banner.svg'),
     level: 2,
     country: '中国'
   },
@@ -154,8 +154,10 @@ const orderDetail: Order = {
 const service = ref<ServiceBasicInfo>({
   id: '123',
   title: '我可以做围观、宏观经济学,我可以做围观、宏观经济学',
-  mainImage: '/src/assets/home/banner.svg',
-  tutorId: 'abc'
+  image: getAssetsFile('home/banner.svg'),
+  courseCategoryChineseName: '经济',
+  price: '100.00',
+  businessType: '课程辅导'
 })
 
 const countDownValue = ref({

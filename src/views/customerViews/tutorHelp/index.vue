@@ -76,6 +76,8 @@ courseGetCourseCategoriesByLevel(1).then((res) => {
       serviceGetRecommendedServiceByCourseCategoryAndBusinessType(element, title.value).then(
         (res) => {
           const serviceGoodsData = res.data
+          console.log(res.data)
+
           // 由于是用 course category id 去拿 service，所以 service goods 里面没有带 course category 的中文名字
           // 所以需要把 course category id 对应的中文名字加到 service 里面
           const courseCategory = randomCategories.value.filter((e) => e.id === element)[0]

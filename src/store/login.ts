@@ -5,6 +5,7 @@ import { responseUnwrapper } from '@/utils'
 
 import type { UserBaseInfo, NotificationSetting } from '@/model'
 import { defineStore } from 'pinia'
+import { getAssetsFile } from '@/utils'
 
 export const useLoginStore = defineStore('login', {
   state: () => ({
@@ -51,7 +52,7 @@ export const useLoginStore = defineStore('login', {
       if (userInfo) {
         this.userInfo = JSON.parse(userInfo)
         if (this.userInfo.avatar === '') {
-          this.userInfo.avatar = '/src/assets/globalStatic/default-avatar.png'
+          this.userInfo.avatar = getAssetsFile('globalStatic/default-avatar.png')
         }
       }
     },

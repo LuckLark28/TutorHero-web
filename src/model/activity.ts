@@ -7,7 +7,7 @@ export enum ActivityMeta {
 }
 
 export interface OrderSingleActivity {
-  timeCreated: string
+  timeCreated: number
   title?: string
   content?: string
   type: ActivityMeta

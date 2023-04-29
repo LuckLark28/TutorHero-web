@@ -29,3 +29,5 @@ coverage
 
 .husky
 .vscode
+
+dist.zip

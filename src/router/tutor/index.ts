@@ -20,25 +20,6 @@ const tutorRoutes: RouteRecordRaw[] = [
     }
   },
   {
-    path: '/service-detail',
-    name: 'service-detail',
-    component: () => import('@/views/customerViews/serviceDetail/index.vue'),
-    meta: {
-      title: '作业/学业帮忙',
-      needAuth: true
-    }
-  },
-  {
-    path: '/tutor/tutor-rank',
-    name: 'tutor-tutor-rank',
-    // TODO-page /tutor/tutor-rank 页面
-    component: () => import('@/views/customerViews/serviceDetail/index.vue'),
-    meta: {
-      title: 'Tutor 等级',
-      needAuth: true
-    }
-  },
-  {
     path: '/tutor/publish-service',
     name: 'tutor-publish-service',
     component: () => import('@/views/tutorViews/publishService/index.vue'),

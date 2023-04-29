@@ -23,7 +23,7 @@
       <el-row :gutter="50" class="tutor-cards-row">
         <el-col :span="6" v-for="item in 4" :key="item">
           <el-card class="tutur-card" :body-style="{ padding: 0 }">
-            <el-image src="/src/assets/home/banner.svg"></el-image>
+            <el-image :src="getAssetsFile('home/banner.svg')"></el-image>
             <div class="tutor-card-title">我可以辅导数学相关课程</div>
           </el-card>
         </el-col>
@@ -31,7 +31,7 @@
       <el-row :gutter="50" class="tutor-cards-row">
         <el-col :span="6" v-for="item in 3" :key="item">
           <el-card class="tutur-card" :body-style="{ padding: 0 }">
-            <el-image src="/src/assets/home/banner.svg"></el-image>
+            <el-image :src="getAssetsFile('home/banner.svg')"></el-image>
             <div class="tutor-card-title">帝国理工大学-计算机</div>
           </el-card>
         </el-col>
@@ -120,6 +120,7 @@ import { useRouter } from 'vue-router'
 import naviBar from '@/views/customerViews/landing/naviBar.vue'
 import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import login from '@/views/customerViews/login/index.vue'
+import { getAssetsFile } from '@/utils'
 
 const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
 

@@ -102,6 +102,7 @@ import { ref } from 'vue'
 import loginWeixin from './login-weixin.vue'
 import loginPhone from './login-phone.vue'
 import loginEmail from './login-email.vue'
+import { ElMessage } from 'element-plus'
 
 defineProps({
   afterLoginRedirect: {
@@ -131,6 +132,8 @@ const switchLoginMethod = (method: string): void => {
 const handleCloseDialog = () => {
   emit('handleCloseDialog')
 }
+
+ElMessage.warning('目前仅支持邮箱注册登录, 请使用邮箱注册登录')
 </script>
 
 <style scoped lang="less">

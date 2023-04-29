@@ -15,6 +15,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { UserDetail } from '@/model'
+import { getAssetsFile } from '@/utils'
 
 const props = defineProps({
   userId: {
@@ -29,7 +30,7 @@ const user = ref<UserDetail>()
 user.value = {
   id: '123',
   nickname: 'online_user',
-  avatar: '/src/assets/home/banner.svg',
+  avatar: getAssetsFile('home/banner.svg'),
   isTutor: false,
   country: '中国'
 }

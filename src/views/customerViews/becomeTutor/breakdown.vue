@@ -8,7 +8,10 @@
     <div class="wrapper">
       <el-container>
         <el-aside width="50%" style="height: 100%; margin: auto">
-          <el-image src="/src/assets/becomeTutor/breakdown-banner.jpg" style="margin-right: 3rem" />
+          <el-image
+            :src="getAssetsFile('becomeTutor/breakdown-banner.jpg')"
+            style="margin-right: 3rem"
+          />
         </el-aside>
         <el-main>
           <h1>准备好成为 tutor hero 了吗？</h1>
@@ -40,6 +43,7 @@
 </template>
 
 <script setup lang="ts">
+import { getAssetsFile } from '@/utils'
 import { useRouter } from 'vue-router'
 
 const steps = [

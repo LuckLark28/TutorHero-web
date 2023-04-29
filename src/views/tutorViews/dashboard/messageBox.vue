@@ -30,13 +30,13 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { stringEllipsis } from '@/utils'
+import { stringEllipsis, getAssetsFile } from '@/utils'
 import { type ChatMessage, MessageType } from '@/model'
 
 const chatMessages = ref<ChatMessage[]>([
   {
     userId: '',
-    avatar: '/src/assets/home/banner.svg',
+    avatar: getAssetsFile('home/banner.svg'),
     nickname: 'online_tutor',
     message:
       '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
@@ -45,7 +45,7 @@ const chatMessages = ref<ChatMessage[]>([
   },
   {
     userId: '',
-    avatar: '/src/assets/home/banner.svg',
+    avatar: getAssetsFile('home/banner.svg'),
     nickname: 'online_tutor',
     message:
       '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
@@ -54,7 +54,7 @@ const chatMessages = ref<ChatMessage[]>([
   },
   {
     userId: '',
-    avatar: '/src/assets/home/banner.svg',
+    avatar: getAssetsFile('home/banner.svg'),
     nickname: 'online_tutor',
     message:
       '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
@@ -63,7 +63,7 @@ const chatMessages = ref<ChatMessage[]>([
   },
   {
     userId: '',
-    avatar: '/src/assets/home/banner.svg',
+    avatar: getAssetsFile('home/banner.svg'),
     nickname: 'online_tutor',
     message:
       '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',

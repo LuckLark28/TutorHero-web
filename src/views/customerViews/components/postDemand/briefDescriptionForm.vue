@@ -177,14 +177,10 @@ const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
 watch(
   () => uploadedFiles,
   (newValue) => {
-    requestFormModel.attachments = newValue.value.map((element: string): Attachment => {
+    requestFormModel.attachments = newValue.value.map((element: string): string => {
       const fileNameArr = element.split('/')
       const fileName = fileNameArr[fileNameArr.length - 1]
-      return {
-        fileName,
-        fileType: 'other',
-        filePath: element
-      }
+      return fileName
     })
   },
   { immediate: true }

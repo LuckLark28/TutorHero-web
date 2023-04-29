@@ -66,7 +66,7 @@
           </el-col>
           <el-col :span="13">
             <span v-if="!accountInfo?.phone" class="info-content">
-              绑定手机后，会更方便您的登陆，同时重要消息不会错过！
+              绑定手机后，会更方便您的登录，同时重要消息不会错过！
             </span>
             <el-tag class="info-content-tag" v-else size="large">{{ accountInfo.phone }}</el-tag>
           </el-col>

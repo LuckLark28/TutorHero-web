@@ -17,13 +17,13 @@
           :key="index"
         >
           <div v-for="(activity, index2) in day.activities" :key="index2">
-            <el-collapse :model-value="'1'" v-if="activity.activityMeta === ActivityMeta.MESSAGE">
+            <el-collapse :model-value="'1'" v-if="activity.type === ActivityMeta.MESSAGE">
               <el-collapse-item name="1">
                 <template #title>
                   <div class="icon-wrapper">
                     <el-image
                       :src="
-                        targetUser.userId === activity.messageSenderUuid
+                        targetUser.id === activity.messageSenderUuid
                           ? targetUser.avatar
                           : userInfo.avatar
                       "
@@ -31,23 +31,20 @@
                   </div>
                   <span
                     style="color: var(--el-color-primary); margin-right: 0.5rem"
-                    v-if="targetUser.userId === activity.messageSenderUuid"
+                    v-if="targetUser.id === activity.messageSenderUuid"
                   >
                     {{ targetUser.nickname }}
                   </span>
                   <span v-else>你</span>
                   发了一条消息
                   <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                    activity.datetime
+                    tsToStr(activity.timeCreated)
                   }}</span>
                 </template>
-                <span class="activity-content">{{ activity.activityContent }}</span>
+                <span class="activity-content">{{ activity.content }}</span>
               </el-collapse-item>
             </el-collapse>
-            <el-collapse
-              v-else-if="activity.activityMeta === ActivityMeta.VIDEO_CALL"
-              :model-value="'1'"
-            >
+            <el-collapse v-else-if="activity.type === ActivityMeta.VIDEO_CALL" :model-value="'1'">
               <el-collapse-item name="1">
                 <template #title>
                   <div class="icon-wrapper">
@@ -57,13 +54,13 @@
                   </div>
                   <span
                     style="color: gray; margin-right: 0.5rem"
-                    v-if="targetUser.userId === activity.messageSenderUuid"
+                    v-if="targetUser.id === activity.messageSenderUuid"
                   >
                     你收到一个视频会议邀请
                   </span>
                   <span v-else>你发起了一个视频会议邀请</span>
                   <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                    activity.datetime
+                    tsToStr(activity.timeCreated)
                   }}</span>
                 </template>
                 <el-card>
@@ -87,7 +84,7 @@
                 </el-card>
               </el-collapse-item>
             </el-collapse>
-            <el-collapse v-else-if="activity.activityMeta === ActivityMeta.DELIVERY">
+            <el-collapse v-else-if="activity.type === ActivityMeta.DELIVERY">
               <el-collapse-item name="1">
                 <template #title>
                   <div class="icon-wrapper">
@@ -97,13 +94,13 @@
                   </div>
                   <span
                     style="color: gray; margin-right: 0.5rem"
-                    v-if="targetUser.userId === activity.messageSenderUuid"
+                    v-if="targetUser.id === activity.messageSenderUuid"
                   >
                     你收到一次交付
                   </span>
                   <span v-else>你发起了一次交付</span>
                   <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                    activity.datetime
+                    tsToStr(activity.timeCreated)
                   }}</span>
                 </template>
                 <orderDelivery :delivery="delivery" />
@@ -111,26 +108,26 @@
             </el-collapse>
             <el-collapse
               v-else-if="
-                activity.activityMeta === ActivityMeta.ORDER_PLACED ||
-                activity.activityMeta === ActivityMeta.ORDER_STARTED
+                activity.type === ActivityMeta.ORDER_PLACED ||
+                activity.type === ActivityMeta.ORDER_STARTED
               "
               class="el-collapse-item__header"
             >
               <div class="icon-wrapper">
                 <el-icon class="activity-icon" color="var(--el-color-primary)">
-                  <Document v-if="activity.activityMeta === ActivityMeta.ORDER_PLACED" />
-                  <Flag v-else-if="activity.activityMeta === ActivityMeta.ORDER_STARTED" />
+                  <Document v-if="activity.type === ActivityMeta.ORDER_PLACED" />
+                  <Flag v-else-if="activity.type === ActivityMeta.ORDER_STARTED" />
                 </el-icon>
               </div>
               <span
                 style="color: var(--el-color-primary); margin-right: 0.5rem"
-                v-if="activity.activityMeta === ActivityMeta.ORDER_PLACED"
+                v-if="activity.type === ActivityMeta.ORDER_PLACED"
               >
                 {{ targetUser.nickname }}
               </span>
-              <span>{{ activity.activityTitle }}</span>
+              <span>{{ activity.type }}</span>
               <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                activity.datetime
+                tsToStr(activity.timeCreated)
               }}</span>
             </el-collapse>
           </div>
@@ -139,8 +136,8 @@
       <el-divider />
       <advancedInput
         v-model="inputValue"
-        :target-user-uuid="targetUser.userId"
-        :current-user-uuid="userInfo.userId"
+        :target-user-uuid="targetUser.id"
+        :current-user-uuid="userInfo.id"
         :allow-video-meeting="true"
       />
     </el-card>
@@ -150,9 +147,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import advancedInput from '../../../components/advancedInput.vue'
-import { type OrderTimeLineActivities, type UserDetail, ActivityMeta } from '@/model'
+import { type OrderTimeLineActivities, type UserDetail, ActivityMeta, type Delivery } from '@/model'
 import TextActionButton from '@/components/textActionButton.vue'
 import orderDelivery from './orderDelivery.vue'
+import { tsToStr, getAssetsFile } from '@/utils'
 
 // TODO-API 根据不同的订单状态，拿到推送不同的信息
 const headerMessage = {
@@ -166,14 +164,14 @@ const headerMessage = {
 const targetUser: UserDetail = {
   id: 'abc',
   nickname: 'wangyg',
-  avatar: '/src/assets/home/banner.svg',
+  avatar: getAssetsFile('home/banner.svg'),
   country: '中国',
   isTutor: false
 }
 const userInfo: UserDetail = {
   id: 'tutor',
   nickname: 'online-tutor',
-  avatar: '/src/assets/home/banner.svg',
+  avatar: getAssetsFile('home/banner.svg'),
   country: '中国',
   isTutor: false
 }
@@ -184,79 +182,32 @@ const timelineData = ref<OrderTimeLineActivities[]>([
     date: '2018-04-12',
     activities: [
       {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '成功下单',
-        activityMeta: ActivityMeta.ORDER_PLACED
+        timeCreated: 1682599864,
+        title: '成功下单',
+        type: ActivityMeta.DELIVERY
       },
       {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '订单开始',
-        activityMeta: ActivityMeta.ORDER_STARTED
+        timeCreated: 1682599864,
+        title: '成功下单',
+        type: ActivityMeta.ORDER_PLACED
       },
       {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '你发了一条消息',
-        activityContent: '你好，我正在做，预计明天可以给',
-        activityMeta: ActivityMeta.MESSAGE,
-        messageSenderUuid: 'abc'
-      }
-    ]
-  },
-  {
-    date: '2018-04-12',
-    activities: [
-      {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '成功下单',
-        activityMeta: ActivityMeta.ORDER_PLACED
-      },
-      {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '订单开始',
-        activityMeta: ActivityMeta.ORDER_STARTED
-      },
-      {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '你发了一条消息',
-        activityContent: '你好，我正在做，预计明天可以给',
-        activityMeta: ActivityMeta.MESSAGE
-      },
-      {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '你完成一次交付',
-        activityContent: '这是完整的交付内容',
-        activityMeta: ActivityMeta.VIDEO_CALL,
-        meetingRecord: {
-          duration: '1h 32min',
-          playbackUrl: '/'
-        }
-      },
-      {
-        datetime: '2018-04-12 20:46',
-        activityTitle: '你完成一次交付',
-        activityContent: '这是完整的交付内容',
-        activityMeta: ActivityMeta.DELIVERY,
-        deliveryUuid: 'abc'
+        timeCreated: 1682599864,
+        title: '成功下单',
+        type: ActivityMeta.DELIVERY
       }
     ]
   }
 ])
 
 // TODO-API 请求所有的 delivery，然后跟做成 deliveryUuid 为 key 的map
-const delivery = ref({
+const delivery = ref<Delivery>({
   deliveryIndex: 2,
   deliveryUuid: '123',
   orderId: '123',
   attachments: [
-    {
-      fileName: 'test1.pdf',
-      filePath: '/src/assets/service.jpg'
-    },
-    {
-      fileName: 'test1.pdf',
-      filePath:
-        'https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png'
-    }
+    getAssetsFile('service.jpg'),
+    'https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png'
   ],
   timeDeliveredStr: '2023-04-02 18:32',
   deliveryMessage: 'abc'

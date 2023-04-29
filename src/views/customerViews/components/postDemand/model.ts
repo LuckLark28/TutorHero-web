@@ -10,7 +10,7 @@ export interface BriefInformationForm {
 
   demandDetail: string
 
-  attachments: Attachment[]
+  attachments: string[]
 }
 
 export interface TimeAndBudgetForm {

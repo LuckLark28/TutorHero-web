@@ -5,7 +5,7 @@ import { ElMessage } from 'element-plus'
 
 export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefined {
   if (!response.success && response.code === 'A00004') {
-    ElMessage.error('登陆已失效')
+    ElMessage.error('登录已失效')
     localStorage.clear()
     window.location.href = '/'
   } else if (!response.success) {

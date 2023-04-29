@@ -93,6 +93,7 @@ import 'element-plus/theme-chalk/el-select.css'
 import imgUploader from '@/components/imgUploader.vue'
 import { tutorSaveProfile, tutorGetProfile } from '@/api'
 import { responseUnwrapper } from '@/utils'
+import { useLoginStore } from '@/store'
 
 const emits = defineEmits(['nextStep'])
 
@@ -124,19 +125,29 @@ const formRules = reactive<FormRules>({
 })
 
 // 获取保存过的数据
-const loading = ref(true)
-tutorGetProfile().then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    tutorProfile.value = {
-      nickname: data.nickname,
-      avatar: data.avatar,
-      languages: data.languages!,
-      biography: data.biography!
+const loginStore = useLoginStore()
+const userInfo = loginStore.userInfo
+console.log(userInfo)
+
+const loading = ref(false)
+if (userInfo.isTutor) {
+  loading.value = true
+  tutorGetProfile().then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      tutorProfile.value = {
+        nickname: data.nickname,
+        avatar: data.avatar,
+        languages: data.languages!,
+        biography: data.biography!
+      }
     }
-  }
-  loading.value = false
-})
+    loading.value = false
+  })
+} else {
+  tutorProfile.value.nickname = userInfo.nickname
+  tutorProfile.value.avatar = userInfo.avatar
+}
 
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {

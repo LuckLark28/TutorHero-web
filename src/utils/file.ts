@@ -12,3 +12,9 @@ export function getFileType(fileName: string): string {
     return 'image'
   else return 'unknown'
 }
+
+export function getAssetsFile(url: string): string {
+  console.log(new URL(`../assets/${url}`, import.meta.url).href)
+
+  return new URL(`../assets/${url}`, import.meta.url).href
+}

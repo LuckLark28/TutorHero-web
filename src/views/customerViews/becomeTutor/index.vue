@@ -28,7 +28,7 @@ import accountSecurity from './accountSecurity.vue'
 
 const activeStep = ref(0)
 
-const stepTitles = ref(['完善个人资料', '了解平台规约', '账户安全'])
+const stepTitles = ref(['完善个人资料', '填写学历背景', '完善账户安全'])
 
 // 监听浏览器刷新事件, 如果数据被修改，则提醒用户
 window.onbeforeunload = (event) => {

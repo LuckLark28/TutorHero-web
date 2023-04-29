@@ -15,7 +15,10 @@
         </div>
       </template>
 
-      <div style="display: flex; justify-content: space-around; flex-wrap: wrap">
+      <div
+        style="display: flex; justify-content: space-around; flex-wrap: wrap"
+        v-if="services.length > 0"
+      >
         <serviceGood
           v-for="(serviceGood, index) in services"
           :key="index"
@@ -23,6 +26,7 @@
           style="padding-bottom: 1rem"
         />
       </div>
+      <el-empty v-else description="暂无数据" />
     </el-card>
   </div>
 </template>
