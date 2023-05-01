@@ -56,7 +56,8 @@
                 placement="top"
                 v-if="currentLoginMethod !== 'weixin'"
               >
-                <el-button @click="switchLoginMethod('weixin')">
+                <el-button @click="developingNow">
+                  <!-- <el-button @click="switchLoginMethod('weixin')"> -->
                   <el-icon size="20"><Message /></el-icon>
                 </el-button>
               </el-tooltip>
@@ -78,17 +79,18 @@
                 placement="top"
                 v-if="currentLoginMethod !== 'phone'"
               >
-                <el-button @click="switchLoginMethod('phone')">
+                <!-- <el-button @click="switchLoginMethod('phone')"> -->
+                <el-button @click="developingNow">
                   <el-icon size="20"><Iphone /></el-icon>
                 </el-button>
               </el-tooltip>
             </div>
             <div class="policy">
               <div>登录即视为同意</div>
-              <el-link> 用户服务协议</el-link>、
-              <el-link>隐私政策</el-link>
+              <el-link @click="developingNow"> 用户服务协议</el-link>、
+              <el-link @click="developingNow">隐私政策</el-link>
               <div>和</div>
-              <el-link> 授权许可协议</el-link>。
+              <el-link @click="developingNow"> 授权许可协议</el-link>。
             </div>
           </div>
         </el-main>
@@ -102,7 +104,7 @@ import { ref } from 'vue'
 import loginWeixin from './login-weixin.vue'
 import loginPhone from './login-phone.vue'
 import loginEmail from './login-email.vue'
-import { ElMessage } from 'element-plus'
+import { developingNow } from '@/utils'
 
 defineProps({
   afterLoginRedirect: {
@@ -115,8 +117,8 @@ defineProps({
 const emit = defineEmits(['handleCloseDialog'])
 
 const centerDialogVisible = ref(true)
-const currentLoginMethod = ref('weixin')
-const loginTitle = ref('微信扫码一键登录')
+const currentLoginMethod = ref('email')
+const loginTitle = ref('邮箱验证码登录')
 
 const switchLoginMethod = (method: string): void => {
   currentLoginMethod.value = method
@@ -132,8 +134,6 @@ const switchLoginMethod = (method: string): void => {
 const handleCloseDialog = () => {
   emit('handleCloseDialog')
 }
-
-ElMessage.warning('目前仅支持邮箱注册登录, 请使用邮箱注册登录')
 </script>
 
 <style scoped lang="less">

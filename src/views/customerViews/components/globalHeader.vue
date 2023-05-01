@@ -6,7 +6,9 @@
       </div>
       <div>
         <div class="navi-group">
-          <el-link class="navi" :underline="false"> 邀请领现金 </el-link>
+          <el-button link class="navi" :underline="false" @click="developingNow">
+            邀请领现金
+          </el-button>
           <el-popover trigger="click">
             <template #reference>
               <span class="navi icon-navi">
@@ -15,7 +17,7 @@
               </span>
             </template>
 
-            聊天内容
+            开发中，暂无内容
           </el-popover>
           <el-popover trigger="click">
             <template #reference>
@@ -24,9 +26,9 @@
               </span>
             </template>
 
-            聊天内容
+            开发中，暂无内容
           </el-popover>
-          <el-link class="navi" :underline="false">Orders</el-link>
+          <el-button link class="navi" :underline="false" @click="developingNow">Orders</el-button>
           <el-link
             class="navi"
             :underline="false"
@@ -37,7 +39,7 @@
           >
           <el-dropdown trigger="click" style="cursor: pointer" @command="handleCommand">
             <span>
-              <el-image class="avatar" :src="userInfo.avatar" />
+              <el-avatar :size="35" :src="userInfo.avatar" />
             </span>
             <template #dropdown>
               <el-dropdown-menu>
@@ -69,6 +71,7 @@ import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
 import { useLoginStore } from '@/store'
+import { developingNow } from '@/utils'
 
 const showPostDemandDialog = ref(false)
 const router = useRouter()
@@ -82,15 +85,26 @@ const handleCommand = (command: string) => {
       router.push('/account/profile/' + userInfo.id)
       break
     case 'invite':
+      developingNow()
       break
     case 'postDemand':
-      showPostDemandDialog.value = true
+      developingNow()
+      // showPostDemandDialog.value = true
       break
     case 'setting':
       router.push('/account/setting')
       break
     case 'becomeTutor':
       router.push('/become-tutor')
+      break
+    case 'myWallet':
+      developingNow()
+      break
+    case 'helpCentre':
+      developingNow()
+      break
+    case 'customerService':
+      developingNow()
       break
     case 'logout':
       loginStore.clearAll()

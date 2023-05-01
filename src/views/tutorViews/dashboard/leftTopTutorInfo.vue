@@ -1,10 +1,11 @@
 <template>
   <div>
     <el-card :body-style="{ padding: '1rem' }" style="margin-top: 2rem">
-      <div class="tutor-info" @click="$router.push('/tutor/profile')">
-        <el-image class="avatar" :src="userInfo.avatar" />
+      <div class="tutor-info" @click="$router.push('/account/profile/' + userInfo.id)">
+        <el-avatar :src="userInfo.avatar" />
         <div class="tutor-nickname">
-          <span>{{ userInfo.nickname }}</span>
+          <div>{{ userInfo.nickname }}</div>
+          <div style="color: var(--el-color-primary)">xxxx@xxx.com</div>
         </div>
       </div>
       <el-divider style="margin: 1rem 0" />
@@ -109,18 +110,11 @@ const progressStatus = (percentage: number): string => {
   display: flex;
   cursor: pointer;
   // padding: .7rem 1.4rem;
-  .avatar {
-    width: 3rem;
-  }
   .tutor-nickname {
-    line-height: 3rem;
     padding-left: 1rem;
     font-size: 1rem;
     font-weight: bold;
-  }
-  .tutor-rank {
-    font-size: 1rem;
-    color: orange;
+    line-height: 1.5rem;
   }
 }
 </style>

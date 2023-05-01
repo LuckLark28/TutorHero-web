@@ -29,10 +29,13 @@
             <el-tag class="info-content-tag" v-else size="large">已绑定</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-            <el-button
+            <!-- <el-button
               v-if="!accountInfo?.openId"
               type="primary"
               @click="handleOpenDialog('wechat')"
+              >绑定微信</el-button
+            > -->
+            <el-button v-if="!accountInfo?.openId" type="primary" @click="developingNow"
               >绑定微信</el-button
             >
           </el-col>
@@ -71,7 +74,10 @@
             <el-tag class="info-content-tag" v-else size="large">{{ accountInfo.phone }}</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-            <el-button type="primary" @click="handleOpenDialog('phone')">
+            <!-- <el-button type="primary" @click="handleOpenDialog('phone')">
+              {{ !accountInfo?.phone ? '绑定手机' : '修改' }}
+            </el-button> -->
+            <el-button type="primary" @click="developingNow">
               {{ !accountInfo?.phone ? '绑定手机' : '修改' }}
             </el-button>
           </el-col>
@@ -157,7 +163,7 @@
 import type { UserDetail } from '@/model'
 import { ref } from 'vue'
 import { userGetUserDetail } from '@/api'
-import { responseUnwrapper } from '@/utils'
+import { developingNow, responseUnwrapper } from '@/utils'
 import loginEmail from '@/views/customerViews/login/login-email.vue'
 import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
 import loginPhone from '@/views/customerViews/login/login-phone.vue'

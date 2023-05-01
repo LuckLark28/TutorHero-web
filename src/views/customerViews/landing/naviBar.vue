@@ -7,10 +7,10 @@
       <el-col :span="18">
         <el-row justify="end" class="navi-group">
           <el-col :span="4">
-            <el-link class="navi" href="/">学业帮忙</el-link>
+            <el-link class="navi" href="/">首页</el-link>
           </el-col>
           <el-col :span="4">
-            <el-link class="navi" href="/resources">学习资料库</el-link>
+            <el-button link class="navi" @click="developingNow">留学资料库</el-button>
           </el-col>
           <el-col :span="4">
             <el-link class="navi" href="/become-tutor">成为 tutor</el-link>
@@ -28,20 +28,14 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
+import { developingNow } from '@/utils'
 
-export default defineComponent({
-  name: 'NaviBar',
-  setup(props, { emit }) {
-    const toggleLoginDialog = () => {
-      emit('toggleLoginDialog')
-    }
-    return {
-      toggleLoginDialog
-    }
-  }
-})
+const emit = defineEmits(['toggleLoginDialog'])
+
+const toggleLoginDialog = () => {
+  emit('toggleLoginDialog')
+}
 </script>
 
 <style scoped lang="less">

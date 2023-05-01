@@ -2,40 +2,28 @@
   <div class="our-tutor-wrapper">
     <div class="our-tutor">
       <div class="title">TutorHero Gallery</div>
-      <el-row>
+      <el-row v-if="tutorList.length > 0">
         <el-col :span="6" v-for="(tutor, index) in tutorList" :key="index">
           <tutorCard :tutor="tutor" />
         </el-col>
       </el-row>
+      <el-empty e-else></el-empty>
     </div>
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import { defineComponent, ref } from 'vue'
 import { getTutorGallery } from '@/api'
 import type { Tutor } from '@/model'
 import tutorCard from '@/views/customerViews/components/tutorCard.vue'
 import { responseUnwrapper } from '@/utils'
 
-export default defineComponent({
-  name: 'TutorGallery',
-  components: {
-    tutorCard
-  },
-  setup() {
-    const tutorList = ref<Tutor[]>([])
-    getTutorGallery().then((res) => {
-      console.log(res)
-
-      tutorList.value = responseUnwrapper(res) ?? []
-    })
-
-    return {
-      tutorList
-    }
-  }
+const tutorList = ref<Tutor[]>([])
+getTutorGallery().then((res) => {
+  // tutorList.value = responseUnwrapper(res) ?? []
 })
+
 </script>
 
 <style scoped lang="less">

@@ -6,7 +6,7 @@
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
         <div class="banner-subtitle">{{ subTitle }}</div>
-        <el-button class="banner-btn" type="primary" @click="showPostDemandDialog = true"
+        <el-button class="banner-btn" type="primary" @click="developingNow"
           >发布学业需求</el-button
         >
       </div>
@@ -50,12 +50,11 @@ import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/goodsPlainLayout.vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
-
 import {
   courseGetCourseCategoriesByLevel,
   serviceGetRecommendedServiceByCourseCategoryAndBusinessType
 } from '@/api'
-import { responseUnwrapper, getRandomArr } from '@/utils'
+import { responseUnwrapper, getRandomArr, developingNow } from '@/utils'
 import { useRouter } from 'vue-router'
 import type { ServiceBasicInfo, CourseCategory } from '@/model'
 

@@ -6,7 +6,9 @@
         <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/dashboard')"
           >DashBoard</el-button
         >
-        <el-button text class="subtitle" :underline="false">公域订单池</el-button>
+        <el-button text class="subtitle" :underline="false" @click="developingNow"
+          >公域订单池</el-button
+        >
 
         <el-dropdown
           trigger="click"
@@ -29,8 +31,8 @@
             <el-dropdown-menu>
               <el-dropdown-item command="profile">个人主页</el-dropdown-item>
               <el-dropdown-item command="serviceGoods">我的商品</el-dropdown-item>
-              <el-dropdown-item command="invite">我的订单</el-dropdown-item>
-              <el-dropdown-item command="becomeTutor" divided>我的收入</el-dropdown-item>
+              <el-dropdown-item command="myOrders">我的订单</el-dropdown-item>
+              <el-dropdown-item command="myIncome" divided>我的收入</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -50,17 +52,18 @@
           </el-button>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item command="profile">线下交流会</el-dropdown-item>
-              <el-dropdown-item command="invite">申请工作证明</el-dropdown-item>
-              <el-dropdown-item command="invite">学习资料免费看</el-dropdown-item>
-              <el-dropdown-item command="becomeTutor" divided>Tutor 等级权益</el-dropdown-item>
+              <el-dropdown-item command="offLineCommunity">tutor 线下交流会</el-dropdown-item>
+              <el-dropdown-item command="learningCenter">学习中心</el-dropdown-item>
+              <!-- <el-dropdown-item command="invite">申请工作证明</el-dropdown-item> -->
+              <!-- <el-dropdown-item command="invite">学习资料免费看</el-dropdown-item> -->
+              <el-dropdown-item command="tutorLevel" divided>Tutor 等级权益</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
       </div>
       <div>
         <div class="navi-group">
-          <el-link class="navi" :underline="false"> 邀请小伙伴 </el-link>
+          <el-button link class="navi" @click="developingNow"> 邀请小伙伴 </el-button>
           <el-popover trigger="click">
             <template #reference>
               <span class="navi icon-navi">
@@ -70,7 +73,7 @@
               </span>
             </template>
 
-            消息通知
+            消息通知，开发中，暂无内容
           </el-popover>
           <el-popover trigger="click">
             <template #reference>
@@ -79,17 +82,11 @@
               </span>
             </template>
 
-            聊天内容
+            聊天内容，开发中，暂无内容
           </el-popover>
-          <el-popover trigger="click">
-            <template #reference>
-              <span class="navi icon-navi">
-                <el-icon size="22px"><Headset /></el-icon>
-              </span>
-            </template>
-
-            聊天内容
-          </el-popover>
+          <el-button link class="navi icon-navi" @click="developingNow">
+            <el-icon size="22px"><Headset /></el-icon>
+          </el-button>
           <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
               <span class="navi icon-navi">
@@ -98,9 +95,10 @@
             </template>
             <slot name="popover-content">
               <div class="tutor-info">
-                <el-image class="avatar" :src="userInfo.avatar" />
+                <el-avatar :src="userInfo.avatar" />
                 <div class="tutor-nickname">
-                  <span>{{ userInfo.nickname }}</span>
+                  <div>{{ userInfo.nickname }}</div>
+                  <div style="color: var(--el-color-primary)">xxxx@xxx.com</div>
                 </div>
               </div>
               <el-row>
@@ -122,7 +120,9 @@
                 >
               </el-row>
               <el-row>
-                <el-button size="large" text class="popover-item">邀请小伙伴</el-button>
+                <el-button size="large" text class="popover-item" @click="developingNow"
+                  >邀请小伙伴</el-button
+                >
               </el-row>
               <el-row>
                 <el-button
@@ -135,10 +135,9 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
-                <el-button size="large" text class="popover-item">账单记录</el-button>
-              </el-row>
-              <el-row>
-                <el-button size="large" text class="popover-item">货币-CNY</el-button>
+                <el-button size="large" text class="popover-item" @click="developingNow"
+                  >账单记录</el-button
+                >
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
@@ -150,34 +149,41 @@
       </div>
     </div>
   </div>
-  <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
+import { developingNow } from '@/utils'
 
 const router = useRouter()
 const loginStore = useLoginStore()
 
 const userInfo = loginStore.userInfo
 
-const showPostDemandDialog = ref(false)
-
 const handleCommand = (command: string) => {
   switch (command) {
     case 'profile':
       router.push('/account/profile/' + userInfo.id)
       break
-    case 'invite':
+    case 'myOrders':
+      developingNow()
       break
     case 'serviceGoods':
       router.push('/tutor/service-goods')
       break
-    case 'postDemand':
-      showPostDemandDialog.value = true
+    case 'myIncome':
+      developingNow()
+      break
+    case 'offLineCommunity':
+      developingNow()
+      break
+    case 'learningCenter':
+      developingNow()
+      break
+    case 'tutorLevel':
+      developingNow()
       break
   }
 }
@@ -243,18 +249,11 @@ const logout = () => {
   display: flex;
   justify-content: center;
   // padding: .7rem 1.4rem;
-  .avatar {
-    width: 3rem;
-  }
   .tutor-nickname {
-    line-height: 3rem;
+    // line-height: 3rem;
     padding-left: 1rem;
     font-size: 1rem;
     font-weight: bold;
-  }
-  .tutor-rank {
-    font-size: 1rem;
-    color: orange;
   }
 }
 

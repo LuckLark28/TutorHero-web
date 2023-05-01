@@ -7,7 +7,7 @@
             {{ orderSelectorOptions[orderSelector as keyof typeof orderSelectorOptions] }}
             ({{ orderCount[orderSelector as keyof typeof orderSelectorOptions] }})
           </span>
-          <el-select size="large" v-model="orderSelector">
+          <el-select size="large" v-model="orderSelector" @change="developingNow">
             <el-option
               v-for="(label, value) in orderSelectorOptions"
               :key="label"
@@ -75,7 +75,7 @@ import { ref } from 'vue'
 import userPopover from '@/components/userPopover.vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order } from '@/model'
-import { currencyFormat, getAssetsFile } from '@/utils'
+import { currencyFormat, getAssetsFile, developingNow } from '@/utils'
 
 const currentPage = ref(1)
 const pageSize = 10
@@ -139,8 +139,9 @@ const drawerVisble = ref(false)
 const drawerOpenOrderId = ref('')
 
 const showOrderDetailDrawer = (orderId: string) => {
-  drawerOpenOrderId.value = orderId
-  drawerVisble.value = true
+  // drawerOpenOrderId.value = orderId
+  // drawerVisble.value = true
+  developingNow()
 }
 </script>
 

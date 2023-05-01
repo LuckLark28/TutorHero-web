@@ -61,7 +61,7 @@
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">探索更多</div>
-            <el-link class="footer-col-item">成为 tutor</el-link>
+            <el-link class="footer-col-item" href="/become-tutor">成为 tutor</el-link>
             <el-link class="footer-col-item">加入我们</el-link>
             <el-link class="footer-col-item">校园合伙人</el-link>
             <el-link class="footer-col-item">商务合作</el-link>
@@ -80,16 +80,7 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  name: 'GlobalFooter',
-  setup() {
-    return {}
-  }
-})
-</script>
+<script setup lang="ts"></script>
 
 <style scoped lang="less">
 .footer {
