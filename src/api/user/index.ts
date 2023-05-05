@@ -74,3 +74,17 @@ export function userGetAccountSecuritySetting(): Promise<
     url: '/user/account-security-setting'
   })
 }
+
+/**
+ * 这里没有严格遵守 RESTful API 的规范，因为这个接口的设计是为了获取多个用户的信息，所以用 post
+ * @param userIds userId 的 list
+ * @returns
+ */
+export function userGetPublicInfos(userIds: string[]): Promise<ResponseWrapper<UserBaseInfo[]>> {
+  return httpRequest.get({
+    url: '/user/public-infos',
+    params: {
+      userIds
+    }
+  })
+}

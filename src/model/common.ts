@@ -13,18 +13,24 @@ export interface PageWrapper<T = any> {
 
 export enum MessageType {
   TEXT,
-  FOLE,
   BID,
   ORDER,
   DELIVERY
 }
 
 export interface ChatMessage {
-  userId: string
-  avatar: string
-  nickname: string
-  message: string
-  messageTimeStr: string
+  time?: number
+  senderId?: string
+
+  text: string
+  images: string[]
+  files: string[]
+
+  user?: {
+    id: string
+    avatar: string
+    nickname: string
+  }
 
   messageType?: MessageType
 }

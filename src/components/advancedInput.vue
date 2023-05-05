@@ -10,6 +10,7 @@
         ref="inputRef"
         v-model="inputValue"
         @drop="handleFileDrop"
+        @keydown.enter="handleInputKeydownEnter"
       />
       <div class="file-list">
         <el-space>
@@ -42,8 +43,7 @@
           </el-card>
         </el-space>
       </div>
-      <div style="display: flex; justify-content: space-between" @click="focusInput">
-        <div></div>
+      <div style="display: flex; justify-content: right" @click="focusInput">
         <div>
           <span class="word-count">{{ inputValue.length }}/{{ maxLength }}</span>
           <el-button text round @click="uploadFile">
@@ -83,19 +83,21 @@ import { fileNameEllipsis, getFileType, getAssetsFile } from '@/utils'
 import * as pdfjsLib from 'pdfjs-dist'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import filePreviewDialog from '@/components/filePreviewDialog.vue'
+import { ChatMessageType } from '@/config/im'
+import { useLoginStore } from '@/store'
+import * as RongIMLib from '@rongcloud/imlib-next'
+import { core } from '@rongcloud/imkit'
 
-defineProps({
-  targetUserUuid: {
-    type: String,
-    required: true
-  },
-  currentUserUuid: {
+const props = defineProps({
+  targetUserId: {
     type: String,
     required: true
   },
   inputRows: {
     type: Number,
-    default: 8
+    default() {
+      return 8
+    }
   },
   allowVideoMeeting: {
     type: Boolean,
@@ -125,8 +127,53 @@ const startVideoMeeting = () => {
   })
 }
 
-// TODO-API, 发送消息
-const sendMessage = () => {}
+const loginStore = useLoginStore()
+
+const sendMessage = () => {
+  if (inputValue.value.trim().length == 0) {
+    return
+  }
+  const message = new ChatMessageType({
+    text: inputValue.value,
+    images: fileList.value
+      .filter((file) => getFileType(file.name) === 'image')
+      .map((file) => file.url!),
+    files: fileList.value
+      .filter((file) => getFileType(file.name) !== 'image')
+      .map((file) => file.url!),
+    user: {
+      id: loginStore.userInfo.id,
+      avatar: loginStore.userInfo.avatar,
+      nickname: loginStore.userInfo.nickname
+    }
+  })
+  core
+    .sendMessage(
+      {
+        conversationType: RongIMLib.ConversationType.PRIVATE,
+        targetId: props.targetUserId
+      },
+      message
+    )
+    .then((message) => {
+      _resetInputValue()
+      console.log(message)
+    })
+}
+
+const handleInputKeydownEnter = (event: KeyboardEvent) => {
+  // 英文下｜中文下： 13 Enter Enter
+  // 中文下有文字没进入输入框情况是：299 Enter Enter
+  if (event.key == 'Enter' && event.code == 'Enter') {
+    if (!event.metaKey) {
+      // e.metaKey == true证明是 ctrl+enter
+      sendMessage()
+      return false
+    } else {
+      inputValue.value = inputValue.value + '\n'
+    }
+  }
+}
 
 const fileList = ref<UploadUserFile[]>([
   // {
@@ -236,6 +283,11 @@ onMounted(() => {
     }
   })
 })
+
+const _resetInputValue = () => {
+  inputValue.value = ''
+  fileList.value = []
+}
 </script>
 
 <style scoped lang="less">

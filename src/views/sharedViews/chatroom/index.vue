@@ -6,68 +6,87 @@
       <div class="chatroom-card__main">
         <el-row>
           <el-col style="height: 100%" :span="5">
-            <div class="chatroom-card__title-height" style="border-right: 1px solid #ccc"></div>
+            <!-- <div class="chatroom-card__title-height" style="border-right: 1px solid #ccc"></div> -->
             <div class="chatroom-card__left_list">
-              <el-scrollbar :noresize="true">
-                <div class="chatroom-card-item" v-for="item in chatroomItems" :key="item.nickname">
-                  <el-image :src="item.avatar" :size="40" class="chatroom-card-item__avatar" />
-                  <div class="chatroom-card-item__info">
+              <conversation-list base-size="7px" ref="conversationListRef" />
+              <!-- <el-scrollbar :noresize="true">
+                <div class="chatroom-conversation" v-for="item in conversations" :key="item.nickname" :class="{'current-conversation': item.userId === currentConversationUserInfo.id}">
+                  <el-badge :value="item.unreadCount" class="chatroom-conversation__avatar" :hidden="item.unreadCount === 0">
+                    <el-avatar :src="item.avatar" :size="40" />
+                  </el-badge>
+                  <div class="chatroom-conversation__info">
                     <div style="display: flex; justify-content: space-between">
-                      <span class="chatroom-card-item__nickname">{{ item.nickname }}</span>
-                      <span class="chatroom-card-item__time">{{ item.time }}</span>
+                      <span class="chatroom-conversation__nickname">{{ item.nickname }}</span>
+                      <span class="chatroom-conversation__time">{{ tsToFamiliarStr(item.time) }}</span>
                     </div>
-                    <div class="chatroom-card-item__message">
+                    <div class="chatroom-conversation__message">
                       <span>
                         {{ stringEllipsis(item.message, 25) }}
                       </span>
                     </div>
                   </div>
                 </div>
-              </el-scrollbar>
+              </el-scrollbar> -->
             </div>
           </el-col>
           <el-col :span="14">
-            <div class="chatroom-card__title chatroom-card__title-height">
-              <div class="current-user-nickname">{{ currentUserInfo.nickname }}</div>
+            <!-- <div class="chatroom-card__title chatroom-card__title-height">
+              <div class="current-user-nickname">{{ currentConversationUserInfo.nickname }}</div>
               <span class="current-user-last-login">上次登录: {{ currentUserInfo.lastLogin }}</span>
               <el-divider direction="vertical" />
               <span class="current-user-last-login">当地时间: {{ currentUserInfo.localTime }}</span>
-            </div>
+            </div> -->
             <div class="chatroom-main__content">
-              <div class="message-area"></div>
+              <div class="message-area">
+                <message-list ref="messageList" base-size="7px" />
+                <!-- <el-scrollbar :noresize="true" ref="contentScrollRef">
+                  <div ref="innerRef">
+                    <message v-for="(item, index) in messages" :key="index" :msg="item.text" :time="item.time!" :self="item.senderId === userInfo.id" />
+                  </div>
+                </el-scrollbar> -->
+              </div>
               <advancedInput
                 class="sending-area"
-                :input-rows="3"
-                current-user-uuid="123"
-                target-user-uuid="123"
+                :input-rows="8"
+                :current-user-id="userInfo.id"
+                :target-user-id="currentConversationUserInfo.id"
                 :allow-customer-offer="true"
               />
             </div>
+            <div></div>
           </el-col>
           <el-col :span="5">
-            <div class="chatroom-card__title-height" style="border-bottom: 1px solid #ccc"></div>
             <div class="chatroom-card-right">
-              <div v-if="!currentUserInfo.isTutor">
-                <div class="about-customer">
-                  <div class="chatroom-card-title">关于苏雪</div>
-                  <p>所在国家: {{ currentUserInfo.country }}</p>
+              <div class="about-customer" v-if="currentConversationUserInfo.id">
+                <div class="chatroom-card-title">
+                  关于{{ currentConversationUserInfo.nickname }}
                 </div>
-                <div class="history-order">
-                  <div class="chatroom-card-title">与 ta 成交过的订单</div>
-                </div>
+                <el-form label-width="100px" label-position="left">
+                  <el-form-item label="上次登录">
+                    <el-tag>{{ currentUserInfo.lastLogin }}</el-tag>
+                  </el-form-item>
+                  <el-form-item label="当地时间">
+                    <el-tag>{{ currentUserInfo.localTime }}</el-tag>
+                  </el-form-item>
+                  <el-form-item label="最高学历" v-if="currentConversationUserInfo.isTutor">
+                    <el-tag>{{ currentUserInfo.eductionBackgroud }}</el-tag>
+                  </el-form-item>
+                  <el-form-item label="平均回复时间" v-if="currentConversationUserInfo.isTutor">
+                    <el-tag>{{ currentUserInfo.level }}</el-tag>
+                  </el-form-item>
+                  <el-form-item label="综合评价" v-if="currentConversationUserInfo.isTutor">
+                    <el-tag>{{ currentUserInfo.rate }}</el-tag>
+                  </el-form-item>
+                </el-form>
               </div>
-              <div v-else>
-                <div class="about-tutor">
-                  <div class="chatroom-card-title">关于苏雪</div>
-                  <p>学历: {{ currentUserInfo.eductionBackgroud }}</p>
-                  <p>tutor 等级: {{ currentUserInfo.level }}</p>
-                  <p>平均回复时间: {{ currentUserInfo.averageRepondTime }}</p>
-                  <p>综合评价: {{ currentUserInfo.rate }}</p>
-                </div>
-
-                <div class="recommend">
-                  <div class="recommend__title">你可能感兴趣</div>
-                </div>
+              <el-empty v-else></el-empty>
+              <div class="history-order" v-if="!currentConversationUserInfo.isTutor">
+                <div class="chatroom-card-title">与 ta 成交过的订单</div>
+                <el-empty></el-empty>
+              </div>
+              <div class="recommend" v-else>
+                <div class="recommend__title">你可能感兴趣</div>
+                <el-empty></el-empty>
               </div>
             </div>
           </el-col>
@@ -78,16 +97,66 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-
+import { onMounted, ref } from 'vue'
 import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
 import tutorGlobalHeader from '@/views/tutorViews/components/globalHeader.vue'
 import { useLoginStore } from '@/store'
-import { getAssetsFile, stringEllipsis } from '@/utils'
-import advancedInput from '../../../components/advancedInput.vue'
+import { responseUnwrapper } from '@/utils'
+import advancedInput from '@/components/advancedInput.vue'
+import { userGetUserBasicInfo } from '@/api'
+import * as RongIMLib from '@rongcloud/imlib-next'
+import { useRouter } from 'vue-router'
+import type { UserBaseInfo } from '@/model'
+// imkit 为核心模块
+import { imkit } from '@rongcloud/imkit'
+// 核心导入
+import './initImkit'
+// import './chatImagePreview'
+
+// 监听 conversation 的切换事件
+const conversationListRef = ref()
+onMounted(() => {
+  conversationListRef.value.addEventListener(
+    'tapConversation',
+    handleTapConversation //回调处理函数
+  )
+})
+
+const handleTapConversation = (conversation: CustomEvent) => {
+  userGetUserBasicInfo(conversation.detail.targetId).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      currentConversationUserInfo.value = data
+    }
+  })
+}
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
+
+const currentConversationUserInfo = ref<UserBaseInfo>({
+  id: '',
+  avatar: '',
+  nickname: '',
+  country: '',
+  timeCreated: 0
+})
+
+// 获取路径参数，直接进入聊天对象
+const router = useRouter()
+const query = router.currentRoute.value.query
+if (query.with) {
+  userGetUserBasicInfo(query.with as string).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      currentConversationUserInfo.value = data
+      imkit.selectConversation({
+        conversationType: RongIMLib.ConversationType.PRIVATE,
+        targetId: currentConversationUserInfo.value.id
+      })
+    }
+  })
+}
 
 // TODO-API
 const currentUserInfo = ref({
@@ -101,24 +170,28 @@ const currentUserInfo = ref({
   isTutor: false,
   country: '中国'
 })
+</script>
 
-// TODO-API
-const chatroomItems = ref<
-  {
-    avatar: string
-    nickname: string
-    time: number
-    message: string
-  }[]
->([])
+<script lang="ts">
+export function imgClick(imageLink: string) {
+  console.log(imageLink)
+  const container = document.createElement('div')
+  container.style.width = '100%'
+  container.style.height = '100%'
+  container.style.position = 'absolute'
+  container.style.top = '0'
+  container.style.left = '0'
+  container.style.backgroundColor = 'rgba(0, 0, 0, .5)'
+  container.onclick = () => {
+    container.remove()
+  }
+  document.getElementById('main')?.appendChild(container)
 
-for (let i = 0; i < 20; i++) {
-  chatroomItems.value.push({
-    avatar: getAssetsFile('home/banner.svg'),
-    nickname: 'Nickname',
-    time: 1682243654346,
-    message: '这是一条消息，请注意查收, 这是一条系统通知，请注意查收'
-  })
+  const image = document.createElement('img')
+  image.src = imageLink
+  image.style.marginLeft = '25%'
+  image.style.marginTop = '10%'
+  container.appendChild(image)
 }
 </script>
 
@@ -126,76 +199,22 @@ for (let i = 0; i < 20; i++) {
 .chatroom-card {
   width: 80%;
   margin: 1rem auto;
-  .chatroom-card__title {
-    padding-left: 1rem;
-    background-color: #f2f2f2;
-    border-bottom: 1px solid #ccc;
-    border-left: 1px solid #ccc inset;
-    .current-user-nickname {
-      font-size: 1.2rem;
-      font-weight: bold;
-      padding: 0.5rem 0;
-    }
-    .current-user-last-login {
-      font-size: 0.8rem;
-      color: var(--el-text-color-primary);
-    }
-  }
-  .chatroom-card__title-height {
-    height: 4rem;
-  }
 }
 
 .chatroom-card__main {
   width: 100%;
   border: 1px solid #ccc;
-  background-color: #f2f2f2;
   .chatroom-card__left_list {
     border-right: 1px solid #ccc;
-    height: 48rem;
-    .chatroom-card-item {
-      display: flex;
-      width: 100%;
-      height: 4rem;
-      border-top: 1px solid #ccc;
-      border-bottom: 1px solid #ccc;
-      background-color: #fff;
-
-      .chatroom-card-item__avatar {
-        width: 3rem;
-        height: 3rem;
-        margin: auto 10px;
-      }
-      .chatroom-card-item__info {
-        width: 70%;
-        height: 3rem;
-        margin: auto 0;
-        margin-right: 1rem;
-        .chatroom-card-item__nickname {
-          font-size: 1rem;
-          font-weight: bold;
-        }
-        .chatroom-card-item__time {
-          line-height: 1rem;
-          font-size: 0.8rem;
-          color: var(--el-color-info);
-          justify-self: right;
-        }
-        .chatroom-card-item__message {
-          word-wrap: break-word;
-          line-height: 1rem;
-          font-size: 0.8rem;
-          color: var(--el-color-info-dark-2);
-        }
-      }
-    }
+    height: 52rem;
   }
   .chatroom-main__content {
     position: relative;
     border-right: 1px solid #ccc;
-    height: 48rem;
+    height: 52rem;
     .message-area {
       width: 100%;
+      height: calc(100% - 210px);
     }
     .sending-area {
       width: 100%;
@@ -218,11 +237,6 @@ for (let i = 0; i < 20; i++) {
     }
     .history-order {
       padding-left: 1rem;
-    }
-    .about-tutor {
-      padding-left: 1rem;
-      height: 16rem;
-      border-bottom: 1px solid #ccc;
     }
     .recommend {
       padding-left: 1rem;

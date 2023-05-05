@@ -6,9 +6,7 @@
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
         <div class="banner-subtitle">{{ subTitle }}</div>
-        <el-button class="banner-btn" type="primary" @click="developingNow"
-          >发布学业需求</el-button
-        >
+        <el-button class="banner-btn" type="primary" @click="developingNow">发布学业需求</el-button>
       </div>
       <!-- <h1>您需要什么帮忙？</h1> -->
       <!-- <div style="display: flex; justify-content: space-between">

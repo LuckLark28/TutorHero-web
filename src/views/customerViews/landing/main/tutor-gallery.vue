@@ -23,7 +23,6 @@ const tutorList = ref<Tutor[]>([])
 getTutorGallery().then((res) => {
   // tutorList.value = responseUnwrapper(res) ?? []
 })
-
 </script>
 
 <style scoped lang="less">

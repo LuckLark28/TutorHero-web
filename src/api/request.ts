@@ -4,6 +4,7 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig
 } from 'axios'
+import qs from 'qs'
 
 // HY 并没有什么实际的含义
 export interface HTTPRequestInterceptors<T = AxiosResponse> {
@@ -87,7 +88,12 @@ export class HTTPRequest {
   get<T>(config: HTTPRequestConfig<T>): Promise<T> {
     return this.request({
       ...config,
-      method: 'GET'
+      method: 'GET',
+      paramsSerializer: {
+        serialize: (params: Record<string, any>): string => {
+          return qs.stringify(params, { arrayFormat: 'repeat' })
+        }
+      }
     })
   }
 

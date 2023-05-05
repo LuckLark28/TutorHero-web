@@ -9,6 +9,7 @@ export * from './user'
 export * from './service/service'
 
 export * from './qiniu'
+export * from './IM'
 
 // axios.defaults.baseURL = '/api'
 // axios.defaults.headers =

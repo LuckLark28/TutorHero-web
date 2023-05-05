@@ -25,7 +25,32 @@ export function formatDate(date: Date) {
 }
 
 export function tsToStr(ts: number) {
-  // ts 单位是 s
-  const date = new Date(ts * 1000)
-  return formatDate(date)
+  if (ts > 1683089705 * 1000) {
+    const date = new Date(ts)
+    return formatDate(date)
+  } else {
+    // ts 单位是 s
+    const date = new Date(ts * 1000)
+    return formatDate(date)
+  }
+}
+
+export function tsToFamiliarStr(ts: number) {
+  const currentTs = Date.now() / 1000
+  if (ts > 1683089705 * 1000) {
+    ts = ts / 1000
+  }
+  const timeDifference = currentTs - ts
+  if (timeDifference < 60) {
+    return '刚刚'
+  } else if (timeDifference < 60 * 60) {
+    return `${Math.floor(timeDifference / 60)}分钟前`
+  } else if (timeDifference < 60 * 60 * 24) {
+    return `${Math.floor(timeDifference / (60 * 60))}小时前`
+  } else if (timeDifference < 60 * 60 * 24 * 5) {
+    return `${Math.floor(timeDifference / (60 * 60 * 24))}天前`
+  } else {
+    const date = new Date(ts * 1000)
+    return formatDate(date).substring(0, 10)
+  }
 }

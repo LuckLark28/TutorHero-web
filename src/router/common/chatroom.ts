@@ -7,7 +7,7 @@ const chatRoomRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/sharedViews/chatroom/index.vue'),
     meta: {
       title: '聊天消息',
-      needAuth: false
+      needAuth: true
     }
   }
 ]

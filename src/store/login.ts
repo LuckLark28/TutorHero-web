@@ -1,11 +1,12 @@
 import type { AuthDTO } from '@/api/user/dto'
 import { login } from '@/api/user/auth'
-import { userGetUserBasicInfo, userGetNotificationSetting } from '@/api/user'
+import { userGetUserBasicInfo, userGetNotificationSetting, imGetIMToken } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 import type { UserBaseInfo, NotificationSetting } from '@/model'
 import { defineStore } from 'pinia'
 import { getAssetsFile } from '@/utils'
+import * as RongIMLib from '@rongcloud/imlib-next'
 
 export const useLoginStore = defineStore('login', {
   state: () => ({
@@ -24,7 +25,8 @@ export const useLoginStore = defineStore('login', {
       tutorCommentNotification: false,
       allowRealTimeMessage: false,
       allowAudio: false
-    }
+    },
+    IMToken: ''
   }),
   getters: {},
   actions: {
@@ -40,6 +42,12 @@ export const useLoginStore = defineStore('login', {
         if (userInfo) {
           localStorage.setItem('userInfo', JSON.stringify(userInfo))
           this.userInfo = userInfo
+          // 拿到 IM 的token
+          const IMToken = responseUnwrapper(await imGetIMToken(userInfo!.id, userInfo!.nickname))
+          if (IMToken) {
+            localStorage.setItem('IMToken', IMToken as string)
+            this.IMToken = IMToken as string
+          }
         }
         if (notificationSetting) {
           localStorage.setItem('notificationSetting', JSON.stringify(notificationSetting))
@@ -54,6 +62,18 @@ export const useLoginStore = defineStore('login', {
         if (this.userInfo.avatar === '') {
           this.userInfo.avatar = getAssetsFile('globalStatic/default-avatar.png')
         }
+      }
+      const IMToken = localStorage.getItem('IMToken')
+      if (IMToken) {
+        this.IMToken = IMToken
+        // 连接 融云 服务器
+        RongIMLib.connect(this.IMToken).then((res) => {
+          if (res.code === RongIMLib.ErrorCode.SUCCESS) {
+            console.log('链接成功, 链接用户 id 为: ', res.data?.userId)
+          } else {
+            console.warn('链接失败, code:', res.code)
+          }
+        })
       }
     },
     async reloadUserInfo() {

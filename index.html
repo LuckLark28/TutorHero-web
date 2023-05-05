@@ -5,9 +5,34 @@
     <link rel="icon" href="/src/assets/globalStatic/title-icon.jpg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TutorHeroes</title>
-  </head>
-  <body>
-    <div id="app"></div>
+    </head>
+    <body>
+      <div style="position: relative;" id="main">
+        <div id="app"></div>
+      </div>
     <script type="module" src="/src/main.ts"></script>
+    <script>
+      function imgClick(imageLink) {
+        console.log(imageLink);
+        const container = document.createElement("div")
+        container.style.width = "100%";
+        container.style.height = "100%";
+        container.style.position = "absolute";
+        container.style.top = "0";
+        container.style.left = "0";
+        container.style.backgroundColor = "rgba(0, 0, 0, .5)";
+        container.onclick = () => {
+          container.remove();
+        }
+        document.getElementById("main").appendChild(container);
+
+        const image = document.createElement("img")
+        image.src = imageLink;
+        image.style.marginLeft = '25%';
+        image.style.marginTop = '10%';
+        container.appendChild(image);
+        // document.getElementById("image-iframe").src = imageLink;
+      }
+    </script>
   </body>
 </html>
