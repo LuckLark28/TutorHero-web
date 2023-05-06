@@ -23,8 +23,7 @@ export interface ChatMessage {
   senderId?: string
 
   text: string
-  images: string[]
-  files: string[]
+  attachments: Attachment[]
 
   user?: {
     id: string
@@ -57,8 +56,7 @@ export interface Bill {
 }
 
 export interface Attachment {
-  id?: string
-  fileName: string
-  fileType: string
-  filePath: string
+  name: string
+  type: string
+  url: string
 }

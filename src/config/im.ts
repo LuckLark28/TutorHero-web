@@ -1,4 +1,5 @@
 import type { ChatMessage } from '@/model'
+import { stringEllipsis } from '@/utils'
 import { registerMessageType } from '@rongcloud/imlib-next'
 
 import * as RongIMLib from '@rongcloud/imlib-next'
@@ -17,18 +18,14 @@ export const ChatMessageType = registerMessageType<ChatMessage>(
 
 // 添加事件监听
 RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, (evt) => {
-  console.log(evt)
   const message = evt.messages[0]
-
   const user = message.content.user
-
   ElNotification({
     title: `${user.nickname} 发来一条消息～`,
-    message: `${message.content.text}`,
+    message: `${stringEllipsis(message.content.text, 30)}`,
     duration: 3000,
     onClick: () => {
       window.open(`/chatroom?with=${message.senderUserId}`)
     }
-    // dangerouslyUseHTMLString: true
   })
 })

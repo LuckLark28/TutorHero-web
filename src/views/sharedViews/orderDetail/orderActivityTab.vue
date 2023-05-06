@@ -136,8 +136,7 @@
       <el-divider />
       <advancedInput
         v-model="inputValue"
-        :target-user-uuid="targetUser.id"
-        :current-user-uuid="userInfo.id"
+        :target-user-id="targetUser.id"
         :allow-video-meeting="true"
       />
     </el-card>

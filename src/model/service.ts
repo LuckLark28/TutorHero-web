@@ -36,6 +36,7 @@ export interface PricePackageExtraFields {
   homeworkCount?: number
   includingOriginal?: boolean // 是否提供原稿
   includingTutorial?: boolean // 是否提供讲解
+  // revisionTimes?: number // 提供修改次数, 这个 作业辅导也有
 }
 
 export interface Service {

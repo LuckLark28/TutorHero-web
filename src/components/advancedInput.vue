@@ -3,50 +3,72 @@
     <div class="input-box">
       <el-input
         type="textarea"
-        placeholder="输入你的消息"
-        :maxlength="maxLength"
+        :placeholder="disabled ? '消息要发给谁呢？快去找个人聊吧～' : '输入你的消息'"
+        :maxlength="1000"
         :rows="inputRows"
         resize="none"
         ref="inputRef"
+        :show-word-limit="true"
         v-model="inputValue"
         @drop="handleFileDrop"
+        @paste="handlePaste"
         @keydown.enter="handleInputKeydownEnter"
+        :disabled="disabled"
       />
+      <div class="file-upload-tip">
+        <span>*文件可以拖拽或复制粘贴到输入框进行上传噢～</span>
+      </div>
       <div class="file-list">
         <el-space>
           <el-card
-            shadow="hover"
+            shadow="never"
             :body-style="{ padding: 0 }"
             class="file-card"
             v-for="(file, index) in fileList"
             :key="index"
-            @click="previewFile(index)"
           >
-            <div style="height: 6.5rem; overflow: hidden">
+            <div class="file-card-mask">
+              <div style="display: flex; justify-content: center">
+                <el-button
+                  link
+                  style="color: white"
+                  @click="previewFile(index)"
+                  v-if="getFileType(file.name) !== 'zip/rar'"
+                >
+                  <el-icon size="20"><Search /></el-icon>
+                </el-button>
+                <el-button link style="color: white" @click="handleRemoveFile(file.url!)">
+                  <el-icon size="20"><Delete /></el-icon>
+                </el-button>
+              </div>
+              <p class="file-name">{{ fileNameEllipsis(file.name, 12) }}</p>
+            </div>
+            <div
+              style="height: 5rem; overflow: hidden"
+              v-if="fileProgressList[index] === 100"
+              :id="file.url"
+            >
               <el-image
                 :src="file.url"
                 style="width: 100%"
                 v-if="getFileType(file.name) === 'image'"
               />
-              <canvas
-                :id="file.url"
-                style="width: 100%"
-                v-else-if="getFileType(file.name) === 'pdf'"
-              ></canvas>
+              <canvas style="width: 100%" v-else-if="getFileType(file.name) === 'pdf'"></canvas>
               <el-image
                 :src="getAssetsFile('globalStatic/compressed-icon.svg')"
                 style="width: 100%"
                 v-if="getFileType(file.name) === 'zip/rar'"
               />
             </div>
-            <div style="text-align: center">{{ fileNameEllipsis(file.name, 8) }}</div>
+            <div v-else style="display: flex; justify-content: center">
+              <el-progress type="circle" :percentage="fileProgressList[index]" :stroke-width="10" />
+            </div>
           </el-card>
         </el-space>
       </div>
-      <div style="display: flex; justify-content: right" @click="focusInput">
+      <div style="padding: 5px; display: flex; justify-content: right">
         <div>
-          <span class="word-count">{{ inputValue.length }}/{{ maxLength }}</span>
-          <el-button text round @click="uploadFile">
+          <el-button text round @click="buttonUploadFile" :disabled="disabled">
             <el-icon><Paperclip /></el-icon>
             <input ref="uploadButton" type="file" />
           </el-button>
@@ -60,10 +82,17 @@
             <el-icon style="margin-right: 3px"><VideoCamera /></el-icon>
             发起视频会议
           </el-button>
-          <el-button text round @click="showCustomOffer = true" v-if="allowCustomerOffer">
-            发起报价
+          <el-button
+            type="warning"
+            @click="showCustomOffer = true"
+            v-if="allowCustomerOffer"
+            :disabled="disabled"
+          >
+            定制化报价
           </el-button>
-          <el-button style="width: 5rem" @click="sendMessage">发送</el-button>
+          <el-button type="primary" style="width: 5rem" @click="sendMessage" :disabled="disabled"
+            >发送</el-button
+          >
         </div>
       </div>
     </div>
@@ -79,7 +108,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { ElMessageBox, ElMessage, type UploadProps, type UploadUserFile } from 'element-plus'
-import { fileNameEllipsis, getFileType, getAssetsFile } from '@/utils'
+import { fileNameEllipsis, getFileType, getAssetsFile, responseUnwrapper } from '@/utils'
 import * as pdfjsLib from 'pdfjs-dist'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import filePreviewDialog from '@/components/filePreviewDialog.vue'
@@ -87,6 +116,8 @@ import { ChatMessageType } from '@/config/im'
 import { useLoginStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
 import { core } from '@rongcloud/imkit'
+import { ossGetTokens, ossDeleteImage } from '@/api'
+import * as qiniu from 'qiniu-js'
 
 const props = defineProps({
   targetUserId: {
@@ -106,6 +137,10 @@ const props = defineProps({
   allowCustomerOffer: {
     type: Boolean,
     default: false
+  },
+  disabled: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -113,10 +148,6 @@ const showCustomOffer = ref(false)
 
 const inputValue = ref('')
 const inputRef = ref()
-const focusInput = () => {
-  inputRef.value.ref.focus()
-}
-const maxLength = 1000
 
 const startVideoMeeting = () => {
   ElMessageBox.confirm('你确定要发起视频会议吗？', {
@@ -130,23 +161,26 @@ const startVideoMeeting = () => {
 const loginStore = useLoginStore()
 
 const sendMessage = () => {
-  if (inputValue.value.trim().length == 0) {
+  if (inputValue.value.trim().length == 0 && fileList.value.length == 0) {
     return
   }
   const message = new ChatMessageType({
     text: inputValue.value,
-    images: fileList.value
-      .filter((file) => getFileType(file.name) === 'image')
-      .map((file) => file.url!),
-    files: fileList.value
-      .filter((file) => getFileType(file.name) !== 'image')
-      .map((file) => file.url!),
+    attachments: fileList.value.map((file) => {
+      return {
+        name: file.name,
+        url: file.url!,
+        type: file.type
+      }
+    }),
     user: {
       id: loginStore.userInfo.id,
       avatar: loginStore.userInfo.avatar,
       nickname: loginStore.userInfo.nickname
     }
   })
+  console.log(message)
+
   core
     .sendMessage(
       {
@@ -175,86 +209,98 @@ const handleInputKeydownEnter = (event: KeyboardEvent) => {
   }
 }
 
-const fileList = ref<UploadUserFile[]>([
-  // {
-  //   name: 'cv.pdf',
-  //   url: '/src/assets/cv.pdf'
-  // },
-  // {
-  //   name: 'test.zip',
-  //   url: 'https://element-plus.org/images/element-plus-logo.svg'
-  // },
-  // {
-  //   name: 'element-plus-logo2.svg',
-  //   url: 'https://element-plus.org/images/element-plus-logo.svg'
-  // },
-  // {
-  //   name: 'element-plus-logo2.svg',
-  //   url: 'https://element-plus.org/images/element-plus-logo.svg'
-  // }
-])
-
-const handleRemove: UploadProps['onRemove'] = (file, uploadFiles) => {
-  console.log(file, uploadFiles)
-}
-
-const handlePreview: UploadProps['onPreview'] = (uploadFile) => {
-  console.log(uploadFile)
-}
-
-const handleExceed: UploadProps['onExceed'] = (files, uploadFiles) => {
-  ElMessage.warning(
-    `The limit is 3, you selected ${files.length} files this time, add up to ${
-      files.length + uploadFiles.length
-    } totally`
-  )
-}
-
-const beforeRemove: UploadProps['beforeRemove'] = (uploadFile, uploadFiles) => {
-  return ElMessageBox.confirm(`Cancel the transfert of ${uploadFile.name} ?`).then(
-    () => true,
-    () => false
-  )
-}
-
-// // TODO-API 处理文件上传的逻辑
-const handleUploadFile = (fileList: File[]) => {
-  console.log(fileList)
-}
-
-const handleFileDrop = (event: DragEvent) => {
-  event.preventDefault()
-
-  const files = event.dataTransfer?.files
-  if (files) {
-    if (fileList.value.length + files.length >= 5) {
-      ElMessage.error('最多只可以上传 5 个文件噢!')
-      return
-    }
-    const tmp = []
-    for (let i = 0; i < files.length; i++) {
-      tmp.push(files[i])
-    }
-    handleUploadFile(tmp)
-  }
-}
-
-const uploadFile = () => {
+/*
+ * 上传文件相关
+ */
+// 手动上传文件的逻辑
+const buttonUploadFile = () => {
   const input = document.createElement('input')
   input.type = 'file'
-  input.accept = 'image/*' // 限制选择的文件类型，这里假设只能选择图片文件
   input.multiple = true
   input.onchange = (event: any) => {
     const files = event.target.files
-    if (fileList.value.length + files.length >= 5) {
-      ElMessage.error('最多只可以上传 5 个文件噢!')
-      return
-    }
-    handleUploadFile(files)
+    beforeUploadFile(files)
   }
   input.click()
 }
+// 处理文件拖拽的逻辑
+const handleFileDrop = (event: DragEvent) => {
+  event.preventDefault()
+  const files = event.dataTransfer?.files
+  if (files) {
+    beforeUploadFile(files)
+  }
+}
 
+// 处理文件粘贴的逻辑
+const handlePaste = (event: ClipboardEvent) => {
+  const files = event.clipboardData?.files
+  if (files) {
+    beforeUploadFile(files)
+  }
+}
+
+// 上传前校验文件
+const beforeUploadFile = (files: FileList) => {
+  if (fileList.value.length + files.length > 5) {
+    ElMessage.error('最多只可以上传 5 个文件噢!')
+    return
+  }
+  const tmp = []
+  for (let i = 0; i < files.length; i++) {
+    if (files[i].size > 1024 * 1024 * 500) {
+      ElMessage.error('文件大小不能超过 500M 噢!')
+      continue
+    }
+    tmp.push(files[i])
+    fileList.value.push(files[i])
+    fileProgressList.value.push(0)
+  }
+  handleUploadFile(tmp)
+}
+
+const fileList = ref<(UploadUserFile & File)[]>([])
+const fileProgressList = ref<number[]>([])
+
+// 处理文件删除的逻辑
+const handleRemoveFile = (url: string) => {
+  ossDeleteImage(url.replace(import.meta.env.VITE_APP_OSS_URL, ''))
+  fileList.value = fileList.value.filter((file) => file.url !== url)
+}
+
+// 处理文件上传的逻辑
+const handleUploadFile = (toUploadFileList: File[]) => {
+  ossGetTokens().then((res) => {
+    const token = responseUnwrapper(res)
+    if (token) {
+      for (let index = 0; index < toUploadFileList.length; index++) {
+        const file = toUploadFileList[index]
+        const observable = qiniu.upload(file, null, token)
+        const progressIndex = fileList.value.indexOf(file)
+        observable.subscribe({
+          next: (res) => {
+            if (res.total.percent !== 100) {
+              fileProgressList.value[progressIndex] = Math.floor(res.total.percent * 100) / 100
+            }
+          },
+          error: (err) => {
+            console.log(err)
+          },
+          complete: (res) => {
+            console.log(res)
+            const uploadedFile = fileList.value.find((item) => item.name === file.name)!
+            uploadedFile.url = import.meta.env.VITE_APP_OSS_URL + res.key
+            if (getFileType(uploadedFile.name) === 'pdf') {
+              _renderPdf(uploadedFile)
+            }
+            fileProgressList.value[progressIndex] = 100
+          }
+        })
+      }
+    }
+  })
+}
+// 处理文件预览的逻辑
 const previewDialogVisible = ref(false)
 const previewFileIndex = ref(0)
 const previewFile = (fileIndex: number) => {
@@ -266,23 +312,30 @@ const previewFile = (fileIndex: number) => {
 onMounted(() => {
   fileList.value.forEach((e) => {
     if (getFileType(e.name) === 'pdf') {
-      pdfjsLib.getDocument(e.url!).promise.then((pdf) => {
-        pdf.getPage(1).then((page) => {
-          const pdfFirstPage = page
-          const viewport = pdfFirstPage.getViewport({ scale: 0.5 })
-          const canvas = document.getElementById(e.url!) as HTMLCanvasElement
-          canvas.width = viewport.width
-          canvas.height = viewport.height
-          const context = canvas.getContext('2d') as CanvasRenderingContext2D
-          page.render({
-            canvasContext: context,
-            viewport
-          }).promise
-        })
-      })
+      _renderPdf(e)
     }
   })
 })
+
+const _renderPdf = (file: UploadUserFile) => {
+  console.log(file.url)
+  pdfjsLib.getDocument(file.url!).promise.then((pdf) => {
+    pdf.getPage(1).then((page) => {
+      const pdfFirstPage = page
+      const viewport = pdfFirstPage.getViewport({ scale: 0.5 })
+      console.log(document.getElementById(file.name))
+
+      const canvas = document.getElementById(file.url!)?.childNodes[0] as HTMLCanvasElement
+      canvas.width = viewport.width
+      canvas.height = viewport.height
+      const context = canvas.getContext('2d') as CanvasRenderingContext2D
+      page.render({
+        canvasContext: context,
+        viewport
+      }).promise
+    })
+  })
+}
 
 const _resetInputValue = () => {
   inputValue.value = ''
@@ -292,14 +345,16 @@ const _resetInputValue = () => {
 
 <style scoped lang="less">
 .input-box {
+  position: relative;
   background-color: white;
-  cursor: text;
+  // cursor: text;
   box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color));
   border-radius: var(--el-input-border-radius, var(--el-border-radius-base));
-  transition: var(--el-transition-box-shadow);
-  padding: 5px 11px;
-
-  .word-count {
+  // transition: var(--el-transition-box-shadow);
+  // padding: 5px 11px;
+  .file-upload-tip {
+    margin: 2px;
+    letter-spacing: 1px;
     color: var(--el-color-info);
     background: var(--el-fill-color-blank);
     font-size: 0.8rem;
@@ -317,21 +372,43 @@ const _resetInputValue = () => {
     color: var(--el-button-text-color);
   }
   .file-list {
-    // display: flex;
     .file-card {
+      position: relative;
       width: 8rem;
       height: 8rem;
       margin: 0.3rem;
       cursor: pointer;
     }
+    .file-card-mask {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0px;
+      z-index: 999;
+      font-size: 1.3rem;
+      display: none;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding-top: 25%;
+      .file-name {
+        word-wrap: break-word;
+        text-align: center;
+        padding: 10px 0;
+        color: white;
+        font-size: 1rem;
+      }
+    }
+    .file-card:hover {
+      .file-card-mask {
+        display: block;
+      }
+    }
   }
-}
-
-:deep(.el-textarea__inner) {
-  box-shadow: none;
-  padding: 0;
 }
 input[type='file'] {
   display: none;
+}
+:deep(.el-progress-circle) {
+  width: 100px !important;
+  height: 100px !important;
 }
 </style>

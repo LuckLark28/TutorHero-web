@@ -11,17 +11,17 @@
         class="chat-room"
         v-for="(chat, index) in chatMessages.slice(0, 4)"
         :key="index"
-        @click="$router.push('/chatroom?with=' + chat.userId)"
+        @click="$router.push('/chatroom?with=' + chat.user?.id)"
       >
-        <el-image class="chat-avatar" :src="chat.avatar" />
+        <el-image class="chat-avatar" :src="chat.user?.avatar" />
         <div style="padding-left: 1rem">
           <div class="chat-nickname">
-            <span>{{ chat.nickname }}</span>
+            <span>{{ chat.user?.nickname }}</span>
             <span style="font-size: 0.8rem; color: lightgray; margin-left: 2rem">{{
-              chat.messageTimeStr
+              tsToFamiliarStr(chat.time!)
             }}</span>
           </div>
-          <div class="chat-message">{{ stringEllipsis(chat.message, 30) }}</div>
+          <div class="chat-message">{{ stringEllipsis(chat.text, 30) }}</div>
         </div>
       </div>
     </el-card>
@@ -30,45 +30,59 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { stringEllipsis, getAssetsFile } from '@/utils'
-import { type ChatMessage, MessageType } from '@/model'
+import { stringEllipsis, getAssetsFile, tsToFamiliarStr } from '@/utils'
+import type { ChatMessage } from '@/model'
 
 const chatMessages = ref<ChatMessage[]>([
   {
-    userId: '',
-    avatar: getAssetsFile('home/banner.svg'),
-    nickname: 'online_tutor',
-    message:
-      '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    messageTimeStr: '2023-03-22 20:48',
-    messageType: MessageType.TEXT
+    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
+    attachments: [],
+    senderId: '',
+    user: {
+      id: '',
+      avatar: getAssetsFile('home/banner.svg'),
+      nickname: 'online_tutor'
+    }
   },
   {
-    userId: '',
-    avatar: getAssetsFile('home/banner.svg'),
-    nickname: 'online_tutor',
-    message:
-      '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    messageTimeStr: '2023-03-22 20:48',
-    messageType: MessageType.TEXT
+    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
+    attachments: [],
+    senderId: '',
+    user: {
+      id: '',
+      avatar: getAssetsFile('home/banner.svg'),
+      nickname: 'online_tutor'
+    }
   },
   {
-    userId: '',
-    avatar: getAssetsFile('home/banner.svg'),
-    nickname: 'online_tutor',
-    message:
-      '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    messageTimeStr: '2023-03-22 20:48',
-    messageType: MessageType.TEXT
+    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
+    attachments: [],
+    senderId: '',
+    user: {
+      id: '',
+      avatar: getAssetsFile('home/banner.svg'),
+      nickname: 'online_tutor'
+    }
   },
   {
-    userId: '',
-    avatar: getAssetsFile('home/banner.svg'),
-    nickname: 'online_tutor',
-    message:
-      '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    messageTimeStr: '2023-03-22 20:48',
-    messageType: MessageType.TEXT
+    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
+    attachments: [],
+    senderId: '',
+    user: {
+      id: '',
+      avatar: getAssetsFile('home/banner.svg'),
+      nickname: 'online_tutor'
+    }
+  },
+  {
+    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
+    attachments: [],
+    senderId: '',
+    user: {
+      id: '',
+      avatar: getAssetsFile('home/banner.svg'),
+      nickname: 'online_tutor'
+    }
   }
 ])
 </script>

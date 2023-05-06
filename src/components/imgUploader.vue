@@ -40,7 +40,7 @@ import type {
   UploadFiles,
   UploadUserFile
 } from 'element-plus'
-import { ossGetTokens, deleteImage } from '@/api'
+import { ossGetTokens, ossDeleteImage } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 const props = defineProps({
@@ -121,7 +121,7 @@ const handleRemove = (uploadFile: UploadFile, uploadFiles: UploadFiles) => {
   if (uploadFile.url) {
     const fileName = uploadFile.url.replace(import.meta.env.VITE_APP_OSS_URL, '')
     if (fileName) {
-      deleteImage(fileName)
+      ossDeleteImage(fileName)
     }
   }
   _updateModelValue(uploadFiles)

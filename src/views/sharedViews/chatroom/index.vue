@@ -6,51 +6,22 @@
       <div class="chatroom-card__main">
         <el-row>
           <el-col style="height: 100%" :span="5">
-            <!-- <div class="chatroom-card__title-height" style="border-right: 1px solid #ccc"></div> -->
             <div class="chatroom-card__left_list">
               <conversation-list base-size="7px" ref="conversationListRef" />
-              <!-- <el-scrollbar :noresize="true">
-                <div class="chatroom-conversation" v-for="item in conversations" :key="item.nickname" :class="{'current-conversation': item.userId === currentConversationUserInfo.id}">
-                  <el-badge :value="item.unreadCount" class="chatroom-conversation__avatar" :hidden="item.unreadCount === 0">
-                    <el-avatar :src="item.avatar" :size="40" />
-                  </el-badge>
-                  <div class="chatroom-conversation__info">
-                    <div style="display: flex; justify-content: space-between">
-                      <span class="chatroom-conversation__nickname">{{ item.nickname }}</span>
-                      <span class="chatroom-conversation__time">{{ tsToFamiliarStr(item.time) }}</span>
-                    </div>
-                    <div class="chatroom-conversation__message">
-                      <span>
-                        {{ stringEllipsis(item.message, 25) }}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </el-scrollbar> -->
             </div>
           </el-col>
           <el-col :span="14">
-            <!-- <div class="chatroom-card__title chatroom-card__title-height">
-              <div class="current-user-nickname">{{ currentConversationUserInfo.nickname }}</div>
-              <span class="current-user-last-login">上次登录: {{ currentUserInfo.lastLogin }}</span>
-              <el-divider direction="vertical" />
-              <span class="current-user-last-login">当地时间: {{ currentUserInfo.localTime }}</span>
-            </div> -->
             <div class="chatroom-main__content">
               <div class="message-area">
                 <message-list ref="messageList" base-size="7px" />
-                <!-- <el-scrollbar :noresize="true" ref="contentScrollRef">
-                  <div ref="innerRef">
-                    <message v-for="(item, index) in messages" :key="index" :msg="item.text" :time="item.time!" :self="item.senderId === userInfo.id" />
-                  </div>
-                </el-scrollbar> -->
               </div>
               <advancedInput
                 class="sending-area"
-                :input-rows="8"
+                :input-rows="4"
                 :current-user-id="userInfo.id"
                 :target-user-id="currentConversationUserInfo.id"
                 :allow-customer-offer="true"
+                :disabled="!currentConversationUserInfo.id"
               />
             </div>
             <div></div>
@@ -111,7 +82,6 @@ import type { UserBaseInfo } from '@/model'
 import { imkit } from '@rongcloud/imkit'
 // 核心导入
 import './initImkit'
-// import './chatImagePreview'
 
 // 监听 conversation 的切换事件
 const conversationListRef = ref()
@@ -172,29 +142,6 @@ const currentUserInfo = ref({
 })
 </script>
 
-<script lang="ts">
-export function imgClick(imageLink: string) {
-  console.log(imageLink)
-  const container = document.createElement('div')
-  container.style.width = '100%'
-  container.style.height = '100%'
-  container.style.position = 'absolute'
-  container.style.top = '0'
-  container.style.left = '0'
-  container.style.backgroundColor = 'rgba(0, 0, 0, .5)'
-  container.onclick = () => {
-    container.remove()
-  }
-  document.getElementById('main')?.appendChild(container)
-
-  const image = document.createElement('img')
-  image.src = imageLink
-  image.style.marginLeft = '25%'
-  image.style.marginTop = '10%'
-  container.appendChild(image)
-}
-</script>
-
 <style scoped lang="less">
 .chatroom-card {
   width: 80%;
@@ -220,11 +167,12 @@ export function imgClick(imageLink: string) {
       width: 100%;
       position: absolute;
       bottom: 0;
+      transition: height 1s;
     }
   }
 
   .chatroom-card-right {
-    height: 48rem;
+    height: 52rem;
     border-left: 1px solid #ccc;
     .chatroom-card-title {
       font-size: 1rem;

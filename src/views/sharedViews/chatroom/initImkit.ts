@@ -1,10 +1,11 @@
-import { responseUnwrapper, stringEllipsis } from '@/utils'
+import { responseUnwrapper } from '@/utils'
 import { userGetPublicInfos } from '@/api'
 import type { IConversationOption } from '@rongcloud/imlib-next'
 import type { IConversationProfile, IUserProfile } from '@rongcloud/imkit'
 import { useLoginStore } from '@/store'
 // imkit 为核心模块
 import { defineCustomElements, imkit } from '@rongcloud/imkit'
+import { tChatMessage, tQuoteMessage } from './customMessage'
 
 // 引入 imkit 的自定义组件, conversation-list, message-list
 defineCustomElements()
@@ -66,26 +67,12 @@ imkit.init({
   conversationPullCount: 40,
   customMessage: {
     lastMessage: {
-      't:ChatMessage': (message) => {
-        return stringEllipsis(message.content.text, 20)
-      }
+      't:ChatMessage': tChatMessage.lastMessage,
+      't:Quote': tQuoteMessage.lastMessage
     },
     userMessage: {
-      't:ChatMessage': (message) => {
-        const content = message.content
-        const imageUrl = 'http://rtq84r7ii.bkt.clouddn.com/FiT9WF0a81tOSzdb_3d7HzMUtMMR'
-        return `
-          <div style='padding: 0.5em 0.8333em;'>
-            <div>${content.text}</div>
-            <br />
-            <image style="width: 80px; cursor: pointer" onclick="imgClick('${imageUrl}')" src='${imageUrl}'></image>
-            <image style="width: 80px; cursor: pointer" onclick="imgClick('${imageUrl}')" src='${imageUrl}'></image>
-            <image style="width: 80px; cursor: pointer" onclick="imgClick('${imageUrl}')" src='${imageUrl}'></image>
-            <image style="width: 80px; cursor: pointer" onclick="imgClick('${imageUrl}')" src='${imageUrl}'></image>
-            <image style="width: 80px; cursor: pointer" onclick="imgClick('${imageUrl}')" src='${imageUrl}'></image>
-          </div>
-        `
-      }
+      't:ChatMessage': tChatMessage.userMessage,
+      't:Quote': tQuoteMessage.userMessage
     },
     notifyMessage: {}
   }

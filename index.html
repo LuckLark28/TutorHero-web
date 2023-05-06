@@ -13,7 +13,6 @@
     <script type="module" src="/src/main.ts"></script>
     <script>
       function imgClick(imageLink) {
-        console.log(imageLink);
         const container = document.createElement("div")
         container.style.width = "100%";
         container.style.height = "100%";
@@ -30,8 +29,12 @@
         image.src = imageLink;
         image.style.marginLeft = '25%';
         image.style.marginTop = '10%';
+        image.style.maxWidth = '50%';
         container.appendChild(image);
-        // document.getElementById("image-iframe").src = imageLink;
+      }
+
+      function fileClick(fileUrl) {
+        window.open(fileUrl, '_blank')
       }
     </script>
   </body>
