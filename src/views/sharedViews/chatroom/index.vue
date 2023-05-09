@@ -7,13 +7,13 @@
         <el-row>
           <el-col style="height: 100%" :span="5">
             <div class="chatroom-card__left_list">
-              <conversation-list base-size="7px" ref="conversationListRef" />
+              <conversationList ref="conversationListRef" />
             </div>
           </el-col>
           <el-col :span="14">
             <div class="chatroom-main__content">
               <div class="message-area">
-                <message-list ref="messageList" base-size="7px" />
+                <messageList v-if="currentConversationUserInfo.id" ref="messageListRef" />
               </div>
               <advancedInput
                 class="sending-area"
@@ -22,6 +22,7 @@
                 :target-user-id="currentConversationUserInfo.id"
                 :allow-customer-offer="true"
                 :disabled="!currentConversationUserInfo.id"
+                @sendMessage="onNewMessage"
               />
             </div>
             <div></div>
@@ -33,12 +34,6 @@
                   关于{{ currentConversationUserInfo.nickname }}
                 </div>
                 <el-form label-width="100px" label-position="left">
-                  <el-form-item label="上次登录">
-                    <el-tag>{{ currentUserInfo.lastLogin }}</el-tag>
-                  </el-form-item>
-                  <el-form-item label="当地时间">
-                    <el-tag>{{ currentUserInfo.localTime }}</el-tag>
-                  </el-form-item>
                   <el-form-item label="最高学历" v-if="currentConversationUserInfo.isTutor">
                     <el-tag>{{ currentUserInfo.eductionBackgroud }}</el-tag>
                   </el-form-item>
@@ -72,60 +67,60 @@ import { onMounted, ref } from 'vue'
 import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
 import tutorGlobalHeader from '@/views/tutorViews/components/globalHeader.vue'
 import { useLoginStore } from '@/store'
-import { responseUnwrapper } from '@/utils'
 import advancedInput from '@/components/advancedInput.vue'
-import { userGetUserBasicInfo } from '@/api'
 import * as RongIMLib from '@rongcloud/imlib-next'
 import { useRouter } from 'vue-router'
-import type { UserBaseInfo } from '@/model'
 // imkit 为核心模块
-import { imkit } from '@rongcloud/imkit'
+// import { imkit } from '@rongcloud/imkit'
 // 核心导入
-import './initImkit'
-
-// 监听 conversation 的切换事件
-const conversationListRef = ref()
-onMounted(() => {
-  conversationListRef.value.addEventListener(
-    'tapConversation',
-    handleTapConversation //回调处理函数
-  )
-})
-
-const handleTapConversation = (conversation: CustomEvent) => {
-  userGetUserBasicInfo(conversation.detail.targetId).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      currentConversationUserInfo.value = data
-    }
-  })
-}
+// import './initImkit'
+import conversationList from './conversationList.vue'
+import messageList from './messageList.vue'
+import { useIMStore } from '@/store'
+import { storeToRefs } from 'pinia'
+import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
 
-const currentConversationUserInfo = ref<UserBaseInfo>({
-  id: '',
-  avatar: '',
-  nickname: '',
-  country: '',
-  timeCreated: 0
+RongIMLib.init({
+  appkey: '82hegw5u86nxx'
 })
+RongIMLib.connect(loginStore.IMToken)
+RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
+  console.log('IM connected')
+})
+
+const imStore = useIMStore()
+const currentConversationUserInfo = storeToRefs(imStore).currentUser
+
+onMounted(() => {
+  if (query.with) {
+  conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
+    // userGetUserBasicInfo(query.with as string).then((res) => {
+    //   const data = responseUnwrapper(res)
+    //   if (data) {
+    //     currentConversationUserInfo.value = data
+    //     imkit.selectConversation({
+    //       conversationType: RongIMLib.ConversationType.PRIVATE,
+    //       targetId: currentConversationUserInfo.value.id
+    //     })
+    //   }
+    // })
+  }
+})
+
 
 // 获取路径参数，直接进入聊天对象
 const router = useRouter()
 const query = router.currentRoute.value.query
-if (query.with) {
-  userGetUserBasicInfo(query.with as string).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      currentConversationUserInfo.value = data
-      imkit.selectConversation({
-        conversationType: RongIMLib.ConversationType.PRIVATE,
-        targetId: currentConversationUserInfo.value.id
-      })
-    }
-  })
+const conversationListRef = ref()
+
+const messageListRef = ref()
+const onNewMessage = (message: IAReceivedMessage) => {
+  if (messageListRef.value) {
+    messageListRef.value.newMessage(message)
+  }
 }
 
 // TODO-API
@@ -161,7 +156,7 @@ const currentUserInfo = ref({
     height: 52rem;
     .message-area {
       width: 100%;
-      height: calc(100% - 210px);
+      height: calc(100% - 152.8px);
     }
     .sending-area {
       width: 100%;

@@ -33,13 +33,22 @@ export interface OrderReview {
   timeCreated: number
 }
 
-export interface CustomOffer {
+
+interface CustomOfferCore {
+  timeCreated?: number
+
   id?: string
   serviceGoodsId: string
+  targetUserId: string
 
   timeToDeliver: number
   price: string
   description: string
+  businessType: string
+  serviceGoodsName: string
 
-  extraFields: PricePackageExtraFields
+  extraFields?: PricePackageExtraFields
+  status: string
 }
+
+export type CustomOffer = CustomOfferCore

@@ -1,4 +1,4 @@
-import type { ResponseWrapper, Service, ServiceBasicInfo } from '@/model'
+import type { ResponseWrapper, Service, ServiceBasicInfo, ServicePricePakcages } from '@/model'
 import { HTTPRequest } from '../request'
 import type { ServiceDTO } from './dto'
 
@@ -84,6 +84,12 @@ export function serviceGetHomeRecommendedService(): Promise<ResponseWrapper<Serv
   })
 }
 
+/**
+ * 根据课程分类和业务类型拿到推荐的服务商品
+ * @param courseCategoryId
+ * @param businessType
+ * @returns
+ */
 export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
   courseCategoryId: string,
   businessType: string
@@ -94,5 +100,12 @@ export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
       courseCategoryId,
       businessType
     }
+  })
+}
+
+export function serviceGetPricePackages(serviceGoodsId: string): Promise<ResponseWrapper<ServicePricePakcages>> {
+  return httpRequest.get({
+    url: '/service/price-package',
+    params: { serviceGoodsId }
   })
 }

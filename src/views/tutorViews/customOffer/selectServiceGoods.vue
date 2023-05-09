@@ -6,12 +6,12 @@
         v-for="item in serviceGoods"
         :key="item.id"
         class="service-goods-card"
-        @click="chooseServiceGoods(item.id, item.businessType)"
+        @click="chooseServiceGoods(item.id, item.businessType, item.title)"
       >
         <div class="card-inner">
           <el-image :src="item.image" class="service-image" />
-          <div style="width: 80%">
-            <h2>{{ stringEllipsis(item.title, 40) }}</h2>
+          <div class="service-info">
+            <div class="service-info-title">{{ stringEllipsis(item.title, 40) }}</div>
             <el-tag>{{ item.courseCategoryChineseName }}</el-tag>
             <el-tag style="margin-left: 0.5rem" type="warning">{{ item.businessType }}</el-tag>
           </div>
@@ -26,26 +26,23 @@
 
 <script setup lang="ts">
 import type { ServiceBasicInfo } from '@/model'
-import { currencyFormat, stringEllipsis, getAssetsFile } from '@/utils'
+import { currencyFormat, stringEllipsis, responseUnwrapper } from '@/utils'
 import { ref } from 'vue'
+import { serviceGetServiceGoodsByTutor } from '@/api'
+import { SERVICE_GOODS_STATUS } from '@/constants'
 
 const emits = defineEmits(['nextStep'])
 
 const serviceGoods = ref<ServiceBasicInfo[]>([])
-for (let i = 0; i < 5; i++) {
-  serviceGoods.value.push({
-    id: i + '',
-    title: 'title title title title title title title title ' + i,
-    image: getAssetsFile('home/banner.svg'),
-    courseCategoryChineseName: '计算机',
-    price: '100.00',
-    status: 1,
-    businessType: i % 2 == 0 ? '留学申请' : '作业辅导'
-  })
-}
+serviceGetServiceGoodsByTutor(undefined, SERVICE_GOODS_STATUS.ON_SALE).then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    serviceGoods.value = data
+  }
+})
 
-const chooseServiceGoods = (serviceGoodsId: string, businessType: string) => {
-  emits('nextStep', serviceGoodsId, businessType)
+const chooseServiceGoods = (serviceGoodsId: string, businessType: string, serviceGoodsName: string) => {
+  emits('nextStep', serviceGoodsId, businessType, serviceGoodsName)
 }
 </script>
 
@@ -57,8 +54,16 @@ const chooseServiceGoods = (serviceGoodsId: string, businessType: string) => {
   .card-inner {
     display: flex;
     .service-image {
-      width: 180px;
+      min-width: 180px;
+      max-width: 180px;
       height: 100px;
+    }
+    .service-info {
+      margin: 0 1rem 0 1rem;
+      .service-info-title {
+        margin-bottom: .8rem;
+        font-size: 1.2rem; font-weight: bold;
+      }
     }
   }
 }

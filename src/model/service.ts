@@ -16,7 +16,7 @@ export interface SingleServicePricePackage {
   price: string
 }
 
-export interface PricePackageExtraFields {
+export interface  PricePackageExtraFields {
   // 课程辅导相关的字段
   lessonCount?: number
   includingPlayback?: boolean
@@ -31,7 +31,7 @@ export interface PricePackageExtraFields {
   includingDraft?: boolean // 是否提供初稿
   revisionTimes?: number // 提供修改次数
   country?: string[]
-  degree?: string[]
+  degree?: string
   // 作业辅导相关的字段
   homeworkCount?: number
   includingOriginal?: boolean // 是否提供原稿

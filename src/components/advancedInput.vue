@@ -86,9 +86,9 @@
             type="warning"
             @click="showCustomOffer = true"
             v-if="allowCustomerOffer"
-            :disabled="disabled"
+            :disabled="false"
           >
-            定制化报价
+            发起报价
           </el-button>
           <el-button type="primary" style="width: 5rem" @click="sendMessage" :disabled="disabled"
             >发送</el-button
@@ -96,7 +96,7 @@
         </div>
       </div>
     </div>
-    <customOffer v-if="showCustomOffer" @handle-close-dialog="showCustomOffer = false" />
+    <customOffer v-if="showCustomOffer" @handle-close-dialog="showCustomOffer = false" :target-user-id="targetUserId" />
     <filePreviewDialog
       v-if="previewDialogVisible"
       @handle-close-dialog="previewDialogVisible = false"
@@ -107,7 +107,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { ElMessageBox, ElMessage, type UploadProps, type UploadUserFile } from 'element-plus'
+import { ElMessageBox, ElMessage, type UploadUserFile } from 'element-plus'
 import { fileNameEllipsis, getFileType, getAssetsFile, responseUnwrapper } from '@/utils'
 import * as pdfjsLib from 'pdfjs-dist'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
@@ -115,9 +115,11 @@ import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
 import { useLoginStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { core } from '@rongcloud/imkit'
 import { ossGetTokens, ossDeleteImage } from '@/api'
 import * as qiniu from 'qiniu-js'
+import { useIMStore } from '@/store'
+
+const imStore = useIMStore()
 
 const props = defineProps({
   targetUserId: {
@@ -143,6 +145,8 @@ const props = defineProps({
     default: false
   }
 })
+
+const emits = defineEmits(['sendMessage'])
 
 const showCustomOffer = ref(false)
 
@@ -179,19 +183,23 @@ const sendMessage = () => {
       nickname: loginStore.userInfo.nickname
     }
   })
-  console.log(message)
-
-  core
-    .sendMessage(
-      {
+  RongIMLib
+    .sendMessage({
         conversationType: RongIMLib.ConversationType.PRIVATE,
         targetId: props.targetUserId
       },
-      message
+      message,
+      {
+        canIncludeExpansion: true,
+        expansion: {
+          'readStatus': '0'
+        }
+      }
     )
     .then((message) => {
       _resetInputValue()
-      console.log(message)
+      imStore.setLastestChatMessage(message.data!)
+      emits('sendMessage', message.data)
     })
 }
 

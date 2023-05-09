@@ -56,7 +56,7 @@ export const countryOptions = [
   '其他'
 ]
 
-export const degreeOptions = ['本科', '硕士', '博士']
+export const degreeOptions = ['本科', '硕士', '博士', '硕博']
 export const deliveryTimeOptions = [
   {
     label: '1天',
@@ -119,4 +119,16 @@ export const URL_SERVICE_TYPE_MAP = {
   '/application': '留学申请',
   '/tutorial': '课程辅导',
   '/homework': '作业辅导'
+}
+
+export const SERVICE_TYPE_NUMBER_MAP = {
+  留学申请: 1,
+  课程辅导: 2,
+  作业辅导: 3
+}
+
+export const NUMBER_SERVICE_TYPE_MAP = {
+  1: '留学申请',
+  2: '课程辅导',
+  3: '作业辅导'
 }

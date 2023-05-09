@@ -37,17 +37,17 @@
             <el-link class="footer-col-item">精品视频课</el-link> -->
           </el-space>
         </el-col>
-        <el-col :span="4" class="footer-col">
+        <!-- <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">官方自营</div>
             <el-link class="footer-col-item">留学申请全包</el-link>
             <el-link class="footer-col-item">语言考试直通车</el-link>
-            <!-- <el-link class="footer-col-item">A level 课程辅导</el-link> -->
+            <el-link class="footer-col-item">A level 课程辅导</el-link>
             <el-link class="footer-col-item">实习/求职/内推通道</el-link>
             <el-link class="footer-col-item">旅游/签证/机票</el-link>
             <el-link class="footer-col-item">背景提升/学术科研</el-link>
           </el-space>
-        </el-col>
+        </el-col> -->
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">帮助 & 支持</div>

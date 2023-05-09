@@ -1,4 +1,4 @@
-import type { ChatMessage } from '@/model'
+import type { ChatMessage, CustomOffer } from '@/model'
 import { stringEllipsis } from '@/utils'
 import { registerMessageType } from '@rongcloud/imlib-next'
 
@@ -15,6 +15,8 @@ export const ChatMessageType = registerMessageType<ChatMessage>(
   [],
   false
 )
+
+export const QuoteMessageType = registerMessageType<CustomOffer>('t:Quote', true, true, [], false)
 
 // 添加事件监听
 RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, (evt) => {
