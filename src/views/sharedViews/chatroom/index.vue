@@ -25,35 +25,10 @@
                 @sendMessage="onNewMessage"
               />
             </div>
-            <div></div>
           </el-col>
           <el-col :span="5">
             <div class="chatroom-card-right">
-              <div class="about-customer" v-if="currentConversationUserInfo.id">
-                <div class="chatroom-card-title">
-                  关于{{ currentConversationUserInfo.nickname }}
-                </div>
-                <el-form label-width="100px" label-position="left">
-                  <el-form-item label="最高学历" v-if="currentConversationUserInfo.isTutor">
-                    <el-tag>{{ currentUserInfo.eductionBackgroud }}</el-tag>
-                  </el-form-item>
-                  <el-form-item label="平均回复时间" v-if="currentConversationUserInfo.isTutor">
-                    <el-tag>{{ currentUserInfo.level }}</el-tag>
-                  </el-form-item>
-                  <el-form-item label="综合评价" v-if="currentConversationUserInfo.isTutor">
-                    <el-tag>{{ currentUserInfo.rate }}</el-tag>
-                  </el-form-item>
-                </el-form>
-              </div>
-              <el-empty v-else></el-empty>
-              <div class="history-order" v-if="!currentConversationUserInfo.isTutor">
-                <div class="chatroom-card-title">与 ta 成交过的订单</div>
-                <el-empty></el-empty>
-              </div>
-              <div class="recommend" v-else>
-                <div class="recommend__title">你可能感兴趣</div>
-                <el-empty></el-empty>
-              </div>
+              <rightDashBoard v-if="currentConversationUserInfo.id" />
             </div>
           </el-col>
         </el-row>
@@ -68,48 +43,25 @@ import customerGlobalHeader from '@/views/customerViews/components/globalHeader.
 import tutorGlobalHeader from '@/views/tutorViews/components/globalHeader.vue'
 import { useLoginStore } from '@/store'
 import advancedInput from '@/components/advancedInput.vue'
-import * as RongIMLib from '@rongcloud/imlib-next'
 import { useRouter } from 'vue-router'
-// imkit 为核心模块
-// import { imkit } from '@rongcloud/imkit'
-// 核心导入
-// import './initImkit'
 import conversationList from './conversationList.vue'
 import messageList from './messageList.vue'
 import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
+import rightDashBoard from './rightDashBoard.vue'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
-
-RongIMLib.init({
-  appkey: '82hegw5u86nxx'
-})
-RongIMLib.connect(loginStore.IMToken)
-RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
-  console.log('IM connected')
-})
 
 const imStore = useIMStore()
 const currentConversationUserInfo = storeToRefs(imStore).currentUser
 
 onMounted(() => {
   if (query.with) {
-  conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
-    // userGetUserBasicInfo(query.with as string).then((res) => {
-    //   const data = responseUnwrapper(res)
-    //   if (data) {
-    //     currentConversationUserInfo.value = data
-    //     imkit.selectConversation({
-    //       conversationType: RongIMLib.ConversationType.PRIVATE,
-    //       targetId: currentConversationUserInfo.value.id
-    //     })
-    //   }
-    // })
+    conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
   }
 })
-
 
 // 获取路径参数，直接进入聊天对象
 const router = useRouter()
@@ -122,19 +74,6 @@ const onNewMessage = (message: IAReceivedMessage) => {
     messageListRef.value.newMessage(message)
   }
 }
-
-// TODO-API
-const currentUserInfo = ref({
-  nickname: '苏雪',
-  lastLogin: '11小时前',
-  localTime: '2021-04-23 11:00:00',
-  eductionBackgroud: '本科',
-  level: 1,
-  averageRepondTime: '1小时',
-  rate: 4.5,
-  isTutor: false,
-  country: '中国'
-})
 </script>
 
 <style scoped lang="less">
@@ -169,26 +108,6 @@ const currentUserInfo = ref({
   .chatroom-card-right {
     height: 52rem;
     border-left: 1px solid #ccc;
-    .chatroom-card-title {
-      font-size: 1rem;
-      font-weight: bold;
-      padding: 1rem 0;
-    }
-    .about-customer {
-      padding-left: 1rem;
-      border-bottom: 1px solid #ccc;
-    }
-    .history-order {
-      padding-left: 1rem;
-    }
-    .recommend {
-      padding-left: 1rem;
-      .recommend__title {
-        font-size: 1rem;
-        font-weight: bold;
-        padding: 1rem 0;
-      }
-    }
   }
 }
 </style>

@@ -1,13 +1,13 @@
 <template>
   <div>
-    <div style="display: flex; justify-content: space-between">
+    <div style="display: flex; justify-content: space-between" v-if="!onlyView">
       <span class="title">服务套餐 & 价格</span>
       <div style="height: 32px; line-height: 32px">
         <span style="font-weight: bold; margin-right: 1rem">更多套餐</span>
         <el-switch v-model="isMorePackage" />
       </div>
     </div>
-    <el-divider />
+    <el-divider v-if="!onlyView" />
     <div>
       <div style="width: 100%; position: relative">
         <el-row :gutter="10">
@@ -84,11 +84,12 @@
           <el-col :span="6">
             <div class="simple-package">
               <priceColumn
-                @has-changed="handleHasChanged"
-                :data="pricePackage.basic"
                 ref="basicRef"
+                @has-changed="handleHasChanged"
+                :data="onlyView ? propPricePackages?.basic : pricePackage.basic"
                 :title="'基础套餐'"
-                :business-type="basicInfo.businessType"
+                :business-type="onlyView ? propBusinessType : basicInfo.businessType"
+                :only-view="onlyView"
               />
             </div>
           </el-col>
@@ -96,10 +97,11 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="pricePackage.standard"
+                :data="onlyView ? propPricePackages?.standard : pricePackage.standard"
                 ref="standardRef"
                 :title="'标准套餐'"
-                :business-type="basicInfo.businessType"
+                :business-type="onlyView ? propBusinessType : basicInfo.businessType"
+                :only-view="onlyView"
               />
             </div>
           </el-col>
@@ -107,10 +109,11 @@
             <div class="simple-package">
               <priceColumn
                 @has-changed="handleHasChanged"
-                :data="pricePackage.premium"
+                :data="onlyView ? propPricePackages?.premium : pricePackage.premium"
                 ref="premiumRef"
                 :title="'高级套餐'"
-                :business-type="basicInfo.businessType"
+                :business-type="onlyView ? propBusinessType : basicInfo.businessType"
+                :only-view="onlyView"
               />
             </div>
           </el-col>
@@ -132,17 +135,34 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type PropType } from 'vue'
 import { useServiceStore } from '@/store'
 import { storeToRefs } from 'pinia'
+import type { ServicePricePakcages } from '@/model/service'
 import priceColumn from './components/priceColumn.vue'
+
+const props = defineProps({
+  // 当有 onlyView 的时候，price 报价的数据是从 props 传入的
+  // 同时所有的数据都不可修改, 只可以选择对应的 package
+  onlyView: {
+    type: Boolean,
+    default: false
+  },
+  propBusinessType: {
+    type: String,
+    default: ''
+  },
+  propPricePackages: {
+    type: Object as PropType<ServicePricePakcages>
+  }
+})
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 
 const serviceStore = useServiceStore()
 const { basicInfo, pricePackage } = storeToRefs(serviceStore)
 
-const isMorePackage = ref(false)
+const isMorePackage = ref(props.onlyView)
 if (pricePackage.value.standard != undefined) {
   isMorePackage.value = true
 }

@@ -85,8 +85,8 @@
           <el-button
             type="warning"
             @click="showCustomOffer = true"
-            v-if="allowCustomerOffer"
-            :disabled="false"
+            v-if="allowCustomerOffer && loginStore.userInfo?.isTutor"
+            :disabled="disabled"
           >
             发起报价
           </el-button>
@@ -96,7 +96,11 @@
         </div>
       </div>
     </div>
-    <customOffer v-if="showCustomOffer" @handle-close-dialog="showCustomOffer = false" :target-user-id="targetUserId" />
+    <customOffer
+      v-if="showCustomOffer"
+      @handle-close-dialog="showCustomOffer = false"
+      :target-user-id="targetUserId"
+    />
     <filePreviewDialog
       v-if="previewDialogVisible"
       @handle-close-dialog="previewDialogVisible = false"
@@ -183,24 +187,23 @@ const sendMessage = () => {
       nickname: loginStore.userInfo.nickname
     }
   })
-  RongIMLib
-    .sendMessage({
-        conversationType: RongIMLib.ConversationType.PRIVATE,
-        targetId: props.targetUserId
-      },
-      message,
-      {
-        canIncludeExpansion: true,
-        expansion: {
-          'readStatus': '0'
-        }
+  RongIMLib.sendMessage(
+    {
+      conversationType: RongIMLib.ConversationType.PRIVATE,
+      targetId: props.targetUserId
+    },
+    message,
+    {
+      canIncludeExpansion: true,
+      expansion: {
+        readStatus: '0'
       }
-    )
-    .then((message) => {
-      _resetInputValue()
-      imStore.setLastestChatMessage(message.data!)
-      emits('sendMessage', message.data)
-    })
+    }
+  ).then((message) => {
+    _resetInputValue()
+    imStore.setLastestChatMessage(message.data!)
+    emits('sendMessage', message.data)
+  })
 }
 
 const handleInputKeydownEnter = (event: KeyboardEvent) => {

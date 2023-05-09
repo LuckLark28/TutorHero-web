@@ -34,14 +34,18 @@ import { SERVICE_GOODS_STATUS } from '@/constants'
 const emits = defineEmits(['nextStep'])
 
 const serviceGoods = ref<ServiceBasicInfo[]>([])
-serviceGetServiceGoodsByTutor(undefined, SERVICE_GOODS_STATUS.ON_SALE).then(res => {
+serviceGetServiceGoodsByTutor(undefined, SERVICE_GOODS_STATUS.ON_SALE).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     serviceGoods.value = data
   }
 })
 
-const chooseServiceGoods = (serviceGoodsId: string, businessType: string, serviceGoodsName: string) => {
+const chooseServiceGoods = (
+  serviceGoodsId: string,
+  businessType: string,
+  serviceGoodsName: string
+) => {
   emits('nextStep', serviceGoodsId, businessType, serviceGoodsName)
 }
 </script>
@@ -61,8 +65,9 @@ const chooseServiceGoods = (serviceGoodsId: string, businessType: string, servic
     .service-info {
       margin: 0 1rem 0 1rem;
       .service-info-title {
-        margin-bottom: .8rem;
-        font-size: 1.2rem; font-weight: bold;
+        margin-bottom: 0.8rem;
+        font-size: 1.2rem;
+        font-weight: bold;
       }
     }
   }

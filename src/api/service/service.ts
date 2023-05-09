@@ -103,7 +103,9 @@ export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
   })
 }
 
-export function serviceGetPricePackages(serviceGoodsId: string): Promise<ResponseWrapper<ServicePricePakcages>> {
+export function serviceGetPricePackages(
+  serviceGoodsId: string
+): Promise<ResponseWrapper<ServicePricePakcages>> {
   return httpRequest.get({
     url: '/service/price-package',
     params: { serviceGoodsId }

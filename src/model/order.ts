@@ -33,7 +33,6 @@ export interface OrderReview {
   timeCreated: number
 }
 
-
 interface CustomOfferCore {
   timeCreated?: number
 

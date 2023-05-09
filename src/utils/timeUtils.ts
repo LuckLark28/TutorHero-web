@@ -54,3 +54,15 @@ export function tsToFamiliarStr(ts: number) {
     return formatDate(date).substring(0, 10)
   }
 }
+
+export function minutesToFuzzyStr(minutes: number) {
+  if (minutes <= 30) {
+    return '<半小时'
+  } else if (minutes <= 60) {
+    return '<1h'
+  } else if (minutes <= 120) {
+    return '<2h'
+  } else {
+    return Math.floor(minutes / 60) + '小时'
+  }
+}

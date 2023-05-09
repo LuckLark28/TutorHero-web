@@ -15,7 +15,6 @@
   },
   "dependencies": {
     "@rongcloud/engine": "^5.7.7",
-    "@rongcloud/imkit": "^5.6.4",
     "@rongcloud/imlib-next": "^5.7.7",
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^5.1.12",

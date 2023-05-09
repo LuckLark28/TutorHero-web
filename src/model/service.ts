@@ -16,7 +16,7 @@ export interface SingleServicePricePackage {
   price: string
 }
 
-export interface  PricePackageExtraFields {
+export interface PricePackageExtraFields {
   // 课程辅导相关的字段
   lessonCount?: number
   includingPlayback?: boolean

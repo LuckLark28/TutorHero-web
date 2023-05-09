@@ -3,10 +3,17 @@
     <div class="col-title">{{ title }}</div>
     <el-form :model="form" :rules="rules" ref="formRef">
       <el-form-item prop="name">
-        <el-input size="large" placeholder="起个名字吧～" class="col-field" v-model="form.name" />
+        <el-input
+          :disabled="onlyView"
+          size="large"
+          placeholder="起个名字吧～"
+          class="col-field"
+          v-model="form.name"
+        />
       </el-form-item>
       <el-form-item prop="detail">
         <el-input
+          :disabled="onlyView"
           size="large"
           placeholder="详细介绍一下这个package～"
           type="textarea"
@@ -19,7 +26,7 @@
         />
       </el-form-item>
       <el-form-item prop="deliveryTime">
-        <el-select size="large" class="col-field" v-model="form.deliveryTime">
+        <el-select :disabled="onlyView" size="large" class="col-field" v-model="form.deliveryTime">
           <el-option
             v-for="item in deliveryTimeOptions"
             :key="item.value"
@@ -30,23 +37,45 @@
       </el-form-item>
       <div v-if="businessType === '留学申请'">
         <el-form-item prop="personalStatement">
-          <el-input-number size="large" v-model="form.personalStatementCount" :min="0" :max="100" />
+          <el-input-number
+            :disabled="onlyView"
+            size="large"
+            v-model="form.personalStatementCount"
+            :min="0"
+            :max="100"
+          />
           <span style="margin-left: 1rem">份</span>
         </el-form-item>
         <el-form-item prop="resume">
-          <el-input-number size="large" v-model="form.resumeCount" :min="0" :max="100" />
+          <span v-if="onlyView">{{ form.resumeCount }}</span>
+          <el-input-number v-else size="large" v-model="form.resumeCount" :min="0" :max="100" />
           <span style="margin-left: 1rem">份</span>
         </el-form-item>
         <el-form-item prop="recommendLetter">
-          <el-input-number size="large" v-model="form.recommendLetterCount" :min="0" :max="100" />
+          <span v-if="onlyView">{{ form.recommendLetterCount }}</span>
+          <el-input-number
+            v-else
+            size="large"
+            v-model="form.recommendLetterCount"
+            :min="0"
+            :max="100"
+          />
           <span style="margin-left: 1rem">份</span>
         </el-form-item>
         <el-form-item prop="researchProposal">
-          <el-input-number size="large" v-model="form.researchProposalCount" :min="0" :max="100" />
+          <span v-if="onlyView">{{ form.researchProposalCount }}</span>
+          <el-input-number
+            v-else
+            size="large"
+            v-model="form.researchProposalCount"
+            :min="0"
+            :max="100"
+          />
           <span style="margin-left: 1rem">份</span>
         </el-form-item>
         <el-form-item prop="includingDraft">
           <el-checkbox
+            :disabled="onlyView"
             style="width: 100%"
             label="是"
             size="large"
@@ -55,7 +84,8 @@
           />
         </el-form-item>
         <el-form-item prop="revisionTimes">
-          <el-input-number size="large" v-model="form.revisionTimes" :min="0" :max="10" />
+          <span v-if="onlyView">{{ form.revisionTimes }}</span>
+          <el-input-number v-else size="large" v-model="form.revisionTimes" :min="0" :max="10" />
           <span style="margin-left: 1rem">次</span>
         </el-form-item>
         <el-form-item prop="country">
@@ -165,7 +195,7 @@
         </el-form-item>
       </div>
       <el-form-item prop="price">
-        <el-input size="large" class="col-field" v-model="form.price">
+        <el-input :disabled="onlyView" size="large" class="col-field" v-model="form.price">
           <template #suffix> 元 </template>
         </el-input>
       </el-form-item>
@@ -181,6 +211,10 @@ import type { SingleServicePricePackage, PricePackageExtraFields } from '@/model
 import { countryOptions, degreeOptions, deliveryTimeOptions } from '@/constants'
 
 const props = defineProps({
+  onlyView: {
+    type: Boolean,
+    default: false
+  },
   businessType: {
     type: String,
     required: true

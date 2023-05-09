@@ -46,7 +46,11 @@ const chosedBusinessType = ref('')
 const chosedServiceId = ref('')
 const chosedServiceGoodsName = ref('')
 
-const handleChooseServiceGoods = (serviceGoodsId: string, businessType: string, serviceGoodsName: string) => {
+const handleChooseServiceGoods = (
+  serviceGoodsId: string,
+  businessType: string,
+  serviceGoodsName: string
+) => {
   chosedBusinessType.value = businessType
   chosedServiceId.value = serviceGoodsId
   chosedServiceGoodsName.value = serviceGoodsName

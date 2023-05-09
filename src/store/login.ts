@@ -1,6 +1,11 @@
 import type { AuthDTO } from '@/api/user/dto'
 import { login } from '@/api/user/auth'
-import { userGetUserBasicInfo, userGetNotificationSetting, imGetIMToken } from '@/api'
+import {
+  userGetUserBasicInfo,
+  userGetNotificationSetting,
+  imGetIMToken,
+  imUpdateLastLogin
+} from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 import type { UserBaseInfo, NotificationSetting } from '@/model'
@@ -69,6 +74,13 @@ export const useLoginStore = defineStore('login', {
         // 连接 融云 服务器
         RongIMLib.connect(this.IMToken).then((res) => {
           if (res.code === RongIMLib.ErrorCode.SUCCESS) {
+            if (
+              Date.now() - parseInt(localStorage.getItem('lastLoginUpdated') || '0') >
+              5 * 60 * 1000
+            ) {
+              imUpdateLastLogin()
+              localStorage.setItem('lastLoginUpdated', Date.now().toString())
+            }
             console.log('链接成功, 链接用户 id 为: ', res.data?.userId)
           } else {
             console.warn('链接失败, code:', res.code)

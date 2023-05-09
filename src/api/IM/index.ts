@@ -33,3 +33,29 @@ export function imSendMessage(targetId: string, message: RongIMLib.BaseMessage<C
     message
   )
 }
+
+export function imGetOnlineStatus(
+  userIds: string[]
+): Promise<ResponseWrapper<{ [key: string]: boolean }>> {
+  return httpRequest.get({
+    url: '/im/online_status',
+    params: {
+      userIds
+    }
+  })
+}
+
+export function imUpdateLastLogin(): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/im/last-login'
+  })
+}
+
+export function imGetLastLogin(userId: string): Promise<ResponseWrapper<number>> {
+  return httpRequest.get({
+    url: '/im/last-login',
+    params: {
+      userId
+    }
+  })
+}

@@ -9,9 +9,10 @@ export const useIMStore = defineStore({
       id: '',
       nickname: '',
       avatar: '',
-      country: '',
+      country: ''
     },
     lastestChatMessage: <IAReceivedMessage | null>{},
+    isOnline: false
   }),
   getters: {},
   actions: {
@@ -20,6 +21,9 @@ export const useIMStore = defineStore({
     },
     setLastestChatMessage(message: IAReceivedMessage | null) {
       this.lastestChatMessage = message
+    },
+    setIsOnline(isOnline: boolean) {
+      this.isOnline = isOnline
     }
   }
 })

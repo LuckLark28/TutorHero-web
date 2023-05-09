@@ -32,7 +32,11 @@
         <el-row>
           <el-col :span="12">
             <el-form-item prop="personalStatementCount" label="PS 数量" required>
-              <el-input-number :min="0" class="input-number" v-model="form.personalStatementCount" />篇
+              <el-input-number
+                :min="0"
+                class="input-number"
+                v-model="form.personalStatementCount"
+              />篇
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -44,12 +48,20 @@
         <el-row>
           <el-col :span="12">
             <el-form-item prop="recommendLetterCount" label="RL 数量" required>
-              <el-input-number :min="0" class="input-number" v-model="form.recommendLetterCount" />篇
+              <el-input-number
+                :min="0"
+                class="input-number"
+                v-model="form.recommendLetterCount"
+              />篇
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item prop="researchProposalCount" label="RP 数量" required>
-              <el-input-number :min="0" class="input-number" v-model="form.researchProposalCount" />篇
+              <el-input-number
+                :min="0"
+                class="input-number"
+                v-model="form.researchProposalCount"
+              />篇
             </el-form-item>
           </el-col>
         </el-row>
@@ -155,7 +167,7 @@ import { ElMessage, type FormRules } from 'element-plus'
 import { moneyValidator, responseUnwrapper } from '@/utils'
 import type { CustomOfferDTO } from '@/api'
 import { createCustomOffer } from '@/api'
-import { core } from '@rongcloud/imkit'
+import * as RongIMLib from '@rongcloud/imlib-next'
 import { ConversationType } from '@rongcloud/engine'
 import { QuoteMessageType } from '@/config/im'
 
@@ -180,9 +192,9 @@ const props = defineProps({
 const emits = defineEmits(['lastStep', 'closeDialog'])
 
 interface FormCoreInstance {
-    description: string
-    timeToDeliver: string
-    price: string
+  description: string
+  timeToDeliver: string
+  price: string
 }
 
 const form = ref<FormCoreInstance & PricePackageExtraFields>({
@@ -216,10 +228,24 @@ const rules = ref<FormRules>({
     { min: 10, message: '套餐描述不能少于20个字符', trigger: 'blur' }
   ],
   timeToDeliver: [{ required: true, message: '请选择交付时间', trigger: 'blur' }],
-  price: [{ required: true, validator: moneyValidator(100, 50000, '报价不能为空噢～', '报价范围须在[100, 50000]'), trigger: 'blur' }],
+  price: [
+    {
+      required: true,
+      validator: moneyValidator(100, 50000, '报价不能为空噢～', '报价范围须在[100, 50000]'),
+      trigger: 'blur'
+    }
+  ],
   // 文书申请相关的字段
-  country: [{ required: props.businessType === '留学申请', message: '请选择申请国家', trigger: 'blur' }],
-  degree: [{ required: props.businessType === '留学申请', message: '请选择辅导申请的学位', trigger: 'blur' }],
+  country: [
+    { required: props.businessType === '留学申请', message: '请选择申请国家', trigger: 'blur' }
+  ],
+  degree: [
+    {
+      required: props.businessType === '留学申请',
+      message: '请选择辅导申请的学位',
+      trigger: 'blur'
+    }
+  ]
 })
 
 const formRef = ref()
@@ -257,8 +283,14 @@ const handleSent = () => {
   if (formRef.value) {
     formRef.value.validate((valid: boolean) => {
       if (valid) {
-        if (props.businessType === '留学申请'){
-          if (form.value.personalStatementCount! + form.value.resumeCount! + form.value.recommendLetterCount! + form.value.researchProposalCount! === 0) {
+        if (props.businessType === '留学申请') {
+          if (
+            form.value.personalStatementCount! +
+              form.value.resumeCount! +
+              form.value.recommendLetterCount! +
+              form.value.researchProposalCount! ===
+            0
+          ) {
             ElMessage.error('请至少需要有一项文书类型数量不为0')
             return
           }
@@ -269,80 +301,102 @@ const handleSent = () => {
           timeToDeliver: parseInt(form.value.timeToDeliver),
           price: form.value.price,
           businessType: props.businessType,
-          description: form.value.description,
+          description: form.value.description
         }
 
         if (props.businessType === '留学申请') {
-          payload.extraFields = [{
-            fieldKey: 'personalStatementCount',
-            fieldValue: form.value.personalStatementCount + ''
-          }, {
-            fieldKey: 'resumeCount',
-            fieldValue: form.value.resumeCount + ''
-          }, {
-            fieldKey: 'recommendLetterCount',
-            fieldValue: form.value.recommendLetterCount + ''
-          }, {
-            fieldKey: 'researchProposalCount',
-            fieldValue: form.value.researchProposalCount + ''
-          }, {
-            fieldKey: 'includingDraft',
-            fieldValue: form.value.includingDraft + ''
-          }, {
-            fieldKey: 'revisionTimes',
-            fieldValue: form.value.revisionTimes + ''
-          }, {
-            fieldKey: 'country',
-            fieldValue: form.value.country!.join(',')
-          }, {
-            fieldKey: 'degree',
-            fieldValue: form.value.degree!
-          }]
+          payload.extraFields = [
+            {
+              fieldKey: 'personalStatementCount',
+              fieldValue: form.value.personalStatementCount + ''
+            },
+            {
+              fieldKey: 'resumeCount',
+              fieldValue: form.value.resumeCount + ''
+            },
+            {
+              fieldKey: 'recommendLetterCount',
+              fieldValue: form.value.recommendLetterCount + ''
+            },
+            {
+              fieldKey: 'researchProposalCount',
+              fieldValue: form.value.researchProposalCount + ''
+            },
+            {
+              fieldKey: 'includingDraft',
+              fieldValue: form.value.includingDraft + ''
+            },
+            {
+              fieldKey: 'revisionTimes',
+              fieldValue: form.value.revisionTimes + ''
+            },
+            {
+              fieldKey: 'country',
+              fieldValue: form.value.country!.join(',')
+            },
+            {
+              fieldKey: 'degree',
+              fieldValue: form.value.degree!
+            }
+          ]
         } else if (props.businessType === '课程辅导') {
-          payload.extraFields = [{
-            fieldKey: 'lessonCount',
-            fieldValue: form.value.lessonCount + ''
-          }, {
-            fieldKey: 'includingPlayback',
-            fieldValue: form.value.includingPlayback + ''
-          }, {
-            fieldKey: 'isFreeAnswer',
-            fieldValue: form.value.isFreeAnswer + ''
-          }, {
-            fieldKey: 'isCustomize',
-            fieldValue: form.value.isCustomize + ''
-          }, {
-            fieldKey: 'isExplainQuestion',
-            fieldValue: form.value.isExplainQuestion + ''
-          }]
+          payload.extraFields = [
+            {
+              fieldKey: 'lessonCount',
+              fieldValue: form.value.lessonCount + ''
+            },
+            {
+              fieldKey: 'includingPlayback',
+              fieldValue: form.value.includingPlayback + ''
+            },
+            {
+              fieldKey: 'isFreeAnswer',
+              fieldValue: form.value.isFreeAnswer + ''
+            },
+            {
+              fieldKey: 'isCustomize',
+              fieldValue: form.value.isCustomize + ''
+            },
+            {
+              fieldKey: 'isExplainQuestion',
+              fieldValue: form.value.isExplainQuestion + ''
+            }
+          ]
         } else if (props.businessType === '作业辅导') {
-          payload.extraFields = [{
-            fieldKey: 'homeworkCount',
-            fieldValue: form.value.homeworkCount + ''
-          }, {
-            fieldKey: 'includingOriginal',
-            fieldValue: form.value.includingOriginal + ''
-          }, {
-            fieldKey: 'includingTutorial',
-            fieldValue: form.value.includingTutorial + ''
-          }]
+          payload.extraFields = [
+            {
+              fieldKey: 'homeworkCount',
+              fieldValue: form.value.homeworkCount + ''
+            },
+            {
+              fieldKey: 'includingOriginal',
+              fieldValue: form.value.includingOriginal + ''
+            },
+            {
+              fieldKey: 'includingTutorial',
+              fieldValue: form.value.includingTutorial + ''
+            }
+          ]
         }
-        console.log(payload);
-        createCustomOffer(payload).then(res => {
+        console.log(payload)
+        createCustomOffer(payload).then((res) => {
           const data = responseUnwrapper(res)
           if (data) {
             data.serviceGoodsName = props.serviceGoodsName
             const message = new QuoteMessageType(data)
-            core.sendMessage({
-              conversationType: ConversationType.PRIVATE,
-              targetId: props.targetUserId,
-            },
-            message, {
-              canIncludeExpansion: true,
-              expansion: {
-                status: '0',
+            RongIMLib.sendMessage(
+              {
+                conversationType: ConversationType.PRIVATE,
+                targetId: props.targetUserId
+              },
+              message,
+              {
+                canIncludeExpansion: true,
+                expansion: {
+                  status: '0'
+                }
               }
-            })
+            )
             emits('closeDialog')
           }
         })
