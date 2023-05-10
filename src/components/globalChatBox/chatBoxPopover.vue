@@ -18,23 +18,21 @@ import { useIMStore } from '@/store'
 import { userGetPublicInfos, imGetOnlineStatus } from '@/api'
 import type { UserBaseInfo } from '@/model'
 import { storeToRefs } from 'pinia'
+import { onUnmounted } from 'vue'
 
 const imStore = useIMStore()
 const { userIdUserMap } = storeToRefs(imStore)
-RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
+
+const connectedEventListener = () => {
   RongIMLib.getConversationList({
     count: 100
   }).then((res) => {
     if (res.data) {
-      let chatMessageUnread = 0
+      imStore.setIsConnected(true)
       const conversationList = res.data.sort(
         (a, b) => (b.latestMessage?.sentTime || 0) - (a.latestMessage?.sentTime || 0)
-      )
-      imStore.setConversationList(conversationList)
-      conversationList.forEach((e) => {
-        chatMessageUnread += e.unreadMessageCount || 0
-      })
-      imStore.setUnreadMessageCount(chatMessageUnread)
+        )
+        imStore.setConversationList(conversationList)
       const userIds = conversationList.slice(0, 20).map((item) => item.targetId)
       const conversationUserIdMap: Map<string, UserBaseInfo> = new Map()
       if (userIds && userIds.length > 0) {
@@ -48,12 +46,39 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
             imStore.setUserIdUserMap(conversationUserIdMap)
           }
           // 第二步，获取会话列表对应的用户在线状态
-          console.log(userIdUserMap.value)
           getOnlineStatus()
         })
       }
     }
   })
+}
+const messageListener = (event: RongIMLib.IMessagesEvent) => {
+  const targetId = event.messages[0].senderUserId
+  const needUpdateConversation = imStore.conversationList.find((item) => item.targetId === targetId)
+  if (needUpdateConversation) {
+    // 如果是已有会话，则修改
+    needUpdateConversation.latestMessage = event.messages[0]
+    needUpdateConversation.unreadMessageCount = (needUpdateConversation.unreadMessageCount || 0) + 1
+  } else {
+    // 如果是新增会话，则新增
+    const newConversation: RongIMLib.IAReceivedConversation = {
+      targetId,
+      latestMessage: event.messages[0],
+      unreadMessageCount: 1,
+      conversationType: event.messages[0].conversationType
+    }
+    imStore.setConversationList([newConversation, ...imStore.conversationList])
+  }
+}
+
+// 监听新消息
+RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, messageListener)
+// 监听连接
+RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, connectedEventListener)
+
+onUnmounted(() => {
+  RongIMLib.removeEventListener(RongIMLib.Events.CONNECTED, connectedEventListener)
+  RongIMLib.removeEventListener(RongIMLib.Events.MESSAGES, messageListener)
 })
 
 const getOnlineStatus = () => {

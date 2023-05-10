@@ -4,7 +4,7 @@
       class="chat-room"
       v-for="(chat, index) in conversationList"
       :key="index"
-      @click="$router.push('/chatroom?with=' + chat.targetId)"
+      @click="naviToChat(chat)"
     >
       <div style="width: 40px">
         <el-badge :value="chat.unreadMessageCount" :hidden="chat.unreadMessageCount == 0">
@@ -24,7 +24,10 @@
           </div>
           <span class="chat-time">{{ tsToFamiliarStr(chat.latestMessage?.sentTime!) }}</span>
         </div>
-        <div class="chat-message">{{ stringEllipsis(chat.latestMessage?.content.text, 25) }}</div>
+        <div class="chat-message">
+          <span v-if="chat.latestMessage?.messageType === 't:ChatMessage'">{{ stringEllipsis(chat.latestMessage?.content.text,10) }}</span>
+          <span v-else-if="chat.latestMessage?.messageType === 't:Quote'">[定制化报价单]</span>
+        </div>
       </div>
     </div>
     <div class="show-more" v-if="showMore">
@@ -37,6 +40,8 @@
 import { stringEllipsis, tsToFamiliarStr } from '@/utils'
 import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
+import type { IAReceivedConversation } from '@rongcloud/imlib-next'
+import { useRouter } from 'vue-router'
 
 defineProps({
   showMore: {
@@ -51,6 +56,11 @@ const { conversationList, userIdUserMap, userIdIsOnlineMap } = storeToRefs(imSto
 
 const naviToAll = () => {
   window.open('/chatroom', '_blank')
+}
+
+const router = useRouter()
+const naviToChat = (chat: IAReceivedConversation) => {
+  router.push(`/chatroom?with=${chat.targetId}`)
 }
 </script>
 

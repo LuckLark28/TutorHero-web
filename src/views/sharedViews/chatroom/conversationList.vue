@@ -23,24 +23,12 @@
             <el-tag v-else type="info">离线</el-tag>
           </div>
           <div v-if="chatTimeLoad" class="conversation-time">
-            {{
-              tsToFamiliarStr(
-                _isSelected(conversation)
-                  ? imStore.lastestChatMessage?.sentTime!
-                  : conversation.latestMessage?.sentTime!
-              )
-            }}
+            {{ tsToFamiliarStr(conversation.latestMessage?.sentTime!) }}
           </div>
         </div>
         <div class="conversation-content">
-          {{
-            stringEllipsis(
-              _isSelected(conversation)
-                ? imStore.lastestChatMessage?.content.text
-                : conversation.latestMessage?.content.text,
-              10
-            )
-          }}
+          <span v-if="conversation.latestMessage?.messageType === 't:ChatMessage'">{{ stringEllipsis(conversation.latestMessage?.content.text,10) }}</span>
+          <span v-else-if="conversation.latestMessage?.messageType === 't:Quote'">[定制化报价单]</span>
         </div>
       </div>
     </div>
@@ -50,52 +38,43 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { responseUnwrapper, stringEllipsis, tsToFamiliarStr } from '@/utils'
-import * as RongIMLib from '@rongcloud/imlib-next'
+import type { IAReceivedConversation } from '@rongcloud/imlib-next'
 import { userGetUserBasicInfo } from '@/api'
 import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
+
+const emits = defineEmits(['changeConversation'])
 
 const imStore = useIMStore()
 const { conversationList, userIdUserMap, userIdIsOnlineMap } = storeToRefs(imStore)
 
 const currentSelectedUserId = ref('')
-const _isSelected = (conversation: RongIMLib.IAReceivedConversation) => {
+const _isSelected = (conversation: IAReceivedConversation) => {
   return conversation.targetId === imStore.currentUser.id
 }
-const handleChooseConversation = (conversation: RongIMLib.IAReceivedConversation) => {
+const handleChooseConversation = (conversation: IAReceivedConversation) => {
   userGetUserBasicInfo(conversation.targetId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       currentSelectedUserId.value = conversation.targetId
       imStore.setCurrentUser(data)
-      imStore.setLastestChatMessage(conversation.latestMessage)
       imStore.setIsOnline(userIdIsOnlineMap.value.get(conversation.targetId) || false)
-      // 清除 conversation 的未读消息数
-      if (conversation.unreadMessageCount && conversation.unreadMessageCount > 0) {
-        RongIMLib.clearMessagesUnreadStatus(conversation)
-        conversation.unreadMessageCount = 0
-      }
+      emits('changeConversation')
     }
   })
 }
 
 const handleChooseConversationByTargetId = (targetId: string) => {
-  currentSelectedUserId.value = targetId
-}
-
-// 监听新消息
-RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, (event) => {
-  const targetId = event.messages[0].senderUserId
-  const needUpdateConversation = conversationList.value.find((item) => item.targetId === targetId)
-  if (needUpdateConversation) {
-    if (imStore.currentUser.id !== targetId) {
-      needUpdateConversation.unreadMessageCount =
-        (needUpdateConversation.unreadMessageCount || 0) + 1
-      imStore.setUnreadMessageCount(imStore.unreadMessageCount + 1)
+  userGetUserBasicInfo(targetId).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      currentSelectedUserId.value = targetId
+      imStore.setCurrentUser(data)
+      imStore.setIsOnline(userIdIsOnlineMap.value.get(targetId) || false)
+      emits('changeConversation')
     }
-    needUpdateConversation.latestMessage = event.messages[0]
-  }
-})
+  })
+}
 
 defineExpose({
   handleChooseConversationByTargetId

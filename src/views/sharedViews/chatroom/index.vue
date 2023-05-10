@@ -7,28 +7,27 @@
         <el-row>
           <el-col style="height: 100%" :span="5">
             <div class="chatroom-card__left_list">
-              <conversationList ref="conversationListRef" />
+              <conversationList ref="conversationListRef" @changeConversation="changeConversation" />
             </div>
           </el-col>
           <el-col :span="14">
             <div class="chatroom-main__content">
               <div class="message-area">
-                <messageList v-if="currentConversationUserInfo.id" ref="messageListRef" />
+                <messageList v-if="loadMessageList" ref="messageListRef" />
               </div>
               <advancedInput
                 class="sending-area"
                 :input-rows="4"
-                :current-user-id="userInfo.id"
-                :target-user-id="currentConversationUserInfo.id"
+                :target-user-id="currentUser.id"
                 :allow-customer-offer="true"
-                :disabled="!currentConversationUserInfo.id"
+                :disabled="!currentUser.id"
                 @sendMessage="onNewMessage"
               />
             </div>
           </el-col>
           <el-col :span="5">
             <div class="chatroom-card-right">
-              <rightDashBoard v-if="currentConversationUserInfo.id" />
+              <rightDashBoard v-if="currentUser.id" />
             </div>
           </el-col>
         </el-row>
@@ -50,24 +49,45 @@ import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 import rightDashBoard from './rightDashBoard.vue'
+import * as RongIMLib from '@rongcloud/imlib-next'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
 
 const imStore = useIMStore()
-const currentConversationUserInfo = storeToRefs(imStore).currentUser
+const { currentUser } = storeToRefs(imStore)
 
-onMounted(() => {
-  if (query.with) {
-    conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
-  }
-})
-
-// 获取路径参数，直接进入聊天对象
+// 获取路径参数，直接进入聊天对象, 需要等待 IM 链接成功
 const router = useRouter()
 const query = router.currentRoute.value.query
 const conversationListRef = ref()
 
+onMounted(() => {
+  if (imStore.isConnected) {
+    if (query.with) {
+      conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
+    }
+  } else {
+    const connectedEventListener = () => {
+      if (query.with) {
+        conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
+        // 定位到聊天对象以后, 取消监听
+        RongIMLib.removeEventListener(RongIMLib.Events.CONNECTED, connectedEventListener)
+      }
+    }
+    RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, connectedEventListener)
+  }
+})
+
+const loadMessageList = ref(false)
+const changeConversation = () => {
+  loadMessageList.value = false
+  setTimeout(() => {
+    loadMessageList.value = true
+  }, 100)
+}
+
+// 编辑框发送新消息，添加到 messageList
 const messageListRef = ref()
 const onNewMessage = (message: IAReceivedMessage) => {
   if (messageListRef.value) {

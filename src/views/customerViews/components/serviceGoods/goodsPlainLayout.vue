@@ -33,6 +33,7 @@ import type { PropType } from 'vue'
 import serviceGood from './serviceGood.vue'
 import type { ServiceBasicInfo } from '@/model'
 import { useRouter } from 'vue-router'
+import textActionButton from '@/components/textActionButton.vue'
 
 const props = defineProps({
   title: {

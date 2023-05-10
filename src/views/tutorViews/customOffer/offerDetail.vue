@@ -167,8 +167,6 @@ import { ElMessage, type FormRules } from 'element-plus'
 import { moneyValidator, responseUnwrapper } from '@/utils'
 import type { CustomOfferDTO } from '@/api'
 import { createCustomOffer } from '@/api'
-import * as RongIMLib from '@rongcloud/imlib-next'
-import { ConversationType } from '@rongcloud/engine'
 import { QuoteMessageType } from '@/config/im'
 
 const props = defineProps({
@@ -189,7 +187,7 @@ const props = defineProps({
     required: true
   }
 })
-const emits = defineEmits(['lastStep', 'closeDialog'])
+const emits = defineEmits(['lastStep', 'sendCustomOffer'])
 
 interface FormCoreInstance {
   description: string
@@ -279,6 +277,7 @@ const disabledDate = (date: Date): boolean => {
 const goBack = () => {
   emits('lastStep')
 }
+
 const handleSent = () => {
   if (formRef.value) {
     formRef.value.validate((valid: boolean) => {
@@ -378,32 +377,18 @@ const handleSent = () => {
             }
           ]
         }
-        console.log(payload)
         createCustomOffer(payload).then((res) => {
           const data = responseUnwrapper(res)
           if (data) {
             data.serviceGoodsName = props.serviceGoodsName
             const message = new QuoteMessageType(data)
-            RongIMLib.sendMessage(
-              {
-                conversationType: ConversationType.PRIVATE,
-                targetId: props.targetUserId
-              },
-              message,
-              {
-                canIncludeExpansion: true,
-                expansion: {
-                  status: '0'
-                }
-              }
-            )
-            emits('closeDialog')
+            emits('sendCustomOffer', message)
+
           }
         })
       }
     })
   }
-  // TODO-API 新建 custom offer
 }
 </script>
 

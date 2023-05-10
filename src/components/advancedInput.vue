@@ -100,6 +100,7 @@
       v-if="showCustomOffer"
       @handle-close-dialog="showCustomOffer = false"
       :target-user-id="targetUserId"
+      @sendCustomOffer="handleSendCustomOffer"
     />
     <filePreviewDialog
       v-if="previewDialogVisible"
@@ -122,6 +123,7 @@ import * as RongIMLib from '@rongcloud/imlib-next'
 import { ossGetTokens, ossDeleteImage } from '@/api'
 import * as qiniu from 'qiniu-js'
 import { useIMStore } from '@/store'
+import type { CustomOffer } from '@/model'
 
 const imStore = useIMStore()
 
@@ -168,6 +170,7 @@ const startVideoMeeting = () => {
 
 const loginStore = useLoginStore()
 
+// 发送普通消息
 const sendMessage = () => {
   if (inputValue.value.trim().length == 0 && fileList.value.length == 0) {
     return
@@ -201,11 +204,31 @@ const sendMessage = () => {
     }
   ).then((message) => {
     _resetInputValue()
-    imStore.setLastestChatMessage(message.data!)
+    imStore.conversationList.find((conversation) => conversation.targetId == props.targetUserId)!.latestMessage = message.data!
+    emits('sendMessage', message.data)
+  })
+}
+// 发送 custom offer
+const handleSendCustomOffer = (message: RongIMLib.BaseMessage<CustomOffer>) => {
+  RongIMLib.sendMessage(
+  {
+    conversationType: RongIMLib.ConversationType.PRIVATE,
+    targetId: props.targetUserId
+  },
+  message,
+  {
+    canIncludeExpansion: true,
+    expansion: {
+      readStatus: '0'
+    }
+  }
+  ).then((message) => {
+    imStore.conversationList.find((conversation) => conversation.targetId == props.targetUserId)!.latestMessage = message.data!
     emits('sendMessage', message.data)
   })
 }
 
+// 回车键按下的逻辑
 const handleInputKeydownEnter = (event: KeyboardEvent) => {
   // 英文下｜中文下： 13 Enter Enter
   // 中文下有文字没进入输入框情况是：299 Enter Enter

@@ -12,7 +12,7 @@
       <!-- <selectPackage :service-goods-id="chosedServiceId" :business-type="chosedBusinessType" v-else-if="activeStep === 1" /> -->
       <OfferDetail
         @last-step="handleBackToChooseService"
-        @close-dialog="handleCloseDialog"
+        @sendCustomOffer="sendCustomOffer"
         :business-type="chosedBusinessType"
         :service-goods-id="chosedServiceId"
         :service-goods-name="chosedServiceGoodsName"
@@ -28,7 +28,8 @@
 import { ref } from 'vue'
 import selectServiceGoods from '../../tutorViews/customOffer/selectServiceGoods.vue'
 import OfferDetail from '../../tutorViews/customOffer/offerDetail.vue'
-// import selectPackage from './selectPackage.vue'
+import type { BaseMessage } from '@rongcloud/imlib-next'
+import type { CustomOffer } from '@/model'
 
 defineProps({
   targetUserId: {
@@ -37,7 +38,7 @@ defineProps({
   }
 })
 
-const emits = defineEmits(['handleCloseDialog'])
+const emits = defineEmits(['handleCloseDialog', 'sendCustomOffer'])
 
 const dialogVisible = ref(true)
 const activeStep = ref(0)
@@ -62,6 +63,11 @@ const handleBackToChooseService = () => {
 }
 
 const handleCloseDialog = () => {
+  emits('handleCloseDialog')
+}
+
+const sendCustomOffer = (message: BaseMessage<CustomOffer>) => {
+  emits('sendCustomOffer', message)
   emits('handleCloseDialog')
 }
 </script>

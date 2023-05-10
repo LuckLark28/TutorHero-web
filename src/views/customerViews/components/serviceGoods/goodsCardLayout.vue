@@ -35,6 +35,7 @@
 import type { PropType } from 'vue'
 import type { ServiceBasicInfo } from '@/model'
 import serviceGood from './serviceGood.vue'
+import textActionButton from '@/components/textActionButton.vue'
 
 defineProps({
   title: {

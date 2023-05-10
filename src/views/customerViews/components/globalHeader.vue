@@ -116,15 +116,15 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
     count: 100
   }).then((res) => {
     if (res.data) {
-      let chatMessageUnread = 0
+      // let chatMessageUnread = 0
       const conversationList = res.data.sort(
         (a, b) => (b.latestMessage?.sentTime || 0) - (a.latestMessage?.sentTime || 0)
       )
       imStore.setConversationList(conversationList)
-      conversationList.forEach((e) => {
-        chatMessageUnread += e.unreadMessageCount || 0
-      })
-      imStore.setUnreadMessageCount(chatMessageUnread)
+      // conversationList.forEach((e) => {
+      //   chatMessageUnread += e.unreadMessageCount || 0
+      // })
+      // imStore.setUnreadMessageCount(chatMessageUnread)
       const userIds = conversationList.slice(0, 20).map((item) => item.targetId)
       const conversationUserIdMap: Map<string, UserBaseInfo> = new Map()
       // const conversationOnlineMap: Map<string, boolean> = new Map()

@@ -13,13 +13,20 @@ export const useIMStore = defineStore({
     },
     lastestChatMessage: <IAReceivedMessage | null>{},
     isOnline: false,
-    currentConversation: <IAReceivedConversation>{},
     conversationList: <IAReceivedConversation[]>[],
-    unreadMessageCount: 0,
     userIdUserMap: new Map<string, UserBaseInfo>(),
-    userIdIsOnlineMap: new Map<string, boolean>()
+    userIdIsOnlineMap: new Map<string, boolean>(),
+    isConnected: false,
   }),
-  getters: {},
+  getters: {
+    unreadMessageCount() {
+      let chatMessageUnread = 0
+      this.conversationList.forEach((e) => {
+        chatMessageUnread += e.unreadMessageCount || 0
+      })
+      return chatMessageUnread
+    }
+  },
   actions: {
     setCurrentUser(user: UserBaseInfo) {
       this.currentUser = user
@@ -30,20 +37,17 @@ export const useIMStore = defineStore({
     setIsOnline(isOnline: boolean) {
       this.isOnline = isOnline
     },
-    setCurrentConversation(conversation: IAReceivedConversation) {
-      this.currentConversation = conversation
-    },
     setConversationList(conversationList: IAReceivedConversation[]) {
       this.conversationList = conversationList
-    },
-    setUnreadMessageCount(count: number) {
-      this.unreadMessageCount = count
     },
     setUserIdUserMap(map: Map<string, UserBaseInfo>) {
       this.userIdUserMap = map
     },
     setUserIdIsOnlineMap(map: Map<string, boolean>) {
       this.userIdIsOnlineMap = map
+    },
+    setIsConnected(isConnected: boolean) {
+      this.isConnected = isConnected
     }
   }
 })
