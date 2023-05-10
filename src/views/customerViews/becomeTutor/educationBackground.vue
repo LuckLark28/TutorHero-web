@@ -39,7 +39,7 @@
           style="width: 100%; margin-bottom: 1rem"
         >
           <el-descriptions
-            :title="item.degree + '-' + item.universityBasicInfo.chineseName"
+            :title="DEGREE_MAP[item.degree] + '-' + item.universityBasicInfo.chineseName"
             :column="1"
             border
           >
@@ -131,7 +131,7 @@
               <el-button type="primary" size="large" @click="addBackground(subFormRef)"
                 >添加</el-button
               >
-              <el-button type="warning" size="large" @click="showNewBackground = false"
+              <el-button v-if="tutorEducationBackground.length > 0" type="warning" size="large" @click="showNewBackground = false"
                 >取消</el-button
               >
             </el-form-item>
@@ -194,12 +194,9 @@ import {
 import { responseUnwrapper, tsToStr } from '@/utils'
 import imgUploader from '@/components/imgUploader.vue'
 import type { TutorEducationDTO } from '@/api/user/dto'
-import { useLoginStore } from '@/store'
+import { DEGREE_MAP } from '@/constants'
 
 const emits = defineEmits(['lastStep', 'nextStep'])
-
-const loginStore = useLoginStore()
-const userInfo = loginStore.userInfo
 
 // 表单信息
 const formRef = ref<FormInstance>()
@@ -242,30 +239,30 @@ const subFormRules = reactive<FormRules>({
 
 const tutorEducationBackground = ref<TutorEducation[]>([])
 
-if (userInfo.isTutor) {
-  // 加载用户已经填写的用户名
-  tutorGetTutorName().then((res) => {
+// 加载用户已经填写的用户名
+tutorGetTutorName().then((res) => {
+  if (res.success) {
     const data = responseUnwrapper(res)
     if (data) {
       educationBackground.name = data
     }
-  })
-  // 加载已经填写的学历背景
-  tutorGetTutorEducation().then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      tutorEducationBackground.value = data
-    }
-  })
-  tutorGetSelfAbilities().then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      educationBackground.abilities = data.map((item) => {
-        return [item.parentId, item.id]
-      })
-    }
-  })
-}
+  }
+})
+// 加载已经填写的学历背景
+tutorGetTutorEducation().then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    tutorEducationBackground.value = data
+  }
+})
+tutorGetSelfAbilities().then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    educationBackground.abilities = data.map((item) => {
+      return [item.parentId, item.id]
+    })
+  }
+})
 
 const removeTutorEducation = (tutorEducationId: string) => {
   ElMessageBox.confirm('此操作将删除该学历背景, 是否继续?', '提示', {
@@ -371,6 +368,10 @@ const lastStep = () => {
 
 // 最后的完成按钮
 const save = (formRef: any) => {
+  if (tutorEducationBackground.value.length === 0) {
+    ElMessage.error('请至少填写一条学历背景, 如果已经填写，记得按「添加」保存噢～')
+    return
+  }
   formRef.validate((valid: boolean) => {
     if (valid) {
       const payload = {

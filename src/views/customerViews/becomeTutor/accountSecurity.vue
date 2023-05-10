@@ -84,6 +84,7 @@ import { useRouter } from 'vue-router'
 import { tutorFinishRegister, userGetAccountSecuritySetting } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { UserAccountSecuritySetting } from '@/model'
+import { useLoginStore } from '@/store'
 
 // TODO-API 这里应该用请求拿到用户的邮箱手机号等信息
 const userInfo = ref<UserAccountSecuritySetting>({
@@ -122,6 +123,7 @@ const lastStep = () => {
   emits('lastStep')
 }
 
+const loginStore = useLoginStore()
 const submit = () => {
   let cnt = 0
   if (userInfo.value.email) cnt++
@@ -130,9 +132,16 @@ const submit = () => {
   if (cnt < 1) {
     ElMessage.error('至少需要完成一种认证方式噢～')
   } else {
-    tutorFinishRegister().then(() => {
-      ElMessage.success('认证成功！')
-      router.push('/tutor/publish-service')
+    tutorFinishRegister().then((res) => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success('认证成功！')
+        loginStore.userInfo.isTutor = true
+        loginStore.reloadUserInfo()
+        setTimeout(() => {
+          router.push('/tutor/publish-service')
+        }, 500)
+      }
     })
   }
 }

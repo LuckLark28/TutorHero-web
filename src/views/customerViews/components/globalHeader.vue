@@ -69,17 +69,18 @@ import * as RongIMLib from '@rongcloud/imlib-next'
 import { useIMStore } from '@/store'
 import { userGetPublicInfos } from '@/api'
 import type { UserBaseInfo } from '@/model'
+import { storeToRefs } from 'pinia'
 
 const showPostDemandDialog = ref(false)
 const router = useRouter()
 const loginStore = useLoginStore()
 
-const userInfo = loginStore.userInfo
+const { userInfo } = storeToRefs(loginStore)
 
 const handleCommand = (command: string) => {
   switch (command) {
     case 'profile':
-      router.push('/account/profile/' + userInfo.id)
+      router.push('/account/profile/' + userInfo.value.id)
       break
     case 'invite':
       developingNow()

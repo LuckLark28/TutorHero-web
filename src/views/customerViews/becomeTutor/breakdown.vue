@@ -43,6 +43,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLoginStore } from '@/store'
 import { getAssetsFile } from '@/utils'
 import { useRouter } from 'vue-router'
 
@@ -64,9 +65,12 @@ const steps = [
   }
 ]
 
+const loginStore = useLoginStore()
+const userInfo = loginStore.userInfo
+
 const router = useRouter()
 const start = () => {
-  router.push('/become-tutor-progress')
+  router.push(`/become-tutor-progress?isTutor=${userInfo.isTutor}&id=${userInfo.id}`)
 }
 </script>
 

@@ -31,7 +31,7 @@
             v-model="tutorProfile.avatar"
             :max-count="1"
             :shape="'circle'"
-            v-if="!loading"
+            v-if="!loadingImageUploader"
           />
         </el-form-item>
         <el-form-item class="form-item" prop="biography">
@@ -124,15 +124,10 @@ const formRules = reactive<FormRules>({
   languages: [{ required: true, message: '请选择语言', trigger: 'blur' }]
 })
 
-// 获取保存过的数据
+const loadingImageUploader = ref(false)
 const loginStore = useLoginStore()
-const userInfo = loginStore.userInfo
-console.log(userInfo)
-
-const loading = ref(false)
-if (userInfo.isTutor) {
-  loading.value = true
-  tutorGetProfile().then((res) => {
+tutorGetProfile().then((res) => {
+  if (res.success) {
     const data = responseUnwrapper(res)
     if (data) {
       tutorProfile.value = {
@@ -142,12 +137,12 @@ if (userInfo.isTutor) {
         biography: data.biography!
       }
     }
-    loading.value = false
-  })
-} else {
-  tutorProfile.value.nickname = userInfo.nickname
-  tutorProfile.value.avatar = userInfo.avatar
-}
+    loadingImageUploader.value = true
+  } else {
+    tutorProfile.value.nickname = loginStore.userInfo.nickname
+    tutorProfile.value.avatar = loginStore.userInfo.avatar
+  }
+})
 
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {

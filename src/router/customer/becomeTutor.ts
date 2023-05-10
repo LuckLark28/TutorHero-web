@@ -15,8 +15,8 @@ const becomeTutorRoutes: RouteRecordRaw[] = [
     name: 'become-tutor-progress',
     component: () => import('@/views/customerViews/becomeTutor/index.vue'),
     meta: {
-      title: '成为tutor'
-      // needAuth: true
+      title: '成为tutor',
+      needAuth: true
     }
   }
 ]

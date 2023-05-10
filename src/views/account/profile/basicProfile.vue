@@ -83,7 +83,7 @@ const updateBasicInfoDialogVisible = ref(false)
 const router = useRouter()
 const handleUpdate = () => {
   if (userInfo.isTutor) {
-    router.push('/become-tutor-progress')
+    router.push(`/become-tutor-progress?isTutor=${userInfo.isTutor}&id=${userInfo.id}`)
   } else {
     updateBasicInfoDialogVisible.value = true
   }
