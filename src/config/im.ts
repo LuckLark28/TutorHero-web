@@ -1,5 +1,5 @@
 import type { ChatMessage, CustomOffer } from '@/model'
-import { stringEllipsis } from '@/utils'
+import { stringEllipsis, getAssetsFile } from '@/utils'
 import { registerMessageType } from '@rongcloud/imlib-next'
 
 import * as RongIMLib from '@rongcloud/imlib-next'
@@ -22,12 +22,15 @@ export const QuoteMessageType = registerMessageType<CustomOffer>('t:Quote', true
 RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, (evt) => {
   const message = evt.messages[0]
   const user = message.content.user
-  ElNotification({
-    title: `${user.nickname} 发来一条消息～`,
-    message: `${stringEllipsis(message.content.text, 30)}`,
-    duration: 3000,
-    onClick: () => {
-      window.open(`/chatroom?with=${message.senderUserId}`)
-    }
-  })
+  new Audio(getAssetsFile('globalStatic/notification.mp3')).play()
+  if (!window.location.href.includes('/chatroom')) {
+    ElNotification({
+      title: `${user.nickname} 发来一条消息～`,
+      message: `${stringEllipsis(message.content.text, 30)}`,
+      duration: 3000,
+      onClick: () => {
+        window.open(`/chatroom?with=${message.senderUserId}`)
+      }
+    })
+  }
 })

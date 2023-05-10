@@ -1,90 +1,19 @@
 <template>
   <div>
-    <el-card style="margin-top: 2rem" :body-style="{ padding: '0' }">
+    <el-card style="margin-top: 2rem" :body-style="{ padding: '0 0 0 10px' }">
       <template #header>
         <div class="chat-card-header">
           <span>聊天消息</span>
-          <el-button type="primary" text @click="$router.push('/chatroom')">查看全部</el-button>
+          <el-button type="primary" link @click="$router.push('/chatroom')">查看全部</el-button>
         </div>
       </template>
-      <div
-        class="chat-room"
-        v-for="(chat, index) in chatMessages.slice(0, 4)"
-        :key="index"
-        @click="$router.push('/chatroom?with=' + chat.user?.id)"
-      >
-        <el-image class="chat-avatar" :src="chat.user?.avatar" />
-        <div style="padding-left: 1rem">
-          <div class="chat-nickname">
-            <span>{{ chat.user?.nickname }}</span>
-            <span style="font-size: 0.8rem; color: lightgray; margin-left: 2rem">{{
-              tsToFamiliarStr(chat.time!)
-            }}</span>
-          </div>
-          <div class="chat-message">{{ stringEllipsis(chat.text, 30) }}</div>
-        </div>
-      </div>
+      <chatBoxPreviewList :show-more="false" />
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { stringEllipsis, getAssetsFile, tsToFamiliarStr } from '@/utils'
-import type { ChatMessage } from '@/model'
-
-const chatMessages = ref<ChatMessage[]>([
-  {
-    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    attachments: [],
-    senderId: '',
-    user: {
-      id: '',
-      avatar: getAssetsFile('home/banner.svg'),
-      nickname: 'online_tutor'
-    }
-  },
-  {
-    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    attachments: [],
-    senderId: '',
-    user: {
-      id: '',
-      avatar: getAssetsFile('home/banner.svg'),
-      nickname: 'online_tutor'
-    }
-  },
-  {
-    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    attachments: [],
-    senderId: '',
-    user: {
-      id: '',
-      avatar: getAssetsFile('home/banner.svg'),
-      nickname: 'online_tutor'
-    }
-  },
-  {
-    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    attachments: [],
-    senderId: '',
-    user: {
-      id: '',
-      avatar: getAssetsFile('home/banner.svg'),
-      nickname: 'online_tutor'
-    }
-  },
-  {
-    text: '你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。你好，这个单我可以做。',
-    attachments: [],
-    senderId: '',
-    user: {
-      id: '',
-      avatar: getAssetsFile('home/banner.svg'),
-      nickname: 'online_tutor'
-    }
-  }
-])
+import chatBoxPreviewList from '@/components/globalChatBox/chatBoxPreviewList.vue'
 </script>
 
 <style scoped lang="less">
@@ -111,8 +40,11 @@ const chatMessages = ref<ChatMessage[]>([
     font-size: 0.8rem;
   }
 }
-
 .chat-room:hover {
   background-color: var(--el-fill-color);
+}
+
+:deep(.el-card__header) {
+  padding: 10px 10px 10px 20px;
 }
 </style>

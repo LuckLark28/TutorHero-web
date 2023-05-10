@@ -1,5 +1,5 @@
 <template>
-  <div style="height: 100%">
+  <div style="height: 100%" v-loading="loading">
     <div style="height: 100%">
       <div class="conversation-title">
         <div>
@@ -167,7 +167,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useIMStore } from '@/store'
 import { useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
@@ -207,55 +207,71 @@ if (!imStore.isOnline) {
 // TODO-API 获取平均回复时间
 const averageReplyTime = ref(20)
 
-const conversation = {
-  conversationType: RongIMLib.ConversationType.PRIVATE,
-  targetId: currentConversationUserInfo.value.id
+const getCurrentConversation = () => {
+  return {
+    conversationType: RongIMLib.ConversationType.PRIVATE,
+    targetId: currentConversationUserInfo.value.id
+  }
 }
 
 const _isOther = (item: IAReceivedMessage) => {
   return item.senderUserId === imStore.currentUser.id
 }
-
+const loading = ref(false)
 const messages = ref<IAReceivedMessage[]>([])
 const hasMore = ref(false)
 const chatThreadRef = ref()
-RongIMLib.getHistoryMessages(conversation, {
-  count: 40
-}).then((res) => {
-  if (res.data) {
-    console.log(res.data.list)
-    // 更新消息的已读状态
-    res.data.list.forEach((ele) => {
-      if (ele.expansion?.readStatus === '0' && ele.senderUserId !== userInfo.id) {
-        RongIMLib.updateMessageExpansion({ readStatus: '1' }, ele)
-      }
-    })
-
-    messages.value = res.data.list
-    hasMore.value = res.data.hasMore
-    nextTick(() => {
-      setTimeout(() => {
-        chatThreadRef.value.scrollTo({ top: chatThreadRef.value.scrollHeight, behavior: 'smooth' })
-      }, 100)
-    })
-  }
+watch(currentConversationUserInfo, (newValue) => {
+  console.log(newValue)
+  getHistoryMessages()
 })
+
+const getHistoryMessages = () => {
+  loading.value = true
+  RongIMLib.getHistoryMessages(getCurrentConversation(), {
+    count: 40
+  }).then((res) => {
+    if (res.data) {
+      // 更新消息的已读状态
+      res.data.list.forEach((ele) => {
+        if (ele.expansion?.readStatus === '0' && ele.senderUserId !== userInfo.id) {
+          RongIMLib.updateMessageExpansion({ readStatus: '1' }, ele)
+        }
+      })
+      messages.value = res.data.list
+      hasMore.value = res.data.hasMore
+      loading.value = false
+      nextTick(() => {
+        setTimeout(() => {
+          chatThreadRef.value.scrollTo({
+            top: chatThreadRef.value.scrollHeight,
+            behavior: 'smooth'
+          })
+        }, 100)
+      })
+    }
+  })
+}
+getHistoryMessages()
 
 // 监听新消息的到来
 RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, (event) => {
-  messages.value.push(event.messages[0])
-  // 更新消息的已读状态
-  if (
-    event.messages[0].expansion?.readStatus === '0' &&
-    event.messages[0].senderUserId !== userInfo.id
-  ) {
-    RongIMLib.updateMessageExpansion({ readStatus: '1' }, event.messages[0])
+  // 1. 如果是当前会话的消息，就添加到消息列表
+  if (event.messages[0].senderUserId === currentConversationUserInfo.value.id) {
+    messages.value.push(event.messages[0])
+    // 更新消息的已读状态
+    if (
+      event.messages[0].expansion?.readStatus === '0' &&
+      event.messages[0].senderUserId !== userInfo.id
+    ) {
+      RongIMLib.updateMessageExpansion({ readStatus: '1' }, event.messages[0])
+    }
+    // 清除 conversation 的未读消息数
+    RongIMLib.clearMessagesUnreadStatus(getCurrentConversation())
+    nextTick(() => {
+      chatThreadRef.value.scrollTo({ top: chatThreadRef.value.scrollHeight, behavior: 'smooth' })
+    })
   }
-  // 清除 conversation 的未读消息数
-  RongIMLib.clearMessagesUnreadStatus(conversation)
-  nextTick(() => {
-    chatThreadRef.value.scrollTo({ top: chatThreadRef.value.scrollHeight, behavior: 'smooth' })
-  })
 })
 
 const newMessage = (message: IAReceivedMessage) => {
@@ -294,7 +310,7 @@ const onScroll = () => {
   const scrollTop = chatThreadRef.value.scrollTop
   const scrollHeight = chatThreadRef.value.scrollHeight
   if (scrollTop === 0 && hasMore.value) {
-    RongIMLib.getHistoryMessages(conversation, {
+    RongIMLib.getHistoryMessages(getCurrentConversation(), {
       count: 40,
       timestamp: messages.value[0].sentTime
     }).then((res) => {
@@ -402,7 +418,7 @@ setInterval(() => {
   }
   .chat-status {
     margin-top: 0.3rem;
-    font-size: 0.4rem;
+    font-size: 12px;
     display: flex;
   }
   .chat-status.self {

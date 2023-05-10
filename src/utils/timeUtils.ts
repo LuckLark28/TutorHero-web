@@ -36,6 +36,7 @@ export function tsToStr(ts: number) {
 }
 
 export function tsToFamiliarStr(ts: number) {
+  if (!ts) return ''
   const currentTs = Date.now() / 1000
   if (ts > 1683089705 * 1000) {
     ts = ts / 1000

@@ -75,15 +75,7 @@
 
             消息通知，开发中，暂无内容
           </el-popover>
-          <el-popover trigger="click">
-            <template #reference>
-              <span class="navi icon-navi">
-                <el-icon size="22px"><Message /></el-icon>10
-              </span>
-            </template>
-
-            聊天内容，开发中，暂无内容
-          </el-popover>
+          <chatBoxPopover />
           <el-button link class="navi icon-navi" @click="developingNow">
             <el-icon size="22px"><Headset /></el-icon>
           </el-button>
@@ -156,6 +148,7 @@ import { ref } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
 import { developingNow } from '@/utils'
+import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 
 const router = useRouter()
 const loginStore = useLoginStore()

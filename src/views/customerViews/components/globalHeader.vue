@@ -19,15 +19,7 @@
 
             开发中，暂无内容
           </el-popover>
-          <el-popover trigger="click">
-            <template #reference>
-              <span class="navi icon-navi">
-                <el-icon size="22px"><Message /></el-icon>10
-              </span>
-            </template>
-
-            开发中，暂无内容
-          </el-popover>
+          <chatBoxPopover />
           <el-button link class="navi" :underline="false" @click="developingNow">Orders</el-button>
           <el-link
             class="navi"
@@ -71,7 +63,12 @@ import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
 import { useLoginStore } from '@/store'
-import { developingNow } from '@/utils'
+import { developingNow, responseUnwrapper } from '@/utils'
+import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
+import * as RongIMLib from '@rongcloud/imlib-next'
+import { useIMStore } from '@/store'
+import { userGetPublicInfos } from '@/api'
+import type { UserBaseInfo } from '@/model'
 
 const showPostDemandDialog = ref(false)
 const router = useRouter()
@@ -112,6 +109,40 @@ const handleCommand = (command: string) => {
       break
   }
 }
+
+const imStore = useIMStore()
+RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
+  RongIMLib.getConversationList({
+    count: 100
+  }).then((res) => {
+    if (res.data) {
+      let chatMessageUnread = 0
+      const conversationList = res.data.sort(
+        (a, b) => (b.latestMessage?.sentTime || 0) - (a.latestMessage?.sentTime || 0)
+      )
+      imStore.setConversationList(conversationList)
+      conversationList.forEach((e) => {
+        chatMessageUnread += e.unreadMessageCount || 0
+      })
+      imStore.setUnreadMessageCount(chatMessageUnread)
+      const userIds = conversationList.slice(0, 20).map((item) => item.targetId)
+      const conversationUserIdMap: Map<string, UserBaseInfo> = new Map()
+      // const conversationOnlineMap: Map<string, boolean> = new Map()
+      if (userIds && userIds.length > 0) {
+        // 第一步，获取会话列表对应的用户信息
+        userGetPublicInfos(userIds).then((res) => {
+          const data = responseUnwrapper(res)
+          if (data) {
+            data.forEach((e) => {
+              conversationUserIdMap.set(e.id, e)
+            })
+            imStore.setUserIdUserMap(conversationUserIdMap)
+          }
+        })
+      }
+    }
+  })
+})
 </script>
 
 <style scoped lang="less">
