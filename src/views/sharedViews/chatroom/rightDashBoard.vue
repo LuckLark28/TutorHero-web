@@ -19,7 +19,7 @@
               <span> 最高学历 </span>
             </template>
             <el-tag>
-              {{ DEGREE_MAP[highestEducation?.degree!] }} -
+              {{ highestEducation?.degree }} -
               {{ highestEducation?.universityBasicInfo.chineseName }}
             </el-tag>
           </el-form-item>
@@ -67,7 +67,7 @@ import { storeToRefs } from 'pinia'
 import { tutorGetTutorHighestEducation } from '@/api'
 import type { TutorEducation } from '@/model'
 import { responseUnwrapper } from '@/utils'
-import { DEGREE_MAP, TUTOR_LEVEL } from '@/constants'
+import { TUTOR_LEVEL } from '@/constants'
 
 const imStore = useIMStore()
 const currentConversationUserInfo = storeToRefs(imStore).currentUser

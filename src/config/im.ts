@@ -18,7 +18,7 @@ export const ChatMessageType = registerMessageType<ChatMessage>(
 
 export const QuoteMessageType = registerMessageType<CustomOffer>('t:Quote', true, true, [], false)
 
-// 添加事件监听
+// 全局消息事件监听
 RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, (evt) => {
   const message = evt.messages[0]
   const user = message.content.user

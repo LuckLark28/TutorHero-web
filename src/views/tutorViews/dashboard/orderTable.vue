@@ -139,9 +139,9 @@ const drawerVisble = ref(false)
 const drawerOpenOrderId = ref('')
 
 const showOrderDetailDrawer = (orderId: string) => {
-  drawerOpenOrderId.value = orderId
-  drawerVisble.value = true
-  // developingNow()
+  // drawerOpenOrderId.value = orderId
+  // drawerVisble.value = true
+  developingNow()
 }
 </script>
 

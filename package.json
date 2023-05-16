@@ -10,8 +10,8 @@
     "type-check": "vue-tsc --noEmit",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "format": "prettier --write src/",
-    "prepare": "husky install",
-    "commit": "cz"
+    "commit": "cz",
+    "deploy": "npm run build; zip -q -r -m dist.zip dist; scp -i /Users/wyg/.ssh/macbook-air.pem ./dist.zip root@47.100.93.20:~"
   },
   "dependencies": {
     "@rongcloud/engine": "^5.7.7",
