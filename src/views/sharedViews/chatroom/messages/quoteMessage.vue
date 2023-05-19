@@ -12,7 +12,7 @@
       <template #header>
         <div class="quote-header">
           <span>{{ message.content.serviceGoodsName }}</span>
-          <span>{{ currencyFormat(message.content.price) }}</span>
+          <span>{{ currencyStrFormat(message.content.price) }}</span>
         </div>
       </template>
       <div>
@@ -73,6 +73,7 @@
             size="large"
             style="margin-top: 1rem"
             v-if="message.expansion?.status == '0' && isOther"
+            @click="openPaymentDialog(message.content)"
             >接受报价</el-button
           >
           <el-button
@@ -80,6 +81,7 @@
             size="large"
             style="margin-top: 1rem"
             v-else-if="message.expansion?.status == '0' && !isOther"
+            @click="openPaymentDialog(message.content)"
             >修改报价</el-button
           >
           <div v-else-if="message.expansion?.status == '1'">
@@ -96,14 +98,27 @@
         </div>
       </div>
     </el-card>
+    <el-dialog
+      v-model="showPayment"
+      width="60%"
+      :show-close="false"
+      v-if="showPayment"
+    >
+      <paymentIndex @close-payment-dialog="showPayment = false" />
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import type { PropType } from 'vue';
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
-import { currencyFormat, tsToStr } from '@/utils'
+import { currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { PRICE_PACKAGE_EXTRA_FIELD_MAP, EXTRA_FIELD_IN_NUMBER } from '@/constants'
+import paymentIndex from '@/views/customerViews/payment/index.vue'
+import type { CustomOffer } from '@/model'
+import { usePaymentStore } from '@/store';
+import { orderCreateOrderByOffer } from '@/api'
 
 defineProps({
   message: {
@@ -115,6 +130,21 @@ defineProps({
     required: true,
   }
 })
+
+const showPayment = ref(false)
+const paymentStore = usePaymentStore()
+const openPaymentDialog = (customOffer: CustomOffer) => {
+  orderCreateOrderByOffer(customOffer.id!).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      showPayment.value = true
+      paymentStore.setCustomOffer(customOffer)
+      paymentStore.setOrderInfo(data)
+    }
+  })
+  // 新建 order
+
+}
 
 </script>
 
@@ -130,5 +160,16 @@ defineProps({
     align-items: center;
     font-weight: bold;
   }
+}
+
+:deep(.el-dialog) {
+  border-radius: 30px;
+}
+:deep(.el-dialog__header) {
+  display: none;
+}
+:deep(.el-dialog__body) {
+  height: 100%;
+  padding: 0;
 }
 </style>

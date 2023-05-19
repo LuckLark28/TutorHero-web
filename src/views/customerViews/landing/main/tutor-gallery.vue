@@ -13,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineComponent, ref } from 'vue'
+import { ref } from 'vue'
 import { getTutorGallery } from '@/api'
 import type { Tutor } from '@/model'
 import tutorCard from '@/views/customerViews/components/tutorCard.vue'

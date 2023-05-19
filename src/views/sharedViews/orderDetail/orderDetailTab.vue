@@ -149,8 +149,8 @@ const bill = ref<Bill>({
   quantity: 1,
   duration: 72,
   children: ['录屏回放', '2 次答疑'],
-  serviceFee: 20,
-  totalPrice: 50
+  serviceFee: '20',
+  totalPrice: '50'
 })
 
 const calculateDuration = (duration: number) => {

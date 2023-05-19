@@ -16,7 +16,7 @@
             <el-tag style="margin-left: 0.5rem" type="warning">{{ item.businessType }}</el-tag>
           </div>
           <div style="justify-self: right">
-            <h3>{{ currencyFormat(item.price) }}</h3>
+            <h3>{{ currencyStrFormat(item.price) }}</h3>
           </div>
         </div>
       </el-card>
@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import type { ServiceBasicInfo } from '@/model'
-import { currencyFormat, stringEllipsis, responseUnwrapper } from '@/utils'
+import { currencyStrFormat, stringEllipsis, responseUnwrapper } from '@/utils'
 import { ref } from 'vue'
 import { serviceGetServiceGoodsByTutor } from '@/api'
 import { SERVICE_GOODS_STATUS } from '@/constants'

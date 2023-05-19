@@ -118,11 +118,10 @@ import * as pdfjsLib from 'pdfjs-dist'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
-import { useLoginStore } from '@/store'
+import { useLoginStore, useIMStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
 import { ossGetTokens, ossDeleteImage } from '@/api'
 import * as qiniu from 'qiniu-js'
-import { useIMStore } from '@/store'
 import type { CustomOffer } from '@/model'
 
 const imStore = useIMStore()

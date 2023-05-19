@@ -59,12 +59,12 @@
         <el-divider style="margin: 1rem 0" />
         <el-form-item label="本月预期收益">
           <span style="font-size: 1rem; font-style: 800">
-            {{ currencyFormat(revenue.futureRevenueThisMonth, 'CNY') }}
+            {{ currencyStrFormat(revenue.futureRevenueThisMonth, 'CNY') }}
           </span>
         </el-form-item>
         <el-form-item label="本月到账收益">
           <span style="font-size: 1rem; font-style: 800">
-            {{ currencyFormat(revenue.receivedRevenueThisMonth, 'CNY') }}
+            {{ currencyStrFormat(revenue.receivedRevenueThisMonth, 'CNY') }}
           </span>
         </el-form-item>
       </el-form>
@@ -75,7 +75,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { TutorStatisticsInfo } from '@/model'
-import { currencyFormat } from '@/utils'
+import { currencyStrFormat } from '@/utils'
 import { useLoginStore } from '@/store'
 
 const loginStore = useLoginStore()

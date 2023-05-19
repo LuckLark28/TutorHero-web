@@ -11,7 +11,7 @@
             <div class="package-wrapper">
               <div style="display: flex; justify-content: space-between">
                 <span class="title">{{ item.name }}</span>
-                <span class="price">{{ currencyFormat(item.price) }}</span>
+                <span class="price">{{ currencyStrFormat(item.price) }}</span>
               </div>
               <p class="detail">{{ item.detail }}</p>
               <div style="display: flex">
@@ -66,7 +66,7 @@ import type {
   SingleServicePricePackage,
   PricePackageExtraFields
 } from '@/model'
-import { currencyFormat } from '@/utils'
+import { currencyStrFormat } from '@/utils'
 import {
   PRICE_PACKAGE_EXTRA_FIELD_MAP,
   EXTRA_FIELD_IN_NUMBER,

@@ -8,8 +8,8 @@
       "@/*": ["./src/*"],
       "components": ["src/components/*"]
     },
-    "verbatimModuleSyntax": true,
-    "ignoreDeprecations": "5.0"
+    // "verbatimModuleSyntax": true,
+    // "ignoreDeprecations": "5.0"
   },
   "references": [
     {

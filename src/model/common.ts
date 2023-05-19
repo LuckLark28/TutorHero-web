@@ -51,8 +51,8 @@ export interface Bill {
   quantity: number
   duration: number
   children: string[]
-  serviceFee?: number
-  totalPrice: number
+  serviceFee?: string
+  totalPrice: string
 }
 
 export interface Attachment {

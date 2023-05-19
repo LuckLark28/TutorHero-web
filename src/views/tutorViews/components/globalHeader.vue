@@ -79,6 +79,9 @@
           <el-button link class="navi icon-navi" @click="developingNow">
             <el-icon size="22px"><Headset /></el-icon>
           </el-button>
+          <!-- <el-button plain style="margin-left: 0;" class="navi icon-navi" @click="developingNow">
+            <span style="font-size: 18px; font-weight: 400;">{{ currencyFormat(balance) }}</span>
+          </el-button> -->
           <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
               <span class="navi icon-navi">
@@ -147,8 +150,12 @@
 import { ref } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
-import { developingNow } from '@/utils'
+import { currencyFormat, developingNow, responseUnwrapper } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
+// import { walletGetBalance } from '@/api'
+// import { useWalletStore } from '@/store'
+// import { storeToRefs } from 'pinia'
+// import currency from 'currency.js'
 
 const router = useRouter()
 const loginStore = useLoginStore()
@@ -180,6 +187,16 @@ const handleCommand = (command: string) => {
       break
   }
 }
+
+// const walletStore = useWalletStore()
+// const { balance } = storeToRefs(walletStore)
+// walletGetBalance().then(res => {
+//   const data = responseUnwrapper(res)
+//   if (data) {
+//     balance.value = currency(data)
+//     walletStore.setBalance(currency(data))
+//   }
+// })
 
 const accountManageArrow = ref(false)
 const learnArrow = ref(false)

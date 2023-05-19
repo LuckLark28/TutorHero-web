@@ -1,29 +1,31 @@
-import type { PricePackageExtraFields } from './service'
+import type { PricePackageExtraFields, ServiceBasicInfo } from './service'
 import type { TutorBasicInfo } from './tutor'
 import type { UserBaseInfo } from './user'
 
 export interface Order {
+  timeCreated: number
   id: string
+
+  // 需求相关
+  demandId: string
+  demandTitle?: string
+  // 自定义报价相关
+  offerId: string
+  offerMessage: string
+
+  serviceGoods: ServiceBasicInfo
 
   customerInfo?: UserBaseInfo
   tutorInfo?: TutorBasicInfo
 
-  demandId: string
-  // 需求标题
-  demandTitle?: string
-
-  offerId: string
-  offerMessage: string
-
-  timeCreated: number
-
   timeToDeliver: number
 
+  status: number
+
+  timeClosed?: number
+
   price: string
-
   serviceFee?: number
-
-  orderStatus: number
 }
 
 export interface OrderReview {

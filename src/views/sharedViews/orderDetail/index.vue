@@ -70,7 +70,7 @@
           <div class="order-detail-item">
             <span class="order-detail-label">总共金额</span>
             <span class="order-detail-value">
-              {{ currencyFormat(orderDetail.price) }}
+              {{ currencyStrFormat(orderDetail.price) }}
             </span>
           </div>
           <div class="order-detail-item">
@@ -104,7 +104,7 @@ import orderLogTab from './orderActivityTab.vue'
 import orderDetailVue from './orderDetailTab.vue'
 // import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
-import { stringEllipsis, currencyFormat, getAssetsFile } from '@/utils'
+import { stringEllipsis, currencyStrFormat, getAssetsFile } from '@/utils'
 import type { Order, ServiceBasicInfo } from '@/model'
 import { ElMessage } from 'element-plus'
 

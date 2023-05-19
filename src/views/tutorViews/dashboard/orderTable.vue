@@ -30,7 +30,7 @@
         <el-table-column prop="timeToDeliverStr" label="交付日期" />
         <el-table-column label="成交金额">
           <template #default="scope">
-            <span>{{ currencyFormat(scope.row.price) }}</span>
+            <span>{{ currencyStrFormat(scope.row.price) }}</span>
           </template>
         </el-table-column>
         <el-table-column label="操作">
@@ -75,7 +75,7 @@ import { ref } from 'vue'
 import userPopover from '@/components/userPopover.vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order } from '@/model'
-import { currencyFormat, getAssetsFile, developingNow } from '@/utils'
+import { currencyStrFormat, getAssetsFile, developingNow } from '@/utils'
 
 const currentPage = ref(1)
 const pageSize = 10
@@ -139,9 +139,9 @@ const drawerVisble = ref(false)
 const drawerOpenOrderId = ref('')
 
 const showOrderDetailDrawer = (orderId: string) => {
-  // drawerOpenOrderId.value = orderId
-  // drawerVisble.value = true
-  developingNow()
+  drawerOpenOrderId.value = orderId
+  drawerVisble.value = true
+  // developingNow()
 }
 </script>
 

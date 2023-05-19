@@ -1,4 +1,4 @@
-import type { CustomOffer, ResponseWrapper } from '@/model'
+import type { CustomOffer, Order, ResponseWrapper } from '@/model'
 import { HTTPRequest } from '../request'
 import type { CustomOfferDTO } from './dto'
 
@@ -8,6 +8,20 @@ export function createCustomOffer(data: CustomOfferDTO): Promise<ResponseWrapper
   return httpRequest.post({
     url: '/order/custom-offer',
     data
+  })
+}
+
+export function orderCreateOrderByOffer(offerId: string): Promise<ResponseWrapper<Order>> {
+  return httpRequest.post({
+    url: `/order/`,
+    params: { offerId }
+  })
+}
+
+export function orderGetOrderPaidStatus(orderId: string): Promise<ResponseWrapper<boolean>> {
+  return httpRequest.get({
+    url: `/order/order-paid-status`,
+    params: { orderId }
   })
 }
 

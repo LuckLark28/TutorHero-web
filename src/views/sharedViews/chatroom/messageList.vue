@@ -5,7 +5,7 @@
         <div>
           <span
             class="conversation-title__nickname"
-            @click="handleUserClick(currentUser.id)"
+            @click="handleUserClick($event, currentUser.id)"
             >{{ currentUser.nickname }}</span
           >
           <el-tag :type="imStore.isOnline ? '' : 'info'">{{
@@ -30,7 +30,7 @@
           :class="_isOther(item) ? 'other' : 'self'"
           v-for="(item, index) in messages"
           :key="index"
-          @click="handleUserClick(item.senderUserId)"
+          @click="handleUserClick(currentUser.id, $event)"
         >
           <div v-if="item.messageType === 't:ChatMessage'">
             <normalMessage :message="item" />
@@ -233,8 +233,10 @@ const newMessage = (message: IAReceivedMessage) => {
   })
 }
 
-const handleUserClick = (userId: string) => {
-  window.open(`/account/profile/${userId}`, '_blank')
+const handleUserClick = (userId: string, event) => {
+  if (event.target.className === 'self' || event.target.className === 'other') {
+    window.open(`/account/profile/${userId}`, '_blank')
+  }
 }
 
 // 60 秒重新渲染发送时间
@@ -291,7 +293,6 @@ defineExpose({
     animation: show-chat-even 0.15s 1 ease-in;
     -moz-animation: show-chat-even 0.15s 1 ease-in;
     -webkit-animation: show-chat-even 0.15s 1 ease-in;
-    pointer-events: none;
   }
   .chat-status {
     margin-top: 0.3rem;

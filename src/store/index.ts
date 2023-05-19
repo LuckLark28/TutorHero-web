@@ -1,3 +1,5 @@
 export * from './login'
 export * from './service'
 export * from './im'
+export * from './wallet'
+export * from './payment'

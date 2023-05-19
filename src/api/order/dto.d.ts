@@ -13,3 +13,12 @@ export declare interface CustomOfferExtraFieldsDTO {
   fieldKey: string
   fieldValue: string
 }
+
+export declare interface OrderDTO {
+  demandId?: string
+  offerId?: string
+  customerId: string
+  tutorId: string
+  timeToDeliver: number
+  price: string
+}

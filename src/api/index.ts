@@ -13,6 +13,8 @@ export * from './IM'
 
 export * from './order/order'
 
+export * from './payment/alipay'
+
 // axios.defaults.baseURL = '/api'
 // axios.defaults.headers =
 // axios.defaults.timeout =
