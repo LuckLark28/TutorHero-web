@@ -4,6 +4,11 @@ import type { ServiceDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
 
+/**
+ * tutor 新建保存服务商品
+ * @param payload 需要保存的服务商品
+ * @returns
+ */
 export function serviceSaveServiceGoods(payload: ServiceDTO): Promise<ResponseWrapper<string>> {
   return httpRequest.post({
     url: '/service/save',
@@ -103,6 +108,11 @@ export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
   })
 }
 
+/**
+ * 拿到服务商品对应的报价套餐
+ * @param serviceGoodsId 服务商品的 id
+ * @returns
+ */
 export function serviceGetPricePackages(
   serviceGoodsId: string
 ): Promise<ResponseWrapper<ServicePricePakcages>> {

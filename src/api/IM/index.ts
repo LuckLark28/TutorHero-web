@@ -1,39 +1,29 @@
-import type { ChatMessage, ResponseWrapper } from '@/model'
-import * as RongIMLib from '@rongcloud/imlib-next'
+import type { ResponseWrapper } from '@/model'
 import { HTTPRequest } from '../request'
 
 const httpRequest = new HTTPRequest({})
 
-// 获取会话列表
-// export function getConversationList(): Promise<RongIMLib.IAsyncRes<RongIMLib.IAReceivedConversation[]>> {
-//   return RongIMLib.getConversationList()
-// }
-
-// 获取历史消息
-// export function getHistoryMessages(conversation: RongIMLib.IConversationOption, option?: RongIMLib.GetHistoryMessageOption): Promise<RongIMLib.IAsyncRes<RongIMLib.GetHistoryMessageResult>> {
-//   return RongIMLib.getHistoryMessages(conversation, option)
-// }
-
-export function imGetIMToken(userId: string, name: string): Promise<ResponseWrapper<String>> {
+/**
+ * 获取融云的 token
+ * @param userId 用户 id
+ * @param nickname 用户 昵称
+ * @returns
+ */
+export function imGetIMToken(userId: string, nickname: string): Promise<ResponseWrapper<String>> {
   return httpRequest.get({
     url: '/im/getToken',
     params: {
       userId,
-      name
+      nickname
     }
   })
 }
 
-export function imSendMessage(targetId: string, message: RongIMLib.BaseMessage<ChatMessage>) {
-  return RongIMLib.sendMessage(
-    {
-      conversationType: RongIMLib.ConversationType.PRIVATE,
-      targetId: targetId
-    },
-    message
-  )
-}
-
+/**
+ * 获取对应用户的在线情况
+ * @param userIds 用户的 id 列表
+ * @returns
+ */
 export function imGetOnlineStatus(
   userIds: string[]
 ): Promise<ResponseWrapper<{ [key: string]: boolean }>> {
@@ -45,12 +35,21 @@ export function imGetOnlineStatus(
   })
 }
 
+/**
+ * 更新用户的最后一次登录时间
+ * @returns
+ */
 export function imUpdateLastLogin(): Promise<ResponseWrapper<string>> {
   return httpRequest.put({
     url: '/im/last-login'
   })
 }
 
+/**
+ * 过去用户的最后登录时间
+ * @param userId 对应用户的 id
+ * @returns
+ */
 export function imGetLastLogin(userId: string): Promise<ResponseWrapper<number>> {
   return httpRequest.get({
     url: '/im/last-login',

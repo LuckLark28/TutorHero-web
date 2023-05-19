@@ -1,0 +1,17 @@
+import type { CustomOffer, ResponseWrapper } from '@/model'
+import { HTTPRequest } from '../request'
+import type { CustomOfferDTO } from './dto'
+
+const httpRequest = new HTTPRequest({})
+
+/**
+ * 新建自定义 offer
+ * @param data 自定义 offer 的信息
+ * @returns
+ */
+export function createCustomOffer(data: CustomOfferDTO): Promise<ResponseWrapper<CustomOffer>> {
+  return httpRequest.post({
+    url: '/order/custom-offer',
+    data
+  })
+}

@@ -13,6 +13,9 @@ export * from './tutor'
 
 const httpRequest = new HTTPRequest({})
 
+/**
+ * 获取用户的基础（公开）信息
+ */
 export function userGetUserBasicInfo(userId?: string): Promise<ResponseWrapper<UserBaseInfo>> {
   return httpRequest.get({
     url: '/user/',
@@ -22,12 +25,21 @@ export function userGetUserBasicInfo(userId?: string): Promise<ResponseWrapper<U
   })
 }
 
+/**
+ * 获取用户的详细信息
+ * @returns
+ */
 export function userGetUserDetail(): Promise<ResponseWrapper<UserDetail>> {
   return httpRequest.get({
     url: '/user/detail'
   })
 }
 
+/**
+ * 用户修改邮箱
+ * @param auth
+ * @returns
+ */
 export function userUpdateUserEmail(auth: AuthDTO): Promise<ResponseWrapper<String>> {
   return httpRequest.put({
     url: '/user/email',
@@ -35,6 +47,12 @@ export function userUpdateUserEmail(auth: AuthDTO): Promise<ResponseWrapper<Stri
   })
 }
 
+/**
+ * 用户注销账号
+ * @param leaveReasonSelect 离开的原因（选项）
+ * @param leaveReason 离开的原因（文本）
+ * @returns
+ */
 export function userWriteOff(
   leaveReasonSelect: string,
   leaveReason: string
@@ -48,12 +66,22 @@ export function userWriteOff(
   })
 }
 
+/**
+ * 获取用户的通知设置
+ * @returns
+ */
 export function userGetNotificationSetting(): Promise<ResponseWrapper<NotificationSetting>> {
   return httpRequest.get({
     url: '/user/notification-setting'
   })
 }
 
+/**
+ * 更新用户的通知设置
+ * @param key
+ * @param value
+ * @returns
+ */
 export function userUpdateNotificationSetting(
   key: string,
   value: boolean
@@ -67,6 +95,10 @@ export function userUpdateNotificationSetting(
   })
 }
 
+/**
+ * 获取用户的账户安全设置
+ * @returns
+ */
 export function userGetAccountSecuritySetting(): Promise<
   ResponseWrapper<UserAccountSecuritySetting>
 > {
@@ -76,7 +108,7 @@ export function userGetAccountSecuritySetting(): Promise<
 }
 
 /**
- * 这里没有严格遵守 RESTful API 的规范，因为这个接口的设计是为了获取多个用户的信息，所以用 post
+ * 获取多个用户的公开信息
  * @param userIds userId 的 list
  * @returns
  */

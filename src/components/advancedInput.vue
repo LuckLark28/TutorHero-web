@@ -356,8 +356,6 @@ const _renderPdf = (file: UploadUserFile) => {
     pdf.getPage(1).then((page) => {
       const pdfFirstPage = page
       const viewport = pdfFirstPage.getViewport({ scale: 0.5 })
-      console.log(document.getElementById(file.name))
-
       const canvas = document.getElementById(file.url!)?.childNodes[0] as HTMLCanvasElement
       canvas.width = viewport.width
       canvas.height = viewport.height
@@ -380,11 +378,8 @@ const _resetInputValue = () => {
 .input-box {
   position: relative;
   background-color: white;
-  // cursor: text;
   box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color));
   border-radius: var(--el-input-border-radius, var(--el-border-radius-base));
-  // transition: var(--el-transition-box-shadow);
-  // padding: 5px 11px;
   .file-upload-tip {
     margin: 2px;
     letter-spacing: 1px;

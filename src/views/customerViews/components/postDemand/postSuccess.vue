@@ -27,7 +27,7 @@
 <script lang="ts">
 import { defineComponent, ref, type PropType } from 'vue'
 import tutorCard from '../tutorCard.vue'
-import { getTutorByCategory, postInviteTutor } from '@/api'
+import { tutorGetTutorByCategory, postInviteTutor } from '@/api'
 import type { Tutor } from '@/model'
 import { responseUnwrapper } from '@/utils'
 import type { Demand } from '@/model'
@@ -51,7 +51,7 @@ export default defineComponent({
 
     const hasInvitedTutorUuids = ref<String[]>([])
 
-    getTutorByCategory(
+    tutorGetTutorByCategory(
       props.demandObject.category,
       props.demandObject.majorDirection.join(',')
     ).then((res) => {

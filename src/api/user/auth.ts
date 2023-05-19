@@ -4,6 +4,11 @@ import type { AuthDTO } from '@/api/user/dto'
 
 const httpRequest = new HTTPRequest({})
 
+/**
+ * 发送验证码
+ * @param data
+ * @returns
+ */
 export function sendVerificationCode(data: AuthDTO): Promise<ResponseWrapper<String>> {
   return httpRequest.post({
     url: '/auth/sendCode',
@@ -11,6 +16,11 @@ export function sendVerificationCode(data: AuthDTO): Promise<ResponseWrapper<Str
   })
 }
 
+/**
+ * 根据验证码完成登录
+ * @param data
+ * @returns
+ */
 export function login(data: AuthDTO): Promise<ResponseWrapper<TokenInfo>> {
   return httpRequest.post({
     url: '/auth/login',
