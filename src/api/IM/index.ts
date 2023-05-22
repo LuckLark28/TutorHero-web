@@ -14,7 +14,7 @@ export function imGetIMToken(userId: string, nickname: string): Promise<Response
     url: '/im/getToken',
     params: {
       userId,
-      nickname
+      name: nickname
     }
   })
 }

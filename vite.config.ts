@@ -53,9 +53,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://152.136.185.210:5000',
-        rewrite: (path) => path.replace(/^\/api/, ""),
-        changeOrigin: true
+        target: 'https://f48f-117-83-222-19.ngrok-free.app',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
       }
     }
   },

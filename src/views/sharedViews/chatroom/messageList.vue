@@ -5,7 +5,7 @@
         <div>
           <span
             class="conversation-title__nickname"
-            @click="handleUserClick($event, currentUser.id)"
+            @click="handleUserClick(currentUser.id, $event)"
             >{{ currentUser.nickname }}</span
           >
           <el-tag :type="imStore.isOnline ? '' : 'info'">{{
@@ -233,8 +233,9 @@ const newMessage = (message: IAReceivedMessage) => {
   })
 }
 
-const handleUserClick = (userId: string, event) => {
-  if (event.target.className === 'self' || event.target.className === 'other') {
+const handleUserClick = (userId: string, event: MouseEvent) => {
+  const eventTarget = event.target as Element
+  if (eventTarget.className === 'self' || eventTarget.className === 'other') {
     window.open(`/account/profile/${userId}`, '_blank')
   }
 }

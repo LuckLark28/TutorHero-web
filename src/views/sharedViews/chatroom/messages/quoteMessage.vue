@@ -72,7 +72,7 @@
             type="primary"
             size="large"
             style="margin-top: 1rem"
-            v-if="message.expansion?.status == '0' && isOther"
+            v-if="message.expansion?.readStatus == '0' && isOther"
             @click="openPaymentDialog(message.content)"
             >接受报价</el-button
           >
@@ -80,11 +80,11 @@
             type="warning"
             size="large"
             style="margin-top: 1rem"
-            v-else-if="message.expansion?.status == '0' && !isOther"
+            v-else-if="message.expansion?.readStatus == '0' && !isOther"
             @click="openPaymentDialog(message.content)"
             >修改报价</el-button
           >
-          <div v-else-if="message.expansion?.status == '1'">
+          <div v-else-if="message.expansion?.readStatus == '1'">
             <el-button type="info" disabled size="large" style="margin-top: 1rem"
               >已成交</el-button
             >

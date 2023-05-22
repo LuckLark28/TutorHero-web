@@ -18,7 +18,7 @@ const httpRequest = new HTTPRequest({})
  */
 export function userGetUserBasicInfo(userId?: string): Promise<ResponseWrapper<UserBaseInfo>> {
   return httpRequest.get({
-    url: '/user/',
+    url: '/user',
     params: {
       userId
     }
