@@ -1,7 +1,5 @@
 <template>
   <div>
-    <tutorGlobalHeader v-if="userInfo.isTutor" />
-    <customerGlobalHeader v-else />
     <el-card class="chatroom-card">
       <div class="chatroom-card__main">
         <el-row>
@@ -38,9 +36,6 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
-import tutorGlobalHeader from '@/views/tutorViews/components/globalHeader.vue'
-import { useLoginStore } from '@/store'
 import advancedInput from '@/components/advancedInput.vue'
 import { useRouter } from 'vue-router'
 import conversationList from './conversationList.vue'
@@ -50,9 +45,6 @@ import { storeToRefs } from 'pinia'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 import rightDashBoard from './rightDashBoard.vue'
 import * as RongIMLib from '@rongcloud/imlib-next'
-
-const loginStore = useLoginStore()
-const userInfo = loginStore.userInfo
 
 const imStore = useIMStore()
 const { currentUser } = storeToRefs(imStore)

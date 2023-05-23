@@ -1,6 +1,5 @@
 <template>
   <div>
-    <globalHeader />
     <el-container style="width: 80%; margin: 0 auto">
       <el-aside width="20rem">
         <leftTopTutorInfo />
@@ -14,7 +13,6 @@
 </template>
 
 <script setup lang="ts">
-import globalHeader from '../components/globalHeader.vue'
 import leftTopTutorInfo from './leftTopTutorInfo.vue'
 import messageBox from './messageBox.vue'
 import orderTable from './orderTable.vue'

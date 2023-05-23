@@ -9,7 +9,7 @@
           <el-button link class="navi" :underline="false" @click="developingNow">
             邀请领现金
           </el-button>
-          <el-popover trigger="click">
+          <!-- <el-popover trigger="click">
             <template #reference>
               <span class="navi icon-navi">
                 <el-icon size="22px"><Bell /></el-icon>
@@ -18,16 +18,16 @@
             </template>
 
             开发中，暂无内容
-          </el-popover>
+          </el-popover> -->
           <chatBoxPopover />
-          <el-button link class="navi" :underline="false" @click="developingNow">Orders</el-button>
-          <el-link
+          <el-button link class="navi" :underline="false" @click="developingNow">我的订单</el-button>
+          <el-button
+            link
             class="navi"
-            :underline="false"
             type="primary"
-            href="/tutor/dashboard"
+            @click="switchToTutor"
             v-if="userInfo.isTutor"
-            >切换到 Tutor</el-link
+            >切换到 Tutor</el-button
           >
           <el-dropdown trigger="click" style="cursor: pointer" @command="handleCommand">
             <span>
@@ -117,18 +117,12 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
     count: 100
   }).then((res) => {
     if (res.data) {
-      // let chatMessageUnread = 0
       const conversationList = res.data.sort(
         (a, b) => (b.latestMessage?.sentTime || 0) - (a.latestMessage?.sentTime || 0)
       )
       imStore.setConversationList(conversationList)
-      // conversationList.forEach((e) => {
-      //   chatMessageUnread += e.unreadMessageCount || 0
-      // })
-      // imStore.setUnreadMessageCount(chatMessageUnread)
       const userIds = conversationList.slice(0, 20).map((item) => item.targetId)
       const conversationUserIdMap: Map<string, UserBaseInfo> = new Map()
-      // const conversationOnlineMap: Map<string, boolean> = new Map()
       if (userIds && userIds.length > 0) {
         // 第一步，获取会话列表对应的用户信息
         userGetPublicInfos(userIds).then((res) => {
@@ -144,6 +138,11 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
     }
   })
 })
+
+const switchToTutor = () => {
+  loginStore.setCurrentRole('tutor')
+  router.push('/tutor/dashboard')
+}
 </script>
 
 <style scoped lang="less">
@@ -170,6 +169,7 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
       font-size: 1rem;
       font-weight: bold;
       margin-right: 1.2rem;
+      margin-left: 0;
     }
     .icon-navi {
       color: var(--el-text-color-regular);

@@ -11,7 +11,7 @@ const httpRequest = new HTTPRequest({})
  */
 export function imGetIMToken(userId: string, nickname: string): Promise<ResponseWrapper<String>> {
   return httpRequest.get({
-    url: '/im/getToken',
+    url: '/business/im/getToken',
     params: {
       userId,
       name: nickname
@@ -28,7 +28,7 @@ export function imGetOnlineStatus(
   userIds: string[]
 ): Promise<ResponseWrapper<{ [key: string]: boolean }>> {
   return httpRequest.get({
-    url: '/im/online_status',
+    url: '/business/im/online_status',
     params: {
       userIds
     }
@@ -41,7 +41,7 @@ export function imGetOnlineStatus(
  */
 export function imUpdateLastLogin(): Promise<ResponseWrapper<string>> {
   return httpRequest.put({
-    url: '/im/last-login'
+    url: '/business/im/last-login'
   })
 }
 
@@ -52,7 +52,7 @@ export function imUpdateLastLogin(): Promise<ResponseWrapper<string>> {
  */
 export function imGetLastLogin(userId: string): Promise<ResponseWrapper<number>> {
   return httpRequest.get({
-    url: '/im/last-login',
+    url: '/business/im/last-login',
     params: {
       userId
     }

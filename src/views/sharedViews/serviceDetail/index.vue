@@ -49,7 +49,6 @@ import pricePackage from './pricePackage.vue'
 // import navigator from './navigator.vue'
 
 const router = useRouter()
-
 const serviceGoodsId = router.currentRoute.value.params.id as string
 
 const serviceGoods = ref<Service>()

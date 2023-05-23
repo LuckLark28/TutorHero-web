@@ -1,6 +1,5 @@
 <template>
   <div>
-    <globalHeader />
     <div class="wrapper">
       <el-tabs
         tab-position="left"
@@ -31,7 +30,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import accountInfo from './accountInfo.vue'
 import notificationSetting from './notificationSetting.vue'
 import paymentSetting from './paymentSetting.vue'

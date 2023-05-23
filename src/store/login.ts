@@ -12,6 +12,7 @@ import type { UserBaseInfo, NotificationSetting } from '@/model'
 import { defineStore } from 'pinia'
 import { getAssetsFile } from '@/utils'
 import * as RongIMLib from '@rongcloud/imlib-next'
+import { ElMessage } from 'element-plus'
 
 export const useLoginStore = defineStore('login', {
   state: () => ({
@@ -33,6 +34,7 @@ export const useLoginStore = defineStore('login', {
     },
     IMToken: '',
     showLoginDialog: false,
+    currentRole: <string | null>null
   }),
   getters: {},
   actions: {
@@ -40,12 +42,15 @@ export const useLoginStore = defineStore('login', {
       // 先登录 拿到 accessToken 和 refreshToken
       const data = responseUnwrapper(await login(payload))
       if (data) {
+        ElMessage.success('登录成功')
         localStorage.setItem('accessToken', data.accessToken)
         localStorage.setItem('refreshToken', data.refreshToken)
         // 拿到 userInfo 和 notificationSetting
         const userInfo = responseUnwrapper(await userGetSelfUserBasicInfo())
         const notificationSetting = responseUnwrapper(await userGetNotificationSetting())
         if (userInfo) {
+          localStorage.setItem('currentRole', 'customer')
+          this.currentRole = 'customer'
           localStorage.setItem('userInfo', JSON.stringify(userInfo))
           this.userInfo = userInfo
           // 拿到 IM 的token
@@ -63,6 +68,7 @@ export const useLoginStore = defineStore('login', {
     },
     loadUserInfoFromCache() {
       const userInfo = localStorage.getItem('userInfo')
+      this.currentRole = localStorage.getItem('currentRole')
       if (userInfo) {
         this.userInfo = JSON.parse(userInfo)
         if (this.userInfo.avatar === '') {
@@ -107,6 +113,10 @@ export const useLoginStore = defineStore('login', {
     },
     setShowLoginDialog(value: boolean) {
       this.showLoginDialog = value
+    },
+    setCurrentRole(value: string) {
+      this.currentRole = value
+      localStorage.setItem('currentRole', value)
     }
   }
 })

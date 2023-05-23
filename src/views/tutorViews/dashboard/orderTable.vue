@@ -103,7 +103,7 @@ for (let i = 0; i < 10; i++) {
     timeToDeliver: 1679722674855,
     timeCreated: 1679722674855,
     price: '50',
-    orderStatus: 1
+    status: 1
   })
 }
 

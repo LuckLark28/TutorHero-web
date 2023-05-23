@@ -64,7 +64,7 @@
       <div>
         <div class="navi-group">
           <el-button link class="navi" @click="developingNow"> 邀请小伙伴 </el-button>
-          <el-popover trigger="click">
+          <!-- <el-popover trigger="click">
             <template #reference>
               <span class="navi icon-navi">
                 <el-badge is-dot class="item">
@@ -74,7 +74,7 @@
             </template>
 
             消息通知，开发中，暂无内容
-          </el-popover>
+          </el-popover> -->
           <chatBoxPopover />
           <el-button link class="navi icon-navi" @click="developingNow">
             <el-icon size="22px"><Headset /></el-icon>
@@ -100,7 +100,7 @@
                 <el-button
                   style="width: 80%; margin: 0.5rem auto"
                   type="primary"
-                  @click="router.push('/home')"
+                  @click="switchToCustomer"
                   >切换到用户端</el-button
                 >
               </el-row>
@@ -200,6 +200,11 @@ const handleCommand = (command: string) => {
 
 const accountManageArrow = ref(false)
 const learnArrow = ref(false)
+
+const switchToCustomer = () => {
+  loginStore.setCurrentRole('customer')
+  router.push('/home')
+}
 
 const logout = () => {
   loginStore.clearAll()

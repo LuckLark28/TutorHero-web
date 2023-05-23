@@ -11,7 +11,7 @@ const httpRequest = new HTTPRequest({})
  */
 export function sendVerificationCode(data: AuthDTO): Promise<ResponseWrapper<String>> {
   return httpRequest.post({
-    url: '/auth/sendCode',
+    url: '/user/ua/auth/sendCode',
     data
   })
 }
@@ -23,7 +23,7 @@ export function sendVerificationCode(data: AuthDTO): Promise<ResponseWrapper<Str
  */
 export function login(data: AuthDTO): Promise<ResponseWrapper<TokenInfo>> {
   return httpRequest.post({
-    url: '/auth/login',
+    url: '/user/ua/auth/login',
     data
   })
 }

@@ -1,9 +1,5 @@
 <template>
   <div>
-    <div>
-      <customerGlobalHeader v-if="!userInfo.isTutor" />
-      <tutorGlobalHeader v-else />
-    </div>
     <subheader v-if="!userInfo.isTutor" />
     <div style="width: 80%; margin: 2rem auto">
       <el-container v-if="currentProfileUser">
@@ -25,8 +21,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
-import tutorGlobalHeader from '@/views/tutorViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import basicProfile from './basicProfile.vue'
 // import caseGallery from './caseGallery.vue'

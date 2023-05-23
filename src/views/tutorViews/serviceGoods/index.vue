@@ -227,7 +227,7 @@ const preview = (id: string) => {
 }
 
 const edit = (id: string) => {
-  window.open('publish-service?id=' + id, '_blank')
+  window.open('/tutor/publish-service?id=' + id, '_blank')
 }
 
 const pause = (id: string) => {

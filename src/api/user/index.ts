@@ -27,7 +27,7 @@ export function userGetUserBasicInfo(userId: string): Promise<ResponseWrapper<Us
 
 export function userGetSelfUserBasicInfo(): Promise<ResponseWrapper<UserBaseInfo>> {
   return httpRequest.get({
-    url: '/user'
+    url: '/user/'
   })
 }
 
@@ -64,7 +64,7 @@ export function userWriteOff(
   leaveReason: string
 ): Promise<ResponseWrapper<String>> {
   return httpRequest.delete({
-    url: '/user',
+    url: '/user/',
     params: {
       leaveReasonSelect,
       leaveReason

@@ -52,14 +52,17 @@
         </el-tabs>
       </div>
       <div style="display: flex; justify-content: center; margin-top: 1rem">
-        <el-button type="primary" size="large" style="width: 200px" @click="handleContact"> 立刻沟通 </el-button>
+        <el-button
+          :type="isMyService ? 'warning' : 'primary'" size="large" style="width: 200px" @click="handleContact">
+          {{ isMyService ? '修改商品' : '立即联系' }}
+        </el-button>
       </div>
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import type { PropType } from 'vue'
 import type {
   ServicePricePakcages,
@@ -75,6 +78,10 @@ import {
   HOMEWORK_EXTRA_FIELDS
 } from '@/constants'
 import { useLoginStore } from '@/store'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+const serviceGoodsId = router.currentRoute.value.params.id as string
 
 const props = defineProps({
   pricePakcages: {
@@ -112,11 +119,21 @@ if (props.pricePakcages.standard) {
 }
 
 const loginStore = useLoginStore()
+
+const isMyService = computed(() => {
+  return loginStore.userInfo.id === props.tutorId
+})
+
 const handleContact = () => {
-  if (loginStore.userInfo.id) {
-    window.open(`/chatroom?with=${props.tutorId}`, '_blank')
+  if (isMyService.value) {
+    loginStore.setCurrentRole('tutor')
+    window.open('/tutor/publish-service?id=' + serviceGoodsId, '_blank')
   } else {
-    loginStore.setShowLoginDialog(true)
+    if (loginStore.userInfo.id) {
+      window.open(`/chatroom?with=${props.tutorId}`, '_blank')
+    } else {
+      loginStore.setShowLoginDialog(true)
+    }
   }
 }
 </script>
