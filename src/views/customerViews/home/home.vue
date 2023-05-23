@@ -7,9 +7,9 @@
     <goodsCardLayout class="block-in-main" :services="services">
       <template #header>
         <div style="display: flex; justify-content: space-between;">
-          <div style="display: flex;">
-            <el-button link style="font-size: 1.8rem;" type="primary">申请文书</el-button>
-            <span style="align-items: center;">不会写？学长学姐帮你写！</span>
+          <div style="display: flex; align-items: center;">
+            <el-button link style="font-size: 1.8rem;" type="primary">留学申请</el-button>
+            <!-- <span>不会写？学长学姐帮你写！</span> -->
           </div>
           <textActionButton
             style="font-size: 1.2rem"
@@ -26,9 +26,9 @@
     <goodsPlainLayout class="block-in-main" :services="services">
       <template #header>
         <div style="display: flex; justify-content: space-between;">
-          <div style="display: flex;">
-            <el-button link style="font-size: 1.8rem;" type="primary">作业</el-button>
-            <span style="display: inline-flex; align-items: center;">搞不定？TutorHero 来帮忙！</span>
+          <div style="display: flex; align-items: center;">
+            <el-button link style="font-size: 1.8rem;" type="primary">作业辅导</el-button>
+            <!-- <span>搞不定？TutorHero 来帮忙！</span> -->
           </div>
           <textActionButton
             style="font-size: 1.2rem"
@@ -45,9 +45,9 @@
     <goodsCardLayout class="block-in-main" :title="'海外课程辅导'" :services="services">
       <template #header>
         <div style="display: flex; justify-content: space-between;">
-          <div style="display: flex;">
-            <el-button link style="font-size: 1.8rem;" type="primary">海外课程辅导</el-button>
-            <!-- <span style="align-items: center;"> 上课听不懂？不存在的！</span> -->
+          <div style="display: flex; align-items: center;">
+            <el-button link style="font-size: 1.8rem;" type="primary">课程辅导</el-button>
+            <!-- <span>学不懂？不存在的！</span> -->
           </div>
           <textActionButton
             style="font-size: 1.2rem"
@@ -96,6 +96,4 @@ serviceGetHomeRecommendedService().then((res) => {
 })
 </script>
 
-<style scoped lang="less">
-// @import url('~@/assets/base.less');
-</style>
+<style scoped lang="less"></style>

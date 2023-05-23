@@ -23,6 +23,14 @@ const commonRoutes: RouteRecordRaw[] = [
     meta: {
       needAuth: false
     }
+  },
+  {
+    path: '/about-us',
+    name: 'about-us',
+    component: () => import('@/views/customerViews/landing/about-us.vue'),
+    meta: {
+      needAuth: false
+    }
   }
 ]
 

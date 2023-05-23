@@ -3,11 +3,11 @@
     <div class="header">
       <el-button link class="title" :underline="false" @click="routerTo('/home')">TutorHero</el-button>
       <div>
-        <el-space class="navi-group" :size="30">
+        <el-space class="navi-group" :size="40">
           <el-button link class="navi" @click="routerTo('/home')">首页</el-button>
           <el-button link class="navi" @click="developingNow">留学资料库</el-button>
           <el-button link class="navi" @click="routerTo('/become-tutor')">成为 tutor</el-button>
-          <el-button link class="navi" @click="developingNow">关于我们</el-button>
+          <el-button link class="navi" @click="routerTo('/about-us')">关于我们</el-button>
           <el-button class="login-button" type="primary" @click="toggleLoginDialog">
             登录/注册
           </el-button>
