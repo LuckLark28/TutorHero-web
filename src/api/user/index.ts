@@ -16,12 +16,18 @@ const httpRequest = new HTTPRequest({})
 /**
  * 获取用户的基础（公开）信息
  */
-export function userGetUserBasicInfo(userId?: string): Promise<ResponseWrapper<UserBaseInfo>> {
+export function userGetUserBasicInfo(userId: string): Promise<ResponseWrapper<UserBaseInfo>> {
   return httpRequest.get({
-    url: '/user',
+    url: '/user/ua',
     params: {
       userId
     }
+  })
+}
+
+export function userGetSelfUserBasicInfo(): Promise<ResponseWrapper<UserBaseInfo>> {
+  return httpRequest.get({
+    url: '/user'
   })
 }
 
@@ -58,7 +64,7 @@ export function userWriteOff(
   leaveReason: string
 ): Promise<ResponseWrapper<String>> {
   return httpRequest.delete({
-    url: '/user/',
+    url: '/user',
     params: {
       leaveReasonSelect,
       leaveReason
@@ -114,7 +120,7 @@ export function userGetAccountSecuritySetting(): Promise<
  */
 export function userGetPublicInfos(userIds: string[]): Promise<ResponseWrapper<UserBaseInfo[]>> {
   return httpRequest.get({
-    url: '/user/public-infos',
+    url: '/user/ua/public-infos',
     params: {
       userIds
     }

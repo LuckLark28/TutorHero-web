@@ -9,7 +9,7 @@ export function universityGetAllUniversityList(
   query: string
 ): Promise<ResponseWrapper<UniversityBasicInfo[]>> {
   return httpRequest.get({
-    url: '/university/list-basic-info-by-name',
+    url: '/university/ua/list-basic-info-by-name',
     params: {
       name: query
     }
@@ -20,7 +20,7 @@ export function universityGetBasicInfo(
   universityId: string
 ): Promise<ResponseWrapper<UniversityBasicInfo>> {
   return httpRequest.get({
-    url: `/university/basic-info`,
+    url: `/university/ua/basic-info`,
     params: {
       universityId
     }

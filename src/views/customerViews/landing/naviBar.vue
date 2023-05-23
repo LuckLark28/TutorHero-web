@@ -1,40 +1,43 @@
 <template>
   <div class="wrapper">
-    <el-row class="header">
-      <el-col :span="4">
-        <el-link class="title" :underline="false">TutorHero</el-link>
-      </el-col>
-      <el-col :span="18">
-        <el-row justify="end" class="navi-group">
-          <el-col :span="4">
-            <el-link class="navi" href="/">首页</el-link>
-          </el-col>
-          <el-col :span="4">
-            <el-button link class="navi" @click="developingNow">留学资料库</el-button>
-          </el-col>
-          <el-col :span="4">
-            <el-link class="navi" href="/become-tutor">成为 tutor</el-link>
-          </el-col>
-        </el-row>
-      </el-col>
-      <el-col :span="2">
-        <el-row style="padding: 0.8rem 0">
-          <el-button size="large" class="login-button" round @click="toggleLoginDialog">
+    <div class="header">
+      <el-button link class="title" :underline="false" @click="routerTo('/home')">TutorHero</el-button>
+      <div>
+        <el-space class="navi-group" :size="30">
+          <el-button link class="navi" @click="routerTo('/home')">首页</el-button>
+          <el-button link class="navi" @click="developingNow">留学资料库</el-button>
+          <el-button link class="navi" @click="routerTo('/become-tutor')">成为 tutor</el-button>
+          <el-button link class="navi" @click="developingNow">关于我们</el-button>
+          <el-button class="login-button" type="primary" @click="toggleLoginDialog">
             登录/注册
           </el-button>
-        </el-row>
-      </el-col>
-    </el-row>
+        </el-space>
+      </div>
+    </div>
+    <login @handleCloseDialog="handleLoginDialogClosed" v-if="showLoginDialog" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { developingNow } from '@/utils'
+import login from '@/views/customerViews/login/index.vue'
+import { useRouter } from 'vue-router'
+import { useLoginStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
-const emit = defineEmits(['toggleLoginDialog'])
+const loginStore = useLoginStore()
+const { showLoginDialog } = storeToRefs(loginStore)
+
+const router = useRouter()
+const routerTo = (path: string) => {
+  router.push(path)
+}
 
 const toggleLoginDialog = () => {
-  emit('toggleLoginDialog')
+  loginStore.setShowLoginDialog(true)
+}
+const handleLoginDialogClosed = () => {
+  loginStore.setShowLoginDialog(false)
 }
 </script>
 
@@ -43,31 +46,33 @@ const toggleLoginDialog = () => {
 .wrapper {
   height: 100%;
   background-color: white;
-  box-shadow: 0px 1px 10px gray;
+  border-bottom: 1px solid gray;
 }
 .header {
   width: 80%;
-  margin: 0 auto;
-  height: 100%;
-  line-height: 100%;
+  max-width: 1440px;
+  margin: 8px auto;
+  display: flex;
+  justify-content: space-between;
 
   .title {
     height: 100%;
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     font-weight: 900;
+    line-height: 2.5rem;
   }
   .navi-group {
     height: 100%;
     .navi {
-      height: 100%;
       font-size: 1.2rem;
       font-weight: bold;
     }
   }
 
   .login-button {
-    width: 10rem;
-    font-size: 1rem;
+    width: 7rem;
+    height: 2.5rem;
+    font-size: 1.1rem;
   }
 }
 </style>

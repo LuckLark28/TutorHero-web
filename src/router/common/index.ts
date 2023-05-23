@@ -5,6 +5,25 @@ import serviceRoutes from './serviceGoods'
 /**
  * tutor 和 customer 公用的一些页面，都需要登录鉴权
  */
-const commonRoutes: RouteRecordRaw[] = [...accountRoutes, ...serviceRoutes]
+const commonRoutes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    name: 'landing',
+    redirect: '/home',
+    meta: {
+      needAuth: false
+    }
+  },
+  ...accountRoutes,
+  ...serviceRoutes,
+  {
+    path: '/error',
+    name: 'error',
+    component: () => import('@/views/customerViews/landing/index.vue'),
+    meta: {
+      needAuth: false
+    }
+  }
+]
 
 export default commonRoutes

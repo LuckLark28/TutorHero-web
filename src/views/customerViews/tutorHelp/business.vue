@@ -1,6 +1,5 @@
 <template>
   <div v-if="load">
-    <globalHeader />
     <subheader />
     <div class="content-wrapper">
       <div class="bread-crumb">
@@ -46,8 +45,6 @@
 import { ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight } from '@element-plus/icons-vue'
-
-import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import goodsPagination from '@/views/customerViews/components/serviceGoods/goodsPagination.vue'

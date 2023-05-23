@@ -176,7 +176,7 @@ import globalHeader from '../components/globalHeader.vue'
 import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper, stringEllipsis } from '@/utils'
 import {
-  serviceGetServiceGoodsByTutor,
+  serviceGetSelfServiceGoods,
   servicePauseGoods,
   serviceOnSaleGoods,
   servicePublishGoods
@@ -299,7 +299,7 @@ const resetAll = () => {
 
 const loadData = () => {
   resetAll()
-  serviceGetServiceGoodsByTutor().then((res) => {
+  serviceGetSelfServiceGoods().then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       allTableData.value = data

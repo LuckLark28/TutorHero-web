@@ -52,7 +52,7 @@
         </el-tabs>
       </div>
       <div style="display: flex; justify-content: center; margin-top: 1rem">
-        <el-button type="primary" size="large" style="width: 200px"> 立刻沟通 </el-button>
+        <el-button type="primary" size="large" style="width: 200px" @click="handleContact"> 立刻沟通 </el-button>
       </div>
     </el-card>
   </div>
@@ -74,6 +74,7 @@ import {
   TUTORIAL_EXTRA_FIELDS,
   HOMEWORK_EXTRA_FIELDS
 } from '@/constants'
+import { useLoginStore } from '@/store'
 
 const props = defineProps({
   pricePakcages: {
@@ -82,6 +83,10 @@ const props = defineProps({
   },
   businessType: {
     type: String as PropType<'课程辅导' | '留学申请' | '作业辅导'>,
+    required: true
+  },
+  tutorId: {
+    tyepe: String,
     required: true
   }
 })
@@ -104,6 +109,15 @@ const packages = ref<(SingleServicePricePackage & PricePackageExtraFields)[]>([
 if (props.pricePakcages.standard) {
   packages.value.push(props.pricePakcages.standard!)
   packages.value.push(props.pricePakcages.premium!)
+}
+
+const loginStore = useLoginStore()
+const handleContact = () => {
+  if (loginStore.userInfo.id) {
+    window.open(`/chatroom?with=${props.tutorId}`, '_blank')
+  } else {
+    loginStore.setShowLoginDialog(true)
+  }
 }
 </script>
 

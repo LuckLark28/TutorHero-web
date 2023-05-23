@@ -1,8 +1,5 @@
 <template>
   <div>
-    <tutorGlobalHeader v-if="userInfo.isTutor" />
-    <customerGlobalHeader v-else />
-    <!-- <navigator /> -->
     <div class="wrapper">
       <el-skeleton v-if="loading" :rows="10" animated style="margin-top: 2rem">
         <template #template>
@@ -31,6 +28,7 @@
             v-if="serviceGoods?.pricePackages.basic.name"
             :business-type="serviceGoods.businessType"
             :price-pakcages="serviceGoods.pricePackages"
+            :tutor-id="serviceGoods.tutorId"
             style="position: sticky; top: 2rem"
           />
         </div>
@@ -42,9 +40,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useLoginStore } from '@/store'
-import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
-import tutorGlobalHeader from '@/views/tutorViews/components/globalHeader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import type { Service } from '@/model'
 import { useRouter } from 'vue-router'
@@ -57,16 +52,11 @@ const router = useRouter()
 
 const serviceGoodsId = router.currentRoute.value.params.id as string
 
-const loginStore = useLoginStore()
-const userInfo = loginStore.userInfo
-
 const serviceGoods = ref<Service>()
 
 const loading = ref(true)
 serviceGetServiceGoods(serviceGoodsId).then((res) => {
   const data = res.data
-  console.log(res)
-
   if (data) {
     serviceGoods.value = data
     loading.value = false

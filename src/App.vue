@@ -1,4 +1,6 @@
 <template>
+  <loginGlobalHeader v-if="userInfo.id" />
+  <naviBar v-else />
   <el-config-provider :locale="zhCn">
     <RouterView />
   </el-config-provider>
@@ -8,6 +10,13 @@
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
+import { useLoginStore } from '@/store'
+import { storeToRefs } from 'pinia'
+import loginGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
+import naviBar from '@/views/customerViews/landing/naviBar.vue'
+
+const loginStore = useLoginStore()
+const { userInfo } = storeToRefs(loginStore)
 
 onMounted(() => {
   const width = document.body.clientWidth

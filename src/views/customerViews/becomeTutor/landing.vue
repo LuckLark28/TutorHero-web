@@ -1,7 +1,5 @@
 <template>
   <div>
-    <globalHeader v-if="userInfo.id" />
-    <naviBar v-else />
     <div class="banner">
       <video
         src="https://sg.fiverrcdn.com/packages_lp/cover_video.mp4"
@@ -117,8 +115,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import naviBar from '@/views/customerViews/landing/naviBar.vue'
-import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import login from '@/views/customerViews/login/index.vue'
 import { getAssetsFile } from '@/utils'
 

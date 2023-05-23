@@ -29,18 +29,28 @@ export function servicePublishGoods(serviceGoodsId: string): Promise<ResponseWra
 }
 
 /**
- * 拿到某一个 tutor 用户的所有服务商品
+ * 拿到某一个 tutor 用户的在售服务商品
  * @param tutorId
  * @param status 服务商品的状态，@see SERVICE_GOODS_STATUS
  * @returns
  */
-export function serviceGetServiceGoodsByTutor(
-  tutorId?: string,
-  status?: number
-): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+export function serviceGetServiceGoodsByTutor(tutorId: string,): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+  return httpRequest.get({
+    url: '/service/ua/list-by-tutor',
+    params: { status, tutorId }
+  })
+}
+
+/**
+ * 拿到某一个 tutor 自己的所有服务商品
+ * @param tutorId
+ * @param status 服务商品的状态，@see SERVICE_GOODS_STATUS
+ * @returns
+ */
+export function serviceGetSelfServiceGoods(status?: number): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
     url: '/service/list-by-tutor',
-    params: { status, tutorId }
+    params: { status }
   })
 }
 
@@ -51,7 +61,7 @@ export function serviceGetServiceGoodsByTutor(
  */
 export function serviceGetServiceGoods(serviceGoodsId: string): Promise<ResponseWrapper<Service>> {
   return httpRequest.get({
-    url: '/service',
+    url: '/service/ua',
     params: { id: serviceGoodsId }
   })
 }
@@ -85,7 +95,7 @@ export function serviceOnSaleGoods(serviceGoodsId: string): Promise<ResponseWrap
  */
 export function serviceGetHomeRecommendedService(): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
-    url: '/service/home-recommend'
+    url: '/service/ua/home-recommend'
   })
 }
 
@@ -100,7 +110,7 @@ export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
   businessType: string
 ): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
-    url: '/service/list-by-course-category-and-business-type',
+    url: '/service/ua/list-by-course-category-and-business-type',
     params: {
       courseCategoryId,
       businessType
@@ -117,7 +127,7 @@ export function serviceGetPricePackages(
   serviceGoodsId: string
 ): Promise<ResponseWrapper<ServicePricePakcages>> {
   return httpRequest.get({
-    url: '/service/price-package',
+    url: '/service/ua/price-package',
     params: { serviceGoodsId }
   })
 }

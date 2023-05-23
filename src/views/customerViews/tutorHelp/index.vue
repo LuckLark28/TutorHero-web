@@ -1,6 +1,5 @@
 <template>
   <div>
-    <globalHeader />
     <subheader />
     <div class="wrapper">
       <div class="banner">
@@ -42,7 +41,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import globalHeader from '@/views/customerViews/components/globalHeader.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/goodsPlainLayout.vue'

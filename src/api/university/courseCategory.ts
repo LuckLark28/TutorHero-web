@@ -5,7 +5,7 @@ const httpRequest = new HTTPRequest({})
 
 export function universityGetAllCourseCategories(): Promise<ResponseWrapper<CourseCategory[]>> {
   return httpRequest.get({
-    url: '/university/course-category/tree'
+    url: '/university/ua/course-category/tree'
   })
 }
 
@@ -13,7 +13,7 @@ export function courseGetCourseCategoriesByLevel(
   level: number
 ): Promise<ResponseWrapper<CourseCategory[]>> {
   return httpRequest.get({
-    url: '/university/course-category/by-level',
+    url: '/university/ua/course-category/by-level',
     params: {
       level
     }
@@ -24,7 +24,7 @@ export function courseGetCourseCategoryById(
   courseCategoryId: string
 ): Promise<ResponseWrapper<CourseCategory>> {
   return httpRequest.get({
-    url: '/university/course-category/by-id',
+    url: '/university/ua/course-category/by-id',
     params: {
       id: courseCategoryId
     }

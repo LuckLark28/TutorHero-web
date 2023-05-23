@@ -28,13 +28,13 @@
 import type { ServiceBasicInfo } from '@/model'
 import { currencyStrFormat, stringEllipsis, responseUnwrapper } from '@/utils'
 import { ref } from 'vue'
-import { serviceGetServiceGoodsByTutor } from '@/api'
+import { serviceGetSelfServiceGoods } from '@/api'
 import { SERVICE_GOODS_STATUS } from '@/constants'
 
 const emits = defineEmits(['nextStep'])
 
 const serviceGoods = ref<ServiceBasicInfo[]>([])
-serviceGetServiceGoodsByTutor(undefined, SERVICE_GOODS_STATUS.ON_SALE).then((res) => {
+serviceGetSelfServiceGoods(SERVICE_GOODS_STATUS.ON_SALE).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     serviceGoods.value = data

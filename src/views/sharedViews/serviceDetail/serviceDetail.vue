@@ -60,7 +60,7 @@
     <div class="about-tutor">
       <h2>关于这个 tutor</h2>
       <div class="about-tutor__title">
-        <el-avatar :src="tutor?.avatar" :size="100" />
+        <el-avatar :src="tutor?.avatar" :size="90" />
         <div class="about-tutor__title__nickname">
           <div style="margin: 0.7rem 0">
             {{ tutor?.nickname }}
@@ -74,7 +74,7 @@
             <span class="tutor-item-label">最高学历: </span>
             <p class="tutor-item-value">
               {{ tutorEducation?.universityBasicInfo.chineseName }} -
-              {{ tutorEducation && DEGREE_MAP[tutorEducation.degree] }} -
+              {{ tutorEducation && tutorEducation.degree }} -
               {{ tutorEducation && tutorEducation.endTime * 1000 > Date.now() ? '在读' : '毕业' }}
             </p>
           </el-col>
@@ -200,7 +200,7 @@ import type {
   Tutor,
   TutorEducation
 } from '@/model'
-import { TUTOR_LEVEL, DEGREE_MAP, SERVICE_TYPE_URL_MAP } from '@/constants'
+import { TUTOR_LEVEL, SERVICE_TYPE_URL_MAP } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
 import { responseUnwrapper, tsToStr } from '@/utils'
@@ -366,6 +366,7 @@ const reviews = ref<ServiceGoodsReview>()
     }
   }
   .about-tutor__content {
+    margin-top: 1rem;
     .tutor-item-label {
       color: var(--el-color-info-dark-2);
     }

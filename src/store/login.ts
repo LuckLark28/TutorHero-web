@@ -1,7 +1,7 @@
 import type { AuthDTO } from '@/api/user/dto'
 import { login } from '@/api/user/auth'
 import {
-  userGetUserBasicInfo,
+  userGetSelfUserBasicInfo,
   userGetNotificationSetting,
   imGetIMToken,
   imUpdateLastLogin
@@ -31,7 +31,8 @@ export const useLoginStore = defineStore('login', {
       allowRealTimeMessage: false,
       allowAudio: false
     },
-    IMToken: ''
+    IMToken: '',
+    showLoginDialog: false,
   }),
   getters: {},
   actions: {
@@ -42,7 +43,7 @@ export const useLoginStore = defineStore('login', {
         localStorage.setItem('accessToken', data.accessToken)
         localStorage.setItem('refreshToken', data.refreshToken)
         // 拿到 userInfo 和 notificationSetting
-        const userInfo = responseUnwrapper(await userGetUserBasicInfo())
+        const userInfo = responseUnwrapper(await userGetSelfUserBasicInfo())
         const notificationSetting = responseUnwrapper(await userGetNotificationSetting())
         if (userInfo) {
           localStorage.setItem('userInfo', JSON.stringify(userInfo))
@@ -67,38 +68,45 @@ export const useLoginStore = defineStore('login', {
         if (this.userInfo.avatar === '') {
           this.userInfo.avatar = getAssetsFile('globalStatic/default-avatar.png')
         }
-      }
-      const IMToken = localStorage.getItem('IMToken')
-      if (IMToken) {
-        this.IMToken = IMToken
-        // 连接 融云 服务器
-        RongIMLib.connect(this.IMToken).then((res) => {
-          if (res.code === RongIMLib.ErrorCode.SUCCESS) {
-            if (
-              Date.now() - parseInt(localStorage.getItem('lastLoginUpdated') || '0') >
-              5 * 60 * 1000
-            ) {
-              imUpdateLastLogin()
-              localStorage.setItem('lastLoginUpdated', Date.now().toString())
+        const IMToken = localStorage.getItem('IMToken')
+        if (IMToken) {
+          this.IMToken = IMToken
+          // 连接 融云 服务器
+          RongIMLib.connect(this.IMToken).then((res) => {
+            if (res.code === RongIMLib.ErrorCode.SUCCESS) {
+              if (
+                Date.now() - parseInt(localStorage.getItem('lastLoginUpdated') || '0') >
+                5 * 60 * 1000
+              ) {
+                imUpdateLastLogin()
+                localStorage.setItem('lastLoginUpdated', Date.now().toString())
+              }
+              console.log('链接成功, 链接用户 id 为: ', res.data?.userId)
+            } else {
+              console.warn('链接失败, code:', res.code)
             }
-            console.log('链接成功, 链接用户 id 为: ', res.data?.userId)
-          } else {
-            console.warn('链接失败, code:', res.code)
-          }
-        })
+          })
+        }
       }
     },
     async reloadUserInfo() {
-      // 重新加载用户信息
-      const userInfo = responseUnwrapper(await userGetUserBasicInfo())
-      if (userInfo) {
-        localStorage.setItem('userInfo', JSON.stringify(userInfo))
-        this.userInfo = userInfo
+      if (localStorage.getItem('accessToken') === null) {
+        this.clearAll()
+      } else {
+        // 重新加载用户信息
+        const userInfo = responseUnwrapper(await userGetSelfUserBasicInfo())
+        if (userInfo) {
+          localStorage.setItem('userInfo', JSON.stringify(userInfo))
+          this.userInfo = userInfo
+        }
       }
     },
     clearAll() {
       localStorage.clear()
       this.$reset()
+    },
+    setShowLoginDialog(value: boolean) {
+      this.showLoginDialog = value
     }
   }
 })

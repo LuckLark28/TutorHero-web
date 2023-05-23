@@ -126,7 +126,7 @@ const formRules = reactive<FormRules>({
 
 const loadingImageUploader = ref(false)
 const loginStore = useLoginStore()
-tutorGetProfile().then((res) => {
+tutorGetProfile(loginStore.userInfo.id).then((res) => {
   if (res.success) {
     const data = responseUnwrapper(res)
     if (data) {

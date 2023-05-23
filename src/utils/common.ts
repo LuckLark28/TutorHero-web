@@ -6,7 +6,6 @@ export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefine
   if (!response.success && response.code === 'A00004') {
     ElMessage.error('登录已失效')
     localStorage.clear()
-    window.location.href = '/'
   } else if (!response.success) {
     ElMessage.error(response.msg)
   } else {

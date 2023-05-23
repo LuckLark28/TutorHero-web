@@ -36,7 +36,6 @@ import { useRouter } from 'vue-router'
 import type { Tutor, UserBaseInfo, ServiceBasicInfo } from '@/model'
 import { tutorGetProfile, userGetUserBasicInfo, serviceGetServiceGoodsByTutor } from '@/api'
 import { responseUnwrapper } from '@/utils'
-import { SERVICE_GOODS_STATUS } from '@/constants'
 import { useLoginStore } from '@/store'
 
 const router = useRouter()
@@ -60,7 +59,7 @@ userGetUserBasicInfo(currentProfileUserId).then((res) => {
           currentProfiletutor.value = tutorData
         }
       })
-      serviceGetServiceGoodsByTutor(currentProfileUserId, SERVICE_GOODS_STATUS.ON_SALE).then(
+      serviceGetServiceGoodsByTutor(currentProfileUserId).then(
         (res) => {
           const data = responseUnwrapper(res)
           if (data) {
