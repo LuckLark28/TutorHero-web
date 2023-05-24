@@ -1,37 +1,40 @@
 <template>
   <div>
-    <div
-      class="chat-room"
-      v-for="(chat, index) in conversationList"
-      :key="index"
-      @click="naviToChat(chat)"
-    >
-      <div style="width: 40px">
-        <el-badge :value="chat.unreadMessageCount" :hidden="chat.unreadMessageCount == 0">
-          <el-avatar :size="45" :src="userIdUserMap.get(chat.targetId)?.avatar" />
-        </el-badge>
-      </div>
-      <div style="padding-left: 1rem; width: 80%">
-        <div class="title">
-          <div>
-            <span class="chat-nickname">{{ userIdUserMap.get(chat.targetId)?.nickname }}</span>
-            <el-tag
-              size="small"
-              style="margin-left: 0.5rem"
-              :type="userIdIsOnlineMap.get(chat.targetId) ? '' : 'info'"
-              >{{ userIdIsOnlineMap.get(chat.targetId) ? '在线' : '离线' }}</el-tag
-            >
+    <el-empty :image-size="100" :description="'暂无消息'" v-if="conversationList.length === 0"></el-empty>
+    <div v-else>
+      <div
+        class="chat-room"
+        v-for="(chat, index) in conversationList"
+        :key="index"
+        @click="naviToChat(chat)"
+      >
+        <div style="width: 40px">
+          <el-badge :value="chat.unreadMessageCount" :hidden="chat.unreadMessageCount == 0">
+            <el-avatar :size="45" :src="userIdUserMap.get(chat.targetId)?.avatar" />
+          </el-badge>
+        </div>
+        <div style="padding-left: 1rem; width: 80%">
+          <div class="title">
+            <div>
+              <span class="chat-nickname">{{ userIdUserMap.get(chat.targetId)?.nickname }}</span>
+              <el-tag
+                size="small"
+                style="margin-left: 0.5rem"
+                :type="userIdIsOnlineMap.get(chat.targetId) ? '' : 'info'"
+                >{{ userIdIsOnlineMap.get(chat.targetId) ? '在线' : '离线' }}</el-tag
+              >
+            </div>
+            <span class="chat-time">{{ tsToFamiliarStr(chat.latestMessage?.sentTime!) }}</span>
           </div>
-          <span class="chat-time">{{ tsToFamiliarStr(chat.latestMessage?.sentTime!) }}</span>
-        </div>
-        <div class="chat-message">
-          <span v-if="chat.latestMessage?.messageType === 't:ChatMessage'">{{ stringEllipsis(chat.latestMessage?.content.text,10) }}</span>
-          <span v-else-if="chat.latestMessage?.messageType === 't:Quote'">[定制化报价单]</span>
+          <div class="chat-message">
+            <span v-if="chat.latestMessage?.messageType === 't:ChatMessage'">{{ stringEllipsis(chat.latestMessage?.content.text,10) }}</span>
+            <span v-else-if="chat.latestMessage?.messageType === 't:Quote'">[定制化报价单]</span>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="show-more" v-if="showMore">
-      <el-button type="primary" link @click="naviToAll">查看全部</el-button>
+      <div class="show-more" v-if="showMore">
+        <el-button type="primary" link @click="naviToAll">查看全部</el-button>
+      </div>
     </div>
   </div>
 </template>

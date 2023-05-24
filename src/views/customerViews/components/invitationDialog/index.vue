@@ -1,0 +1,86 @@
+<template>
+  <div>
+    <el-dialog :model-value="true" width="50%" top="12vh" @close="handleCloseDialog">
+      <h1 class="title">
+        邀请朋友，两人都可以获得
+        <span style="font-size: 1.4rem; background-color: var(--el-color-danger); color: white; border-radius: 10px; padding: 2px 6px;">9 折优惠券</span>
+      </h1>
+      <h2 class="subtitle">
+        您已成功推荐 1 位朋友
+        <el-link type="primary">我的优惠券</el-link>
+      </h2>
+      <el-divider></el-divider>
+      <div class="invitation">
+        <el-card>
+          <h2>专属邀请码</h2>
+          <h4>朋友输入邀请码完成注册，即算邀请成功</h4>
+          <h1 class="invitation-code">{{ code.substring(0, 4) + ' ' + code.substring(4, 8) }}</h1>
+          <el-button type="primary" size="large" @click="copyCode">复制邀请码</el-button>
+        </el-card>
+        <el-card>
+          <h2>专属邀请链接</h2>
+          <h4>朋友通过邀请链接完成注册，即算邀请成功</h4>
+          <h4 class="invitation-code">{{ link }}</h4>
+          <el-button type="primary" size="large" @click="copyLink">复制邀请连接</el-button>
+        </el-card>
+      </div>
+      <el-divider></el-divider>
+      <h1 class="title">如何才知道邀请成功?</h1>
+      <h3 class="subtitle">邀请成功后，会有系统通知告诉您！</h3>
+      <h3 class="subtitle">同时您可以在 <el-link type="primary">我的优惠券</el-link> 中查看优惠券</h3>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+
+const emits = defineEmits(['closeDialog']);
+
+const handleCloseDialog = () => {
+  emits('closeDialog');
+}
+
+const link = ref('www.tutorhero.top/s2/shfswfus');
+const code = ref('12345678');
+
+const copyLink = () => {
+  navigator.clipboard.writeText(link.value)
+}
+
+const copyCode = () => {
+  navigator.clipboard.writeText(code.value)
+}
+
+</script>
+
+<style scoped lang="less">
+.title {
+  text-align: center;
+  color: var(--el-color-black)
+}
+
+.subtitle {
+  text-align: center;
+  color: gray;
+}
+
+.invitation {
+  display: flex;
+  text-align: center;
+  justify-content: space-evenly;
+  .invitation-code {
+    border-radius: 10px;
+    height: 2.5rem;
+    line-height: 2.5rem;
+    background-color: var(--el-color-info-light-7);
+  }
+}
+
+:deep(.el-dialog__header) {
+  display: none;
+}
+:deep(.el-dialog) {
+  border-radius: 20px;
+}
+</style>

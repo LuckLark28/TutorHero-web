@@ -6,7 +6,7 @@
       </div>
       <div>
         <div class="navi-group">
-          <el-button link class="navi" :underline="false" @click="developingNow">
+          <el-button type='primary' link class="navi" :underline="false" @click="showInvitationDialog">
             邀请领现金
           </el-button>
           <!-- <el-popover trigger="click">
@@ -54,6 +54,7 @@
         </div>
       </div>
     </div>
+    <invitationDialog v-if="invitationDialogVisable" @closeDialog="invitationDialogVisable = false" />
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
@@ -70,6 +71,7 @@ import { useIMStore } from '@/store'
 import { userGetPublicInfos } from '@/api'
 import type { UserBaseInfo } from '@/model'
 import { storeToRefs } from 'pinia'
+import invitationDialog from '@/views/customerViews/components/invitationDialog/index.vue'
 
 const showPostDemandDialog = ref(false)
 const router = useRouter()
@@ -138,6 +140,11 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
     }
   })
 })
+
+const invitationDialogVisable = ref(false)
+const showInvitationDialog = () => {
+  invitationDialogVisable.value = true
+}
 
 const switchToTutor = () => {
   loginStore.setCurrentRole('tutor')

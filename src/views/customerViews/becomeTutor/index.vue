@@ -1,10 +1,5 @@
 <template>
   <div>
-    <div style="width: 100%; border-bottom: 1px solid gray">
-      <div class="header">
-        <el-link class="title" :underline="false" href="/">TutorHero</el-link>
-      </div>
-    </div>
     <el-steps :space="200" :active="activeStep" simple finish-status="success">
       <el-step v-for="item in stepTitles" :key="item" :title="item" />
     </el-steps>

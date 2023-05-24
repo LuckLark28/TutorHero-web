@@ -188,15 +188,18 @@ import {
   tutorRemoveTutorEducation,
   universityGetAllCourseCategories,
   tutorSaveTutorNameAndAbilities,
-  tutorGetSelfAbilities,
+  tutorGetAbilities,
   tutorGetTutorName
 } from '@/api'
 import { responseUnwrapper, tsToStr } from '@/utils'
 import imgUploader from '@/components/imgUploader.vue'
 import type { TutorEducationDTO } from '@/api/user/dto'
 import { DEGREE_MAP } from '@/constants'
+import { useLoginStore } from '@/store'
 
 const emits = defineEmits(['lastStep', 'nextStep'])
+
+const loginStore = useLoginStore()
 
 // 表单信息
 const formRef = ref<FormInstance>()
@@ -249,13 +252,14 @@ tutorGetTutorName().then((res) => {
   }
 })
 // 加载已经填写的学历背景
-tutorGetTutorEducation().then((res) => {
+tutorGetTutorEducation(loginStore.userInfo.id).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     tutorEducationBackground.value = data
   }
 })
-tutorGetSelfAbilities().then((res) => {
+
+tutorGetAbilities(loginStore.userInfo.id).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     educationBackground.abilities = data.map((item) => {

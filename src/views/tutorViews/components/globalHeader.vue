@@ -115,7 +115,7 @@
                 >
               </el-row>
               <el-row>
-                <el-button size="large" text class="popover-item" @click="developingNow"
+                <el-button size="large" text class="popover-item" @click="invitationDialogVisable = true"
                   >邀请小伙伴</el-button
                 >
               </el-row>
@@ -143,6 +143,7 @@
         </div>
       </div>
     </div>
+    <invitationDialog v-if="invitationDialogVisable" @closeDialog="invitationDialogVisable = false" />
   </div>
 </template>
 
@@ -152,6 +153,7 @@ import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
 import { currencyFormat, developingNow, responseUnwrapper } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
+import invitationDialog from '@/views/tutorViews/components/invitationDialog/index.vue'
 // import { walletGetBalance } from '@/api'
 // import { useWalletStore } from '@/store'
 // import { storeToRefs } from 'pinia'
@@ -204,6 +206,11 @@ const learnArrow = ref(false)
 const switchToCustomer = () => {
   loginStore.setCurrentRole('customer')
   router.push('/home')
+}
+
+const invitationDialogVisable = ref(false)
+const showInvitationDialog = () => {
+  invitationDialogVisable.value = true
 }
 
 const logout = () => {

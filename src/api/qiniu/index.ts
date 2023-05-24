@@ -8,7 +8,7 @@ const httpRequest = new HTTPRequest({})
  */
 export function ossGetTokens(): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
-    url: '/oss/token'
+    url: '/business/oss/token'
   })
 }
 
@@ -19,7 +19,7 @@ export function ossGetTokens(): Promise<ResponseWrapper<string>> {
  */
 export function ossDeleteImage(key: string): Promise<ResponseWrapper<string>> {
   return httpRequest.delete({
-    url: '/oss',
+    url: '/business/oss',
     params: { key }
   })
 }

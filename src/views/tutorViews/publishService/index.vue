@@ -1,6 +1,5 @@
 <template>
   <div>
-    <globalHeader />
     <div style="background-color: var(--el-fill-color-light)">
       <div style="width: 80%; margin: 0 auto">
         <flexStepper v-model="stepValue" :step-titles="stepTitles" :freeze="!stepJumpEnabeld" />
@@ -26,7 +25,6 @@
 
 <script setup lang="ts">
 import { ref, onUnmounted } from 'vue'
-import globalHeader from '../components/globalHeader.vue'
 import flexStepper from '@/components/flexStepper.vue'
 import basicInfo from './basicInfo.vue'
 import description from './description.vue'

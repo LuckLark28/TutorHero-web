@@ -107,9 +107,10 @@ export function tutorSaveTutorNameAndAbilities(payload: TutorDTO): Promise<Respo
  * tutor 获取自己的专业能力
  * @returns
  */
-export function tutorGetSelfAbilities(): Promise<ResponseWrapper<CourseCategory[]>> {
+export function tutorGetAbilities(tutorId: string): Promise<ResponseWrapper<CourseCategory[]>> {
   return httpRequest.get({
-    url: '/user/tutor/abilities'
+    url: '/user/ua/tutor/abilities',
+    params: { tutorId }
   })
 }
 
