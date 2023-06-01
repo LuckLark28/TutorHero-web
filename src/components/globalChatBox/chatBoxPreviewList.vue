@@ -1,6 +1,10 @@
 <template>
   <div>
-    <el-empty :image-size="100" :description="'暂无消息'" v-if="conversationList.length === 0"></el-empty>
+    <el-empty
+      :image-size="100"
+      :description="'暂无消息'"
+      v-if="conversationList.length === 0"
+    ></el-empty>
     <div v-else>
       <div
         class="chat-room"
@@ -27,7 +31,9 @@
             <span class="chat-time">{{ tsToFamiliarStr(chat.latestMessage?.sentTime!) }}</span>
           </div>
           <div class="chat-message">
-            <span v-if="chat.latestMessage?.messageType === 't:ChatMessage'">{{ stringEllipsis(chat.latestMessage?.content.text,10) }}</span>
+            <span v-if="chat.latestMessage?.messageType === 't:ChatMessage'">{{
+              stringEllipsis(chat.latestMessage?.content.text, 10)
+            }}</span>
             <span v-else-if="chat.latestMessage?.messageType === 't:Quote'">[定制化报价单]</span>
           </div>
         </div>

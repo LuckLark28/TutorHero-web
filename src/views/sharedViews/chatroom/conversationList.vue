@@ -27,8 +27,12 @@
           </div>
         </div>
         <div class="conversation-content">
-          <span v-if="conversation.latestMessage?.messageType === 't:ChatMessage'">{{ stringEllipsis(conversation.latestMessage?.content.text,10) }}</span>
-          <span v-else-if="conversation.latestMessage?.messageType === 't:Quote'">[定制化报价单]</span>
+          <span v-if="conversation.latestMessage?.messageType === 't:ChatMessage'">{{
+            stringEllipsis(conversation.latestMessage?.content.text, 10)
+          }}</span>
+          <span v-else-if="conversation.latestMessage?.messageType === 't:Quote'"
+            >[定制化报价单]</span
+          >
         </div>
       </div>
     </div>

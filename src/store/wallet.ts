@@ -4,13 +4,12 @@ import { defineStore } from 'pinia'
 export const useWalletStore = defineStore({
   id: 'wallet',
   state: () => ({
-    balance: currency(0),
+    balance: currency(0)
   }),
-  getters: {
-  },
+  getters: {},
   actions: {
     setBalance(balance: currency) {
       this.balance = balance
-    },
+    }
   }
 })

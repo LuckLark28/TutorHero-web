@@ -34,7 +34,9 @@ export function servicePublishGoods(serviceGoodsId: string): Promise<ResponseWra
  * @param status 服务商品的状态，@see SERVICE_GOODS_STATUS
  * @returns
  */
-export function serviceGetServiceGoodsByTutor(tutorId: string,): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+export function serviceGetServiceGoodsByTutor(
+  tutorId: string
+): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
     url: '/service/ua/list-by-tutor',
     params: { status, tutorId }
@@ -47,7 +49,9 @@ export function serviceGetServiceGoodsByTutor(tutorId: string,): Promise<Respons
  * @param status 服务商品的状态，@see SERVICE_GOODS_STATUS
  * @returns
  */
-export function serviceGetSelfServiceGoods(status?: number): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+export function serviceGetSelfServiceGoods(
+  status?: number
+): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
     url: '/service/list-by-tutor',
     params: { status }

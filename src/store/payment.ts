@@ -13,12 +13,12 @@ export const usePaymentStore = defineStore({
       description: '',
       businessType: '',
       serviceGoodsName: '',
-      status: '',
+      status: ''
     },
-    orderInfo: <Order>{},
+    orderInfo: <Order>{}
   }),
   getters: {
-  customerViewPrice(): currency {
+    customerViewPrice(): currency {
       return currency(this.orderInfo.price).add(currency(this.orderInfo.serviceFee!))
     },
     tutorViewPrice(): currency {
@@ -29,7 +29,7 @@ export const usePaymentStore = defineStore({
     setCustomOffer(orderInfo: CustomOffer) {
       this.customOffer = orderInfo
     },
-    setOrderInfo(order: Order)  {
+    setOrderInfo(order: Order) {
       this.orderInfo = order
     }
   }

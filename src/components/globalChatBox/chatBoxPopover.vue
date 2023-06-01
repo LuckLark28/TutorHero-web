@@ -31,8 +31,8 @@ const connectedEventListener = () => {
       imStore.setIsConnected(true)
       const conversationList = res.data.sort(
         (a, b) => (b.latestMessage?.sentTime || 0) - (a.latestMessage?.sentTime || 0)
-        )
-        imStore.setConversationList(conversationList)
+      )
+      imStore.setConversationList(conversationList)
       const userIds = conversationList.slice(0, 20).map((item) => item.targetId)
       const conversationUserIdMap: Map<string, UserBaseInfo> = new Map()
       if (userIds && userIds.length > 0) {

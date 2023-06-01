@@ -7,7 +7,8 @@ const tutorRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/tutorViews/dashboard/index.vue'),
     meta: {
       title: 'Tutor Dashboard',
-      needAuth: true
+      needAuth: true,
+      isTutor: true
     }
   },
   {
@@ -16,7 +17,8 @@ const tutorRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/tutorViews/serviceGoods/index.vue'),
     meta: {
       title: 'Service Goods',
-      needAuth: true
+      needAuth: true,
+      isTutor: true
     }
   },
   {
@@ -25,7 +27,8 @@ const tutorRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/tutorViews/publishService/index.vue'),
     meta: {
       title: '发布服务',
-      needAuth: true
+      needAuth: true,
+      isTutor: true
     }
   }
 ]

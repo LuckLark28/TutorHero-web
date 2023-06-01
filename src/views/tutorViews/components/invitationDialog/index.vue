@@ -3,7 +3,16 @@
     <el-dialog :model-value="true" width="50%" top="12vh" @close="handleCloseDialog">
       <h1 class="title">
         邀请朋友，两人都可以获得
-        <span style="font-size: 1.4rem; background-color: var(--el-color-danger); color: white; border-radius: 10px; padding: 2px 6px;">服务费限免特权</span>
+        <span
+          style="
+            font-size: 1.4rem;
+            background-color: var(--el-color-danger);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+          "
+          >服务费限免特权</span
+        >
       </h1>
       <h2 class="subtitle">
         您已成功推荐 1 位朋友成为 TutorHero
@@ -27,22 +36,24 @@
       <el-divider></el-divider>
       <h1 class="title">如何才知道邀请成功?</h1>
       <h3 class="subtitle">邀请成功后，会有系统通知告诉您！</h3>
-      <h3 class="subtitle">同时您可以在 <el-link type="primary">我的优惠券</el-link> 中查看优惠券</h3>
+      <h3 class="subtitle">
+        同时您可以在 <el-link type="primary">我的优惠券</el-link> 中查看优惠券
+      </h3>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref } from 'vue'
 
-const emits = defineEmits(['closeDialog']);
+const emits = defineEmits(['closeDialog'])
 
 const handleCloseDialog = () => {
-  emits('closeDialog');
+  emits('closeDialog')
 }
 
-const link = ref('www.tutorhero.top/s2/shfswfus');
-const code = ref('12345678');
+const link = ref('www.tutorhero.top/s2/shfswfus')
+const code = ref('12345678')
 
 const copyLink = () => {
   navigator.clipboard.writeText(link.value)
@@ -51,13 +62,12 @@ const copyLink = () => {
 const copyCode = () => {
   navigator.clipboard.writeText(code.value)
 }
-
 </script>
 
 <style scoped lang="less">
 .title {
   text-align: center;
-  color: var(--el-color-black)
+  color: var(--el-color-black);
 }
 
 .subtitle {

@@ -1,13 +1,13 @@
 <template>
   <div class="block-in-main">
     <el-carousel trigger="click" style="width: 100%">
-        <el-carousel-item v-for="(item, index) in topCarousel" :key="index">
-          <div :id="'global-banner-' + index" class="banner" @click="openBanner(item.redirectUrl)">
-            <div class="banner-content">{{ item.title }}</div>
-            <div class="banner-content">{{ item.subTitle }}</div>
-          </div>
-        </el-carousel-item>
-      </el-carousel>
+      <el-carousel-item v-for="(item, index) in topCarousel" :key="index">
+        <div :id="'global-banner-' + index" class="banner" @click="openBanner(item.redirectUrl)">
+          <div class="banner-content">{{ item.title }}</div>
+          <div class="banner-content">{{ item.subTitle }}</div>
+        </div>
+      </el-carousel-item>
+    </el-carousel>
   </div>
 </template>
 
@@ -32,7 +32,7 @@ onMounted(() => {
   for (let i = 0; i < topCarousel.value.length; i++) {
     const element = topCarousel.value[i]
     const dom = document.getElementById(`global-banner-${i}`)
-    console.log(dom);
+    console.log(dom)
     dom?.style.setProperty('background-image', `url(${element.imageUrl})`)
     dom?.style.setProperty('background-position', 'right')
     dom?.style.setProperty('background-repeat', 'no-repeat')

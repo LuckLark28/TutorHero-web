@@ -9,11 +9,7 @@
       style="display: flex; justify-content: space-between; flex-wrap: wrap"
       v-if="services.length > 0"
     >
-      <serviceGood
-        v-for="(item, index) in services"
-        :key="index"
-        :serviceGood="item"
-      />
+      <serviceGood v-for="(item, index) in services" :key="index" :serviceGood="item" />
     </div>
     <el-empty v-else description="暂无数据" />
   </div>
@@ -30,7 +26,6 @@ defineProps({
     required: true
   }
 })
-
 </script>
 
 <style scoped lang="less">

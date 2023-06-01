@@ -5,21 +5,22 @@
       优先使用钱包余额: {{ currencyFormat(balance) }}
     </h3> -->
     <h1>支付宝扫码一键支付</h1>
-    <h2>本次支付金额:
-      <span style="letter-spacing: 2px;">{{ currencyFormat(amountToPay) }}</span>
+    <h2>
+      本次支付金额:
+      <span style="letter-spacing: 2px">{{ currencyFormat(amountToPay) }}</span>
     </h2>
     <iframe :srcdoc="qrCodeHtml" frameborder="0" scrolling="no" class="qr-code" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue';
-import { currencyFormat, responseUnwrapper } from '@/utils';
+import { computed, onUnmounted, ref } from 'vue'
+import { currencyFormat, responseUnwrapper } from '@/utils'
 import { useWalletStore, usePaymentStore } from '@/store'
 // import { storeToRefs } from 'pinia'
 // import { ElMessage } from 'element-plus';
 import { alipayTradePagePay, orderGetOrderPaidStatus } from '@/api'
-import { ElMessage } from 'element-plus';
+import { ElMessage } from 'element-plus'
 
 defineProps({
   type: {
@@ -36,9 +37,9 @@ const paymentStore = usePaymentStore()
 const balanceFirst = ref(true)
 
 const qrCodeHtml = ref('')
-let queryOrderStatusTimer = 0;
+let queryOrderStatusTimer = 0
 
-alipayTradePagePay(paymentStore.orderInfo.id).then(res => {
+alipayTradePagePay(paymentStore.orderInfo.id).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     qrCodeHtml.value = data
@@ -49,8 +50,8 @@ alipayTradePagePay(paymentStore.orderInfo.id).then(res => {
 })
 
 const queryOrderStatus = () => {
-  orderGetOrderPaidStatus(paymentStore.orderInfo.id).then(res => {
-    console.log(res);
+  orderGetOrderPaidStatus(paymentStore.orderInfo.id).then((res) => {
+    console.log(res)
 
     const data = responseUnwrapper(res)
     if (data) {
@@ -86,6 +87,8 @@ h1 {
   margin-top: 2rem;
 }
 .qr-code {
-  width: 250px; height: 250px; margin: 1rem auto
+  width: 250px;
+  height: 250px;
+  margin: 1rem auto;
 }
 </style>

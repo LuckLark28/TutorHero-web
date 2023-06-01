@@ -5,7 +5,10 @@
         <el-row>
           <el-col style="height: 100%" :span="5">
             <div class="chatroom-card__left_list">
-              <conversationList ref="conversationListRef" @changeConversation="changeConversation" />
+              <conversationList
+                ref="conversationListRef"
+                @changeConversation="changeConversation"
+              />
             </div>
           </el-col>
           <el-col :span="14">

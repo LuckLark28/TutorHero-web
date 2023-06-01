@@ -6,7 +6,13 @@
       </div>
       <div>
         <div class="navi-group">
-          <el-button type='primary' link class="navi modile-hidden" :underline="false" @click="showInvitationDialog">
+          <el-button
+            type="primary"
+            link
+            class="navi modile-hidden"
+            :underline="false"
+            @click="showInvitationDialog"
+          >
             邀请领现金
           </el-button>
           <!-- <el-popover trigger="click">
@@ -20,7 +26,9 @@
             开发中，暂无内容
           </el-popover> -->
           <chatBoxPopover />
-          <el-button link class="navi" :underline="false" @click="developingNow">我的订单</el-button>
+          <el-button link class="navi" :underline="false" @click="developingNow"
+            >我的订单</el-button
+          >
           <el-button
             link
             class="navi modile-hidden"
@@ -54,7 +62,10 @@
         </div>
       </div>
     </div>
-    <invitationDialog v-if="invitationDialogVisable" @closeDialog="invitationDialogVisable = false" />
+    <invitationDialog
+      v-if="invitationDialogVisable"
+      @closeDialog="invitationDialogVisable = false"
+    />
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
@@ -147,7 +158,6 @@ const showInvitationDialog = () => {
 }
 
 const switchToTutor = () => {
-  loginStore.setCurrentRole('tutor')
   router.push('/tutor/dashboard')
 }
 </script>

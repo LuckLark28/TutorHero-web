@@ -1,7 +1,9 @@
 <template>
   <div class="wrapper">
     <div class="header">
-      <el-button link class="title" :underline="false" @click="routerTo('/home')">TutorHero</el-button>
+      <el-button link class="title" :underline="false" @click="routerTo('/home')"
+        >TutorHero</el-button
+      >
       <div>
         <el-space class="navi-group" :size="40">
           <el-button link class="navi" @click="routerTo('/home')">首页</el-button>

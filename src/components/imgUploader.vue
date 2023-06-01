@@ -64,7 +64,7 @@ const renderImages = ref<UploadUserFile[]>([])
 if (props.modelValue instanceof Array) {
   props.modelValue.forEach((element) => {
     if (element) {
-      (renderImages.value as UploadUserFile[]).push({
+      ;(renderImages.value as UploadUserFile[]).push({
         url: element.toString(),
         name: ''
       })

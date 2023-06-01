@@ -1,14 +1,8 @@
 <template>
   <div>
-    <div style="color: white; margin-bottom: 0.5rem" v-if="isOther">
-      你收到一份定制化报价单
-    </div>
+    <div style="color: white; margin-bottom: 0.5rem" v-if="isOther">你收到一份定制化报价单</div>
     <div style="color: gray; margin-bottom: 0.5rem" v-else>你发起一份定制化报价单</div>
-    <el-card
-      class="message-quote"
-      shadow="never"
-      :class="isOther ? 'other' : 'self'"
-    >
+    <el-card class="message-quote" shadow="never" :class="isOther ? 'other' : 'self'">
       <template #header>
         <div class="quote-header">
           <span>{{ message.content.serviceGoodsName }}</span>
@@ -29,19 +23,27 @@
             </span>
           </el-col>
           <el-col :span="12" class="extra-fields-highlight">
-            <span style="display: flex;">
+            <span style="display: flex">
               <el-icon style="margin-right: 0.5rem"><Refresh /></el-icon>修改次数:
               {{ message.content.extraFields.revisionTimes }} 次
             </span>
           </el-col>
-          <el-col :span="12" class="extra-fields-highlight" v-if="message.content.businessType === '留学申请'">
-            <span style="display: flex;">
+          <el-col
+            :span="12"
+            class="extra-fields-highlight"
+            v-if="message.content.businessType === '留学申请'"
+          >
+            <span style="display: flex">
               <el-icon style="margin-right: 0.5rem"><Aim /></el-icon>申请国家:
               {{ message.content.extraFields.country }}
             </span>
           </el-col>
-          <el-col :span="12" class="extra-fields-highlight" v-if="message.content.businessType === '留学申请'">
-            <span style="display: flex;">
+          <el-col
+            :span="12"
+            class="extra-fields-highlight"
+            v-if="message.content.businessType === '留学申请'"
+          >
+            <span style="display: flex">
               <el-icon style="margin-right: 0.5rem"><School /></el-icon>专业方向:
               {{ message.content.extraFields.degree }}
             </span>
@@ -50,14 +52,17 @@
 
         <div style="display: flex; flex-wrap: wrap; margin-top: 0.3rem">
           <div v-for="(value, key) in message.content.extraFields" :key="key">
-            <el-tag v-if="PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) && value != 0" style="margin: .5rem .5rem 0 0;">
+            <el-tag
+              v-if="PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) && value != 0"
+              style="margin: 0.5rem 0.5rem 0 0"
+            >
               <div
-                style="margin-left: 0.3rem;"
+                style="margin-left: 0.3rem"
                 v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key as unknown as string) !== -1"
               >
                 {{ value + ' ' + PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
               </div>
-              <div style="margin-left: 0.3rem;" v-else>
+              <div style="margin-left: 0.3rem" v-else>
                 {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
               </div>
             </el-tag>
@@ -85,9 +90,7 @@
             >修改报价</el-button
           >
           <div v-else-if="message.expansion?.readStatus == '1'">
-            <el-button type="info" disabled size="large" style="margin-top: 1rem"
-              >已成交</el-button
-            >
+            <el-button type="info" disabled size="large" style="margin-top: 1rem">已成交</el-button>
             <el-button link type="primary" size="large" style="margin-top: 1rem"
               >查看订单</el-button
             >
@@ -98,43 +101,38 @@
         </div>
       </div>
     </el-card>
-    <el-dialog
-      v-model="showPayment"
-      width="60%"
-      :show-close="false"
-      v-if="showPayment"
-    >
+    <el-dialog v-model="showPayment" width="60%" :show-close="false" v-if="showPayment">
       <paymentIndex @close-payment-dialog="showPayment = false" />
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import type { PropType } from 'vue';
+import { ref } from 'vue'
+import type { PropType } from 'vue'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 import { currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { PRICE_PACKAGE_EXTRA_FIELD_MAP, EXTRA_FIELD_IN_NUMBER } from '@/constants'
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import type { CustomOffer } from '@/model'
-import { usePaymentStore } from '@/store';
+import { usePaymentStore } from '@/store'
 import { orderCreateOrderByOffer } from '@/api'
 
 defineProps({
   message: {
     type: Object as PropType<IAReceivedMessage>,
-    required: true,
+    required: true
   },
   isOther: {
     type: Boolean,
-    required: true,
+    required: true
   }
 })
 
 const showPayment = ref(false)
 const paymentStore = usePaymentStore()
 const openPaymentDialog = (customOffer: CustomOffer) => {
-  orderCreateOrderByOffer(customOffer.id!).then(res => {
+  orderCreateOrderByOffer(customOffer.id!).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       showPayment.value = true
@@ -143,14 +141,12 @@ const openPaymentDialog = (customOffer: CustomOffer) => {
     }
   })
   // 新建 order
-
 }
-
 </script>
 
 <style scoped lang="less">
 .extra-fields-highlight {
-  margin-top: .6rem;
+  margin-top: 0.6rem;
 }
 .message-quote {
   width: 100%;

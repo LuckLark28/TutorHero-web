@@ -53,14 +53,12 @@ userGetUserBasicInfo(currentProfileUserId).then((res) => {
           currentProfiletutor.value = tutorData
         }
       })
-      serviceGetServiceGoodsByTutor(currentProfileUserId).then(
-        (res) => {
-          const data = responseUnwrapper(res)
-          if (data) {
-            serviceGoodsList.value = data
-          }
+      serviceGetServiceGoodsByTutor(currentProfileUserId).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          serviceGoodsList.value = data
         }
-      )
+      })
     }
   }
 })

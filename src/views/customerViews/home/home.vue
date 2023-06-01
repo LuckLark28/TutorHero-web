@@ -6,16 +6,23 @@
 
     <goodsCardLayout class="block-in-main" :services="services">
       <template #header>
-        <div style="display: flex; justify-content: space-between;">
-          <div style="display: flex; align-items: center;">
-            <el-button link style="font-size: 1.8rem;" type="primary">留学申请</el-button>
+        <div style="display: flex; justify-content: space-between">
+          <div style="display: flex; align-items: center">
+            <el-button
+              link
+              style="font-size: 1.8rem"
+              type="primary"
+              @click="$router.push('/application')"
+            >
+              留学申请
+            </el-button>
             <!-- <span>不会写？学长学姐帮你写！</span> -->
           </div>
           <textActionButton
             style="font-size: 1.2rem"
             type="primary"
             :underline="false"
-            @click="() => {}"
+            @click="$router.push('/application')"
           >
             查看更多
           </textActionButton>
@@ -25,16 +32,23 @@
 
     <goodsPlainLayout class="block-in-main" :services="services">
       <template #header>
-        <div style="display: flex; justify-content: space-between;">
-          <div style="display: flex; align-items: center;">
-            <el-button link style="font-size: 1.8rem;" type="primary">作业辅导</el-button>
+        <div style="display: flex; justify-content: space-between">
+          <div style="display: flex; align-items: center">
+            <el-button
+              link
+              style="font-size: 1.8rem"
+              type="primary"
+              @click="$router.push('/homework')"
+            >
+              作业辅导
+            </el-button>
             <!-- <span>搞不定？TutorHero 来帮忙！</span> -->
           </div>
           <textActionButton
             style="font-size: 1.2rem"
             type="primary"
             :underline="false"
-            @click="() => {}"
+            @click="$router.push('/homework')"
           >
             查看更多
           </textActionButton>
@@ -44,16 +58,23 @@
 
     <goodsCardLayout class="block-in-main" :title="'海外课程辅导'" :services="services">
       <template #header>
-        <div style="display: flex; justify-content: space-between;">
-          <div style="display: flex; align-items: center;">
-            <el-button link style="font-size: 1.8rem;" type="primary">课程辅导</el-button>
+        <div style="display: flex; justify-content: space-between">
+          <div style="display: flex; align-items: center">
+            <el-button
+              link
+              style="font-size: 1.8rem"
+              type="primary"
+              @click="$router.push('/tutorial')"
+            >
+              课程辅导
+            </el-button>
             <!-- <span>学不懂？不存在的！</span> -->
           </div>
           <textActionButton
             style="font-size: 1.2rem"
             type="primary"
             :underline="false"
-            @click="() => {}"
+            @click="$router.push('/tutorial')"
           >
             查看更多
           </textActionButton>

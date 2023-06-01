@@ -1,6 +1,6 @@
 <template>
-  <customerGlobalHeader v-if="currentRole === 'customer'" />
-  <tutorGlobalHeader v-else-if="currentRole === 'tutor'" />
+  <customerGlobalHeader v-if="!$router.currentRoute.value.meta.isTutor" />
+  <tutorGlobalHeader v-else-if="loginStore.userInfo.id" />
   <naviBar v-else />
   <el-config-provider :locale="zhCn">
     <RouterView />
@@ -12,13 +12,16 @@ import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import { useLoginStore } from '@/store'
-import { storeToRefs } from 'pinia'
 import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
 import tutorGlobalHeader from './views/tutorViews/components/globalHeader.vue'
 import naviBar from '@/views/customerViews/landing/naviBar.vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+console.log(router.currentRoute.value)
 
 const loginStore = useLoginStore()
-const { currentRole } = storeToRefs(loginStore)
 
 onMounted(() => {
   const width = document.body.clientWidth

@@ -1,7 +1,7 @@
 import { HTTPRequest } from '../request'
 import type { ResponseWrapper, Tutor, Demand } from '@/model'
 
-const httpRequest = new HTTPRequest({ })
+const httpRequest = new HTTPRequest({})
 
 export function demandCreateDemand(demand: Demand): Promise<ResponseWrapper<Demand>> {
   return httpRequest.post({

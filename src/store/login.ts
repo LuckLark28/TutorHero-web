@@ -113,10 +113,6 @@ export const useLoginStore = defineStore('login', {
     },
     setShowLoginDialog(value: boolean) {
       this.showLoginDialog = value
-    },
-    setCurrentRole(value: string) {
-      this.currentRole = value
-      localStorage.setItem('currentRole', value)
     }
   }
 })

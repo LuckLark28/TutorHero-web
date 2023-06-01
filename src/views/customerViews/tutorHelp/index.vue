@@ -27,11 +27,14 @@
       </div> -->
       <goodsPlainLayout
         :courseCategoryId="randomCategories[index].id"
-        :title="randomCategories[index].chineseName"
         :services="categoryIdSeriveGoodsMap.get(randomCategories[index].id) || []"
         v-for="(services, index) in randomCategories"
         :key="index"
-      />
+      >
+        <template #header>
+          <h3>{{ randomCategories[index].chineseName }}</h3>
+        </template>
+      </goodsPlainLayout>
     </div>
     <globalFullBanner />
     <globalFooter />
@@ -64,6 +67,8 @@ const randomCategories = ref<CourseCategory[]>([])
 const categoryIdSeriveGoodsMap = ref(new Map())
 courseGetCourseCategoriesByLevel(1).then((res) => {
   const data = responseUnwrapper(res)
+  console.log(data)
+
   if (data) {
     randomCategories.value = getRandomArr(data, 3)
     const randomCategoryIds = randomCategories.value.map((e) => e.id)

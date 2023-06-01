@@ -36,7 +36,7 @@
             <normalMessage :message="item" />
           </div>
           <div v-else-if="item.messageType === 't:Quote'">
-            <quoteMessage :message="item" :is-other="_isOther(item)"/>
+            <quoteMessage :message="item" :is-other="_isOther(item)" />
           </div>
           <div class="chat-status" :class="_isOther(item) ? 'other' : 'self'">
             <span v-if="chatTimeLoad">{{ tsToFamiliarStr(item.sentTime) }}</span>
@@ -63,7 +63,7 @@ import { storeToRefs } from 'pinia'
 import {
   tsToFamiliarStr,
   tsToStr,
-  responseUnwrapper,
+  responseUnwrapper
   // minutesToFuzzyStr
 } from '@/utils'
 import * as RongIMLib from '@rongcloud/imlib-next'
@@ -162,7 +162,9 @@ const messageListener = (event: RongIMLib.IMessagesEvent) => {
       RongIMLib.updateMessageExpansion({ readStatus: '1' }, event.messages[0])
     }
     // 清除 conversation 的未读消息数
-    const toUpdateConversation = imStore.conversationList.find((item) => item.targetId === currentUser.value.id)!
+    const toUpdateConversation = imStore.conversationList.find(
+      (item) => item.targetId === currentUser.value.id
+    )!
 
     nextTick(() => {
       toUpdateConversation.unreadMessageCount = 0
@@ -210,10 +212,7 @@ onMounted(() => {
   if (currentUser.value.avatar) {
     document
       .getElementById('chat-thread')
-      ?.style.setProperty(
-        '--other-background-image',
-        `url(${currentUser.value.avatar})`
-      )
+      ?.style.setProperty('--other-background-image', `url(${currentUser.value.avatar})`)
   }
   // 监听拓展信息更新
   RongIMLib.addEventListener(RongIMLib.Events.EXPANSION, expansionUpdatedListener)
@@ -248,7 +247,7 @@ setInterval(() => {
 }, 60000)
 
 defineExpose({
-  newMessage,
+  newMessage
 })
 </script>
 

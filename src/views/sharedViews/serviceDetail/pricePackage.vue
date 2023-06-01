@@ -53,7 +53,11 @@
       </div>
       <div style="display: flex; justify-content: center; margin-top: 1rem">
         <el-button
-          :type="isMyService ? 'warning' : 'primary'" size="large" style="width: 200px" @click="handleContact">
+          :type="isMyService ? 'warning' : 'primary'"
+          size="large"
+          style="width: 200px"
+          @click="handleContact"
+        >
           {{ isMyService ? '修改商品' : '立即联系' }}
         </el-button>
       </div>
@@ -126,7 +130,6 @@ const isMyService = computed(() => {
 
 const handleContact = () => {
   if (isMyService.value) {
-    loginStore.setCurrentRole('tutor')
     window.open('/tutor/publish-service?id=' + serviceGoodsId, '_blank')
   } else {
     if (loginStore.userInfo.id) {

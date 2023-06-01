@@ -115,7 +115,11 @@
                 >
               </el-row>
               <el-row>
-                <el-button size="large" text class="popover-item" @click="invitationDialogVisable = true"
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="invitationDialogVisable = true"
                   >邀请小伙伴</el-button
                 >
               </el-row>
@@ -143,7 +147,10 @@
         </div>
       </div>
     </div>
-    <invitationDialog v-if="invitationDialogVisable" @closeDialog="invitationDialogVisable = false" />
+    <invitationDialog
+      v-if="invitationDialogVisable"
+      @closeDialog="invitationDialogVisable = false"
+    />
   </div>
 </template>
 
@@ -204,7 +211,6 @@ const accountManageArrow = ref(false)
 const learnArrow = ref(false)
 
 const switchToCustomer = () => {
-  loginStore.setCurrentRole('customer')
   router.push('/home')
 }
 

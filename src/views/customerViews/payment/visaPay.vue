@@ -1,6 +1,10 @@
 <template>
-  <div class='credit-info-content'>
-    <img :src="getAssetsFile('globalStatic/payments/visa-logo.png')" height='80' class='credit-card-image' />
+  <div class="credit-info-content">
+    <img
+      :src="getAssetsFile('globalStatic/payments/visa-logo.png')"
+      height="80"
+      class="credit-card-image"
+    />
     <h3>
       <el-checkbox v-model="balanceFirst" />
       优先使用钱包余额: {{ currencyFormat(balance) }}
@@ -8,7 +12,7 @@
     <div>
       <el-radio-group
         v-model="paymentSelection"
-        style="width: 100%; margin-top: 1rem;"
+        style="width: 100%; margin-top: 1rem"
         v-if="!paymentSelection && !newPayment"
       >
         <el-radio
@@ -26,28 +30,28 @@
         </el-radio>
       </el-radio-group>
       <el-button
-        style="width: 100%;
-        height: 2.5rem;
-        margin-top: 1rem;"
+        style="width: 100%; height: 2.5rem; margin-top: 1rem"
         type="warning"
         v-if="!paymentSelection && !newPayment"
         @click="newPayment = true"
       >
-        <el-icon :size="18" style="margin-right: .3rem;"><CirclePlus /></el-icon> 新增支付卡
+        <el-icon :size="18" style="margin-right: 0.3rem"><CirclePlus /></el-icon> 新增支付卡
       </el-button>
     </div>
     <div class="field-title" v-if="paymentSelection || newPayment">
       <span>卡号/Card Number</span>
-      <el-input class='input-field' v-model="cardForm.cardNumber" :disabled="!newPayment" />
+      <el-input class="input-field" v-model="cardForm.cardNumber" :disabled="!newPayment" />
       <span>持卡人/Card Holder</span>
-      <el-input class='input-field' v-model="cardForm.cardHolder" :disabled="!newPayment" />
-      <table class='half-input-table'>
+      <el-input class="input-field" v-model="cardForm.cardHolder" :disabled="!newPayment" />
+      <table class="half-input-table">
         <tr>
-          <td> 过期时间/Expires
-            <el-input class='input-field' v-model="cardForm.expires" :disabled="!newPayment" />
+          <td>
+            过期时间/Expires
+            <el-input class="input-field" v-model="cardForm.expires" :disabled="!newPayment" />
           </td>
-          <td> 安全码/CVC
-            <el-input class='input-field' v-model="cardForm.cvc" ref="cvcInputRef" />
+          <td>
+            安全码/CVC
+            <el-input class="input-field" v-model="cardForm.cvc" ref="cvcInputRef" />
           </td>
         </tr>
       </table>
@@ -62,8 +66,8 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
-import { getAssetsFile, currencyFormat } from '@/utils';
+import { nextTick, ref, watch } from 'vue'
+import { getAssetsFile, currencyFormat } from '@/utils'
 import { useWalletStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import type { Card } from '@/model'
@@ -72,19 +76,20 @@ const walletStore = useWalletStore()
 const balanceFirst = ref(true)
 const { balance } = storeToRefs(walletStore)
 
-
 const cardForm = ref<Card & { cvc: string }>({
   cardNumber: '',
   cardHolder: '',
   expires: '',
-  cvc: '',
+  cvc: ''
 })
 
-const savedVisaPayments = ref<Card[]>([{
-  cardNumber: '1234 5678 9012 3456',
-  cardHolder: 'John Doe',
-  expires: '12/2022',
-}])
+const savedVisaPayments = ref<Card[]>([
+  {
+    cardNumber: '1234 5678 9012 3456',
+    cardHolder: 'John Doe',
+    expires: '12/2022'
+  }
+])
 
 const newPayment = ref(false)
 const paymentSelection = ref('')
@@ -92,11 +97,11 @@ const paymentSelection = ref('')
 const cvcInputRef = ref()
 watch(paymentSelection, (value) => {
   if (value) {
-    const tmp = savedVisaPayments.value.find(e => e.cardNumber === paymentSelection.value)
+    const tmp = savedVisaPayments.value.find((e) => e.cardNumber === paymentSelection.value)
     if (tmp) {
       cardForm.value = {
         ...tmp,
-        cvc: '',
+        cvc: ''
       }
     }
     nextTick(() => {
@@ -114,10 +119,9 @@ const handleChangeCard = () => {
     cardNumber: '',
     cardHolder: '',
     expires: '',
-    cvc: '',
+    cvc: ''
   }
 }
-
 </script>
 
 <style scoped lang="less">
@@ -189,5 +193,4 @@ const handleChangeCard = () => {
   border-color: white;
   color: black;
 }
-
 </style>

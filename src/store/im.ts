@@ -16,7 +16,7 @@ export const useIMStore = defineStore({
     conversationList: <IAReceivedConversation[]>[],
     userIdUserMap: new Map<string, UserBaseInfo>(),
     userIdIsOnlineMap: new Map<string, boolean>(),
-    isConnected: false,
+    isConnected: false
   }),
   getters: {
     unreadMessageCount() {

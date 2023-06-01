@@ -33,15 +33,15 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from 'vue';
+import type { PropType } from 'vue'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 import { mapFileTypeToDefaultIcon } from '@/utils'
 
 defineProps({
   message: {
     type: Object as PropType<IAReceivedMessage>,
-    required: true,
-  },
+    required: true
+  }
 })
 
 const handlePreviewImage = (url: string) => {
@@ -68,7 +68,6 @@ const handlePreviewImage = (url: string) => {
 const handleOpenFile = (url: string) => {
   window.open(url, '_blank')
 }
-
 </script>
 
 <style scoped lang="less">

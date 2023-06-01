@@ -203,26 +203,30 @@ const sendMessage = () => {
     }
   ).then((message) => {
     _resetInputValue()
-    imStore.conversationList.find((conversation) => conversation.targetId == props.targetUserId)!.latestMessage = message.data!
+    imStore.conversationList.find(
+      (conversation) => conversation.targetId == props.targetUserId
+    )!.latestMessage = message.data!
     emits('sendMessage', message.data)
   })
 }
 // 发送 custom offer
 const handleSendCustomOffer = (message: RongIMLib.BaseMessage<CustomOffer>) => {
   RongIMLib.sendMessage(
-  {
-    conversationType: RongIMLib.ConversationType.PRIVATE,
-    targetId: props.targetUserId
-  },
-  message,
-  {
-    canIncludeExpansion: true,
-    expansion: {
-      readStatus: '0'
+    {
+      conversationType: RongIMLib.ConversationType.PRIVATE,
+      targetId: props.targetUserId
+    },
+    message,
+    {
+      canIncludeExpansion: true,
+      expansion: {
+        readStatus: '0'
+      }
     }
-  }
   ).then((message) => {
-    imStore.conversationList.find((conversation) => conversation.targetId == props.targetUserId)!.latestMessage = message.data!
+    imStore.conversationList.find(
+      (conversation) => conversation.targetId == props.targetUserId
+    )!.latestMessage = message.data!
     emits('sendMessage', message.data)
   })
 }

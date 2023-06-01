@@ -131,7 +131,11 @@
               <el-button type="primary" size="large" @click="addBackground(subFormRef)"
                 >添加</el-button
               >
-              <el-button v-if="tutorEducationBackground.length > 0" type="warning" size="large" @click="showNewBackground = false"
+              <el-button
+                v-if="tutorEducationBackground.length > 0"
+                type="warning"
+                size="large"
+                @click="showNewBackground = false"
                 >取消</el-button
               >
             </el-form-item>

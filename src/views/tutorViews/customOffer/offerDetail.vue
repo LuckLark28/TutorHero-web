@@ -383,7 +383,6 @@ const handleSent = () => {
             data.serviceGoodsName = props.serviceGoodsName
             const message = new QuoteMessageType(data)
             emits('sendCustomOffer', message)
-
           }
         })
       }
