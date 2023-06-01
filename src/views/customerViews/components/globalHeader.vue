@@ -6,7 +6,7 @@
       </div>
       <div>
         <div class="navi-group">
-          <el-button type='primary' link class="navi" :underline="false" @click="showInvitationDialog">
+          <el-button type='primary' link class="navi modile-hidden" :underline="false" @click="showInvitationDialog">
             邀请领现金
           </el-button>
           <!-- <el-popover trigger="click">
@@ -23,7 +23,7 @@
           <el-button link class="navi" :underline="false" @click="developingNow">我的订单</el-button>
           <el-button
             link
-            class="navi"
+            class="navi modile-hidden"
             type="primary"
             @click="switchToTutor"
             v-if="userInfo.isTutor"
@@ -85,7 +85,7 @@ const handleCommand = (command: string) => {
       router.push('/account/profile/' + userInfo.value.id)
       break
     case 'invite':
-      developingNow()
+      showInvitationDialog()
       break
     case 'postDemand':
       developingNow()
@@ -188,6 +188,12 @@ const switchToTutor = () => {
     .icon-navi:hover {
       color: var(--el-color-primary);
     }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .modile-hidden {
+    display: none;
   }
 }
 </style>

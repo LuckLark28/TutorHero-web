@@ -4,7 +4,7 @@
       <div @click="clickServiceGoods(serviceGood.id)">
         <el-image class="main-image" :src="serviceGood.image" />
         <div class="tutor-info" v-if="serviceGood.tutorBasicInfo">
-          <el-image class="avatar" :src="serviceGood.tutorBasicInfo.avatar" />
+          <el-avatar class="avatar" :src="serviceGood.tutorBasicInfo.avatar" />
           <div style="padding-left: 1rem">
             <div class="tutor-nickname">{{ serviceGood.tutorBasicInfo.nickname }}</div>
             <div class="tutor-authenticated">
@@ -89,6 +89,7 @@ const clickServiceGoods = (serviceId: string) => {
 
   .avatar {
     width: 3rem;
+    height: 3rem;
   }
   .tutor-nickname {
     font-size: 1rem;

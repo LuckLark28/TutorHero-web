@@ -1,13 +1,12 @@
 <template>
   <div>
-    <globalHeader />
     <div class="wrapper">
       <div style="display: flex; justify-content: right">
         <el-button size="large" type="primary" :icon="CirclePlus" @click="handleCreateNew">
           新增商品
         </el-button>
       </div>
-      <el-tabs v-model="serviceGoodsStatus" @tab-change="renderTableData">
+      <el-tabs v-model="serviceGoodsStatus" @tab-change="renderTableData" type="card">
         <el-tab-pane :name="SERVICE_GOODS_STATUS.ON_SALE">
           <template #label>
             <span class="custom-tabs-label">
@@ -172,7 +171,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage, ElMessageBox, type TableColumnCtx } from 'element-plus'
-import globalHeader from '../components/globalHeader.vue'
 import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper, stringEllipsis } from '@/utils'
 import {

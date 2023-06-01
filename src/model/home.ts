@@ -1,6 +1,9 @@
 export interface Carousel {
-  image_src: string
-  redirect_url: string
+  imageUrl: string
+  redirectUrl: string
+  title: string
+  subTitle: string
+  sort: number
 }
 
 export interface BreadScrumb {

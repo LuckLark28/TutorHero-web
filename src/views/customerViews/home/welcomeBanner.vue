@@ -10,9 +10,10 @@
     <el-card class="welcome-right" :body-style="{ padding: '0px' }">
       <el-carousel trigger="click" style="width: 100%">
         <el-carousel-item v-for="(item, index) in topCarousel" :key="index">
-          <el-link :href="item.redirect_url">
-            <el-image :src="item.image_src" />
-          </el-link>
+          <div :id="'banner-content-' + index" class="banner" @click="openBanner(item.redirectUrl)">
+            <div class="banner-content">{{ item.title }}</div>
+            <div class="banner-content">{{ item.subTitle }}</div>
+          </div>
         </el-carousel-item>
       </el-carousel>
     </el-card>
@@ -20,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { getAssetsFile } from '@/utils'
 import type { Carousel } from '@/model'
 import { useLoginStore } from '@/store'
@@ -35,10 +36,28 @@ const topCarousel = ref<Carousel[]>([])
 
 topCarousel.value = [
   {
-    image_src: getAssetsFile('home/banner.svg'),
-    redirect_url: '/'
+    imageUrl: getAssetsFile('banner.jpg'),
+    redirectUrl: '/',
+    title: '6.1 儿童节',
+    subTitle: '快来参加限免活动！',
+    sort: 1
   }
 ]
+
+onMounted(() => {
+  for (let i = 0; i < topCarousel.value.length; i++) {
+    const element = topCarousel.value[i]
+    const dom = document.getElementById(`banner-content-${i}`)
+    dom?.style.setProperty('background-image', `url(${element.imageUrl})`)
+    dom?.style.setProperty('background-position', 'right')
+    dom?.style.setProperty('background-repeat', 'no-repeat')
+  }
+})
+
+const openBanner = (url: string) => {
+  window.open(url, '_blank')
+}
+
 // getTopCarousel().then((res) => {
 //   topCarousel.value = responseUnwrapper(res) ?? []
 // })
@@ -53,12 +72,13 @@ const postDemand = () => {
   width: 80%;
   margin: 1.8rem auto;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
 
   .welcome-left {
-    width: 25%;
     text-align: center;
-    // padding: auto 0;
+    flex: 1 0 20rem;
+    min-height: 15rem;
 
     .welcome-title {
       font-size: 1.4rem;
@@ -78,15 +98,41 @@ const postDemand = () => {
   }
 
   .welcome-right {
-    width: 70%;
+    flex: 100 0 30rem;
+    max-height: 300px;
+    .banner {
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      .banner-content {
+        font-size: 28px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        padding-left: 4rem;
+        margin-bottom: 1rem;
+        color: black;
+      }
+    }
   }
 }
 
-.el-carousel__item:nth-child(2n) {
-  background-color: #99a9bf;
-}
-
-.el-carousel__item:nth-child(2n + 1) {
-  background-color: #d3dce6;
+@media screen and (max-width: 768px) {
+  .welcome-box {
+    flex-direction: column;
+    flex-direction: column-reverse;
+    gap: 1rem;
+    .welcome-left {
+      flex: 1 0 10rem;
+    }
+    .welcome-right {
+      flex: 1 0 20rem;
+      .banner {
+        background-position: 90% center !important;
+      }
+    }
+  }
 }
 </style>

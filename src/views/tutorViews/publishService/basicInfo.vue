@@ -112,11 +112,11 @@
 <script setup lang="ts">
 import { ref, nextTick, watch } from 'vue'
 import type { FormInstance, FormRules, ElInput } from 'element-plus'
-import { tutorGetSelfAbilities } from '@/api'
+import { tutorGetAbilities } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { CourseCategory } from '@/model'
 import type { ServiceBasicInfoForm } from './form'
-import { useServiceStore } from '@/store'
+import { useLoginStore, useServiceStore } from '@/store'
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 const serviceStore = useServiceStore()
@@ -142,9 +142,10 @@ watch(
   }
 )
 
+const loginStore = useLoginStore()
 // 拿到 tutor 的能力列表
 const tutorAbilities = ref<CourseCategory[]>()
-tutorGetSelfAbilities().then((res) => {
+tutorGetAbilities(loginStore.userInfo.id).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     tutorAbilities.value = data

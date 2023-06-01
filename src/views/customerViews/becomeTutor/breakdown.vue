@@ -1,10 +1,5 @@
 <template>
   <div>
-    <div style="width: 100%; border-bottom: 1px solid gray">
-      <div class="header">
-        <el-link class="title" :underline="false" href="/">TutorHero</el-link>
-      </div>
-    </div>
     <div class="wrapper">
       <el-container>
         <el-aside width="50%" style="height: 100%; margin: auto">

@@ -8,9 +8,8 @@
           </div>
         </div>
       </template>
-
       <div
-        style="display: flex; justify-content: space-around; flex-wrap: wrap"
+        style="display: flex; justify-content: space-between; flex-wrap: wrap"
         v-if="services.length > 0"
       >
         <serviceGood

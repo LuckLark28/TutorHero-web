@@ -10,7 +10,7 @@
       :on-success="handleSuccess"
       v-model:file-list="renderImages"
       list-type="picture-card"
-      :multiple="modelValue instanceof Array"
+      :multiple="maxCount > 1"
       :limit="maxCount"
       :data="uploadData"
     >
@@ -64,7 +64,7 @@ const renderImages = ref<UploadUserFile[]>([])
 if (props.modelValue instanceof Array) {
   props.modelValue.forEach((element) => {
     if (element) {
-      ;(renderImages.value as UploadUserFile[]).push({
+      (renderImages.value as UploadUserFile[]).push({
         url: element.toString(),
         name: ''
       })
