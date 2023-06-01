@@ -165,7 +165,7 @@ import { countryOptions, degreeOptions } from '@/constants'
 import type { PricePackageExtraFields } from '@/model'
 import { ElMessage, type FormRules } from 'element-plus'
 import { moneyValidator, responseUnwrapper } from '@/utils'
-import type { CustomOfferDTO } from '@/api'
+import type { CustomOfferDTO } from '@/api/order/dto'
 import { createCustomOffer } from '@/api'
 import { QuoteMessageType } from '@/config/im'
 

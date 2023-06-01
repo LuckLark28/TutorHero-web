@@ -53,7 +53,7 @@
                 </span>
               </div>
               <el-tag class="order-status">
-                {{ orderDetail.orderStatus }}
+                {{ orderDetail.status }}
               </el-tag>
             </div>
           </div>
@@ -147,7 +147,7 @@ const orderDetail: Order = {
   timeToDeliver: 1679722674855 + 86400000 * 100,
 
   price: '50',
-  orderStatus: 1
+  status: 1
 }
 
 // TODO-API 通过 orderDetail 里面的 offerId 拿到 service

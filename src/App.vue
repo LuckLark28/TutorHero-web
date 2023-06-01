@@ -1,6 +1,6 @@
 <template>
-  <customerGlobalHeader v-if="!$router.currentRoute.value.meta.isTutor" />
-  <tutorGlobalHeader v-else-if="loginStore.userInfo.id" />
+  <tutorGlobalHeader v-if="$router.currentRoute.value.meta.isTutor" />
+  <customerGlobalHeader v-else-if="loginStore.userInfo.id !== ''" />
   <naviBar v-else />
   <el-config-provider :locale="zhCn">
     <RouterView />
@@ -15,11 +15,6 @@ import { useLoginStore } from '@/store'
 import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
 import tutorGlobalHeader from './views/tutorViews/components/globalHeader.vue'
 import naviBar from '@/views/customerViews/landing/naviBar.vue'
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-
-console.log(router.currentRoute.value)
 
 const loginStore = useLoginStore()
 

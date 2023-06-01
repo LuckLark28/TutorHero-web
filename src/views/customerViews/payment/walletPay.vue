@@ -18,7 +18,7 @@ import currency from 'currency.js'
 const walletStore = useWalletStore()
 const paymentStore = usePaymentStore()
 const { balance } = storeToRefs(walletStore)
-const { orderBill } = storeToRefs(paymentStore)
+// const { orderBill } = storeToRefs(paymentStore)
 </script>
 
 <style scoped lang="less"></style>

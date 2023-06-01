@@ -23,7 +23,8 @@ export default defineConfig({
         {
           name: 'vue-demi',
           var: 'VueDemi',
-          path: 'https://cdn.jsdelivr.net/npm/vue-demi@0.13.7'
+          // path: 'https://cdn.jsdelivr.net/npm/vue-demi@0.13.7'
+          path: 'https://unpkg.com/vue-demi@0.13.7'
         },
         {
           name:'vue-router',

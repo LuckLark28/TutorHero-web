@@ -13,7 +13,7 @@ export interface Order {
   offerId: string
   offerMessage: string
 
-  serviceGoods: ServiceBasicInfo
+  serviceGoods?: ServiceBasicInfo
 
   customerInfo?: UserBaseInfo
   tutorInfo?: TutorBasicInfo
