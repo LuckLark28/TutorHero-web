@@ -77,25 +77,25 @@
             type="primary"
             size="large"
             style="margin-top: 1rem"
-            v-if="message.expansion?.readStatus == '0' && isOther"
-            @click="openPaymentDialog(message.content)"
+            v-if="message.expansion?.orderStatus == '0' && isOther"
+            @click="openPaymentDialog(message)"
             >接受报价</el-button
           >
           <el-button
             type="warning"
             size="large"
             style="margin-top: 1rem"
-            v-else-if="message.expansion?.readStatus == '0' && !isOther"
+            v-else-if="message.expansion?.orderStatus == '0' && !isOther"
             @click="openPaymentDialog(message.content)"
             >修改报价</el-button
           >
-          <div v-else-if="message.expansion?.readStatus == '1'">
+          <div v-else-if="message.expansion?.orderStatus == '1'">
             <el-button type="info" disabled size="large" style="margin-top: 1rem">已成交</el-button>
             <el-button link type="primary" size="large" style="margin-top: 1rem"
               >查看订单</el-button
             >
           </div>
-          <el-button type="info" disabled size="large" style="margin-top: 1rem" v-else
+          <el-button v-else type="info" disabled size="large" style="margin-top: 1rem"
             >已失效</el-button
           >
         </div>
@@ -131,13 +131,15 @@ defineProps({
 
 const showPayment = ref(false)
 const paymentStore = usePaymentStore()
-const openPaymentDialog = (customOffer: CustomOffer) => {
+const openPaymentDialog = (message: IAReceivedMessage) => {
+  const customOffer = message.content as CustomOffer
   orderCreateOrderByOffer(customOffer.id!).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       showPayment.value = true
       paymentStore.setCustomOffer(customOffer)
       paymentStore.setOrderInfo(data)
+      paymentStore.setCustomOfferMessage(message)
     }
   })
   // 新建 order

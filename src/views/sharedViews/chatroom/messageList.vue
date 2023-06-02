@@ -120,7 +120,17 @@ const getHistoryMessages = () => {
       // 更新消息的已读状态
       res.data.list.forEach((ele) => {
         if (ele.expansion?.readStatus === '0' && ele.senderUserId !== userInfo.id) {
-          RongIMLib.updateMessageExpansion({ readStatus: '1' }, ele)
+          RongIMLib.updateMessageExpansion({
+            ...ele.expansion,
+            readStatus: '1'
+          }, ele)
+        }
+        // 如果是报价信息，需要看是否过期
+        if (ele.messageType === 't:Quote' && Date.now() - ele.sentTime > 864000000 && ele.expansion?.orderStatus !== '2') {
+          RongIMLib.updateMessageExpansion({
+            ...ele.expansion,
+            orderStatus: '2'
+          }, ele)
         }
       })
       messages.value = res.data.list
@@ -159,7 +169,10 @@ const messageListener = (event: RongIMLib.IMessagesEvent) => {
       event.messages[0].expansion?.readStatus === '0' &&
       event.messages[0].senderUserId !== userInfo.id
     ) {
-      RongIMLib.updateMessageExpansion({ readStatus: '1' }, event.messages[0])
+      RongIMLib.updateMessageExpansion({
+        ...event.messages[0].expansion,
+        readStatus: '1'
+      }, event.messages[0])
     }
     // 清除 conversation 的未读消息数
     const toUpdateConversation = imStore.conversationList.find(
