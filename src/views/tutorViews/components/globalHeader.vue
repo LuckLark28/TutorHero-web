@@ -215,9 +215,6 @@ const switchToCustomer = () => {
 }
 
 const invitationDialogVisable = ref(false)
-const showInvitationDialog = () => {
-  invitationDialogVisable.value = true
-}
 
 const logout = () => {
   loginStore.clearAll()

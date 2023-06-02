@@ -131,7 +131,6 @@ const handleSuccess = (response: any, uploadFile: UploadFile, uploadFiles: Uploa
   const downloadUrl = import.meta.env.VITE_APP_OSS_URL + response.key
   uploadFile.url = downloadUrl
   _updateModelValue(uploadFiles)
-  console.log(uploadFiles)
   // 删除 el-upload 组件的提示删除的信息
   const closeTipHtml = document.getElementsByClassName('el-icon--close-tip')
   for (let i = 0; i < closeTipHtml.length; i++) {

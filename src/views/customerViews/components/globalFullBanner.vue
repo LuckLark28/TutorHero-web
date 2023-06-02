@@ -1,7 +1,7 @@
 <template>
   <div class="block-in-main">
     <el-carousel trigger="click" style="width: 100%">
-      <el-carousel-item v-for="(item, index) in topCarousel" :key="index">
+      <el-carousel-item v-for="(item, index) in banners" :key="index">
         <div :id="'global-banner-' + index" class="banner" @click="openBanner(item.redirectUrl)">
           <div class="banner-content">{{ item.title }}</div>
           <div class="banner-content">{{ item.subTitle }}</div>
@@ -12,31 +12,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { getAssetsFile } from '@/utils'
-import type { Carousel } from '@/model'
+import { ref, nextTick } from 'vue'
+import { responseUnwrapper } from '@/utils'
+import type { Banner } from '@/model'
+import { bannerGetBanners } from '@/api'
+import { useRouter } from 'vue-router'
 
-const topCarousel = ref<Carousel[]>([])
-
-topCarousel.value = [
-  {
-    imageUrl: getAssetsFile('banner.jpg'),
-    redirectUrl: '/',
-    title: '6.1 儿童节6.1 儿童节6.1 儿童节',
-    subTitle: '快来参加限免活动！快来参加限免活动！',
-    sort: 1
-  }
-]
-
-onMounted(() => {
-  for (let i = 0; i < topCarousel.value.length; i++) {
-    const element = topCarousel.value[i]
-    const dom = document.getElementById(`global-banner-${i}`)
-    console.log(dom)
-    dom?.style.setProperty('background-image', `url(${element.imageUrl})`)
-    dom?.style.setProperty('background-position', 'right')
-    dom?.style.setProperty('background-repeat', 'no-repeat')
-  }
+const banners = ref<Banner[]>([])
+const router = useRouter()
+bannerGetBanners(router.currentRoute.value.path).then((res) => {
+  banners.value = responseUnwrapper(res) ?? []
+  nextTick(() => {
+    for (let i = 0; i < banners.value.length; i++) {
+      const element = banners.value[i]
+      const dom = document.getElementById(`global-banner-${i}`)
+      dom?.style.setProperty('background-image', `url(${element.imageUrl})`)
+      dom?.style.setProperty('background-position', 'right')
+      dom?.style.setProperty('background-repeat', 'no-repeat')
+    }
+  })
 })
 
 const openBanner = (url: string) => {
@@ -61,6 +55,7 @@ const openBanner = (url: string) => {
     color: black;
   }
 }
+
 @media screen and (max-width: 768px) {
   .banner {
     background-position: 90% center !important;

@@ -21,10 +21,11 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { getAssetsFile } from '@/utils'
-import type { Carousel } from '@/model'
+import { nextTick, ref } from 'vue'
+import { responseUnwrapper } from '@/utils'
+import type { Banner } from '@/model'
 import { useLoginStore } from '@/store'
+import { bannerGetBanners } from '@/api'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
@@ -32,35 +33,26 @@ const userInfo = loginStore.userInfo
 const emit = defineEmits(['openPostDemandDialog'])
 
 const showWelcomeLeft = ref(true)
-const topCarousel = ref<Carousel[]>([])
-
-topCarousel.value = [
-  {
-    imageUrl: getAssetsFile('banner.jpg'),
-    redirectUrl: '/',
-    title: '6.1 儿童节',
-    subTitle: '快来参加限免活动！',
-    sort: 1
-  }
-]
-
-onMounted(() => {
-  for (let i = 0; i < topCarousel.value.length; i++) {
-    const element = topCarousel.value[i]
-    const dom = document.getElementById(`banner-content-${i}`)
-    dom?.style.setProperty('background-image', `url(${element.imageUrl})`)
-    dom?.style.setProperty('background-position', 'right')
-    dom?.style.setProperty('background-repeat', 'no-repeat')
-  }
-})
+const topCarousel = ref<Banner[]>([])
 
 const openBanner = (url: string) => {
   window.open(url, '_blank')
 }
 
-// getTopCarousel().then((res) => {
-//   topCarousel.value = responseUnwrapper(res) ?? []
-// })
+bannerGetBanners('/home#top').then((res) => {
+  topCarousel.value = responseUnwrapper(res) ?? []
+  if (topCarousel.value.length > 0) {
+    nextTick(() => {
+      for (let i = 0; i < topCarousel.value.length; i++) {
+        const element = topCarousel.value[i]
+        const dom = document.getElementById(`banner-content-${i}`)
+        dom?.style.setProperty('background-image', `url(${element.imageUrl})`)
+        dom?.style.setProperty('background-position', 'right')
+        dom?.style.setProperty('background-repeat', 'no-repeat')
+      }
+    })
+  }
+})
 
 const postDemand = () => {
   emit('openPostDemandDialog')

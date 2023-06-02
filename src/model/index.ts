@@ -10,3 +10,5 @@ export * from './order'
 export * from './activity'
 export * from './oss'
 export * from './wallet'
+
+export * from './ads'
