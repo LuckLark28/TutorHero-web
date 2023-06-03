@@ -1,6 +1,6 @@
 <template>
   <div class="wrapper">
-    <el-card style="margin-bottom: 2rem">
+    <!-- <el-card style="margin-bottom: 2rem">
       <div>
         <el-form label-position="top">
           <el-form-item label="辅导需求">
@@ -27,7 +27,7 @@
           </el-row>
         </el-form>
       </div>
-    </el-card>
+    </el-card> -->
     <el-card>
       <div style="display: flex; justify-content: space-between">
         <div>
@@ -35,8 +35,14 @@
             style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem"
             v-if="currentUserId !== orderDetail.customerInfo!.id"
           >
-            <span class="description-label" style="margin-right: 1rem">买家:</span>
-            <!-- <userPopover :user-id="orderDetail.customerInfo!.id" /> -->
+            <span class="description-label" style="margin-right: 1rem">
+              买家:
+            </span>
+            <el-button type="primary" link>
+              <el-avatar :size="20" :src="orderDetail.customerInfo!.avatar" />
+              <span style="margin-left: .2rem;">{{ orderDetail.customerInfo!.nickname }}</span>
+
+            </el-button>
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
             {{ tsToStr(orderDetail.timeCreated) }}
@@ -45,67 +51,27 @@
         <div style="text-align: right; margin-top: 0.6rem">
           <span class="description-label">总金额</span>
           <div style="font-size: 1.5rem; font-weight: bold; margin-top: 0.4rem">
-            ¥{{
-              bill.totalPrice +
-              (orderDetail.customerInfo!.id === currentUserId ? bill.serviceFee! : 0)
-            }}
+            {{ currencyFormat(currency(orderDetail.price).add(currency((orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0)))) }}
           </div>
         </div>
       </div>
       <el-divider />
-      <span class="description-label">订单编号:</span> {{ orderDetail.id }}
+      <span class="description-label">订单编号:</span> #{{ orderDetail.id }}
       <el-divider />
       <span>{{ orderDetail.offerMessage }}</span>
       <div class="order-detail">
-        <el-descriptions direction="vertical" :column="4" size="large" border>
-          <el-descriptions-item label="商品" width="60%">
-            {{ bill.item }}
-            <div>
-              <el-space :size="20">
-                <p v-for="(child, index) in bill.children" :key="index">
-                  <el-icon><Check /></el-icon>
-                  {{ child }}
-                </p>
-              </el-space>
-            </div>
-          </el-descriptions-item>
-          <el-descriptions-item label="数量" align="center">{{
-            bill.quantity
-          }}</el-descriptions-item>
-          <el-descriptions-item label="持续时间" align="center">
-            <span v-if="calculateDuration(bill.duration).day !== 0">
-              {{ calculateDuration(bill.duration).day }} 天
-            </span>
-            <span v-if="calculateDuration(bill.duration).hour !== 0">
-              {{ calculateDuration(bill.duration).hour }} 小时
-            </span>
-          </el-descriptions-item>
-          <el-descriptions-item label="价格" align="center">
-            ¥{{ bill.totalPrice }}
-          </el-descriptions-item>
-        </el-descriptions>
+        <billDetail v-if="customOffer" :custom-offer="customOffer!" />
         <div class="stripe-line" v-if="orderDetail.customerInfo!.id === currentUserId">
           <span>
             服务费
-            <!-- <el-tooltip
-              class="box-item"
-              effect="dark"
-              content="为什么会有服务费？"
-              placement="top"
-            >
-              <el-icon><QuestionFilled /></el-icon>
-            </el-tooltip> -->
           </span>
-          <span>¥{{ bill.serviceFee }}</span>
+          <span>¥{{ orderDetail.serviceFee }}</span>
         </div>
         <div class="stripe-line">
           <span>总价</span>
-          <span
-            >¥{{
-              bill.totalPrice +
-              (orderDetail.customerInfo!.id === currentUserId ? bill.serviceFee! : 0)
-            }}</span
-          >
+          <span>
+            {{ currencyFormat(currency(orderDetail.price).add(currency((orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0)))) }}
+          </span>
         </div>
       </div>
     </el-card>
@@ -115,50 +81,33 @@
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
 // import userPopover from '../userPopover.vue'
-import type { Order, Bill, Demand } from '@/model'
-import { tsToStr } from '@/utils'
+import type { Order, CustomOffer } from '@/model'
+import { currencyFormat, responseUnwrapper, tsToStr } from '@/utils'
+import { getCustomOffer } from '@/api'
+import currency from 'currency.js'
+import { useLoginStore } from '@/store'
+import billDetail from '@/views/customerViews/payment/billDetail.vue'
 
-defineProps({
+const props = defineProps({
   orderDetail: {
     type: Object as PropType<Order>,
     required: true
   }
 })
 
-// TODO 从 vuex 拿到当前用户 Uuid
-const currentUserId = '123'
-
-// TODO-API 根据 orderDetail.demandId 拿到 demand
-const demand = ref<Demand>({
-  id: '123',
-  userId: '123',
-  category: 'homework_help',
-  majorDirection: [],
-  title: '',
-  detail:
-    '我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导，我需要一个计算机的课程辅导',
-  timeToDeliver: Date.now() + 864000000,
-  budget: 200,
-  attachments: []
-})
-
-// TODO-API 通过 orderDetail.orderId 拿到 bill
-const bill = ref<Bill>({
-  orderId: 'abc',
-  item: 'help you do AI labs',
-  quantity: 1,
-  duration: 72,
-  children: ['录屏回放', '2 次答疑'],
-  serviceFee: '20',
-  totalPrice: '50'
-})
-
-const calculateDuration = (duration: number) => {
-  return {
-    day: Math.floor(duration / 24),
-    hour: duration % 24
-  }
+const customOffer = ref<CustomOffer>()
+if (props.orderDetail.offerId) {
+  getCustomOffer(props.orderDetail.offerId).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      customOffer.value = data
+      customOffer.value.serviceGoodsName = props.orderDetail.serviceGoods!.title
+    }
+  })
 }
+
+const loginStore = useLoginStore()
+const currentUserId = loginStore.userInfo?.id
 </script>
 
 <style scoped lang="less">

@@ -22,3 +22,11 @@ export declare interface OrderDTO {
   timeToDeliver: number
   price: string
 }
+
+export declare interface OrderQueryDTO {
+  status: number[]
+  customerId?: string
+  tutorId?: string
+  timeToDeliver?: string[]
+  timeCreated?: string[]
+}

@@ -6,8 +6,8 @@ export interface ResponseWrapper<T = any> {
 }
 
 export interface PageWrapper<T = any> {
-  current: number
-  total: number
+  current: string
+  total: string
   list: T[]
 }
 
@@ -43,16 +43,6 @@ export interface Delivery {
   attachments: string[]
   timeDeliveredStr: string
   timeDelivered?: number
-}
-
-export interface Bill {
-  orderId: string
-  item: string
-  quantity: number
-  duration: number
-  children: string[]
-  serviceFee?: string
-  totalPrice: string
 }
 
 export interface Attachment {

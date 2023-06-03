@@ -1,4 +1,4 @@
-import type { Order, ResponseWrapper } from '@/model'
+import type { Order, ResponseWrapper, PageWrapper } from '@/model'
 import { HTTPRequest } from '../request'
 
 const httpRequest = new HTTPRequest({})
@@ -24,5 +24,28 @@ export function orderGetOrderPaidStatus(orderId: string): Promise<ResponseWrappe
   return httpRequest.get({
     url: `/order/order-paid-status`,
     params: { orderId }
+  })
+}
+
+/**
+ * 获取订单详情
+ * @param orderId 订单id
+ * @returns
+ */
+export function orderGetOrderDetail(orderId: string): Promise<ResponseWrapper<Order>> {
+  return httpRequest.get({
+    url: `/order/${orderId}`
+  })
+}
+
+export function orderGetOrderPage(currentPage: number, pageSize: number, query: object, isTutor: boolean): Promise<ResponseWrapper<PageWrapper<Order>>> {
+  return httpRequest.get({
+    url: `/order/page-by-user`,
+    params: {
+      pageNum: currentPage,
+      pageSize,
+      ...query,
+      isTutor,
+    }
   })
 }

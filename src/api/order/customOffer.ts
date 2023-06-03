@@ -15,3 +15,12 @@ export function createCustomOffer(data: CustomOfferDTO): Promise<ResponseWrapper
     data
   })
 }
+
+export function getCustomOffer(customOfferId: string): Promise<ResponseWrapper<CustomOffer>> {
+  return httpRequest.get({
+    url: `/order/custom-offer`,
+    params: {
+      customOfferId
+    }
+  })
+}

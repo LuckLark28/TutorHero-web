@@ -177,7 +177,7 @@ const handleCommand = (command: string) => {
       router.push('/account/profile/' + userInfo.id)
       break
     case 'myOrders':
-      developingNow()
+      router.push('/tutor/orders')
       break
     case 'serviceGoods':
       router.push('/tutor/service-goods')

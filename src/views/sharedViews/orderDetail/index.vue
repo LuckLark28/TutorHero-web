@@ -3,14 +3,14 @@
     <el-container>
       <el-aside width="70%">
         <el-tabs v-model="activeName">
-          <el-tab-pane label="订单日志" name="activity">
+          <!-- <el-tab-pane label="订单日志" name="activity">
             <orderLogTab />
-          </el-tab-pane>
+          </el-tab-pane> -->
           <el-tab-pane label="订单详情" name="detail">
             <orderDetailVue :order-detail="orderDetail" />
           </el-tab-pane>
           <el-tab-pane label="交付记录" name="delivery">
-            <orderDelivery :order-id="orderId" />
+            <orderDelivery :order-id="orderDetail.id" />
           </el-tab-pane>
         </el-tabs>
       </el-aside>
@@ -38,18 +38,18 @@
           <el-button style="width: 100%; margin-top: 1rem" type="primary" size="large">
             现在交付
           </el-button>
-          <el-button style="margin: 0.5rem 0 0 0; width: 100%" link size="large"
-            >申请延期</el-button
-          >
+          <el-button style="margin: 0.5rem 0 0 0; width: 100%" link size="large">
+            申请延期
+          </el-button>
         </el-card>
         <el-card style="margin-top: 2rem">
-          <div class="right-main-card-title">订单详情:</div>
-          <div class="order-info">
-            <el-image class="order-image" :src="service.image" />
+          <div class="right-main-card-title">订单一览:</div>
+          <div class="order-info" @click="openServiceWindow">
+            <el-image class="order-image" :src="orderDetail.serviceGoods!.image" />
             <div style="padding-left: 1rem">
               <div class="order-title">
                 <span>
-                  {{ stringEllipsis(service.title!, 20) }}
+                  {{ stringEllipsis(orderDetail.serviceGoods!.title, 25) }}
                 </span>
               </div>
               <el-tag class="order-status">
@@ -59,6 +59,10 @@
           </div>
           <div class="order-detail-item">
             <div class="order-detail-label" style="height: 2rem; line-height: 2rem">客户</div>
+            <el-button link type="primary">
+              <el-avatar :size="20" :src="orderDetail.customerInfo!.avatar"></el-avatar>
+              {{ orderDetail.customerInfo!.nickname }}
+            </el-button>
             <!-- <userPopover :user-id="orderDetail.customerInfo!.id" class="order-detail-value" /> -->
           </div>
           <div class="order-detail-item">
@@ -97,68 +101,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, type PropType } from 'vue'
 import { Select } from '@element-plus/icons-vue'
 import { calculateTimeDifference, tsToStr } from '@/utils/timeUtils'
-import orderLogTab from './orderActivityTab.vue'
+// import orderLogTab from './orderActivityTab.vue'
 import orderDetailVue from './orderDetailTab.vue'
 // import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
-import { stringEllipsis, currencyStrFormat, getAssetsFile } from '@/utils'
-import type { Order, ServiceBasicInfo } from '@/model'
-import { ElMessage } from 'element-plus'
+import { stringEllipsis, currencyStrFormat } from '@/utils'
+import type { Order } from '@/model'
 
-defineProps({
-  orderId: {
-    type: String,
+const props = defineProps({
+  orderDetail: {
+    type: Object as PropType<Order>,
     required: true
   }
 })
 
-ElMessage.warning('该页面还在开发中，均为假数据，欢迎您提出宝贵意见！')
-
-// page 有 activity, detail, delivery
-const activeName = ref('activity')
-
-// TODO-API, 通过 orderId 去请求订单数据
-const orderDetail: Order = {
-  id: '71620129',
-  customerInfo: {
-    id: '123',
-    nickname: 'online-user',
-    avatar: getAssetsFile('home/banner.svg'),
-    country: '中国',
-    timeCreated: 1679722674855
-  },
-  tutorInfo: {
-    id: '123',
-    nickname: 'online-user',
-    avatar: getAssetsFile('home/banner.svg'),
-    level: 2,
-    country: '中国'
-  },
-  demandId: '456',
-  demandTitle: '计算机科学辅导',
-
-  offerId: '123',
-  offerMessage: '我可以辅导计算机科学',
-
-  timeCreated: 1679722674855,
-  timeToDeliver: 1679722674855 + 86400000 * 100,
-
-  price: '50',
-  status: 1
-}
-
-// TODO-API 通过 orderDetail 里面的 offerId 拿到 service
-const service = ref<ServiceBasicInfo>({
-  id: '123',
-  title: '我可以做围观、宏观经济学,我可以做围观、宏观经济学',
-  image: getAssetsFile('home/banner.svg'),
-  courseCategoryChineseName: '经济',
-  price: '100.00',
-  businessType: '课程辅导'
-})
+// page 有 detail, delivery
+const activeName = ref('detail')
 
 const countDownValue = ref({
   day: 0,
@@ -167,11 +128,11 @@ const countDownValue = ref({
   second: 0
 })
 const countDown = () => {
-  if (orderDetail.timeToDeliver < Date.now()) {
+  if (props.orderDetail.timeToDeliver < Date.now() / 1000) {
     countDownValue.value = { day: 0, hour: 0, minute: 0, second: 0 }
     return
   }
-  const difference = Math.floor((orderDetail.timeToDeliver - Date.now()) / 1000)
+  const difference = Math.floor((props.orderDetail.timeToDeliver - Date.now() / 1000))
   countDownValue.value = calculateTimeDifference(difference)
   setTimeout(() => {
     if (difference > 0) {
@@ -179,10 +140,11 @@ const countDown = () => {
     }
   }, 1000)
 }
+countDown()
 
-onMounted(() => {
-  countDown()
-})
+const openServiceWindow = () => {
+  window.open(`/service/${props.orderDetail.serviceGoods!.id}`)
+}
 
 const activities = [
   {
@@ -221,6 +183,7 @@ const activities = [
 .right-main-card-title {
   font-weight: bold;
   font-size: 1.2rem;
+  margin-bottom: 1rem;
 }
 
 .count-down-card {
@@ -241,10 +204,12 @@ const activities = [
 
 .order-info {
   display: flex;
+  cursor: pointer;
   .order-image {
-    width: 9rem;
-    // width: 8.1rem;
-    // height: 4.5rem;
+    min-width: 7.2rem;
+    max-width: 7.2rem;
+    min-height: 4rem;
+    max-height: 4rem;
   }
   .order-title {
     font-size: 0.9rem;

@@ -4,41 +4,70 @@
       <template #header>
         <div class="order-card-header">
           <span style="font-weight: bold; font-size: 1.2rem">
-            {{ orderSelectorOptions[orderSelector as keyof typeof orderSelectorOptions] }}
-            ({{ orderCount[orderSelector as keyof typeof orderSelectorOptions] }})
+            正在进行的订单({{ total }})
           </span>
-          <el-select size="large" v-model="orderSelector" @change="developingNow">
-            <el-option
-              v-for="(label, value) in orderSelectorOptions"
-              :key="label"
-              :label="label + '(' + orderCount[value as keyof typeof orderSelectorOptions] + ')'"
-              :value="value"
-            />
-          </el-select>
+          <el-button link type="primary" size="large">查看全部</el-button>
         </div>
       </template>
       <el-table :data="tableData" :row-class-name="tableRowClassName">
         <el-table-column type="index" :index="tableIndexMethod" />
         <el-table-column label="客户昵称">
           <template #default="scope">
-            <div style="display: flex; align-items: center">
-              <userPopover :user-id="scope.row.customerId" />
+            <div style="display: flex" @click="handleUserClick(scope.row.customerInfo)">
+              <el-avatar :size="25" style="cursor: pointer" :src="scope.row.customerInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')" />
+              <el-button link type="primary" style="font-size: 0.9rem">{{ scope.row.customerInfo.nickname }}</el-button>
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="demandTitle" label="订单" />
-        <el-table-column prop="timeToDeliverStr" label="交付日期" />
-        <el-table-column label="成交金额">
+        <el-table-column label="商品" show-overflow-tooltip>
           <template #default="scope">
-            <span>{{ currencyStrFormat(scope.row.price) }}</span>
+            <span>{{ scope.row.serviceGoods.title }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作">
+        <el-table-column label="报价信息" show-overflow-tooltip>
+          <template #default="scope">
+            <span>{{ scope.row.offerMessage || scope.row.demandTitle }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column prop="timeToDeliver" label="交付日期" width="180px">
+          <template #default="scope">
+            <span>{{ tsToStr(scope.row.timeToDeliver) }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="成交金额">
+          <template #default="scope">
+            <el-tag type=warning>{{ currencyStrFormat(scope.row.price) }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="订单状态">
+          <template #default="scope">
+            <el-tag>{{ scope.row.status }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="紧急程度">
+          <template #header>
+            <span>紧急程度</span>
+            <el-tooltip
+              class="box-item"
+              effect="dark"
+              content="距离交付时间: <1 天: 十分紧急; <3 天: 紧急; 其它: 正常"
+              placement="top"
+            >
+              <el-icon><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </template>
+          <template #default="scope">
+            <el-tag :type="emergencyTagType(scope.row.timeToDeliver)">
+              {{ emergencyTag(scope.row.timeToDeliver) }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" fixed="right">
           <template #default="scope">
             <el-button
               type="primary"
               size="small"
-              @click="showOrderDetailDrawer(scope.row.orderId)"
+              @click="showOrderDetailDrawer(scope.row)"
             >
               查看详情
             </el-button>
@@ -48,12 +77,15 @@
       <el-row style="margin-top: 1rem">
         <el-col :span="12" :offset="16">
           <el-pagination
+            v-model:current-page="currentPage"
+            v-model:page-size="pageSize"
+            :page-sizes="[5, 15, 30, 50]"
             small
             background
-            layout="total, prev, pager, next"
-            :total="orderCount[orderSelector as keyof typeof orderSelectorOptions]"
-            :page-size="10"
-            v-model:current-page="currentPage"
+            layout="total, sizes, prev, pager, next"
+            :total="total"
+            @size-change="handlePageSizeChange"
+            @current-change="handleCurrentPageChange"
           />
         </el-col>
       </el-row>
@@ -65,64 +97,45 @@
       size="70%"
       :with-header="false"
     >
-      <orderDetail :order-id="drawerOpenOrderId" />
+      <orderDetail :order-detail="currentRowData!" />
     </el-drawer>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import userPopover from '@/components/userPopover.vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
-import type { Order } from '@/model'
-import { currencyStrFormat, getAssetsFile, developingNow } from '@/utils'
+import type { Order, UserBaseInfo } from '@/model'
+import { currencyStrFormat, getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
+import { orderGetOrderPage } from '@/api'
 
 const currentPage = ref(1)
-const pageSize = 10
+const pageSize = ref(15)
+const total = ref(0)
 
-// TODO-API 请求 订单表的数据, 需要考虑分页
 const tableData = ref<Order[]>([])
-
-for (let i = 0; i < 10; i++) {
-  tableData.value.push({
-    id: '123',
-    customerInfo: {
-      id: '123',
-      nickname: 'online_user',
-      avatar: getAssetsFile('home/banner.svg'),
-      country: '中国',
-      isTutor: true,
-      timeCreated: 1679722674855
-    },
-    offerId: '123',
-    offerMessage: '我可以做xxx',
-
-    demandId: '456',
-    demandTitle: '帮帮我吧，数学真不会了',
-
-    timeToDeliver: 1679722674855,
-    timeCreated: 1679722674855,
-    price: '50',
-    status: 1
+const renderTable = (current: number, pageSize: number, query: any) => {
+  orderGetOrderPage(current, pageSize, query, true).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      tableData.value = data.list
+      total.value = parseInt(data.total)
+    }
   })
+}
+renderTable(currentPage.value, pageSize.value, { status: [1, 3] })
+
+const handlePageSizeChange = () => {
+  currentPage.value = 1
+  renderTable(currentPage.value, pageSize.value, { status: [1, 3] })
+}
+
+const handleCurrentPageChange = () => {
+  renderTable(currentPage.value, pageSize.value, { status: [1, 3] })
 }
 
 const tableIndexMethod = (index: number) => {
-  return (currentPage.value - 1) * pageSize + index + 1
-}
-
-const orderSelector = ref<String>('processing')
-const orderSelectorOptions = {
-  waitingBid: '等待中标',
-  processing: '进行中订单',
-  completed: '已完成订单',
-  cancelled: '已退订单'
-}
-const orderCount = {
-  waitingBid: 1,
-  processing: 50,
-  completed: 230,
-  cancelled: 7
+  return (currentPage.value - 1) * pageSize.value + index + 1
 }
 
 const tableRowClassName = ({ row }: { row: any; rowIndex: number }) => {
@@ -136,12 +149,38 @@ const tableRowClassName = ({ row }: { row: any; rowIndex: number }) => {
 }
 
 const drawerVisble = ref(false)
-const drawerOpenOrderId = ref('')
-
-const showOrderDetailDrawer = (orderId: string) => {
-  drawerOpenOrderId.value = orderId
+const currentRowData = ref<Order>()
+const showOrderDetailDrawer = (data: Order) => {
+  currentRowData.value = data
   drawerVisble.value = true
-  // developingNow()
+}
+
+const handleUserClick = (data: UserBaseInfo) => {
+  window.open(`/chatroom?with=${data.id}`)
+}
+
+const emergencyTagType = (timeToDeliver: string) => {
+  const ts = parseInt(timeToDeliver)
+  const currentTs = Date.now() / 1000
+  if (ts - currentTs <= 86400) {
+    return 'danger'
+  } else if (ts - currentTs <= 86400 * 3) {
+    return 'warning'
+  } else {
+    return 'success'
+  }
+}
+
+const emergencyTag = (timeToDeliver: string) => {
+  const ts = parseInt(timeToDeliver)
+  const currentTs = Date.now() / 1000
+  if (ts - currentTs <= 86400) {
+    return '十分紧急'
+  } else if (ts - currentTs <= 86400 * 3) {
+    return '紧急'
+  } else {
+    return '正常'
+  }
 }
 </script>
 

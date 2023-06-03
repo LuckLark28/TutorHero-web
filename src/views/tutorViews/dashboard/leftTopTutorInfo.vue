@@ -59,12 +59,12 @@
         <el-divider style="margin: 1rem 0" />
         <el-form-item label="本月预期收益">
           <span style="font-size: 1rem; font-style: 800">
-            {{ currencyStrFormat(revenue.futureRevenueThisMonth, 'CNY') }}
+            {{ currencyStrFormat(revenue.futureRevenueThisMonth, '¥') }}
           </span>
         </el-form-item>
         <el-form-item label="本月到账收益">
           <span style="font-size: 1rem; font-style: 800">
-            {{ currencyStrFormat(revenue.receivedRevenueThisMonth, 'CNY') }}
+            {{ currencyStrFormat(revenue.receivedRevenueThisMonth, '¥') }}
           </span>
         </el-form-item>
       </el-form>
