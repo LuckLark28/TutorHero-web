@@ -58,10 +58,12 @@
             </div>
           </div>
           <div class="order-detail-item">
-            <div class="order-detail-label" style="height: 2rem; line-height: 2rem">客户</div>
+            <div class="order-detail-label" style="height: 2rem; line-height: 2rem">
+              {{ isTutorView ? '客户' : 'Tutor' }}
+            </div>
             <el-button link type="primary">
-              <el-avatar :size="20" :src="orderDetail.customerInfo!.avatar"></el-avatar>
-              {{ orderDetail.customerInfo!.nickname }}
+              <el-avatar :size="20" :src="isTutorView ? orderDetail.customerInfo!.avatar : orderDetail.tutorInfo!.avatar"></el-avatar>
+              {{ isTutorView ? orderDetail.customerInfo!.nickname : orderDetail.tutorInfo!.nickname }}
             </el-button>
             <!-- <userPopover :user-id="orderDetail.customerInfo!.id" class="order-detail-value" /> -->
           </div>
@@ -74,7 +76,7 @@
           <div class="order-detail-item">
             <span class="order-detail-label">总共金额</span>
             <span class="order-detail-value">
-              {{ currencyStrFormat(orderDetail.price) }}
+              {{ isTutorView ? currencyStrFormat(orderDetail.price) : currencyFormat(currency(orderDetail.price).add(currency(orderDetail.serviceFee!))) }}
             </span>
           </div>
           <div class="order-detail-item">
@@ -108,8 +110,13 @@ import { calculateTimeDifference, tsToStr } from '@/utils/timeUtils'
 import orderDetailVue from './orderDetailTab.vue'
 // import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
-import { stringEllipsis, currencyStrFormat } from '@/utils'
+import { stringEllipsis, currencyStrFormat, currencyFormat } from '@/utils'
 import type { Order } from '@/model'
+import currency from 'currency.js'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
 
 const props = defineProps({
   orderDetail: {
@@ -117,6 +124,11 @@ const props = defineProps({
     required: true
   }
 })
+
+console.log(props.orderDetail);
+console.log(currencyFormat(currency(props.orderDetail.price).add(currency(props.orderDetail.serviceFee!))));
+
+
 
 // page 有 detail, delivery
 const activeName = ref('detail')

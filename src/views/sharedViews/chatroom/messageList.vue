@@ -4,7 +4,7 @@
       <div class="conversation-title">
         <div>
           <span
-            class="conversation-title__nickname"
+            class="conversation-title__nickname other"
             @click="handleUserClick(currentUser.id, $event)"
             >{{ currentUser.nickname }}</span
           >
@@ -260,7 +260,7 @@ const newMessage = (message: IAReceivedMessage) => {
 
 const handleUserClick = (userId: string, event: MouseEvent) => {
   const eventTarget = event.target as Element
-  if (eventTarget.className === 'self' || eventTarget.className === 'other') {
+  if (eventTarget.className.indexOf('self') !== -1 || eventTarget.className.indexOf('other') !== -1) {
     window.open(`/account/profile/${userId}`, '_blank')
   }
 }

@@ -34,8 +34,9 @@ const loginStore = useLoginStore()
 router.beforeEach(async (to, _, next) => {
   loginStore.loadUserInfoFromCache()
   const userInfo = loginStore.userInfo
-  if (to.path === '/home') {
+  if (!to.meta.needAuth) {
     next()
+    return
   }
 
   if (!userInfo.id) {
@@ -43,6 +44,7 @@ router.beforeEach(async (to, _, next) => {
     // 清除 token
     loginStore.reloadUserInfo()
     next('/home')
+    return
   } else if (to.path.split('/')[1] === 'tutor' && !userInfo.isTutor) {
     // 如果是要访问 tutor 页面，但是不是导师，跳转到首页
     next({ path: '/home' })

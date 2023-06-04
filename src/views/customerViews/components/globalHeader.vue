@@ -26,7 +26,7 @@
             开发中，暂无内容
           </el-popover> -->
           <chatBoxPopover />
-          <el-button link class="navi" :underline="false" @click="developingNow"
+          <el-button link class="navi" :underline="false" @click="$router.push('/orders')"
             >我的订单</el-button
           >
           <el-button

@@ -33,12 +33,13 @@
         <div>
           <div
             style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem"
-            v-if="currentUserId !== orderDetail.customerInfo!.id"
           >
-            <span class="description-label" style="margin-right: 1rem"> 买家: </span>
+            <span class="description-label" style="margin-right: 1rem">
+              {{ orderDetail.customerInfo ? '买家:' : 'Tutor' }}
+            </span>
             <el-button type="primary" link>
-              <el-avatar :size="20" :src="orderDetail.customerInfo!.avatar" />
-              <span style="margin-left: 0.2rem">{{ orderDetail.customerInfo!.nickname }}</span>
+              <el-avatar :size="20" :src="isTutorView ? orderDetail.customerInfo!.avatar : orderDetail.tutorInfo!.avatar" />
+              <span style="margin-left: 0.2rem">{{ isTutorView ? orderDetail.customerInfo!.nickname : orderDetail.tutorInfo!.nickname }}</span>
             </el-button>
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
@@ -52,7 +53,7 @@
               currencyFormat(
                 currency(orderDetail.price).add(
                   currency(
-                    orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0
+                    !isTutorView ? orderDetail.serviceFee! : 0
                   )
                 )
               )
@@ -66,7 +67,7 @@
       <span>{{ orderDetail.offerMessage }}</span>
       <div class="order-detail">
         <billDetail v-if="customOffer" :custom-offer="customOffer!" />
-        <div class="stripe-line" v-if="orderDetail.customerInfo!.id === currentUserId">
+        <div class="stripe-line" v-if="!isTutorView">
           <span> 服务费 </span>
           <span>¥{{ orderDetail.serviceFee }}</span>
         </div>
@@ -77,7 +78,7 @@
               currencyFormat(
                 currency(orderDetail.price).add(
                   currency(
-                    orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0
+                    !isTutorView ? orderDetail.serviceFee! : 0
                   )
                 )
               )
@@ -96,8 +97,11 @@ import type { Order, CustomOffer } from '@/model'
 import { currencyFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { getCustomOffer } from '@/api'
 import currency from 'currency.js'
-import { useLoginStore } from '@/store'
 import billDetail from '@/views/customerViews/payment/billDetail.vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
 
 const props = defineProps({
   orderDetail: {
@@ -116,9 +120,6 @@ if (props.orderDetail.offerId) {
     }
   })
 }
-
-const loginStore = useLoginStore()
-const currentUserId = loginStore.userInfo?.id
 </script>
 
 <style scoped lang="less">

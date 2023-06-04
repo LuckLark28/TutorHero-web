@@ -49,7 +49,9 @@
       </el-table-column>
       <el-table-column label="成交金额">
         <template #default="scope">
-          <el-tag type="warning">{{ currencyStrFormat(scope.row.price) }}</el-tag>
+          <el-tag type="warning">{{
+            isTutorView ? currencyStrFormat(scope.row.price) : currencyFormat(currency(scope.row.price).add(currency(scope.row.serviceFee)))
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="订单状态">
@@ -93,11 +95,12 @@
 import { ref, type PropType } from 'vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order, UserBaseInfo } from '@/model'
-import { currencyStrFormat, getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
+import { currencyStrFormat, currencyFormat, getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import { getCustomOffer } from '@/api'
 import { useRouter } from 'vue-router'
 import { usePaymentStore } from '@/store/payment'
+import currency from 'currency.js'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
@@ -120,7 +123,6 @@ const props = defineProps({
 const drawerVisble = ref(false)
 const currentRowData = ref<Order>()
 const showOrderDetailDrawer = (data: Order) => {
-  console.log(data);
   currentRowData.value = data
   drawerVisble.value = true
 }
