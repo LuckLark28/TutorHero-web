@@ -1,0 +1,11 @@
+export const OrderStatusEnum = {
+  ALL: -1,
+  WAIT_PAY: 0,
+  PAID: 1,
+  DELIVERED: 2,
+  REVISION: 3,
+  FINISHED: 4,
+  REFUND_START: 5,
+  REFUND_SUCCESS: 6,
+  TIME_OUT: 7
+}

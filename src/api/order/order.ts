@@ -38,14 +38,19 @@ export function orderGetOrderDetail(orderId: string): Promise<ResponseWrapper<Or
   })
 }
 
-export function orderGetOrderPage(currentPage: number, pageSize: number, query: object, isTutor: boolean): Promise<ResponseWrapper<PageWrapper<Order>>> {
+export function orderGetOrderPage(
+  currentPage: number,
+  pageSize: number,
+  query: object,
+  isTutor: boolean
+): Promise<ResponseWrapper<PageWrapper<Order>>> {
   return httpRequest.get({
     url: `/order/page-by-user`,
     params: {
       pageNum: currentPage,
       pageSize,
       ...query,
-      isTutor,
+      isTutor
     }
   })
 }

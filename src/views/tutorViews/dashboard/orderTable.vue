@@ -3,9 +3,7 @@
     <el-card>
       <template #header>
         <div class="order-card-header">
-          <span style="font-weight: bold; font-size: 1.2rem">
-            正在进行的订单({{ total }})
-          </span>
+          <span style="font-weight: bold; font-size: 1.2rem"> 正在进行的订单({{ total }}) </span>
           <el-button link type="primary" size="large">查看全部</el-button>
         </div>
       </template>
@@ -14,8 +12,16 @@
         <el-table-column label="客户昵称">
           <template #default="scope">
             <div style="display: flex" @click="handleUserClick(scope.row.customerInfo)">
-              <el-avatar :size="25" style="cursor: pointer" :src="scope.row.customerInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')" />
-              <el-button link type="primary" style="font-size: 0.9rem">{{ scope.row.customerInfo.nickname }}</el-button>
+              <el-avatar
+                :size="25"
+                style="cursor: pointer"
+                :src="
+                  scope.row.customerInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')
+                "
+              />
+              <el-button link type="primary" style="font-size: 0.9rem">{{
+                scope.row.customerInfo.nickname
+              }}</el-button>
             </div>
           </template>
         </el-table-column>
@@ -36,7 +42,7 @@
         </el-table-column>
         <el-table-column label="成交金额">
           <template #default="scope">
-            <el-tag type=warning>{{ currencyStrFormat(scope.row.price) }}</el-tag>
+            <el-tag type="warning">{{ currencyStrFormat(scope.row.price) }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="订单状态">
@@ -64,11 +70,7 @@
         </el-table-column>
         <el-table-column label="操作" fixed="right">
           <template #default="scope">
-            <el-button
-              type="primary"
-              size="small"
-              @click="showOrderDetailDrawer(scope.row)"
-            >
+            <el-button type="primary" size="small" @click="showOrderDetailDrawer(scope.row)">
               查看详情
             </el-button>
           </template>
@@ -115,7 +117,7 @@ const total = ref(0)
 
 const tableData = ref<Order[]>([])
 const renderTable = (current: number, pageSize: number, query: any) => {
-  orderGetOrderPage(current, pageSize, query, true).then(res => {
+  orderGetOrderPage(current, pageSize, query, true).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       tableData.value = data.list

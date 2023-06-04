@@ -142,7 +142,6 @@ const openPaymentDialog = (message: IAReceivedMessage) => {
       paymentStore.setCustomOfferMessage(message)
     }
   })
-  // 新建 order
 }
 </script>
 

@@ -132,7 +132,7 @@ const countDown = () => {
     countDownValue.value = { day: 0, hour: 0, minute: 0, second: 0 }
     return
   }
-  const difference = Math.floor((props.orderDetail.timeToDeliver - Date.now() / 1000))
+  const difference = Math.floor(props.orderDetail.timeToDeliver - Date.now() / 1000)
   countDownValue.value = calculateTimeDifference(difference)
   setTimeout(() => {
     if (difference > 0) {

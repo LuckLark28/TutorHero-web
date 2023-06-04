@@ -47,20 +47,17 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from 'vue';
-import type { CustomOffer } from '@/model';
-import { tsToStr } from '@/utils';
+import type { PropType } from 'vue'
+import type { CustomOffer } from '@/model'
+import { tsToStr } from '@/utils'
 import { PRICE_PACKAGE_EXTRA_FIELD_MAP, EXTRA_FIELD_IN_NUMBER } from '@/constants'
 
 defineProps({
   customOffer: {
     type: Object as PropType<CustomOffer>,
-    required: true,
-  },
+    required: true
+  }
 })
-
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

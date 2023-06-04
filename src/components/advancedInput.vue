@@ -221,14 +221,14 @@ const handleSendCustomOffer = (message: RongIMLib.BaseMessage<CustomOffer>) => {
       canIncludeExpansion: true,
       expansion: {
         readStatus: '0',
-        orderStatus: '0',
+        orderStatus: '0'
       }
     }
   ).then((message) => {
     imStore.conversationList.find(
       (conversation) => conversation.targetId == props.targetUserId
     )!.latestMessage = message.data!
-    console.log(message);
+    console.log(message)
 
     emits('sendMessage', message.data)
   })

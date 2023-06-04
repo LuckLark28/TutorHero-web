@@ -25,7 +25,7 @@ defineProps({
   type: {
     type: String,
     required: true
-  },
+  }
 })
 
 const emits = defineEmits(['closePaymentDialog'])

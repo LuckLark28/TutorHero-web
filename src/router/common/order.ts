@@ -9,14 +9,15 @@ const orderRoutes: RouteRecordRaw[] = [
       title: '订单管理',
       needAuth: true
     }
-  }, {
+  },
+  {
     path: '/tutor/orders',
     name: 'tutor::orders',
     component: () => import('@/views/sharedViews/orderManage/index.vue'),
     meta: {
       title: '订单管理',
       needAuth: true,
-      isTutor: true,
+      isTutor: true
     }
   }
 ]

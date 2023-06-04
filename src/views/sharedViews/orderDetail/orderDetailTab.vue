@@ -35,13 +35,10 @@
             style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem"
             v-if="currentUserId !== orderDetail.customerInfo!.id"
           >
-            <span class="description-label" style="margin-right: 1rem">
-              买家:
-            </span>
+            <span class="description-label" style="margin-right: 1rem"> 买家: </span>
             <el-button type="primary" link>
               <el-avatar :size="20" :src="orderDetail.customerInfo!.avatar" />
-              <span style="margin-left: .2rem;">{{ orderDetail.customerInfo!.nickname }}</span>
-
+              <span style="margin-left: 0.2rem">{{ orderDetail.customerInfo!.nickname }}</span>
             </el-button>
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
@@ -51,7 +48,15 @@
         <div style="text-align: right; margin-top: 0.6rem">
           <span class="description-label">总金额</span>
           <div style="font-size: 1.5rem; font-weight: bold; margin-top: 0.4rem">
-            {{ currencyFormat(currency(orderDetail.price).add(currency((orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0)))) }}
+            {{
+              currencyFormat(
+                currency(orderDetail.price).add(
+                  currency(
+                    orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0
+                  )
+                )
+              )
+            }}
           </div>
         </div>
       </div>
@@ -62,15 +67,21 @@
       <div class="order-detail">
         <billDetail v-if="customOffer" :custom-offer="customOffer!" />
         <div class="stripe-line" v-if="orderDetail.customerInfo!.id === currentUserId">
-          <span>
-            服务费
-          </span>
+          <span> 服务费 </span>
           <span>¥{{ orderDetail.serviceFee }}</span>
         </div>
         <div class="stripe-line">
           <span>总价</span>
           <span>
-            {{ currencyFormat(currency(orderDetail.price).add(currency((orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0)))) }}
+            {{
+              currencyFormat(
+                currency(orderDetail.price).add(
+                  currency(
+                    orderDetail.customerInfo!.id === currentUserId ? orderDetail.serviceFee! : 0
+                  )
+                )
+              )
+            }}
           </span>
         </div>
       </div>
@@ -97,7 +108,7 @@ const props = defineProps({
 
 const customOffer = ref<CustomOffer>()
 if (props.orderDetail.offerId) {
-  getCustomOffer(props.orderDetail.offerId).then(res => {
+  getCustomOffer(props.orderDetail.offerId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       customOffer.value = data
