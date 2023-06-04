@@ -1,6 +1,6 @@
 <template>
   <div style="border-bottom: 1px solid gray">
-    <div class="sub-header">
+    <div class="sub-header block-in-main">
       <el-link class="navi-tab" :underline="false" href="/application">留学申请</el-link>
       <el-link class="navi-tab" :underline="false" href="/homework">作业辅导</el-link>
       <el-link class="navi-tab" :underline="false" href="/tutorial">课程辅导</el-link>
@@ -22,7 +22,6 @@ export default defineComponent({
 
 <style scoped lang="less">
 .sub-header {
-  width: 80%;
   margin: 0.8rem auto;
   display: flex;
   justify-content: space-around;

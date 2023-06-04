@@ -1,7 +1,7 @@
 <template>
   <div>
     <subheader />
-    <div class="wrapper">
+    <div class="block-in-main">
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
         <div class="banner-subtitle">{{ subTitle }}</div>
@@ -95,10 +95,9 @@ const showPostDemandDialog = ref(false)
 </script>
 
 <style scoped lang="less">
-.wrapper {
-  width: 80%;
-  margin: 2rem auto;
-}
+// .wrapper {
+//   margin: 2rem auto;
+// }
 .banner {
   height: 20rem;
   min-width: 80%;

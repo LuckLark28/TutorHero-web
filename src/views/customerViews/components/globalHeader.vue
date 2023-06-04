@@ -1,6 +1,6 @@
 <template>
   <div style="width: 100%; border-bottom: 1px solid gray">
-    <div class="header">
+    <div class="header block-in-main">
       <div>
         <el-link class="title" :underline="false" href="/">TutorHero</el-link>
       </div>
@@ -164,7 +164,6 @@ const switchToTutor = () => {
 
 <style scoped lang="less">
 .header {
-  width: 80%;
   margin: 0.8rem auto;
   display: flex;
   justify-content: space-between;

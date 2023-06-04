@@ -1,5 +1,5 @@
 <template>
-  <div class="welcome-box">
+  <div class="welcome-box block-in-main">
     <el-card class="welcome-left" v-if="showWelcomeLeft">
       <div class="welcome-title">Hi, {{ userInfo.nickname }}</div>
       <div class="welcome-message">课程跟不上? 快去配对专属你的tutor!</div>
@@ -61,7 +61,6 @@ const postDemand = () => {
 
 <style scoped lang="less">
 .welcome-box {
-  width: 80%;
   margin: 1.8rem auto;
   display: flex;
   flex-wrap: wrap;

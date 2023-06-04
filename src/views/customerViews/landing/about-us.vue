@@ -10,8 +10,8 @@
       <h1>为什么选择 TutorHero?</h1>
       <div class="why-us-reasons">
         <div v-for="reason in whyTutorHeroReason" :key="reason.title">
-          <h3>{{ reason.title }}</h3>
-          <h5>{{ reason.subtitle }}</h5>
+          <h1>{{ reason.title }}</h1>
+          <h2>{{ reason.subtitle }}</h2>
         </div>
       </div>
       <div class="university-list">
@@ -54,11 +54,13 @@
     <div class="q-and-a block-in-main">
       <h1>Q & A</h1>
     </div>
+    <globalFooter />
   </div>
 </template>
 
 <script setup lang="ts">
 import { getAssetsFile } from '@/utils'
+import globalFooter from '../components/globalFooter.vue'
 
 const whyTutorHeroReason = [
   {
@@ -155,9 +157,6 @@ const fourSteps = [
   padding: 6rem 0 8rem;
   text-align: center;
   background-color: var(--el-color-primary-light-7);
-  h1 {
-    font-size: 2.5rem;
-  }
   .banner-btn {
     margin-top: 1rem;
     width: 8rem;
@@ -171,21 +170,18 @@ const fourSteps = [
 .why-us {
   margin-top: 3rem;
   text-align: center;
-  h1 {
-    font-size: 2.5rem;
-  }
   .why-us-reasons {
     display: flex;
     justify-content: space-around;
     margin-top: 3rem;
-    h3 {
-      font-size: 2rem;
-      margin: 10px 0;
-    }
-    h5 {
-      font-size: 1.2rem;
-      margin: 10px 0;
-    }
+    // h3 {
+    //   font-size: 2rem;
+    //   margin: 10px 0;
+    // }
+    // h5 {
+    //   font-size: 1.2rem;
+    //   margin: 10px 0;
+    // }
   }
   .university-list {
     display: flex;
@@ -202,9 +198,6 @@ const fourSteps = [
   .text {
     text-align: center;
     width: 50%;
-    h1 {
-      font-size: 2.5rem;
-    }
     p {
       font-size: 1.2rem;
       margin-top: 2rem;
@@ -217,9 +210,6 @@ const fourSteps = [
 }
 .step-to-service {
   text-align: center;
-  h1 {
-    font-size: 2.5rem;
-  }
   .steps {
     display: flex;
     justify-content: space-between;
@@ -228,8 +218,9 @@ const fourSteps = [
 
 .q-and-a {
   text-align: center;
-  h1 {
-    font-size: 2.5rem;
-  }
+
 }
+// h1 {
+//   font-size: 2rem;
+// }
 </style>
