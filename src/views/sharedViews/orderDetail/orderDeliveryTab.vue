@@ -1,32 +1,98 @@
 <template>
   <div>
-    <orderDelivery v-for="(delivery, index) in deliveries" :key="index" :delivery="delivery" />
+    <el-empty v-if="orderStore.deliveryList.length === 0"></el-empty>
+    <el-card
+      class="deliver-card"
+      v-for="(delivery, index) in orderStore.deliveryList"
+      :key="index"
+    >
+      <div
+        style="display: flex; justify-content: space-between; height: 1.4rem; line-height: 1.4rem"
+      >
+        <span style="font-size: 1.4rem; font-weight: bold">交付 #{{ index + 1 }}</span>
+        <span style="font-size: 1rem; color: var(--el-color-info)">{{
+          tsToStr(delivery.timeCreated)
+        }}</span>
+      </div>
+      <el-divider />
+      <div class="deliver-message">
+        <h4>交付信息:</h4>
+        {{ delivery.content }}
+      </div>
+      <div class="deliver-attachments" v-if="delivery.attachments?.length !== 0">
+        <h4>相关附件:</h4>
+        <el-space>
+          <el-card
+            :body-style="{ padding: '0px' }"
+            v-for="(attachment, index) in delivery.attachments"
+            :key="index"
+            @click="handleOpenFile(attachment)"
+            style="cursor: pointer;"
+          >
+            <el-image
+              style="width: 12rem; height: 10rem"
+              :src="mapFileTypeToDefaultIcon(getFileType(attachment))"
+              />
+            <div style="display: flex; justify-content: space-between; margin: 0 2rem">
+              <span>{{ stringEllipsis(attachment.split('/')[attachment.split('/').length - 1], 10) }}</span>
+              <el-icon><Download /></el-icon>
+            </div>
+          </el-card>
+        </el-space>
+      </div>
+      <div v-if="index === 0 && orderStore.order.status !== '已完成'">
+        <el-divider />
+        <!-- <el-alert type="success" show-icon :closable="false">
+          <template #title>
+            <span style="font-size: 1rem">您已成功收到 tutor 的交付!</span>
+          </template>
+          <template #default>
+            <span style="font-size: 1rem">
+              您自交付起有 14 天的时间提出疑问或修改意见。<br />
+              如果没有, 订单将于
+              {{ tsToStr(parseInt(delivery.timeCreated) + 86400 * 14) }}
+              自动完成并关闭。
+            </span>
+          </template>
+        </el-alert> -->
+        <div style="display: flex; justify-content: space-around; margin: 1rem 2rem">
+          <div></div>
+          <div>
+            <el-button type="success" size="large" @click="handleCloseOrder">我很满意, 确定完成!</el-button>
+            <el-button size="large" @click="$router.push(`/chatroom?with=${delivery.messageSenderId}`)">提出修改</el-button>
+          </div>
+        </div>
+      </div>
+    </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Delivery } from '@/model'
-import { ref } from 'vue'
-import orderDelivery from './orderDelivery.vue'
+import { responseUnwrapper, tsToStr, mapFileTypeToDefaultIcon, getFileType, stringEllipsis } from '@/utils'
+import { orderCloseOrder } from '@/api'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { useOrderStore } from '@/store'
 
-defineProps({
-  orderId: {
-    type: String,
-    required: true
-  }
-})
+const orderStore = useOrderStore()
 
-// TODO-API 通过 orderId 拿到 deliveries
-const deliveries = ref<Delivery[]>([])
-for (let i = 0; i < 3; i++) {
-  deliveries.value.push({
-    deliveryIndex: 1,
-    deliveryUuid: '123',
-    orderId: '123',
-    attachments: [],
-    timeDeliveredStr: '2023-04-02 18:32',
-    deliveryMessage: 'abc'
-  })
+const handleOpenFile = (url: string) => {
+  window.open(url)
+}
+
+const handleCloseOrder = () => {
+  ElMessageBox.confirm('确定完成订单吗?', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    orderCloseOrder(orderStore.order.id).then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success('订单已完成!')
+        orderStore.order.status = '已完成'
+      }
+    })
+  }).catch(() => {})
 }
 </script>
 

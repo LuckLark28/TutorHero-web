@@ -33,7 +33,7 @@
                   link
                   style="color: white"
                   @click="previewFile(index)"
-                  v-if="getFileType(file.name) !== 'zip/rar'"
+                  v-if="getFileType(file.name) === 'pdf' || getFileType(file.name) === 'image'"
                 >
                   <el-icon size="20"><Search /></el-icon>
                 </el-button>
@@ -44,20 +44,17 @@
               <p class="file-name">{{ fileNameEllipsis(file.name, 12) }}</p>
             </div>
             <div
-              style="height: 5rem; overflow: hidden"
               v-if="fileProgressList[index] === 100"
               :id="file.url"
             >
               <el-image
                 :src="file.url"
-                style="width: 100%"
                 v-if="getFileType(file.name) === 'image'"
               />
               <canvas style="width: 100%" v-else-if="getFileType(file.name) === 'pdf'"></canvas>
               <el-image
-                :src="getAssetsFile('globalStatic/compressed-icon.svg')"
-                style="width: 100%"
-                v-if="getFileType(file.name) === 'zip/rar'"
+                v-else
+                :src="mapFileTypeToDefaultIcon(file.type)"
               />
             </div>
             <div v-else style="display: flex; justify-content: center">
@@ -113,14 +110,14 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { ElMessageBox, ElMessage, type UploadUserFile } from 'element-plus'
-import { fileNameEllipsis, getFileType, getAssetsFile, responseUnwrapper } from '@/utils'
+import { fileNameEllipsis, getFileType, mapFileTypeToDefaultIcon, responseUnwrapper } from '@/utils'
 import * as pdfjsLib from 'pdfjs-dist'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
 import { useLoginStore, useIMStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { ossGetTokens, ossDeleteImage } from '@/api'
+import { ossGetTokens, ossDeleteFile } from '@/api'
 import * as qiniu from 'qiniu-js'
 import type { CustomOffer } from '@/model'
 
@@ -228,7 +225,6 @@ const handleSendCustomOffer = (message: RongIMLib.BaseMessage<CustomOffer>) => {
     imStore.conversationList.find(
       (conversation) => conversation.targetId == props.targetUserId
     )!.latestMessage = message.data!
-    console.log(message)
 
     emits('sendMessage', message.data)
   })
@@ -304,7 +300,7 @@ const fileProgressList = ref<number[]>([])
 
 // 处理文件删除的逻辑
 const handleRemoveFile = (url: string) => {
-  ossDeleteImage(url.replace(import.meta.env.VITE_APP_OSS_URL, ''))
+  ossDeleteFile(url.replace(import.meta.env.VITE_APP_OSS_URL, ''))
   fileList.value = fileList.value.filter((file) => file.url !== url)
 }
 
@@ -327,7 +323,6 @@ const handleUploadFile = (toUploadFileList: File[]) => {
             console.log(err)
           },
           complete: (res) => {
-            console.log(res)
             const uploadedFile = fileList.value.find((item) => item.name === file.name)!
             uploadedFile.url = import.meta.env.VITE_APP_OSS_URL + res.key
             if (getFileType(uploadedFile.name) === 'pdf') {
@@ -358,7 +353,6 @@ onMounted(() => {
 })
 
 const _renderPdf = (file: UploadUserFile) => {
-  console.log(file.url)
   pdfjsLib.getDocument(file.url!).promise.then((pdf) => {
     pdf.getPage(1).then((page) => {
       const pdfFirstPage = page

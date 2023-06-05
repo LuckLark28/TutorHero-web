@@ -38,6 +38,14 @@ export function orderGetOrderDetail(orderId: string): Promise<ResponseWrapper<Or
   })
 }
 
+/**
+ * 获取订单管理页面
+ * @param currentPage
+ * @param pageSize
+ * @param query
+ * @param isTutor
+ * @returns
+ */
 export function orderGetOrderPage(
   currentPage: number,
   pageSize: number,
@@ -52,5 +60,12 @@ export function orderGetOrderPage(
       ...query,
       isTutor
     }
+  })
+}
+
+export function orderCloseOrder(orderId: string): Promise<ResponseWrapper<boolean>> {
+  return httpRequest.put({
+    url: `/order/close-order`,
+    params: { orderId }
   })
 }

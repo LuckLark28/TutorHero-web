@@ -178,15 +178,4 @@ const columnLayout = {
 }
 </script>
 
-<style scoped lang="less">
-:deep(.el-dialog) {
-  border-radius: 30px;
-}
-:deep(.el-dialog__header) {
-  display: none;
-}
-:deep(.el-dialog__body) {
-  height: 100%;
-  padding: 0;
-}
-</style>
+<style scoped lang="less"></style>

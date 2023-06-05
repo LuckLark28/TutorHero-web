@@ -83,11 +83,9 @@
       size="70%"
       :with-header="false"
     >
-      <orderDetail :order-detail="currentRowData!" />
+      <orderDetail />
     </el-drawer>
-    <el-dialog v-model="showPaymentDialog" width="60%" :show-close="false" v-if="showPaymentDialog">
-      <paymentIndex @close-payment-dialog="showPaymentDialog = false" />
-    </el-dialog>
+    <paymentDialog @close-payment-dialog="showPaymentDialog = false" v-if="showPaymentDialog" />
   </div>
 </template>
 
@@ -96,14 +94,17 @@ import { ref, type PropType } from 'vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order, UserBaseInfo } from '@/model'
 import { currencyStrFormat, currencyFormat, getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
-import paymentIndex from '@/views/customerViews/payment/index.vue'
+import paymentDialog from '@/views/customerViews/payment/index.vue'
 import { getCustomOffer } from '@/api'
 import { useRouter } from 'vue-router'
 import { usePaymentStore } from '@/store/payment'
 import currency from 'currency.js'
+import { useOrderStore } from '@/store'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
+
+const orderStore = useOrderStore()
 
 const props = defineProps({
   tableData: {
@@ -121,9 +122,8 @@ const props = defineProps({
 })
 
 const drawerVisble = ref(false)
-const currentRowData = ref<Order>()
 const showOrderDetailDrawer = (data: Order) => {
-  currentRowData.value = data
+  orderStore.setOrder(data);
   drawerVisble.value = true
 }
 

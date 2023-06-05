@@ -17,7 +17,7 @@ export function ossGetTokens(): Promise<ResponseWrapper<string>> {
  * @param key 图片的路径
  * @returns
  */
-export function ossDeleteImage(key: string): Promise<ResponseWrapper<string>> {
+export function ossDeleteFile(key: string): Promise<ResponseWrapper<string>> {
   return httpRequest.delete({
     url: '/business/oss',
     params: { key }

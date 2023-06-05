@@ -14,3 +14,5 @@ export * from './order/demand'
 export * from './payment/alipay'
 
 export * from './ads/banner'
+
+export * from './activity/activity'

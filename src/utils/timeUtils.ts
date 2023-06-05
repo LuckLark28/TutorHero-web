@@ -24,13 +24,14 @@ export function formatDate(date: Date) {
   )
 }
 
-export function tsToStr(ts: number) {
-  if (ts > 1683089705 * 1000) {
+export function tsToStr(ts: number | string) {
+  const tmp = Number(ts)
+  if (tmp > 1683089705 * 1000) {
     const date = new Date(ts)
     return formatDate(date)
   } else {
     // ts 单位是 s
-    const date = new Date(ts * 1000)
+    const date = new Date(tmp * 1000)
     return formatDate(date)
   }
 }

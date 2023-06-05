@@ -35,15 +35,15 @@
             style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem"
           >
             <span class="description-label" style="margin-right: 1rem">
-              {{ orderDetail.customerInfo ? '买家:' : 'Tutor' }}
+              {{ order.customerInfo ? '买家:' : 'Tutor' }}
             </span>
             <el-button type="primary" link>
-              <el-avatar :size="20" :src="isTutorView ? orderDetail.customerInfo!.avatar : orderDetail.tutorInfo!.avatar" />
-              <span style="margin-left: 0.2rem">{{ isTutorView ? orderDetail.customerInfo!.nickname : orderDetail.tutorInfo!.nickname }}</span>
+              <el-avatar :size="20" :src="isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar" />
+              <span style="margin-left: 0.2rem">{{ isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname }}</span>
             </el-button>
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
-            {{ tsToStr(orderDetail.timeCreated) }}
+            {{ tsToStr(order.timeCreated) }}
           </div>
         </div>
         <div style="text-align: right; margin-top: 0.6rem">
@@ -51,9 +51,9 @@
           <div style="font-size: 1.5rem; font-weight: bold; margin-top: 0.4rem">
             {{
               currencyFormat(
-                currency(orderDetail.price).add(
+                currency(order.price).add(
                   currency(
-                    !isTutorView ? orderDetail.serviceFee! : 0
+                    !isTutorView ? order.serviceFee! : 0
                   )
                 )
               )
@@ -62,23 +62,23 @@
         </div>
       </div>
       <el-divider />
-      <span class="description-label">订单编号:</span> #{{ orderDetail.id }}
+      <span class="description-label">订单编号:</span> #{{ order.id }}
       <el-divider />
-      <span>{{ orderDetail.offerMessage }}</span>
+      <span>{{ order.offerMessage }}</span>
       <div class="order-detail">
         <billDetail v-if="customOffer" :custom-offer="customOffer!" />
         <div class="stripe-line" v-if="!isTutorView">
           <span> 服务费 </span>
-          <span>¥{{ orderDetail.serviceFee }}</span>
+          <span>¥{{ order.serviceFee }}</span>
         </div>
         <div class="stripe-line">
           <span>总价</span>
           <span>
             {{
               currencyFormat(
-                currency(orderDetail.price).add(
+                currency(order.price).add(
                   currency(
-                    !isTutorView ? orderDetail.serviceFee! : 0
+                    !isTutorView ? order.serviceFee! : 0
                   )
                 )
               )
@@ -91,32 +91,31 @@
 </template>
 
 <script setup lang="ts">
-import { ref, type PropType } from 'vue'
+import { ref } from 'vue'
 // import userPopover from '../userPopover.vue'
-import type { Order, CustomOffer } from '@/model'
+import type { CustomOffer } from '@/model'
 import { currencyFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { getCustomOffer } from '@/api'
 import currency from 'currency.js'
 import billDetail from '@/views/customerViews/payment/billDetail.vue'
 import { useRouter } from 'vue-router'
+import { useOrderStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
 
-const props = defineProps({
-  orderDetail: {
-    type: Object as PropType<Order>,
-    required: true
-  }
-})
+const orderStore = useOrderStore()
+
+const { order } = storeToRefs(orderStore)
 
 const customOffer = ref<CustomOffer>()
-if (props.orderDetail.offerId) {
-  getCustomOffer(props.orderDetail.offerId).then((res) => {
+if (order.value.offerId) {
+  getCustomOffer(order.value.offerId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       customOffer.value = data
-      customOffer.value.serviceGoodsName = props.orderDetail.serviceGoods!.title
+      customOffer.value.serviceGoodsName = order.value.serviceGoods!.title
     }
   })
 }

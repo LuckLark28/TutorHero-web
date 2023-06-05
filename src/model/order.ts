@@ -20,7 +20,7 @@ export interface Order {
 
   timeToDeliver: number
 
-  status: number
+  status: string
 
   timeClosed?: number
 

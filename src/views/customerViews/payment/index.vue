@@ -1,62 +1,72 @@
 <template>
-  <div class="window">
-    <div class="order-info">
-      <div class="order-info-content">
-        <h2>订单详情</h2>
-        <div class="line"></div>
-        <billDetail :custom-offer="customOffer" />
-        <div class="total"></div>
-        <div class="total total-buttom">
-          <span style="float: left">
-            <div class="thin dense" style="display: flex; margin-bottom: 0.3rem">
-              服务费
-              <el-popover
-                placement="top"
-                title="为什么会有服务费？"
-                :width="200"
-                trigger="hover"
-                content="服务费是针对银行的转账的手续费以及平台的技术服务费"
-              >
-                <template #reference>
-                  <el-icon>
-                    <QuestionFilled />
-                  </el-icon>
-                </template>
-              </el-popover>
+  <div>
+
+    <el-dialog
+      :model-value="true"
+      width="1000px"
+      :show-close="false"
+      @close="handleCloseDialog"
+    >
+      <div class="window">
+        <div class="order-info">
+          <div class="order-info-content">
+            <h2>订单详情</h2>
+            <div class="line"></div>
+            <billDetail :custom-offer="customOffer" />
+            <div class="total"></div>
+            <div class="total total-buttom">
+              <span style="float: left">
+                <div class="thin dense" style="display: flex; margin-bottom: 0.3rem">
+                  服务费
+                  <el-popover
+                    placement="top"
+                    title="为什么会有服务费？"
+                    :width="200"
+                    trigger="hover"
+                    content="服务费是针对银行的转账的手续费以及平台的技术服务费"
+                  >
+                    <template #reference>
+                      <el-icon>
+                        <QuestionFilled />
+                      </el-icon>
+                    </template>
+                  </el-popover>
+                </div>
+                合计
+              </span>
+              <span style="float: right; text-align: right">
+                <div class="thin dense" style="margin-bottom: 0.3rem">
+                  {{ currencyFormat(currency(orderInfo.serviceFee!)) }}
+                </div>
+                {{ currencyFormat(paymentStore.customerViewPrice) }}
+              </span>
             </div>
-            合计
-          </span>
-          <span style="float: right; text-align: right">
-            <div class="thin dense" style="margin-bottom: 0.3rem">
-              {{ currencyFormat(currency(orderInfo.serviceFee!)) }}
-            </div>
-            {{ currencyFormat(paymentStore.customerViewPrice) }}
-          </span>
+          </div>
+        </div>
+        <div class="credit-info">
+          <el-radio-group v-model="paymentMethod" size="large">
+            <el-radio-button label="支付宝" />
+            <el-radio-button label="微信" />
+            <!-- <el-radio-button label="钱包余额" v-if="currency(orderBill.totalPrice).add(orderBill.serviceFee!).subtract(walletStore.balance).value < 0" /> -->
+            <el-radio-button label="其他支付方式" />
+            <!-- <el-radio-button label="银联" /> -->
+            <!-- <el-radio-button label="Visa" /> -->
+            <!-- <el-radio-button label="Paypal" /> -->
+          </el-radio-group>
+          <div style="margin-top: 2rem">
+            <visaPay v-if="paymentMethod === 'Visa'" />
+            <qrCodePay
+              @close-payment-dialog="handleCloseDialog"
+              :type="'alipay'"
+              v-else-if="paymentMethod === '支付宝'"
+            />
+            <qrCodePay :type="'wechatPay'" v-else-if="paymentMethod === '微信'" />
+            <!-- <walletPay v-else-if="paymentMethod === '钱包余额'" /> -->
+            <otherPayment v-else />
+          </div>
         </div>
       </div>
-    </div>
-    <div class="credit-info">
-      <el-radio-group v-model="paymentMethod" size="large">
-        <el-radio-button label="支付宝" />
-        <el-radio-button label="微信" />
-        <!-- <el-radio-button label="钱包余额" v-if="currency(orderBill.totalPrice).add(orderBill.serviceFee!).subtract(walletStore.balance).value < 0" /> -->
-        <el-radio-button label="其他支付方式" />
-        <!-- <el-radio-button label="银联" /> -->
-        <!-- <el-radio-button label="Visa" /> -->
-        <!-- <el-radio-button label="Paypal" /> -->
-      </el-radio-group>
-      <div style="margin-top: 2rem">
-        <visaPay v-if="paymentMethod === 'Visa'" />
-        <qrCodePay
-          @close-payment-dialog="handleCloseDialog"
-          :type="'alipay'"
-          v-else-if="paymentMethod === '支付宝'"
-        />
-        <qrCodePay :type="'wechatPay'" v-else-if="paymentMethod === '微信'" />
-        <!-- <walletPay v-else-if="paymentMethod === '钱包余额'" /> -->
-        <otherPayment v-else />
-      </div>
-    </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -157,5 +167,16 @@ h2 {
   bottom: 10px;
   right: 27px;
   left: 35px;
+}
+
+:deep(.el-dialog) {
+  border-radius: 30px;
+}
+:deep(.el-dialog__header) {
+  display: none;
+}
+:deep(.el-dialog__body) {
+  // height: 100%;
+  padding: 0;
 }
 </style>

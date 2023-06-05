@@ -101,9 +101,7 @@
         </div>
       </div>
     </el-card>
-    <el-dialog v-model="showPayment" width="60%" :show-close="false" v-if="showPayment">
-      <paymentIndex @close-payment-dialog="showPayment = false" />
-    </el-dialog>
+    <paymentIndex @close-payment-dialog="showPayment = false" v-if="showPayment" />
   </div>
 </template>
 
