@@ -37,9 +37,9 @@
             <span class="description-label" style="margin-right: 1rem">
               {{ order.customerInfo ? '买家:' : 'Tutor' }}
             </span>
-            <el-button type="primary" link>
-              <el-avatar :size="20" :src="isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar" />
-              <span style="margin-left: 0.2rem">{{ isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname }}</span>
+            <el-button type="primary" link @click="$router.push(`/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`)">
+              <el-avatar :size="25" :src="(isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar) || getAssetsFile('globalStatic/default-avatar.png')" />
+              <span style="margin-left: 0.2rem; font-size: 20px;">{{ isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname }}</span>
             </el-button>
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
@@ -94,7 +94,7 @@
 import { ref } from 'vue'
 // import userPopover from '../userPopover.vue'
 import type { CustomOffer } from '@/model'
-import { currencyFormat, responseUnwrapper, tsToStr } from '@/utils'
+import { currencyFormat, responseUnwrapper, tsToStr, getAssetsFile } from '@/utils'
 import { getCustomOffer } from '@/api'
 import currency from 'currency.js'
 import billDetail from '@/views/customerViews/payment/billDetail.vue'

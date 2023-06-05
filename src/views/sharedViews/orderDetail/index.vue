@@ -67,9 +67,9 @@
             <div class="order-detail-label" style="height: 2rem; line-height: 2rem">
               {{ isTutorView ? '客户' : 'Tutor' }}
             </div>
-            <el-button link type="primary">
-              <el-avatar :size="20" :src="isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar"></el-avatar>
-              {{ isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname }}
+            <el-button type="primary" link @click="$router.push(`/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`)">
+              <el-avatar :size="25" :src="(isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar) || getAssetsFile('globalStatic/default-avatar.png')" />
+              <span style="margin-left: 0.2rem; font-size: 16px;">{{ isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname }}</span>
             </el-button>
             <!-- <userPopover :user-id="orderDetail.customerInfo!.id" class="order-detail-value" /> -->
           </div>
@@ -122,7 +122,7 @@ import { calculateTimeDifference, tsToStr } from '@/utils/timeUtils'
 import orderDetailVue from './orderDetailTab.vue'
 // import userPopover from '../userPopover.vue'
 import orderDelivery from './orderDeliveryTab.vue'
-import { stringEllipsis, currencyStrFormat, currencyFormat, responseUnwrapper } from '@/utils'
+import { stringEllipsis, currencyStrFormat, currencyFormat, responseUnwrapper, getAssetsFile } from '@/utils'
 import currency from 'currency.js'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'

@@ -1,7 +1,7 @@
 <template>
   <div>
     <subheader v-if="!userInfo.isTutor" />
-    <div style="width: 80%; margin: 2rem auto">
+    <div class="block-in-main">
       <el-container v-if="currentProfileUser">
         <el-aside width="30%">
           <basicProfile :current-profile-user="currentProfileUser" />

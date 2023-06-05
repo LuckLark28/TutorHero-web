@@ -71,12 +71,14 @@ import orderTable from './orderTable.vue'
 import type { OrderQueryDTO } from '@/api/order/dto'
 import { useRouter } from 'vue-router'
 import { OrderStatusEnum } from '@/constants'
-import { orderGetOrderPage } from '@/api'
-import { responseUnwrapper } from '@/utils'
-import type { Order } from '@/model'
+import { useOrderManageStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
+
+const orderManageStore = useOrderManageStore()
+const { tableData, total } = storeToRefs(orderManageStore)
 
 const searchForm = ref({
   timeCreated: [],
@@ -84,10 +86,8 @@ const searchForm = ref({
   status: isTutorView ? OrderStatusEnum.PAID : OrderStatusEnum.ALL
 })
 
-const tableData = ref<Order[]>([])
 const currentPage = ref(1)
 const pageSize = ref(15)
-const total = ref(0)
 const loadingTable = ref(true)
 
 watch(pageSize, () => {
@@ -116,13 +116,8 @@ const handleFilter = () => {
 }
 
 const renderTable = (query: OrderQueryDTO) => {
-  orderGetOrderPage(currentPage.value, pageSize.value, query, isTutorView).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      tableData.value = data.list
-      total.value = parseInt(data.total)
-      loadingTable.value = false
-    }
+  orderManageStore.loadTableData(currentPage.value, pageSize.value, query, isTutorView).then(() => {
+    loadingTable.value = false
   })
 }
 

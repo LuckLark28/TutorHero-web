@@ -1,4 +1,4 @@
-import type { OrderActivity, ResponseWrapper, PageWrapper, Delivery } from '@/model'
+import type { OrderActivity, ResponseWrapper, Delivery } from '@/model'
 import type { ActivityDTO } from './dto'
 import { HTTPRequest } from '../request'
 

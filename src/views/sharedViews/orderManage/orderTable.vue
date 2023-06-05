@@ -4,32 +4,18 @@
       <el-table-column type="index" :index="tableIndexMethod" />
       <el-table-column label="客户" v-if="isTutorView">
         <template #default="scope">
-          <div style="display: flex" @click="handleUserClick(scope.row.customerInfo)">
-            <el-avatar
-              :size="25"
-              style="cursor: pointer"
-              :src="
-                scope.row.customerInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')
-              "
-            />
-            <el-button link type="primary" style="font-size: 0.9rem">{{
-              scope.row.customerInfo.nickname
-            }}</el-button>
-          </div>
+          <el-button type="primary" link @click="handleUserClick(scope.row.customerInfo)">
+            <el-avatar :size="25" :src="scope.row.customerInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')" />
+            <span style="margin-left: 0.2rem">{{ scope.row.customerInfo.nickname }}</span>
+          </el-button>
         </template>
       </el-table-column>
       <el-table-column label="Tutor" v-else>
         <template #default="scope">
-          <div style="display: flex" @click="handleUserClick(scope.row.tutorInfo)">
-            <el-avatar
-              :size="25"
-              style="cursor: pointer"
-              :src="scope.row.tutorInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')"
-            />
-            <el-button link type="primary" style="font-size: 0.9rem">{{
-              scope.row.tutorInfo.nickname
-            }}</el-button>
-          </div>
+          <el-button type="primary" link @click="handleUserClick(scope.row.tutorInfo)">
+            <el-avatar :size="25" :src="scope.row.tutorInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')" />
+            <span style="margin-left: 0.2rem">{{ scope.row.tutorInfo.nickname }}</span>
+          </el-button>
         </template>
       </el-table-column>
       <el-table-column label="商品" show-overflow-tooltip>

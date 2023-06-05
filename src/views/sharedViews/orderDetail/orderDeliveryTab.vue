@@ -9,7 +9,7 @@
       <div
         style="display: flex; justify-content: space-between; height: 1.4rem; line-height: 1.4rem"
       >
-        <span style="font-size: 1.4rem; font-weight: bold">交付 #{{ index + 1 }}</span>
+        <span style="font-size: 1.2rem; font-weight: bold">交付 #{{ orderStore.deliveryList.length - index }}</span>
         <span style="font-size: 1rem; color: var(--el-color-info)">{{
           tsToStr(delivery.timeCreated)
         }}</span>
