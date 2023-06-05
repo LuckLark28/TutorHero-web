@@ -4,8 +4,9 @@ export const OrderStatusEnum = {
   PAID: 1,
   DELIVERED: 2,
   REVISION: 3,
-  FINISHED: 4,
+  WAIT_RATE: 4,
   REFUND_START: 5,
   REFUND_SUCCESS: 6,
-  TIME_OUT: 7
+  TIME_OUT: 7,
+  FINISHED: 8
 }

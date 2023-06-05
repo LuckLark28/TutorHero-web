@@ -8,6 +8,7 @@
       :on-preview="handlePreview"
       :on-remove="handleRemove"
       :on-success="handleSuccess"
+      :on-exceed="handleExceed"
       v-model:file-list="renderImages"
       list-type="picture-card"
       :multiple="maxCount > 1"
@@ -136,6 +137,10 @@ const handleSuccess = (response: any, uploadFile: UploadFile, uploadFiles: Uploa
   for (let i = 0; i < closeTipHtml.length; i++) {
     closeTipHtml[i].innerHTML = ''
   }
+}
+
+const handleExceed = () => {
+  ElMessage.warning(`最多只能上传 ${props.maxCount} 张图片`)
 }
 
 const _updateModelValue = (uploadFiles: UploadFiles) => {

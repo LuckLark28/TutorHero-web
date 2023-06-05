@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import type { Order } from '@/model'
-import { orderGetOrderPage } from '@/api'
+import { orderGetOrderPage, orderGetOrderCount } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 export const useOrderManageStore = defineStore({
@@ -8,8 +8,11 @@ export const useOrderManageStore = defineStore({
   state: () => ({
     tableData: <Order[]>[],
     total: 0,
-    orderCount: {
-
+    orderCount: <{[key: number]: string}>{
+      1: '0',
+      2: '0',
+      3: '0',
+      4: '0'
     }
   }),
   getters: {
@@ -23,5 +26,12 @@ export const useOrderManageStore = defineStore({
         this.total = parseInt(data.total)
       }
     },
+    async loadOrderCount(isTutor: boolean) {
+      const res = await orderGetOrderCount(isTutor)
+      const data = responseUnwrapper(res)
+      if (data) {
+        this.orderCount = data
+      }
+    }
   }
 })

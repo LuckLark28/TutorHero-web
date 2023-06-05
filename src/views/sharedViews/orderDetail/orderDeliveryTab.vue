@@ -40,7 +40,7 @@
           </el-card>
         </el-space>
       </div>
-      <div v-if="index === 0 && orderStore.order.status !== '已完成'">
+      <div v-if="index === 0 && orderStore.order.status === '交付待确认'">
         <el-divider />
         <!-- <el-alert type="success" show-icon :closable="false">
           <template #title>
@@ -89,7 +89,7 @@ const handleCloseOrder = () => {
       const data = responseUnwrapper(res)
       if (data) {
         ElMessage.success('订单已完成!')
-        orderStore.order.status = '已完成'
+        orderStore.order.status = '待评价'
       }
     })
   }).catch(() => {})

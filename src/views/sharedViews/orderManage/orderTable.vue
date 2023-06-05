@@ -68,6 +68,7 @@
       direction="ltr"
       size="70%"
       :with-header="false"
+      @closed="orderStore.$reset()"
     >
       <orderDetail />
     </el-drawer>

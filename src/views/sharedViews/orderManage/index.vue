@@ -3,18 +3,6 @@
     <el-form :model="searchForm">
       <el-row :gutter="30">
         <el-col v-bind="columnLayout">
-          <el-form-item prop="status" label="订单状态">
-            <el-select v-model="searchForm.status">
-              <el-option
-                v-for="option in orderStatusOptions"
-                :key="option.label"
-                :label="option.label"
-                :value="option.value"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col v-bind="columnLayout">
           <el-form-item prop="timeCreated" label="创建时间">
             <el-date-picker
               v-model="searchForm.timeCreated"
@@ -50,7 +38,15 @@
     <!-- <div style="display: flex; justify-content: right;">
       <el-button v-if="$router.currentRoute.value.path.startsWith('/tutor')" type="danger">退款审核</el-button>
     </div> -->
-    <orderTable v-loading="loadingTable" :table-data="tableData" :current-page="currentPage" :page-size="pageSize" />
+    <el-tabs v-model="searchForm.status" @tab-click="handleTabsChange" type="border-card">
+      <el-tab-pane v-for="tab in orderStatusOptions" :key="tab.value" :name="tab.value">
+        <template #label>
+          <span>{{ tab.label }}</span>
+          <el-badge :value="orderCount[tab.value]" :hidden="orderCount[tab.value] === '0'" v-if="orderCount[tab.value]" />
+        </template>
+        <orderTable v-loading="loadingTable" :table-data="tableData" :current-page="currentPage" :page-size="pageSize" />
+      </el-tab-pane>
+    </el-tabs>
     <div style="display: flex; justify-content: right; margin-top: 1rem">
       <el-pagination
         v-model:current-page="currentPage"
@@ -73,17 +69,18 @@ import { useRouter } from 'vue-router'
 import { OrderStatusEnum } from '@/constants'
 import { useOrderManageStore } from '@/store'
 import { storeToRefs } from 'pinia'
+import type { TabsPaneContext } from 'element-plus'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
 
 const orderManageStore = useOrderManageStore()
-const { tableData, total } = storeToRefs(orderManageStore)
+const { tableData, total, orderCount } = storeToRefs(orderManageStore)
 
 const searchForm = ref({
   timeCreated: [],
   timeToDeliver: [],
-  status: isTutorView ? OrderStatusEnum.PAID : OrderStatusEnum.ALL
+  status: isTutorView ? OrderStatusEnum.PAID : OrderStatusEnum.WAIT_PAY
 })
 
 const currentPage = ref(1)
@@ -94,6 +91,11 @@ watch(pageSize, () => {
   handleFilter()
 })
 
+const handleTabsChange = (tab: TabsPaneContext) => {
+  searchForm.value.status = tab.props.name! as number
+  handleFilter()
+}
+
 const handleFilter = () => {
   const payload: OrderQueryDTO = {
     ...searchForm.value,
@@ -101,15 +103,17 @@ const handleFilter = () => {
   }
   if (searchForm.value.status !== OrderStatusEnum.ALL) {
     payload.status = [searchForm.value.status]
+    if (searchForm.value.status === 1) {
+      // 进行中的订单包括 已支付 和 需要 Revision 的订单
+      payload.status.push(OrderStatusEnum.REVISION)
+    }
   } else {
-    payload.status = [OrderStatusEnum.PAID, OrderStatusEnum.DELIVERED, OrderStatusEnum.REVISION, OrderStatusEnum.FINISHED, OrderStatusEnum.REFUND_SUCCESS]
+    payload.status = [OrderStatusEnum.PAID, OrderStatusEnum.DELIVERED, OrderStatusEnum.REVISION, OrderStatusEnum.WAIT_RATE, OrderStatusEnum.FINISHED, OrderStatusEnum.REFUND_SUCCESS]
     if (!isTutorView) {
       payload.status.push(OrderStatusEnum.WAIT_PAY)
     }
   }
-  if (searchForm.value.status === 1) {
-    payload.status.push(OrderStatusEnum.REVISION)
-  }
+
   currentPage.value = 1
   loadingTable.value = true
   renderTable(payload)
@@ -121,46 +125,49 @@ const renderTable = (query: OrderQueryDTO) => {
   })
 }
 
+orderManageStore.loadOrderCount(isTutorView)
+
 onMounted(() => {
   handleFilter()
 })
 
 const clearFilter = () => {
-  searchForm.value = {
-    timeCreated: [],
-    timeToDeliver: [],
-    status: isTutorView ? OrderStatusEnum.PAID : OrderStatusEnum.ALL
-  }
+  searchForm.value.timeCreated = []
+  searchForm.value.timeToDeliver = []
   handleFilter()
 }
 
-const orderStatusOptions = [
-  {
-    label: '全部',
-    value: -1
-  },
+const orderStatusOptions = ref([
   {
     label: '进行中',
-    value: 1
+    value: OrderStatusEnum.PAID
   },
   {
     label: '交付待确认',
-    value: 2
+    value: OrderStatusEnum.DELIVERED
+  },
+  {
+    label: '待评价',
+    value: OrderStatusEnum.WAIT_RATE
   },
   {
     label: '已完成',
-    value: 4
+    value: OrderStatusEnum.FINISHED
   },
   {
     label: '已退款',
-    value: 6
-  }
-]
+    value: OrderStatusEnum.REFUND_SUCCESS
+  },
+  {
+    label: '全部',
+    value: OrderStatusEnum.ALL
+  },
+])
 
 if (!isTutorView) {
-  orderStatusOptions.splice(1, 0, {
+  orderStatusOptions.value.splice(0, 0, {
     label: '待支付',
-    value: 0
+    value: OrderStatusEnum.WAIT_PAY
   })
 }
 

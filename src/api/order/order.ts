@@ -69,3 +69,10 @@ export function orderCloseOrder(orderId: string): Promise<ResponseWrapper<boolea
     params: { orderId }
   })
 }
+
+export function orderGetOrderCount(isTutor: boolean): Promise<ResponseWrapper<{[key: number]: string}>> {
+  return httpRequest.get({
+    url: `/order/order-count`,
+    params: { isTutor }
+  })
+}

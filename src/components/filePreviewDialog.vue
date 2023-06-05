@@ -52,7 +52,6 @@ const handleCloseDialog = () => {
   display: none;
 }
 :deep(.el-dialog__body) {
-  // height: 50rem;
   height: 100%;
   padding: 0;
 }

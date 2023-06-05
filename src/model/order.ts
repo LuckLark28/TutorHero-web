@@ -28,11 +28,16 @@ export interface Order {
   serviceFee?: number
 }
 
-export interface OrderReview {
-  user: UserBaseInfo
-  rate: number
-  comment: string
+export interface OrderRate {
+  id: string
   timeCreated: number
+  customerId: string
+  customerInfo: UserBaseInfo
+  score: number
+  breakdownScore: number[]
+  content: string
+  images: string[]
+  replyList: OrderRate[]
 }
 
 interface CustomOfferCore {

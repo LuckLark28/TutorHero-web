@@ -176,7 +176,6 @@ h2 {
   display: none;
 }
 :deep(.el-dialog__body) {
-  // height: 100%;
   padding: 0;
 }
 </style>

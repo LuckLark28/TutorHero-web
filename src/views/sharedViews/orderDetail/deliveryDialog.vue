@@ -2,10 +2,8 @@
   <div>
     <el-dialog
       :model-value="true"
-      class="deliver-form"
       @close="handleCloseDialog"
       width="600px"
-      limit="5"
     >
       <el-form :model="form" :rules="formRules" label-width="100px" ref="formRef">
         <el-form-item label="交付内容" prop="content">
