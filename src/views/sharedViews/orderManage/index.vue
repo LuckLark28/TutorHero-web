@@ -71,7 +71,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import orderTable from './orderTable.vue'
 import type { OrderQueryDTO } from '@/api/order/dto'
 import { useRouter } from 'vue-router'
@@ -141,9 +141,10 @@ const renderTable = (query: OrderQueryDTO) => {
   })
 }
 
-orderManageStore.loadOrderCount(isTutorView)
-
-onMounted(() => {
+orderManageStore.loadOrderCount(isTutorView).then(() => {
+  if (orderManageStore.orderCount[OrderStatusEnum.WAIT_PAY] === '0') {
+    searchForm.value.status = OrderStatusEnum.PAID
+  }
   handleFilter()
 })
 
@@ -166,10 +167,10 @@ const orderStatusOptions = ref([
     label: '待评价',
     value: OrderStatusEnum.WAIT_RATE
   },
-  {
-    label: '已完成',
-    value: OrderStatusEnum.FINISHED
-  },
+  // {
+  //   label: '已完成',
+  //   value: OrderStatusEnum.FINISHED
+  // },
   {
     label: '已退款',
     value: OrderStatusEnum.REFUND_SUCCESS

@@ -108,33 +108,28 @@
 import { ref } from 'vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order, UserBaseInfo } from '@/model'
-import { currencyStrFormat, getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
-import { orderGetOrderPage } from '@/api'
-import { useOrderStore } from '@/store'
+import { currencyStrFormat, getAssetsFile, tsToStr } from '@/utils'
+import { useOrderStore, useOrderManageStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
 const currentPage = ref(1)
 const pageSize = ref(15)
-const total = ref(0)
 
-const tableData = ref<Order[]>([])
-const renderTable = (current: number, pageSize: number, query: any) => {
-  orderGetOrderPage(current, pageSize, query, true).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      tableData.value = data.list
-      total.value = parseInt(data.total)
-    }
-  })
+const orderManageStore = useOrderManageStore()
+const { tableData, total } = storeToRefs(orderManageStore)
+
+const renderTable = (current: number, pageSize: number) => {
+  orderManageStore.loadTableData(current, pageSize, { status: [1, 3] }, true)
 }
-renderTable(currentPage.value, pageSize.value, { status: [1, 3] })
+renderTable(currentPage.value, pageSize.value)
 
 const handlePageSizeChange = () => {
   currentPage.value = 1
-  renderTable(currentPage.value, pageSize.value, { status: [1, 3] })
+  renderTable(currentPage.value, pageSize.value)
 }
 
 const handleCurrentPageChange = () => {
-  renderTable(currentPage.value, pageSize.value, { status: [1, 3] })
+  renderTable(currentPage.value, pageSize.value)
 }
 
 const tableIndexMethod = (index: number) => {

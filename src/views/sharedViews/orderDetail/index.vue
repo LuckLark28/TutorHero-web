@@ -21,7 +21,7 @@
             </template>
             <orderDelivery />
           </el-tab-pane>
-          <el-tab-pane label="订单评价" name="rate" v-if="orderStore.order.status === '待评价'">
+          <el-tab-pane label="订单评价" name="rate" v-if="orderStore.order.status === '已完成'">
             <orderRateTab />
           </el-tab-pane>
         </el-tabs>
@@ -137,7 +137,7 @@
             </el-timeline-item>
           </el-timeline> -->
         </el-card>
-        <el-card style="margin-top: 2rem" v-if="orderStore.order.status === '待评价'">
+        <el-card style="margin-top: 2rem" v-if="orderStore.order.status === '待评价' || orderStore.order.status === '已完成'">
           <div class="right-main-card-title">订单评价</div>
           <div style="display: flex; justify-content: center">
             <el-form v-if="rate">
