@@ -5,7 +5,12 @@
       <el-table-column label="客户" v-if="isTutorView">
         <template #default="scope">
           <el-button type="primary" link @click="handleUserClick(scope.row.customerInfo)">
-            <el-avatar :size="25" :src="scope.row.customerInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')" />
+            <el-avatar
+              :size="25"
+              :src="
+                scope.row.customerInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')
+              "
+            />
             <span style="margin-left: 0.2rem">{{ scope.row.customerInfo.nickname }}</span>
           </el-button>
         </template>
@@ -13,7 +18,10 @@
       <el-table-column label="Tutor" v-else>
         <template #default="scope">
           <el-button type="primary" link @click="handleUserClick(scope.row.tutorInfo)">
-            <el-avatar :size="25" :src="scope.row.tutorInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')" />
+            <el-avatar
+              :size="25"
+              :src="scope.row.tutorInfo.avatar || getAssetsFile('globalStatic/default-avatar.png')"
+            />
             <span style="margin-left: 0.2rem">{{ scope.row.tutorInfo.nickname }}</span>
           </el-button>
         </template>
@@ -36,7 +44,9 @@
       <el-table-column label="成交金额">
         <template #default="scope">
           <el-tag type="warning">{{
-            isTutorView ? currencyStrFormat(scope.row.price) : currencyFormat(currency(scope.row.price).add(currency(scope.row.serviceFee)))
+            isTutorView
+              ? currencyStrFormat(scope.row.price)
+              : currencyFormat(currency(scope.row.price).add(currency(scope.row.serviceFee)))
           }}</el-tag>
         </template>
       </el-table-column>
@@ -80,7 +90,13 @@
 import { ref, type PropType } from 'vue'
 import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order, UserBaseInfo } from '@/model'
-import { currencyStrFormat, currencyFormat, getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
+import {
+  currencyStrFormat,
+  currencyFormat,
+  getAssetsFile,
+  responseUnwrapper,
+  tsToStr
+} from '@/utils'
 import paymentDialog from '@/views/customerViews/payment/index.vue'
 import { getCustomOffer } from '@/api'
 import { useRouter } from 'vue-router'
@@ -96,21 +112,21 @@ const orderStore = useOrderStore()
 const props = defineProps({
   tableData: {
     type: Array as PropType<Order[]>,
-    required: true,
+    required: true
   },
   currentPage: {
     type: Number,
-    required: true,
+    required: true
   },
   pageSize: {
     type: Number,
-    required: true,
-  },
+    required: true
+  }
 })
 
 const drawerVisble = ref(false)
 const showOrderDetailDrawer = (data: Order) => {
-  orderStore.setOrder(data);
+  orderStore.setOrder(data)
   drawerVisble.value = true
 }
 

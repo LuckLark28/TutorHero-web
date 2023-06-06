@@ -31,15 +31,26 @@
     <el-card>
       <div style="display: flex; justify-content: space-between">
         <div>
-          <div
-            style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem"
-          >
+          <div style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem">
             <span class="description-label" style="margin-right: 1rem">
               {{ order.customerInfo ? '买家:' : 'Tutor' }}
             </span>
-            <el-button type="primary" link @click="$router.push(`/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`)">
-              <el-avatar :size="25" :src="(isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar) || getAssetsFile('globalStatic/default-avatar.png')" />
-              <span style="margin-left: 0.2rem; font-size: 20px;">{{ isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname }}</span>
+            <el-button
+              type="primary"
+              link
+              @click="
+                $router.push(
+                  `/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`
+                )
+              "
+            >
+              <el-avatar
+                :size="25"
+                :src="(isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar) || getAssetsFile('globalStatic/default-avatar.png')"
+              />
+              <span style="margin-left: 0.2rem; font-size: 20px">{{
+                isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname
+              }}</span>
             </el-button>
             <el-divider direction="vertical" style="height: 1.8rem; vertical-align: middle" />
             <span class="description-label" style="margin-right: 1rem">下单时间:</span>
@@ -51,11 +62,7 @@
           <div style="font-size: 1.5rem; font-weight: bold; margin-top: 0.4rem">
             {{
               currencyFormat(
-                currency(order.price).add(
-                  currency(
-                    !isTutorView ? order.serviceFee! : 0
-                  )
-                )
+                currency(order.price).add(currency(!isTutorView ? order.serviceFee! : 0))
               )
             }}
           </div>
@@ -76,11 +83,7 @@
           <span>
             {{
               currencyFormat(
-                currency(order.price).add(
-                  currency(
-                    !isTutorView ? order.serviceFee! : 0
-                  )
-                )
+                currency(order.price).add(currency(!isTutorView ? order.serviceFee! : 0))
               )
             }}
           </span>

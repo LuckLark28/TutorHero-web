@@ -42,9 +42,18 @@
       <el-tab-pane v-for="tab in orderStatusOptions" :key="tab.value" :name="tab.value">
         <template #label>
           <span>{{ tab.label }}</span>
-          <el-badge :value="orderCount[tab.value]" :hidden="orderCount[tab.value] === '0'" v-if="orderCount[tab.value]" />
+          <el-badge
+            :value="orderCount[tab.value]"
+            :hidden="orderCount[tab.value] === '0'"
+            v-if="orderCount[tab.value]"
+          />
         </template>
-        <orderTable v-loading="loadingTable" :table-data="tableData" :current-page="currentPage" :page-size="pageSize" />
+        <orderTable
+          v-loading="loadingTable"
+          :table-data="tableData"
+          :current-page="currentPage"
+          :page-size="pageSize"
+        />
       </el-tab-pane>
     </el-tabs>
     <div style="display: flex; justify-content: right; margin-top: 1rem">
@@ -108,7 +117,14 @@ const handleFilter = () => {
       payload.status.push(OrderStatusEnum.REVISION)
     }
   } else {
-    payload.status = [OrderStatusEnum.PAID, OrderStatusEnum.DELIVERED, OrderStatusEnum.REVISION, OrderStatusEnum.WAIT_RATE, OrderStatusEnum.FINISHED, OrderStatusEnum.REFUND_SUCCESS]
+    payload.status = [
+      OrderStatusEnum.PAID,
+      OrderStatusEnum.DELIVERED,
+      OrderStatusEnum.REVISION,
+      OrderStatusEnum.WAIT_RATE,
+      OrderStatusEnum.FINISHED,
+      OrderStatusEnum.REFUND_SUCCESS
+    ]
     if (!isTutorView) {
       payload.status.push(OrderStatusEnum.WAIT_PAY)
     }
@@ -161,7 +177,7 @@ const orderStatusOptions = ref([
   {
     label: '全部',
     value: OrderStatusEnum.ALL
-  },
+  }
 ])
 
 if (!isTutorView) {

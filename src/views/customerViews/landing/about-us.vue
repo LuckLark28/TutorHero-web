@@ -218,7 +218,6 @@ const fourSteps = [
 
 .q-and-a {
   text-align: center;
-
 }
 // h1 {
 //   font-size: 2rem;

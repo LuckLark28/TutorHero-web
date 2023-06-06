@@ -1,12 +1,6 @@
 <template>
   <div>
-
-    <el-dialog
-      :model-value="true"
-      width="1000px"
-      :show-close="false"
-      @close="handleCloseDialog"
-    >
+    <el-dialog :model-value="true" width="1000px" :show-close="false" @close="handleCloseDialog">
       <div class="window">
         <div class="order-info">
           <div class="order-info-content">

@@ -1,4 +1,10 @@
-import type { ResponseWrapper, Service, ServiceBasicInfo, ServicePricePakcages } from '@/model'
+import type {
+  ResponseWrapper,
+  Service,
+  ServiceBasicInfo,
+  ServicePricePakcages,
+  ServiceRateStatistics
+} from '@/model'
 import { HTTPRequest } from '../request'
 import type { ServiceDTO } from './dto'
 
@@ -132,6 +138,15 @@ export function serviceGetPricePackages(
 ): Promise<ResponseWrapper<ServicePricePakcages>> {
   return httpRequest.get({
     url: '/service/ua/price-package',
+    params: { serviceGoodsId }
+  })
+}
+
+export function serviceGetServiceRateStatistics(
+  serviceGoodsId: string
+): Promise<ResponseWrapper<ServiceRateStatistics>> {
+  return httpRequest.get({
+    url: '/service/ua/service-statistics',
     params: { serviceGoodsId }
   })
 }

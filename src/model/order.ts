@@ -40,6 +40,13 @@ export interface OrderRate {
   replyList: OrderRate[]
 }
 
+export interface ServiceRateStatistics {
+  rateCountList: number[]
+  totalRateCount: number
+  breakdownRateList: number[]
+  averageRate: number
+}
+
 interface CustomOfferCore {
   timeCreated?: number
 

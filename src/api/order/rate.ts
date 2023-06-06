@@ -1,4 +1,4 @@
-import type { OrderRate, ResponseWrapper } from '@/model'
+import type { OrderRate, PageWrapper, ResponseWrapper } from '@/model'
 import { HTTPRequest } from '../request'
 import type { OrderRateDTO } from './dto'
 
@@ -15,5 +15,16 @@ export function rateGetRateByOrderId(orderId: string): Promise<ResponseWrapper<O
   return httpRequest.get({
     url: '/order/rate/by-order',
     params: { orderId }
+  })
+}
+
+export function rateGetRatePage(
+  serviceGoodsId: string,
+  page: number,
+  size: number
+): Promise<ResponseWrapper<PageWrapper<OrderRate>>> {
+  return httpRequest.get({
+    url: '/order/rate/page',
+    params: { serviceGoodsId, page, size }
   })
 }

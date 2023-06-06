@@ -1,15 +1,13 @@
 <template>
   <div>
     <el-empty v-if="orderStore.deliveryList.length === 0"></el-empty>
-    <el-card
-      class="deliver-card"
-      v-for="(delivery, index) in orderStore.deliveryList"
-      :key="index"
-    >
+    <el-card class="deliver-card" v-for="(delivery, index) in orderStore.deliveryList" :key="index">
       <div
         style="display: flex; justify-content: space-between; height: 1.4rem; line-height: 1.4rem"
       >
-        <span style="font-size: 1.2rem; font-weight: bold">交付 #{{ orderStore.deliveryList.length - index }}</span>
+        <span style="font-size: 1.2rem; font-weight: bold"
+          >交付 #{{ orderStore.deliveryList.length - index }}</span
+        >
         <span style="font-size: 1rem; color: var(--el-color-info)">{{
           tsToStr(delivery.timeCreated)
         }}</span>
@@ -27,14 +25,16 @@
             v-for="(attachment, index) in delivery.attachments"
             :key="index"
             @click="handleOpenFile(attachment)"
-            style="cursor: pointer;"
+            style="cursor: pointer"
           >
             <el-image
               style="width: 12rem; height: 10rem"
               :src="mapFileTypeToDefaultIcon(getFileType(attachment))"
-              />
+            />
             <div style="display: flex; justify-content: space-between; margin: 0 2rem">
-              <span>{{ stringEllipsis(attachment.split('/')[attachment.split('/').length - 1], 10) }}</span>
+              <span>{{
+                stringEllipsis(attachment.split('/')[attachment.split('/').length - 1], 10)
+              }}</span>
               <el-icon><Download /></el-icon>
             </div>
           </el-card>
@@ -58,8 +58,14 @@
         <div style="display: flex; justify-content: space-around; margin: 1rem 2rem">
           <div></div>
           <div>
-            <el-button type="success" size="large" @click="handleCloseOrder">我很满意, 确定完成!</el-button>
-            <el-button size="large" @click="$router.push(`/chatroom?with=${delivery.messageSenderId}`)">提出修改</el-button>
+            <el-button type="success" size="large" @click="handleCloseOrder"
+              >我很满意, 确定完成!</el-button
+            >
+            <el-button
+              size="large"
+              @click="$router.push(`/chatroom?with=${delivery.messageSenderId}`)"
+              >提出修改</el-button
+            >
           </div>
         </div>
       </div>
@@ -68,12 +74,20 @@
 </template>
 
 <script setup lang="ts">
-import { responseUnwrapper, tsToStr, mapFileTypeToDefaultIcon, getFileType, stringEllipsis } from '@/utils'
+import {
+  responseUnwrapper,
+  tsToStr,
+  mapFileTypeToDefaultIcon,
+  getFileType,
+  stringEllipsis
+} from '@/utils'
 import { orderCloseOrder } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { useOrderStore } from '@/store'
+import { useOrderStore, useOrderManageStore } from '@/store'
+import { OrderStatusEnum } from '@/constants'
 
 const orderStore = useOrderStore()
+const orderManageStore = useOrderManageStore()
 
 const handleOpenFile = (url: string) => {
   window.open(url)
@@ -84,15 +98,24 @@ const handleCloseOrder = () => {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning'
-  }).then(() => {
-    orderCloseOrder(orderStore.order.id).then(res => {
-      const data = responseUnwrapper(res)
-      if (data) {
-        ElMessage.success('订单已完成!')
-        orderStore.order.status = '待评价'
-      }
+  })
+    .then(() => {
+      orderCloseOrder(orderStore.order.id).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          ElMessage.success('订单已完成!')
+          orderStore.order.status = '待评价'
+          orderManageStore.orderCount[OrderStatusEnum.DELIVERED] =
+            parseInt(orderManageStore.orderCount[OrderStatusEnum.DELIVERED]) - 1 + ''
+          orderManageStore.orderCount[OrderStatusEnum.WAIT_RATE] =
+            parseInt(orderManageStore.orderCount[OrderStatusEnum.WAIT_RATE]) + 1 + ''
+          orderManageStore.tableData = orderManageStore.tableData.filter(
+            (item) => item.id !== orderStore.order.id
+          )
+        }
+      })
     })
-  }).catch(() => {})
+    .catch(() => {})
 }
 </script>
 

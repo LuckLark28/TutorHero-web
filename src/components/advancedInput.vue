@@ -43,19 +43,10 @@
               </div>
               <p class="file-name">{{ fileNameEllipsis(file.name, 12) }}</p>
             </div>
-            <div
-              v-if="fileProgressList[index] === 100"
-              :id="file.url"
-            >
-              <el-image
-                :src="file.url"
-                v-if="getFileType(file.name) === 'image'"
-              />
+            <div v-if="fileProgressList[index] === 100" :id="file.url">
+              <el-image :src="file.url" v-if="getFileType(file.name) === 'image'" />
               <canvas style="width: 100%" v-else-if="getFileType(file.name) === 'pdf'"></canvas>
-              <el-image
-                v-else
-                :src="mapFileTypeToDefaultIcon(file.type)"
-              />
+              <el-image v-else :src="mapFileTypeToDefaultIcon(file.type)" />
             </div>
             <div v-else style="display: flex; justify-content: center">
               <el-progress type="circle" :percentage="fileProgressList[index]" :stroke-width="10" />

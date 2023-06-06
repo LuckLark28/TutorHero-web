@@ -13,18 +13,18 @@ export const useOrderStore = defineStore({
   }),
   getters: {
     deliveryList(): OrderActivity[] {
-      return this.activities.filter(activity => activity.type === ActivityType.DELIVERY)
+      return this.activities.filter((activity) => activity.type === ActivityType.DELIVERY)
     }
   },
   actions: {
     setOrder(order: Order) {
-      this.order = order;
+      this.order = order
     },
     setActivities(activities: OrderActivity[]) {
       this.activities = activities
     },
     async loadOrderRate() {
-      rateGetRateByOrderId(this.order.id).then(res => {
+      rateGetRateByOrderId(this.order.id).then((res) => {
         const data = responseUnwrapper(res)
         if (data) {
           this.rate = data

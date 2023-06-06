@@ -260,7 +260,10 @@ const newMessage = (message: IAReceivedMessage) => {
 
 const handleUserClick = (userId: string, event: MouseEvent) => {
   const eventTarget = event.target as Element
-  if (eventTarget.className.indexOf('self') !== -1 || eventTarget.className.indexOf('other') !== -1) {
+  if (
+    eventTarget.className.indexOf('self') !== -1 ||
+    eventTarget.className.indexOf('other') !== -1
+  ) {
     window.open(`/account/profile/${userId}`, '_blank')
   }
 }

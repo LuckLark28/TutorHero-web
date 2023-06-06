@@ -105,12 +105,12 @@
         <p>{{ tutor?.biography }}</p>
       </el-card>
     </div>
-    <div class="service-reviews" v-if="reviews">
-      <h2>{{ serviceGoods.rateCount }}条评论</h2>
+    <div class="service-reviews" v-if="serviceRateStatistics">
+      <h2>{{ serviceRateStatistics.totalRateCount }} 条评论</h2>
       <el-row>
         <el-col :span="12">
           <el-form label-width="5rem" label-position="left">
-            <el-form-item v-for="(cnt, index) in reviews.generalStarCount" :key="index">
+            <el-form-item v-for="(cnt, index) in serviceRateStatistics.rateCountList" :key="index">
               <template #label>
                 <span style="font-size: 1.2rem; font-weight: bold"
                   >{{ 5 - index }} {{ index !== 4 ? 'Stars' : 'Star' }}</span
@@ -119,7 +119,7 @@
               <el-progress
                 :text-inside="true"
                 :stroke-width="22"
-                :percentage="(cnt / reviews.reviewCount) * 100"
+                :percentage="(cnt / serviceRateStatistics.totalRateCount) * 100"
                 status="warning"
                 style="display: inline-block; width: 15rem"
               >
@@ -128,12 +128,30 @@
             </el-form-item>
           </el-form>
         </el-col>
-        <el-col :span="12">
-          <div style="font-size: 1.2rem; font-weight: 600">评分拆解</div>
-          <el-form class="review-breakdown">
-            <el-form-item v-for="(v, k) in reviews.generalRateBreakDown" :key="k">
+        <el-col :span="12" class="review-breakdown">
+          <el-form label-width="150px" label-position="left">
+            <el-form-item>
               <template #label>
-                <span style="font-size: 1rem">{{ generalRateBreakDownMap[k] }}</span>
+                <span style="font-size: 1.2rem; font-weight: 600">综合评分</span>
+              </template>
+              <el-rate
+                :model-value="serviceRateStatistics.averageRate"
+                disabled
+                show-score
+                text-color="#ff9900"
+                score-template="{value}"
+              />
+            </el-form-item>
+          </el-form>
+          <el-divider style="margin: 10px 0" />
+          <div style="font-size: 1.2rem; font-weight: 600; margin: 1rem 0">评分拆解</div>
+          <el-form label-width="150px" label-position="left">
+            <el-form-item
+              v-for="(v, index) in serviceRateStatistics.breakdownRateList"
+              :key="index"
+            >
+              <template #label>
+                <span style="font-size: 1rem">{{ generalRateBreakDownMap[index] }}</span>
               </template>
               <el-rate
                 :model-value="v"
@@ -146,35 +164,63 @@
           </el-form>
         </el-col>
       </el-row>
-      <div v-for="(review, index) in reviews.reviews" :key="index">
+      <div v-for="(review, index) in rates" :key="index">
         <el-divider />
         <el-row class="review-user-info">
           <el-col :span="2">
-            <el-avatar :src="review.user.avatar" />
+            <el-avatar
+              :size="50"
+              :src="
+                review.customerInfo.avatar === ''
+                  ? getAssetsFile('globalStatic/default-avatar.png')
+                  : review.customerInfo.avatar
+              "
+            />
           </el-col>
           <el-col :span="21">
             <div class="review-user-nickname">
-              <span>{{ review.user.nickname }}</span>
+              <span>{{ review.customerInfo.nickname }}</span>
             </div>
-            <div class="review-user-from">{{ review.user.country }}</div>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="2"></el-col>
-          <el-col :span="21">
             <el-rate
-              v-model="review.rate"
+              v-model="review.score"
               disabled
               show-score
               text-color="#ff9900"
               :score-template="'{value} | ' + tsToStr(review.timeCreated)"
             />
-            <div class="review-comment">{{ review.comment }}</div>
+            <!-- <div class="review-user-from">{{ review.customerInfo.country }}</div> -->
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="2"></el-col>
+          <el-col :span="21">
+            <!-- <el-rate
+              v-model="review.score"
+              disabled
+              show-score
+              text-color="#ff9900"
+              :score-template="'{value} | ' + tsToStr(review.timeCreated)"
+            /> -->
+            <div class="review-comment">
+              {{ review.content === '' ? '该用户没有填写文字评价' : review.content }}
+            </div>
+            <el-image
+              style="width: 120px; height: 120px; border: lightgray solid 1px"
+              fit="contain"
+              v-for="item in review.images"
+              :src="item"
+              :key="item"
+            />
           </el-col>
         </el-row>
       </div>
       <el-divider />
-      <el-button link>+ 查看更多</el-button>
+      <el-button
+        link
+        @click="getRatePage"
+        v-if="serviceRateStatistics && serviceRateStatistics?.totalRateCount > rates.length"
+        >+ 查看更多</el-button
+      >
       <div>
         <h2>相关标签</h2>
         <el-tag
@@ -196,15 +242,21 @@ import type {
   Service,
   BreadScrumb,
   CourseCategory,
-  ServiceGoodsReview,
   Tutor,
-  TutorEducation
+  TutorEducation,
+  OrderRate,
+  ServiceRateStatistics
 } from '@/model'
 import { TUTOR_LEVEL, SERVICE_TYPE_URL_MAP } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
-import { responseUnwrapper, tsToStr } from '@/utils'
-import { tutorGetProfile, tutorGetTutorHighestEducation } from '@/api'
+import { getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
+import {
+  tutorGetProfile,
+  tutorGetTutorHighestEducation,
+  serviceGetServiceRateStatistics,
+  rateGetRatePage
+} from '@/api'
 
 const props = defineProps({
   serviceGoods: {
@@ -221,14 +273,12 @@ const tutorEducation = ref<TutorEducation>()
 tutorGetProfile(props.serviceGoods.tutorId).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    console.log(data)
     tutor.value = data
   }
 })
 tutorGetTutorHighestEducation(props.serviceGoods.tutorId).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    console.log(data)
     tutorEducation.value = data
   }
 })
@@ -275,12 +325,28 @@ const tutorStatisticsInfo = ref({
   rateCount: 171
 })
 
-const generalRateBreakDownMap = {
-  communication: 'tutor 沟通很顺畅',
-  serviceAsDescription: '服务与描述一致',
-  willRecommendToFriends: '会推荐给朋友'
+const generalRateBreakDownMap = ['tutor 沟通很顺畅', '服务与描述一致', '会推荐给朋友']
+
+const serviceRateStatistics = ref<ServiceRateStatistics>()
+serviceGetServiceRateStatistics(props.serviceGoods.id).then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    serviceRateStatistics.value = data
+  }
+})
+
+let ratePage = 1
+const rates = ref<OrderRate[]>([])
+const getRatePage = () => {
+  rateGetRatePage(props.serviceGoods.id, ratePage, 5).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      rates.value.push(...data.list)
+    }
+  })
+  ratePage++
 }
-const reviews = ref<ServiceGoodsReview>()
+getRatePage()
 </script>
 
 <style scoped lang="less">
@@ -351,9 +417,10 @@ const reviews = ref<ServiceGoodsReview>()
     }
   }
   .review-comment {
-    margin-top: 0.5rem;
-    font-size: 1rem;
-    line-height: 1.5rem;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    line-height: 1rem;
+    color: var(--el-color-info-dark-2);
   }
 }
 .about-tutor {

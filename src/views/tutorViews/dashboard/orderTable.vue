@@ -99,7 +99,7 @@
       size="70%"
       :with-header="false"
     >
-      <orderDetail :order-detail="currentRowData!" />
+      <orderDetail />
     </el-drawer>
   </div>
 </template>
@@ -110,6 +110,7 @@ import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 import type { Order, UserBaseInfo } from '@/model'
 import { currencyStrFormat, getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
 import { orderGetOrderPage } from '@/api'
+import { useOrderStore } from '@/store'
 
 const currentPage = ref(1)
 const pageSize = ref(15)
@@ -151,9 +152,9 @@ const tableRowClassName = ({ row }: { row: any; rowIndex: number }) => {
 }
 
 const drawerVisble = ref(false)
-const currentRowData = ref<Order>()
+const orderStore = useOrderStore()
 const showOrderDetailDrawer = (data: Order) => {
-  currentRowData.value = data
+  orderStore.setOrder(data)
   drawerVisble.value = true
 }
 

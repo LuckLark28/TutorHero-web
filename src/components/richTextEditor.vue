@@ -70,7 +70,7 @@ const toolbarKeys = [
   {
     key: 'group-title',
     title: '标题',
-    menuKeys: ['header1', 'header2', 'header3', 'header4', 'header5']
+    menuKeys: ['header2', 'header3', 'header4', 'header5']
   },
   'bold',
   'underline',

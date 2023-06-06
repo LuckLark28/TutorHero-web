@@ -1,6 +1,6 @@
 <template>
-  <div style="display: flex; justify-content: center;">
-    <el-form v-if="rate" style="width: 500px;">
+  <div style="display: flex; justify-content: center">
+    <el-form v-if="rate" style="width: 500px">
       <el-form-item label="总体评价" label-width="250px">
         <el-rate :model-value="rate.score" disabled />
       </el-form-item>
@@ -17,7 +17,7 @@
         <el-input :model-value="rate.content" type="textarea" disabled />
       </el-form-item>
       <el-form-item prop="pictures" label="上传图片" v-if="rate.images.length > 0">
-        <el-image style="width: 200px;" v-for="item in rate.images" :src="item" :key="item" />
+        <el-image style="width: 200px" v-for="item in rate.images" :src="item" :key="item" />
       </el-form-item>
     </el-form>
     <el-empty v-else />
@@ -25,14 +25,12 @@
 </template>
 
 <script setup lang="ts">
-import { useOrderStore } from '@/store';
-import { storeToRefs } from 'pinia';
+import { useOrderStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
 const orderStore = useOrderStore()
 orderStore.loadOrderRate()
 const { rate } = storeToRefs(orderStore)
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

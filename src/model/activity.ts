@@ -1,4 +1,4 @@
-import type { ActivityType } from "@/constants/activity"
+import type { ActivityType } from '@/constants/activity'
 
 export interface OrderActivity {
   id: string

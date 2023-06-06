@@ -1,11 +1,6 @@
 <template>
   <div>
-    <el-dialog
-      :model-value="true"
-      width="600px"
-      @close="handleCloseDialog"
-      :show-close="false"
-    >
+    <el-dialog :model-value="true" width="600px" @close="handleCloseDialog" :show-close="false">
       <h2 style="text-align: center">发布评价</h2>
       <div class="order-info" v-if="order.serviceGoods">
         <el-image class="order-image" :src="order.serviceGoods.image" />
@@ -39,25 +34,47 @@
       <el-divider />
       <el-form :model="form" :rules="rules" ref="formRef">
         <el-form-item prop="score" label="总体评价" label-width="250px" required>
-          <el-rate v-model="form.score" :colors="colors" @change="handleGeneralScoreChange"/>
+          <el-rate v-model="form.score" :colors="colors" @change="handleGeneralScoreChange" />
         </el-form-item>
-        <el-form-item prop="breakdown1" label="服务是否满足需求" label-width="250px" v-if="form.score" required>
+        <el-form-item
+          prop="breakdown1"
+          label="服务是否满足需求"
+          label-width="250px"
+          v-if="form.score"
+          required
+        >
           <el-rate size="large" v-model="form.breakdown1" :colors="colors" />
         </el-form-item>
-        <el-form-item prop="breakdown2" label="商品描述和服务是否一致" label-width="250px" v-if="form.score" required>
+        <el-form-item
+          prop="breakdown2"
+          label="商品描述和服务是否一致"
+          label-width="250px"
+          v-if="form.score"
+          required
+        >
           <el-rate v-model="form.breakdown2" :colors="colors" />
         </el-form-item>
-        <el-form-item prop="breakdown3" label="Tutor 是否沟通顺畅" label-width="250px" v-if="form.score" required>
+        <el-form-item
+          prop="breakdown3"
+          label="Tutor 是否沟通顺畅"
+          label-width="250px"
+          v-if="form.score"
+          required
+        >
           <el-rate v-model="form.breakdown3" :colors="colors" />
         </el-form-item>
         <el-form-item prop="content" label="评价内容">
-          <el-input v-model="form.content" type="textarea" placeholder="展开说说对服务商品的想法吧..." />
+          <el-input
+            v-model="form.content"
+            type="textarea"
+            placeholder="展开说说对服务商品的想法吧..."
+          />
         </el-form-item>
         <el-form-item prop="pictures" label="上传图片">
           <imgUploader v-model="form.images" :max-count="3" ref="uploadRef" />
         </el-form-item>
       </el-form>
-      <div style="display: flex; justify-content: center;">
+      <div style="display: flex; justify-content: center">
         <el-button type="primary" @click="handleClick">提交评价</el-button>
       </div>
     </el-dialog>
@@ -65,16 +82,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import imgUploader from '@/components/imgUploader.vue';
-import { useLoginStore, useOrderStore, useOrderManageStore } from '@/store';
-import { storeToRefs } from 'pinia';
+import { ref } from 'vue'
+import imgUploader from '@/components/imgUploader.vue'
+import { useLoginStore, useOrderStore, useOrderManageStore } from '@/store'
+import { storeToRefs } from 'pinia'
 import { stringEllipsis, currencyFormat, tsToStr, responseUnwrapper } from '@/utils'
-import currency from 'currency.js';
-import type { OrderRateDTO } from '@/api/order/dto';
+import currency from 'currency.js'
+import type { OrderRateDTO } from '@/api/order/dto'
 import { rateCreateNewRate } from '@/api'
-import { ElMessage } from 'element-plus';
-import { OrderStatusEnum } from '@/constants';
+import { ElMessage } from 'element-plus'
+import { OrderStatusEnum } from '@/constants'
 
 const emits = defineEmits(['closeDialog', 'update:modelValue'])
 const { order } = storeToRefs(useOrderStore())
@@ -100,9 +117,7 @@ const validateRate = (_: any, value: number, callback: any) => {
   }, 100)
 }
 const rules = ref({
-  score: [
-    { validator: validateRate, trigger: 'blur' },
-  ],
+  score: [{ validator: validateRate, trigger: 'blur' }]
 })
 const formRef = ref()
 
@@ -126,13 +141,14 @@ const handleClick = () => {
         breakdownScore: [form.value.breakdown1, form.value.breakdown2, form.value.breakdown3],
         images: form.value.images
       }
-      rateCreateNewRate(payload).then(res => {
+      rateCreateNewRate(payload).then((res) => {
         const data = responseUnwrapper(res)
         if (data) {
           ElMessage.success('感谢您的宝贵评价～')
           order.value.status = 'FINISHED'
-          orderCount.value[OrderStatusEnum.WAIT_RATE] = parseInt(orderCount.value[OrderStatusEnum.WAIT_RATE]) - 1 + ''
-          tableData.value = tableData.value.filter(item => item.id !== order.value.id)
+          orderCount.value[OrderStatusEnum.WAIT_RATE] =
+            parseInt(orderCount.value[OrderStatusEnum.WAIT_RATE]) - 1 + ''
+          tableData.value = tableData.value.filter((item) => item.id !== order.value.id)
           handleCloseDialog()
         }
       })
@@ -141,7 +157,6 @@ const handleClick = () => {
 }
 
 const handleCloseDialog = () => {
-  // emits('update:modelValue', false)
   emits('closeDialog')
 }
 

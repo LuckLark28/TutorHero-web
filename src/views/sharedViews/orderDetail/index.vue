@@ -12,7 +12,12 @@
           <el-tab-pane name="delivery">
             <template #label>
               交付记录
-              <el-badge type="info" :value="orderStore.deliveryList.length" :hidden="orderStore.deliveryList.length ==- 0" class="item" />
+              <el-badge
+                type="info"
+                :value="orderStore.deliveryList.length"
+                :hidden="orderStore.deliveryList.length == -0"
+                class="item"
+              />
             </template>
             <orderDelivery />
           </el-tab-pane>
@@ -22,7 +27,10 @@
         </el-tabs>
       </el-aside>
       <el-main style="height: 100%">
-        <el-card class="count-down-card" v-if="order.status == '进行中' || order.status === '订单 revision'">
+        <el-card
+          class="count-down-card"
+          v-if="order.status == '进行中' || order.status === '订单 revision'"
+        >
           <div class="right-main-card-title">离交付时间还有:</div>
           <div class="count-down-item">
             <div>
@@ -43,7 +51,12 @@
             </div>
           </div>
           <div v-if="isTutorView">
-            <el-button style="width: 100%; margin-top: 1rem" type="primary" size="large" @click="handleDeliver">
+            <el-button
+              style="width: 100%; margin-top: 1rem"
+              type="primary"
+              size="large"
+              @click="handleDeliver"
+            >
               现在交付
             </el-button>
             <el-button style="margin: 0.5rem 0 0 0; width: 100%" link size="large">
@@ -70,9 +83,22 @@
             <div class="order-detail-label" style="height: 2rem; line-height: 2rem">
               {{ isTutorView ? '客户' : 'Tutor' }}
             </div>
-            <el-button type="primary" link @click="$router.push(`/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`)">
-              <el-avatar :size="25" :src="(isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar) || getAssetsFile('globalStatic/default-avatar.png')" />
-              <span style="margin-left: 0.2rem; font-size: 16px;">{{ isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname }}</span>
+            <el-button
+              type="primary"
+              link
+              @click="
+                $router.push(
+                  `/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`
+                )
+              "
+            >
+              <el-avatar
+                :size="25"
+                :src="(isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar) || getAssetsFile('globalStatic/default-avatar.png')"
+              />
+              <span style="margin-left: 0.2rem; font-size: 16px">{{
+                isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname
+              }}</span>
             </el-button>
             <!-- <userPopover :user-id="orderDetail.customerInfo!.id" class="order-detail-value" /> -->
           </div>
@@ -85,7 +111,11 @@
           <div class="order-detail-item">
             <span class="order-detail-label">总共金额</span>
             <span class="order-detail-value">
-              {{ isTutorView ? currencyStrFormat(order.price) : currencyFormat(currency(order.price).add(currency(order.serviceFee!))) }}
+              {{
+                isTutorView
+                  ? currencyStrFormat(order.price)
+                  : currencyFormat(currency(order.price).add(currency(order.serviceFee!)))
+              }}
             </span>
           </div>
           <div class="order-detail-item">
@@ -109,7 +139,7 @@
         </el-card>
         <el-card style="margin-top: 2rem" v-if="orderStore.order.status === '待评价'">
           <div class="right-main-card-title">订单评价</div>
-          <div style="display: flex; justify-content: center;">
+          <div style="display: flex; justify-content: center">
             <el-form v-if="rate">
               <el-form-item label="总体评价" label-width="140px">
                 <el-rate :model-value="rate.score" disabled />
@@ -127,13 +157,20 @@
                 <el-input :model-value="rate.content" type="textarea" disabled />
               </el-form-item>
               <el-form-item prop="pictures" label="上传图片" v-if="rate.images.length > 0">
-                <el-image style="width: 100px;" v-for="item in rate.images" :src="item" :key="item" />
+                <el-image
+                  style="width: 100px"
+                  v-for="item in rate.images"
+                  :src="item"
+                  :key="item"
+                />
               </el-form-item>
             </el-form>
             <el-empty v-else />
           </div>
-          <div style="display: flex; justify-content: center;">
-            <el-button type="primary" @click="rateDialogVisible = true">{{ rate ? '我要追评' : '立刻评价' }}</el-button>
+          <div style="display: flex; justify-content: center">
+            <el-button type="primary" @click="rateDialogVisible = true">{{
+              rate ? '我要追评' : '立刻评价'
+            }}</el-button>
           </div>
         </el-card>
       </el-main>
@@ -154,7 +191,13 @@ import { calculateTimeDifference, tsToStr } from '@/utils/timeUtils'
 import orderDetail from './orderDetailTab.vue'
 import orderDelivery from './orderDeliveryTab.vue'
 import orderRateTab from './orderRateTab.vue'
-import { stringEllipsis, currencyStrFormat, currencyFormat, responseUnwrapper, getAssetsFile } from '@/utils'
+import {
+  stringEllipsis,
+  currencyStrFormat,
+  currencyFormat,
+  responseUnwrapper,
+  getAssetsFile
+} from '@/utils'
 import currency from 'currency.js'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -174,7 +217,7 @@ if (order.value.status === '待支付') {
   ElMessage.warning('订单还未支付，tutor 不会开始工作哟～')
 }
 
-activityGetActivities(order.value.id).then(res => {
+activityGetActivities(order.value.id).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     orderStore.setActivities(data)
@@ -221,7 +264,6 @@ setTimeout(() => {
   }
 }, 500)
 // console.log(orderStore.rate);
-
 
 // const activities = [
 //   {
