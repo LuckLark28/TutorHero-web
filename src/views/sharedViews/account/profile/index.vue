@@ -16,6 +16,7 @@
         </el-main>
       </el-container>
     </div>
+    <globalFooter />
   </div>
 </template>
 
@@ -24,6 +25,7 @@ import { ref } from 'vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import basicProfile from './basicProfile.vue'
 // import caseGallery from './caseGallery.vue'
+import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import serviceGoods from './serviceGoods.vue'
 import biography from './biography.vue'
 import { useRouter } from 'vue-router'

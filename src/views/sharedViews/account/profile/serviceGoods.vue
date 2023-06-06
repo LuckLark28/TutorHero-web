@@ -12,8 +12,12 @@
       />
     </div>
     <el-empty v-else>
-      <el-button type="primary" v-if="currentProfileUserId === loginStore.userInfo.id"
-        >立即完善</el-button
+      <el-button
+        type="primary"
+        size="large"
+        v-if="currentProfileUserId === loginStore.userInfo.id"
+        @click="$router.push('/become-tutor')"
+      >成为 TutorHero</el-button
       >
     </el-empty>
   </div>

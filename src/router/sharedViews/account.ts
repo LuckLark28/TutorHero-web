@@ -4,7 +4,7 @@ const accountRoutes: RouteRecordRaw[] = [
   {
     path: '/account/setting',
     name: 'account-setting',
-    component: () => import('@/views/account/setting/index.vue'),
+    component: () => import('@/views/sharedViews/account/setting/index.vue'),
     meta: {
       title: '账号设置',
       needAuth: true
@@ -13,7 +13,7 @@ const accountRoutes: RouteRecordRaw[] = [
   {
     path: '/account/profile/:id',
     name: 'account-profile',
-    component: () => import('@/views/account/profile/index.vue'),
+    component: () => import('@/views/sharedViews/account/profile/index.vue'),
     meta: {
       title: '作业/学业帮忙',
       needAuth: true

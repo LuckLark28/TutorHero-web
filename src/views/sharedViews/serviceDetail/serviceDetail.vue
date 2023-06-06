@@ -16,20 +16,19 @@
     </h2>
     <div class="tutor-info">
       <el-space :size="10">
-        <el-avatar :src="tutor?.avatar" fit="fill" />
-        <div class="tutor-nickname">
-          {{ tutor?.nickname }}
-        </div>
+        <el-avatar :src="tutor?.avatar" fit="fill" style="cursor: pointer;" @click="handleTutorClick" />
+        <span class="tutor-nickname" style="cursor: pointer;" @click="handleTutorClick">{{ tutor?.nickname }}</span>
         <el-divider direction="vertical" />
         <div class="tutor-rank">{{ tutor && TUTOR_LEVEL[tutor.level] }}</div>
-        <el-divider direction="vertical" />
-        <div style="height: 100%; vertical-align: middle">
+        <el-divider direction="vertical" v-if="tutorStatisticsInfo" />
+        <div style="height: 100%; vertical-align: middle" v-if="tutorStatisticsInfo">
           <el-rate
-            v-model="tutorStatisticsInfo.averageRate"
+            :model-value="tutorStatisticsInfo.averageRate"
             disabled
             text-color="#ff9900"
-            :score-template="'{value} (' + tutorStatisticsInfo.rateCount + ')'"
+            :score-template="tutorStatisticsInfo.rateCount > 0 ? `{value} (${tutorStatisticsInfo.rateCount})` : '暂无数据'"
             show-score
+            v-if="tutorStatisticsInfo.rateCount > 0"
           />
         </div>
       </el-space>
@@ -60,7 +59,7 @@
     <div class="about-tutor">
       <h2>关于这个 tutor</h2>
       <div class="about-tutor__title">
-        <el-avatar :src="tutor?.avatar" :size="90" />
+        <el-avatar :src="tutor?.avatar" style="cursor: pointer;" :size="90" @click="handleTutorClick" />
         <div class="about-tutor__title__nickname">
           <div style="margin: 0.7rem 0">
             {{ tutor?.nickname }}
@@ -93,15 +92,15 @@
             <p class="tutor-item-value">{{ tutor?.languages!.join(', ') }}</p>
           </el-col>
           <el-col :span="12">
-            <span class="tutor-item-label">平均回复时间: </span>
-            <p class="tutor-item-value">中国</p>
+            <span class="tutor-item-label">订单按时交付率: </span>
+            <p class="tutor-item-value">{{ tutorStatisticsInfo ? tutorStatisticsInfo?.deliverOnTimeRate * 100 + '%' : '暂无数据' }}</p>
           </el-col>
-          <el-col :span="12">
+          <!-- <el-col :span="12">
             <span class="tutor-item-label">上次交付时间: </span>
             <p class="tutor-item-value">中国</p>
-          </el-col>
+          </el-col> -->
         </el-row>
-        <el-divider />
+        <el-divider style="margin: 0px 0 20px;" />
         <p>{{ tutor?.biography }}</p>
       </el-card>
     </div>
@@ -245,7 +244,8 @@ import type {
   Tutor,
   TutorEducation,
   OrderRate,
-  ServiceRateStatistics
+  ServiceRateStatistics,
+  TutorStatisticsInfo
 } from '@/model'
 import { TUTOR_LEVEL, SERVICE_TYPE_URL_MAP } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
@@ -255,7 +255,8 @@ import {
   tutorGetProfile,
   tutorGetTutorHighestEducation,
   serviceGetServiceRateStatistics,
-  rateGetRatePage
+  rateGetRatePage,
+  tutorGetTutorStatistics,
 } from '@/api'
 
 const props = defineProps({
@@ -320,9 +321,12 @@ const changeMainImage = (index: number) => {
   mainImageIndex.value = index
 }
 
-const tutorStatisticsInfo = ref({
-  averageRate: 4.7,
-  rateCount: 171
+const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
+tutorGetTutorStatistics(props.serviceGoods.tutorId).then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    tutorStatisticsInfo.value = data
+  }
 })
 
 const generalRateBreakDownMap = ['tutor 沟通很顺畅', '服务与描述一致', '会推荐给朋友']
@@ -347,6 +351,10 @@ const getRatePage = () => {
   ratePage++
 }
 getRatePage()
+
+const handleTutorClick = () => {
+  window.open(`/account/profile/${tutor.value?.id}`)
+}
 </script>
 
 <style scoped lang="less">

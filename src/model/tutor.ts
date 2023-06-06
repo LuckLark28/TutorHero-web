@@ -44,14 +44,15 @@ export interface Tutor {
 }
 
 export interface TutorStatisticsInfo {
-  tutorId: string
-  currentLevel: string
-  averageRate: number
+  id: string
   rateCount: number // 评价数
-  averageRespondTime: number // 单位是 h，四舍五入
-  lastOnlineTime?: number // 时间戳
-  deliveredOnTimeRate: number // 整数 0-100
-  orderCompletedRate: number // 整数 0-100
+  averageRate: number
+  deliverOnTimeRate: number // 整数 0-100
+
+  averageRespondTime?: number // 单位是 h，四舍五入
+
+  // currentLevel: string
+  // orderCompletedRate: number // 整数 0-100
 }
 
 export interface TutorBasicInfo {
