@@ -62,7 +62,6 @@ const handleChooseConversation = (conversation: IAReceivedConversation) => {
     if (data) {
       currentSelectedUserId.value = conversation.targetId
       imStore.setCurrentUser(data)
-      imStore.setIsOnline(userIdIsOnlineMap.value.get(conversation.targetId) || false)
       emits('changeConversation')
     }
   })
@@ -74,7 +73,6 @@ const handleChooseConversationByTargetId = (targetId: string) => {
     if (data) {
       currentSelectedUserId.value = targetId
       imStore.setCurrentUser(data)
-      imStore.setIsOnline(userIdIsOnlineMap.value.get(targetId) || false)
       emits('changeConversation')
     }
   })

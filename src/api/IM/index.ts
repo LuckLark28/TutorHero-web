@@ -41,7 +41,10 @@ export function imGetOnlineStatus(
  */
 export function imUpdateLastLogin(): Promise<ResponseWrapper<string>> {
   return httpRequest.put({
-    url: '/business/im/last-login'
+    url: '/business/im/last-login',
+    params: {
+      timezoneOffset: new Date().getTimezoneOffset()
+    }
   })
 }
 
@@ -50,7 +53,11 @@ export function imUpdateLastLogin(): Promise<ResponseWrapper<string>> {
  * @param userId 对应用户的 id
  * @returns
  */
-export function imGetLastLogin(userId: string): Promise<ResponseWrapper<number>> {
+export function imGetLastLogin(userId: string): Promise<ResponseWrapper<{
+  lastLoginTime: string
+  country: string
+  timezoneOffset: number
+}>> {
   return httpRequest.get({
     url: '/business/im/last-login',
     params: {

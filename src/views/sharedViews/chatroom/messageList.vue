@@ -13,11 +13,11 @@
           }}</el-tag>
         </div>
         <el-row style="margin-top: 0.5rem">
-          <el-tag style="font-size: 0.8rem" v-if="!imStore.isOnline && chatTimeLoad"
+          <el-tag style="font-size: 0.8rem" v-if="!imStore.isOnline && chatTimeLoad && userStatistics"
             >上次登陆: {{ tsToFamiliarStr(userStatistics.lastLogin) }}</el-tag
           >
           <el-tag style="font-size: 0.8rem; margin-left: 0.4rem" type="warning"
-            >当地时间: {{ tsToStr(userStatistics.localTime).substring(5, undefined) }}</el-tag
+            >当地时间: {{ userStatistics?.localTime }}</el-tag
           >
           <!-- <el-tag style="font-size: 0.8rem; margin-left: 0.4rem" type="info"
             >平均回复时间: {{ minutesToFuzzyStr(averageReplyTime) }}</el-tag
@@ -79,20 +79,27 @@ const { currentUser } = storeToRefs(imStore)
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
 
-const userStatistics = ref({
-  lastLogin: Date.now() - 1000 * 60 * 60 * 24,
-  localTime: Date.now()
-})
+const userStatistics = ref<{
+  lastLogin: number
+  localTime: string
+  // country: string
+}>()
 
 // 如果没有上线，则获取最后登录时间
-if (!imStore.isOnline) {
-  imGetLastLogin(currentUser.value.id).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      userStatistics.value.lastLogin = data
+// if (!imStore.isOnline) {
+imGetLastLogin(currentUser.value.id).then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    const currentTs = Date.now()
+    const localTimezoneOffset = new Date().getTimezoneOffset()
+    const UTCTs = currentTs + localTimezoneOffset * 60 * 1000 - data.timezoneOffset * 60 * 1000
+    userStatistics.value = {
+      lastLogin: parseInt(data.lastLoginTime),
+      localTime: tsToStr(UTCTs).substring(11, 16)
     }
-  })
-}
+  }
+})
+// }
 // TODO-API 获取平均回复时间
 // const averageReplyTime = ref(20)
 

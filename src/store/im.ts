@@ -12,13 +12,17 @@ export const useIMStore = defineStore({
       country: ''
     },
     lastestChatMessage: <IAReceivedMessage | null>{},
-    isOnline: false,
+    // isOnline: false,
     conversationList: <IAReceivedConversation[]>[],
     userIdUserMap: new Map<string, UserBaseInfo>(),
     userIdIsOnlineMap: new Map<string, boolean>(),
     isConnected: false
   }),
   getters: {
+    isOnline() {
+      const bool: Boolean = this.userIdIsOnlineMap.get(this.currentUser.id) || false
+      return bool
+    },
     unreadMessageCount() {
       let chatMessageUnread = 0
       this.conversationList.forEach((e) => {
@@ -34,9 +38,9 @@ export const useIMStore = defineStore({
     setLastestChatMessage(message: IAReceivedMessage | null) {
       this.lastestChatMessage = message
     },
-    setIsOnline(isOnline: boolean) {
-      this.isOnline = isOnline
-    },
+    // setIsOnline(isOnline: boolean) {
+    //   this.isOnline = isOnline
+    // },
     setConversationList(conversationList: IAReceivedConversation[]) {
       this.conversationList = conversationList
     },

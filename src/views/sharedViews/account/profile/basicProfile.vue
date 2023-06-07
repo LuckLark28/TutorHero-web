@@ -24,8 +24,8 @@
       <el-divider />
       <div>
         <p style="display: flex; justify-content: space-between">
-          <span>所在国家:</span>
-          <span>{{ currentProfileUser.country }}</span>
+          <span>所在国家/当地时间:</span>
+          <span>{{ localRegion }}/{{ localTime }}</span>
         </p>
         <p style="display: flex; justify-content: space-between">
           <span>加入平台于:</span>
@@ -113,10 +113,17 @@ if (props.currentProfileUser.isTutor) {
 }
 
 const lastLogin = ref(0)
+const localTime = ref()
+const localRegion = ref()
 imGetLastLogin(props.currentProfileUser.id).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    lastLogin.value = data
+    lastLogin.value = parseInt(data.lastLoginTime)
+    const currentTs = Date.now()
+    const localTimezoneOffset = new Date().getTimezoneOffset()
+    const UTCTs = currentTs + localTimezoneOffset * 60 * 1000 - data.timezoneOffset * 60 * 1000
+    localTime.value = tsToStr(UTCTs).substring(11, 16)
+    localRegion.value = data.country
   }
 })
 </script>
