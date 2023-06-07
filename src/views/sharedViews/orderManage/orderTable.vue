@@ -36,7 +36,7 @@
           <span>{{ scope.row.offerMessage || scope.row.demandTitle }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="timeToDeliver" label="交付日期" width="180px">
+      <el-table-column prop="timeToDeliver" label="Deadline" width="180px">
         <template #default="scope">
           <span>{{ tsToStr(scope.row.timeToDeliver) }}</span>
         </template>

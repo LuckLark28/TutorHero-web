@@ -9,7 +9,7 @@ export const useOrderStore = defineStore({
   state: () => ({
     order: <Order>{},
     activities: <OrderActivity[]>[],
-    rate: <OrderRate | undefined>undefined
+    rateList: <OrderRate[]>[]
   }),
   getters: {
     deliveryList(): OrderActivity[] {
@@ -27,7 +27,7 @@ export const useOrderStore = defineStore({
       rateGetRateByOrderId(this.order.id).then((res) => {
         const data = responseUnwrapper(res)
         if (data) {
-          this.rate = data
+          this.rateList = data
         }
       })
     }

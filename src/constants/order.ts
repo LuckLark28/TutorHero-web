@@ -10,3 +10,8 @@ export const OrderStatusEnum = {
   TIME_OUT: 7,
   FINISHED: 8
 }
+export enum RateTypeEnum {
+  AUTO = 0,
+  FIRST = 1,
+  SECOND = 2
+}

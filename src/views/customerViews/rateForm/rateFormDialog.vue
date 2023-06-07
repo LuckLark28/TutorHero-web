@@ -94,7 +94,7 @@ import { ElMessage } from 'element-plus'
 import { OrderStatusEnum } from '@/constants'
 
 const emits = defineEmits(['closeDialog', 'update:modelValue'])
-const { order } = storeToRefs(useOrderStore())
+const { order, rateList } = storeToRefs(useOrderStore())
 const loginStore = useLoginStore()
 const orderManageStore = useOrderManageStore()
 const { orderCount, tableData } = storeToRefs(orderManageStore)
@@ -139,16 +139,20 @@ const handleClick = () => {
         content: form.value.content,
         score: form.value.score,
         breakdownScore: [form.value.breakdown1, form.value.breakdown2, form.value.breakdown3],
-        images: form.value.images
+        images: form.value.images,
       }
       rateCreateNewRate(payload).then((res) => {
         const data = responseUnwrapper(res)
         if (data) {
           ElMessage.success('感谢您的宝贵评价～')
-          order.value.status = 'FINISHED'
-          orderCount.value[OrderStatusEnum.WAIT_RATE] =
-            parseInt(orderCount.value[OrderStatusEnum.WAIT_RATE]) - 1 + ''
-          tableData.value = tableData.value.filter((item) => item.id !== order.value.id)
+          // 这个判断是考虑 追评 的情况
+          if (order.value.status !== '已完成') {
+            order.value.status = '已完成'
+            orderCount.value[OrderStatusEnum.WAIT_RATE] =
+              parseInt(orderCount.value[OrderStatusEnum.WAIT_RATE]) - 1 + ''
+            tableData.value = tableData.value.filter((item) => item.id !== order.value.id)
+          }
+          rateList.value.push(data)
           handleCloseDialog()
         }
       })

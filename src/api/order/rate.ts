@@ -11,7 +11,7 @@ export function rateCreateNewRate(orderRateDTO: OrderRateDTO): Promise<ResponseW
   })
 }
 
-export function rateGetRateByOrderId(orderId: string): Promise<ResponseWrapper<OrderRate>> {
+export function rateGetRateByOrderId(orderId: string): Promise<ResponseWrapper<OrderRate[]>> {
   return httpRequest.get({
     url: '/order/rate/by-order',
     params: { orderId }

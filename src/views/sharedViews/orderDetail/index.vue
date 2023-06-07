@@ -6,10 +6,10 @@
           <!-- <el-tab-pane label="订单日志" name="activity">
             <orderLogTab />
           </el-tab-pane> -->
-          <el-tab-pane label="订单详情" name="detail">
+          <el-tab-pane label="订单详情" name="detail" class="tab-pane">
             <orderDetail />
           </el-tab-pane>
-          <el-tab-pane name="delivery">
+          <el-tab-pane name="delivery" class="tab-pane">
             <template #label>
               交付记录
               <el-badge
@@ -21,7 +21,7 @@
             </template>
             <orderDelivery />
           </el-tab-pane>
-          <el-tab-pane label="订单评价" name="rate" v-if="orderStore.order.status === '已完成'">
+          <el-tab-pane label="订单评价" name="rate" v-if="orderStore.order.status === '已完成'" class="tab-pane">
             <orderRateTab />
           </el-tab-pane>
         </el-tabs>
@@ -140,26 +140,26 @@
         <el-card style="margin-top: 2rem" v-if="orderStore.order.status === '待评价' || orderStore.order.status === '已完成'">
           <div class="right-main-card-title">订单评价</div>
           <div style="display: flex; justify-content: center">
-            <el-form v-if="rate">
+            <el-form v-if="lastRate">
               <el-form-item label="总体评价" label-width="140px">
-                <el-rate :model-value="rate.score" disabled />
+                <el-rate :model-value="lastRate.score" disabled />
               </el-form-item>
               <el-form-item label="服务满足需求" label-width="140px">
-                <el-rate :model-value="rate.breakdownScore[0]" disabled />
+                <el-rate :model-value="lastRate.breakdownScore[0]" disabled />
               </el-form-item>
               <el-form-item label="商品描述和服务一致" label-width="140px">
-                <el-rate :model-value="rate.breakdownScore[1]" disabled />
+                <el-rate :model-value="lastRate.breakdownScore[1]" disabled />
               </el-form-item>
               <el-form-item label="Tutor 沟通顺畅" label-width="140px">
-                <el-rate :model-value="rate.breakdownScore[2]" disabled />
+                <el-rate :model-value="lastRate.breakdownScore[2]" disabled />
               </el-form-item>
               <el-form-item label="评价内容">
-                <el-input :model-value="rate.content" type="textarea" disabled />
+                <el-input :model-value="lastRate.content === '' ? '用户没有填写文字评价' : lastRate.content" type="textarea" disabled />
               </el-form-item>
-              <el-form-item prop="pictures" label="上传图片" v-if="rate.images.length > 0">
+              <el-form-item prop="pictures" label="上传图片" v-if="lastRate.images.length > 0">
                 <el-image
                   style="width: 100px"
-                  v-for="item in rate.images"
+                  v-for="item in lastRate.images"
                   :src="item"
                   :key="item"
                 />
@@ -168,8 +168,8 @@
             <el-empty v-else />
           </div>
           <div style="display: flex; justify-content: center">
-            <el-button type="primary" @click="rateDialogVisible = true">{{
-              rate ? '我要追评' : '立刻评价'
+            <el-button type="primary" size="large" @click="rateDialogVisible = true" v-if="rateList.length === 0 || rateList[0].rateType === RateTypeEnum.AUTO">{{
+              rateList.length === 1 ? '我要追评' : '立刻评价'
             }}</el-button>
           </div>
         </el-card>
@@ -185,7 +185,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { calculateTimeDifference, tsToStr } from '@/utils/timeUtils'
 // import orderLogTab from './orderActivityTab.vue'
 import orderDetail from './orderDetailTab.vue'
@@ -206,12 +206,20 @@ import { useOrderStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { activityGetActivities } from '@/api'
 import rateFormDialog from '@/views/customerViews/rateForm/rateFormDialog.vue'
+import { RateTypeEnum } from '@/constants'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
 
 const orderStore = useOrderStore()
-const { order, rate } = storeToRefs(orderStore)
+const { order, rateList } = storeToRefs(orderStore)
+
+const lastRate = computed(() => {
+  if (rateList.value.length === 0) {
+    return undefined
+  }
+  return rateList.value[rateList.value.length - 1]
+})
 
 if (order.value.status === '待支付') {
   ElMessage.warning('订单还未支付，tutor 不会开始工作哟～')
@@ -259,7 +267,7 @@ const handleDeliver = () => {
 
 const rateDialogVisible = ref(false)
 setTimeout(() => {
-  if (!orderStore.rate && orderStore.order.status === '待评价') {
+  if (orderStore.rateList.length === 0 && orderStore.order.status === '待评价') {
     rateDialogVisible.value = true
   }
 }, 500)
@@ -346,5 +354,9 @@ setTimeout(() => {
   .order-detail-value {
     font-weight: 500;
   }
+}
+
+.tab-pane {
+  height: calc(100vh - 100px); overflow-y: scroll;
 }
 </style>

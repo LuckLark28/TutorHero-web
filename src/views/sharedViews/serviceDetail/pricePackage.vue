@@ -35,14 +35,19 @@
                       :key="key"
                       :class="activateExtraFieldClass(item[key as keyof SingleServicePricePackage])"
                     >
-                      <el-icon><Check /></el-icon>
-                      <span class="extra-field" v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) !== -1">
-                        {{ item[key as keyof SingleServicePricePackage] }}
-                        {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
-                      </span>
-                      <span class="extra-field" v-else>
-                        {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
-                      </span>
+                      <template v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) !== -1 && Number(item[key as keyof SingleServicePricePackage]) > 0">
+                        <el-icon><Check /></el-icon>
+                        <span class="extra-field">
+                          {{ item[key as keyof SingleServicePricePackage] }}
+                          {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
+                        </span>
+                      </template>
+                      <template v-else-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) === -1">
+                        <el-icon><Check /></el-icon>
+                        <span class="extra-field">
+                          {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
+                        </span>
+                      </template>
                     </p>
                   </el-collapse-item>
                 </el-collapse>

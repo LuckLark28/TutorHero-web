@@ -23,7 +23,7 @@
         <el-divider direction="vertical" v-if="tutorStatisticsInfo" />
         <div style="height: 100%; vertical-align: middle" v-if="tutorStatisticsInfo">
           <el-rate
-            :model-value="tutorStatisticsInfo.averageRate"
+            :model-value="Number(tutorStatisticsInfo.averageRate)"
             disabled
             text-color="#ff9900"
             :score-template="tutorStatisticsInfo.rateCount > 0 ? `{value} (${tutorStatisticsInfo.rateCount})` : '暂无数据'"
@@ -93,7 +93,7 @@
           </el-col>
           <el-col :span="12">
             <span class="tutor-item-label">订单按时交付率: </span>
-            <p class="tutor-item-value">{{ tutorStatisticsInfo ? tutorStatisticsInfo?.deliverOnTimeRate * 100 + '%' : '暂无数据' }}</p>
+            <p class="tutor-item-value">{{ tutorStatisticsInfo && tutorStatisticsInfo.deliverOnTimeRate }}</p>
           </el-col>
           <!-- <el-col :span="12">
             <span class="tutor-item-label">上次交付时间: </span>
@@ -134,7 +134,7 @@
                 <span style="font-size: 1.2rem; font-weight: 600">综合评分</span>
               </template>
               <el-rate
-                :model-value="serviceRateStatistics.averageRate"
+                :model-value="Number(serviceRateStatistics.averageRate)"
                 disabled
                 show-score
                 text-color="#ff9900"
@@ -153,7 +153,7 @@
                 <span style="font-size: 1rem">{{ generalRateBreakDownMap[index] }}</span>
               </template>
               <el-rate
-                :model-value="v"
+                :model-value="Number(v)"
                 disabled
                 show-score
                 text-color="#ff9900"
@@ -181,7 +181,7 @@
               <span>{{ review.customerInfo.nickname }}</span>
             </div>
             <el-rate
-              v-model="review.score"
+              :model-value="review.rateType === RateTypeEnum.FIRST ? review.score : 5"
               disabled
               show-score
               text-color="#ff9900"
@@ -200,9 +200,10 @@
               text-color="#ff9900"
               :score-template="'{value} | ' + tsToStr(review.timeCreated)"
             /> -->
-            <div class="review-comment">
+            <div class="review-comment" v-if="review.rateType === RateTypeEnum.FIRST">
               {{ review.content === '' ? '该用户没有填写文字评价' : review.content }}
             </div>
+            <div class="review-comment" v-else>用户未按时填写评价，系统默认好评</div>
             <el-image
               style="width: 120px; height: 120px; border: lightgray solid 1px"
               fit="contain"
@@ -210,6 +211,32 @@
               :src="item"
               :key="item"
             />
+            <div style="display: flex; margin-top: 1rem;" v-if="review.rateType === RateTypeEnum.SECOND">
+              <el-avatar
+                :size="45"
+                :src="
+                  review.customerInfo.avatar === ''
+                    ? getAssetsFile('globalStatic/default-avatar.png')
+                    : review.customerInfo.avatar
+                "
+              />
+              <div style="margin-left: .5rem;">
+                <div>
+                  {{ review.customerInfo.nickname }}
+                  <el-tag type="danger">买家追评</el-tag>
+                </div>
+                <el-rate
+                  v-model="review.score"
+                  disabled
+                  show-score
+                  text-color="#ff9900"
+                  :score-template="'{value} | ' + tsToStr(review.timeUpdated)"
+                />
+                <div class="review-comment">
+                  {{ review.content === '' ? '该用户没有填写文字评价' : review.content }}
+                </div>
+              </div>
+            </div>
           </el-col>
         </el-row>
       </div>
@@ -247,7 +274,7 @@ import type {
   ServiceRateStatistics,
   TutorStatisticsInfo
 } from '@/model'
-import { TUTOR_LEVEL, SERVICE_TYPE_URL_MAP } from '@/constants'
+import { TUTOR_LEVEL, SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
 import { getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'

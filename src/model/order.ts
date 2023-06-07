@@ -31,13 +31,14 @@ export interface Order {
 export interface OrderRate {
   id: string
   timeCreated: number
+  timeUpdated: number
   customerId: string
   customerInfo: UserBaseInfo
-  score: number
-  breakdownScore: number[]
+  score: string
+  breakdownScore: string[]
   content: string
   images: string[]
-  replyList: OrderRate[]
+  rateType: number
 }
 
 export interface ServiceRateStatistics {
