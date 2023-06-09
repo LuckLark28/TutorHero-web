@@ -54,6 +54,18 @@ export function userUpdateUserEmail(auth: AuthDTO): Promise<ResponseWrapper<Stri
 }
 
 /**
+ * 用户修改绑定手机号
+ * @param auth
+ * @returns
+ */
+export function userUpdateUserPhone(auth: AuthDTO): Promise<ResponseWrapper<String>> {
+  return httpRequest.put({
+    url: '/user/phone',
+    data: auth
+  })
+}
+
+/**
  * 用户注销账号
  * @param leaveReasonSelect 离开的原因（选项）
  * @param leaveReason 离开的原因（文本）

@@ -11,7 +11,7 @@
           </el-col>
           <el-col :span="7" :offset="1">
             <el-button
-              style="width: 100%"
+              style="width: 110px"
               size="large"
               type="primary"
               @click="sendCode(emailFormItemRef)"
@@ -38,9 +38,8 @@ import localCache from '@/utils/cache'
 import { emailRules, verificationCodeRules } from './form-rules'
 import { useLoginStore } from '@/store'
 import { SystemTypeEnum } from '@/model'
-import { sendVerificationCode } from '@/api'
+import { sendVerificationCode, userUpdateUserEmail } from '@/api'
 import { responseUnwrapper } from '@/utils'
-import { userUpdateUserEmail } from '@/api'
 import router from '@/router'
 
 const props = defineProps({
@@ -83,6 +82,7 @@ const sendCode = (formItemEl: FormItemInstance | undefined) => {
       localCache.setCache('email', account.email)
       countDown.value = 60
       countDownMethod()
+      console.log(valid);
       sendVerificationCode({
         email: account.email,
         sysType: SystemTypeEnum.WEB
