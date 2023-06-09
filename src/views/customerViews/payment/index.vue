@@ -54,7 +54,7 @@
               :type="'alipay'"
               v-else-if="paymentMethod === '支付宝'"
             />
-            <qrCodePay :type="'wechatPay'" v-else-if="paymentMethod === '微信'" />
+            <qrCodePay @close-payment-dialog="handleCloseDialog" :type="'wechatPay'" v-else-if="paymentMethod === '微信'" />
             <!-- <walletPay v-else-if="paymentMethod === '钱包余额'" /> -->
             <otherPayment v-else />
           </div>
@@ -86,7 +86,7 @@ const emits = defineEmits(['closePaymentDialog'])
 const paymentStore = usePaymentStore()
 const { customOffer, orderInfo } = storeToRefs(paymentStore)
 
-const paymentMethod = ref('支付宝')
+const paymentMethod = ref('微信')
 
 const handleCloseDialog = () => {
   emits('closePaymentDialog')

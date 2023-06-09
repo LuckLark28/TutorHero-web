@@ -9,7 +9,8 @@
       本次支付金额:
       <span style="letter-spacing: 2px">{{ currencyFormat(amountToPay) }}</span>
     </h2>
-    <iframe :srcdoc="qrCodeHtml" frameborder="0" scrolling="no" class="qr-code" />
+    <iframe v-if="type==='aliPay'" :srcdoc="qrCodeHtml" frameborder="0" scrolling="no" class="qr-code" />
+    <qrcode-vue v-loading="loading" v-else :value="qrCodeHtml" :size="250" class="qr-code"  />
   </div>
 </template>
 
@@ -17,11 +18,12 @@
 import { computed, onUnmounted, ref } from 'vue'
 import { currencyFormat, responseUnwrapper } from '@/utils'
 import { useWalletStore, usePaymentStore } from '@/store'
-import { alipayTradePagePay, orderGetOrderPaidStatus } from '@/api'
+import { alipayTradePagePay, wxpayGetPayUrl, orderGetOrderPaidStatus } from '@/api'
 import { ElMessage } from 'element-plus'
 import * as RongIMLib from '@rongcloud/imlib-next'
+import QrcodeVue from 'qrcode.vue'
 
-defineProps({
+const props = defineProps({
   type: {
     type: String,
     required: true
@@ -35,18 +37,35 @@ const paymentStore = usePaymentStore()
 // const { balance } = storeToRefs(walletStore)
 const balanceFirst = ref(true)
 
-const qrCodeHtml = ref('')
+const qrCodeHtml = ref()
 let queryOrderStatusTimer = 0
 
-alipayTradePagePay(paymentStore.orderInfo.id).then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    qrCodeHtml.value = data
-    queryOrderStatusTimer = setInterval(() => {
-      queryOrderStatus()
-    }, 3000)
-  }
-})
+const loading = ref(true)
+if (props.type === 'wechatPay') {
+  wxpayGetPayUrl(paymentStore.orderInfo.id).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      // 这里返回不是 html，而是一个 url
+      qrCodeHtml.value = data
+      loading.value = false
+      queryOrderStatusTimer = setInterval(() => {
+        queryOrderStatus()
+      }, 3000)
+    }
+  })
+
+} else {
+  alipayTradePagePay(paymentStore.orderInfo.id).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      qrCodeHtml.value = data
+      loading.value = false
+      queryOrderStatusTimer = setInterval(() => {
+        queryOrderStatus()
+      }, 3000)
+    }
+  })
+}
 
 const queryOrderStatus = () => {
   orderGetOrderPaidStatus(paymentStore.orderInfo.id).then((res) => {

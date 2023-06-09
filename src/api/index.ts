@@ -12,7 +12,7 @@ export * from './order/customOffer'
 export * from './order/demand'
 export * from './order/rate'
 
-export * from './payment/alipay'
+export * from './payment/payment'
 
 export * from './ads/banner'
 

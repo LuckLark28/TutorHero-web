@@ -16,3 +16,12 @@ export function alipayTradePagePay(orderId: string): Promise<ResponseWrapper<str
     }
   })
 }
+
+export function wxpayGetPayUrl(orderId: String): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/payment/wxpay/pay-url',
+    params: {
+      orderId
+    }
+  })
+}
