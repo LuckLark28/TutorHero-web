@@ -108,7 +108,7 @@ import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
 import { useLoginStore, useIMStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { ossGetTokens, ossDeleteFile } from '@/api'
+import { ossGetTokens, ossDeleteFile, notificationCreateNormalEmail } from '@/api'
 import * as qiniu from 'qiniu-js'
 import type { CustomOffer } from '@/model'
 
@@ -190,10 +190,11 @@ const sendMessage = () => {
       }
     }
   ).then((message) => {
-    _resetInputValue()
     imStore.conversationList.find(
       (conversation) => conversation.targetId == props.targetUserId
     )!.latestMessage = message.data!
+    notificationCreateNormalEmail(props.targetUserId, inputValue.value)
+    _resetInputValue()
     emits('sendMessage', message.data)
   })
 }
@@ -262,7 +263,7 @@ const handleFileDrop = (event: DragEvent) => {
 // 处理文件粘贴的逻辑
 const handlePaste = (event: ClipboardEvent) => {
   const files = event.clipboardData?.files
-  if (files) {
+  if (files && files.length > 0) {
     beforeUploadFile(files)
   }
 }

@@ -17,3 +17,5 @@ export * from './payment/payment'
 export * from './ads/banner'
 
 export * from './activity/activity'
+
+export * from './notification/emailNotification'

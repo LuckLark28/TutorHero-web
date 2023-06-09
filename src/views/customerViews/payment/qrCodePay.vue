@@ -20,7 +20,6 @@ import { currencyFormat, responseUnwrapper } from '@/utils'
 import { useWalletStore, usePaymentStore } from '@/store'
 import { alipayTradePagePay, wxpayGetPayUrl, orderGetOrderPaidStatus } from '@/api'
 import { ElMessage } from 'element-plus'
-import * as RongIMLib from '@rongcloud/imlib-next'
 import QrcodeVue from 'qrcode.vue'
 
 const props = defineProps({
@@ -73,11 +72,6 @@ const queryOrderStatus = () => {
     if (data) {
       clearInterval(queryOrderStatusTimer)
       ElMessage.success('支付成功～')
-      // 如果来自 offer，需要更新 offer 状态，不然聊天室里面的 offer 状态不会更新
-      if (paymentStore.customOfferMessage) {
-        RongIMLib.updateMessageExpansion({ orderStatus: '1' }, paymentStore.customOfferMessage)
-        paymentStore.customOfferMessage.expansion!.orderStatus = '1'
-      }
       emits('closePaymentDialog')
     }
   })

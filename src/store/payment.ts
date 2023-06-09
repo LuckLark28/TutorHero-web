@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import type { CustomOffer, Order } from '@/model'
 import currency from 'currency.js'
-import type { IAReceivedMessage } from '@rongcloud/imlib-next'
+// import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 
 export const usePaymentStore = defineStore({
   id: 'payment',
@@ -17,7 +17,6 @@ export const usePaymentStore = defineStore({
       status: ''
     },
     orderInfo: <Order>{},
-    customOfferMessage: <IAReceivedMessage>{}
   }),
   getters: {
     customerViewPrice(): currency {
@@ -34,8 +33,5 @@ export const usePaymentStore = defineStore({
     setOrderInfo(order: Order) {
       this.orderInfo = order
     },
-    setCustomOfferMessage(message: IAReceivedMessage) {
-      this.customOfferMessage = message
-    }
   }
 })

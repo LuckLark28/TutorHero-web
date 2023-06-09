@@ -137,7 +137,6 @@ const openPaymentDialog = (message: IAReceivedMessage) => {
       showPayment.value = true
       paymentStore.setCustomOffer(customOffer)
       paymentStore.setOrderInfo(data)
-      paymentStore.setCustomOfferMessage(message)
     }
   })
 }

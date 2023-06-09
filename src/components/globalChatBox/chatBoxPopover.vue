@@ -95,13 +95,15 @@ const getOnlineStatus = () => {
           userIdIsOnlineMap.set(key, data[key])
         })
         imStore.setUserIdIsOnlineMap(userIdIsOnlineMap)
+      } else {
+        clearInterval(interval)
       }
     })
   }
 }
 
-// 60 秒重新渲染发送时间
-setInterval(() => {
+// 60 秒重新渲染在线状态
+const interval = setInterval(() => {
   getOnlineStatus()
 }, 60000)
 </script>

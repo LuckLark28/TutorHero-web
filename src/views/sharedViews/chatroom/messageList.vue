@@ -69,7 +69,7 @@ import {
 import * as RongIMLib from '@rongcloud/imlib-next'
 import type { IAReceivedMessage, IExpansionListenerData } from '@rongcloud/imlib-next'
 
-import { imGetLastLogin } from '@/api'
+import { imGetLastLogin, getCustomOffer } from '@/api'
 import normalMessage from './messages/normalMessage.vue'
 import quoteMessage from './messages/quoteMessage.vue'
 
@@ -135,19 +135,32 @@ const getHistoryMessages = () => {
             ele
           )
         }
-        // 如果是报价信息，需要看是否过期
-        if (
-          ele.messageType === 't:Quote' &&
-          Date.now() - ele.sentTime > 864000000 &&
-          ele.expansion?.orderStatus !== '2'
-        ) {
-          RongIMLib.updateMessageExpansion(
-            {
-              ...ele.expansion,
-              orderStatus: '2'
-            },
-            ele
-          )
+        // 如果是报价信息，
+        if (ele.messageType === 't:Quote') {
+          // 如果过期
+          if (Date.now() - ele.sentTime > 864000000 && ele.expansion?.orderStatus !== '2') {
+            RongIMLib.updateMessageExpansion(
+              {
+                ...ele.expansion,
+                orderStatus: '2'
+              },
+              ele
+            )
+          } else if (ele.expansion?.orderStatus === '0') {
+            const customOfferId = ele.content.id
+            console.log(customOfferId);
+
+            getCustomOffer(customOfferId).then(res => {
+              const data = responseUnwrapper(res)
+              console.log(data);
+              if (data && data.status === '被接受') {
+                RongIMLib.updateMessageExpansion({
+                    ...ele.expansion,
+                    orderStatus: '1'
+                  }, ele)
+              }
+            })
+          }
         }
       })
       messages.value = res.data.list
