@@ -12,7 +12,7 @@
         </el-input>
       </el-form-item>
       <el-form-item label="验证码" prop="verificationCode" :rules="verificationCodeRules">
-        <el-row>
+        <el-row style="width: 100%">
           <el-col :span="16">
             <el-input size="large" v-model="account.verificationCode" />
           </el-col>

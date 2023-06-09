@@ -171,11 +171,11 @@ const handleCloseDialog = () => {
   }
 
   .policy {
-    margin: 20px;
-    margin-left: 15px;
+    margin: 20px 0;
     height: 30px;
     line-height: 30px;
     display: flex;
+    justify-content: center;
     color: gray;
   }
 
