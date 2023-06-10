@@ -16,20 +16,28 @@
     </h2>
     <div class="tutor-info">
       <el-space :size="10">
-        <el-avatar :src="tutor?.avatar" fit="fill" style="cursor: pointer;" @click="handleTutorClick" />
-        <span class="tutor-nickname" style="cursor: pointer;" @click="handleTutorClick">{{ tutor?.nickname }}</span>
+        <el-avatar
+          :src="tutor?.avatar"
+          fit="fill"
+          style="cursor: pointer"
+          @click="handleTutorClick"
+        />
+        <span class="tutor-nickname" style="cursor: pointer" @click="handleTutorClick">{{
+          tutor?.nickname
+        }}</span>
         <el-divider direction="vertical" />
-        <div class="tutor-rank">{{ tutor && TUTOR_LEVEL[tutor.level] }}</div>
+        <div class="tutor-rank">{{ tutor && tutor.level }}</div>
         <el-divider direction="vertical" v-if="tutorStatisticsInfo" />
         <div style="height: 100%; vertical-align: middle" v-if="tutorStatisticsInfo">
           <el-rate
-            :model-value="Number(tutorStatisticsInfo.averageRate)"
+            :model-value="tutorStatisticsInfo.averageRate"
             disabled
             text-color="#ff9900"
-            :score-template="tutorStatisticsInfo.rateCount > 0 ? `{value} (${tutorStatisticsInfo.rateCount})` : '暂无数据'"
+            :score-template="`{value} (${tutorStatisticsInfo.rateCount})`"
             show-score
             v-if="tutorStatisticsInfo.rateCount > 0"
           />
+          <el-tag v-else>暂无评价</el-tag>
         </div>
       </el-space>
     </div>
@@ -61,7 +69,12 @@
     <div class="about-tutor">
       <h2>关于这个 tutor</h2>
       <div class="about-tutor__title">
-        <el-avatar :src="tutor?.avatar" style="cursor: pointer;" :size="90" @click="handleTutorClick" />
+        <el-avatar
+          :src="tutor?.avatar"
+          style="cursor: pointer"
+          :size="90"
+          @click="handleTutorClick"
+        />
         <div class="about-tutor__title__nickname">
           <div style="margin: 0.7rem 0">
             {{ tutor?.nickname }}
@@ -91,14 +104,17 @@
           </el-col>
           <el-col :span="12">
             <span class="tutor-item-label">订单按时交付率: </span>
-            <p class="tutor-item-value">{{ tutorStatisticsInfo && tutorStatisticsInfo.deliverOnTimeRate }}</p>
+            <p class="tutor-item-value" v-if="tutorStatisticsInfo?.deliverOnTimeRate">
+              {{ tutorStatisticsInfo && tutorStatisticsInfo.deliverOnTimeRate }}
+            </p>
+            <p v-else>暂无数据</p>
           </el-col>
           <!-- <el-col :span="12">
             <span class="tutor-item-label">上次交付时间: </span>
             <p class="tutor-item-value">中国</p>
           </el-col> -->
         </el-row>
-        <el-divider style="margin: 0px 0 20px;" />
+        <el-divider style="margin: 0px 0 20px" />
         <p>{{ tutor?.biography }}</p>
       </el-card>
     </div>
@@ -209,7 +225,10 @@
               :src="item"
               :key="item"
             />
-            <div style="display: flex; margin-top: 1rem;" v-if="review.rateType === RateTypeEnum.SECOND">
+            <div
+              style="display: flex; margin-top: 1rem"
+              v-if="review.rateType === RateTypeEnum.SECOND"
+            >
               <el-avatar
                 :size="45"
                 :src="
@@ -218,7 +237,7 @@
                     : review.customerInfo.avatar
                 "
               />
-              <div style="margin-left: .5rem;">
+              <div style="margin-left: 0.5rem">
                 <div>
                   {{ review.customerInfo.nickname }}
                   <el-tag type="danger">买家追评</el-tag>
@@ -270,9 +289,9 @@ import type {
   TutorEducation,
   OrderRate,
   ServiceRateStatistics,
-  TutorStatisticsInfo,
+  TutorStatisticsInfo
 } from '@/model'
-import { TUTOR_LEVEL, SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
+import { SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
 import { getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
@@ -281,7 +300,7 @@ import {
   tutorGetTutorHighestEducation,
   serviceGetServiceRateStatistics,
   rateGetRatePage,
-  tutorGetTutorStatistics,
+  tutorGetTutorStatistics
 } from '@/api'
 
 const props = defineProps({
@@ -292,9 +311,7 @@ const props = defineProps({
 })
 
 const tutor = ref<Tutor>()
-
 const tutorEducation = ref<TutorEducation>()
-
 // 获取 tutor 的信息
 tutorGetProfile(props.serviceGoods.tutorId).then((res) => {
   const data = responseUnwrapper(res)

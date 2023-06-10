@@ -17,12 +17,21 @@
             <el-input size="large" v-model="account.verificationCode" />
           </el-col>
           <el-col :span="7" :offset="1">
-            <el-button size="large" type="primary" :disabled="countDown > 0" @click="sendCode(phoneFormItemRef)" style="width: 110px;">{{ countDown == 0 ? '发送验证码' : countDown }}</el-button>
+            <el-button
+              size="large"
+              type="primary"
+              :disabled="countDown > 0"
+              @click="sendCode(phoneFormItemRef)"
+              style="width: 110px"
+              >{{ countDown == 0 ? '发送验证码' : countDown }}</el-button
+            >
           </el-col>
         </el-row>
       </el-form-item>
       <div style="display: flex; justify-content: center">
-        <el-button style="width: 400px" size="large" type="primary" @click="submitLogin(formRef)">{{ buttonText }}</el-button>
+        <el-button style="width: 400px" size="large" type="primary" @click="submitLogin(formRef)">{{
+          buttonText
+        }}</el-button>
       </div>
     </el-form>
   </div>
@@ -46,7 +55,9 @@ const props = defineProps({
   },
   afterLoginRedirect: {
     type: String,
-    required: true
+    default() {
+      return ''
+    }
   }
 })
 const emit = defineEmits(['handleCloseDialog'])
@@ -139,7 +150,6 @@ const countDownMethod = () => {
     }
   }, 1000)
 }
-
 </script>
 
 <style scoped lang="less">

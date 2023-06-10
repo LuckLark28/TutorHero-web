@@ -16,7 +16,7 @@ export const usePaymentStore = defineStore({
       serviceGoodsName: '',
       status: ''
     },
-    orderInfo: <Order>{},
+    orderInfo: <Order>{}
   }),
   getters: {
     customerViewPrice(): currency {
@@ -32,6 +32,6 @@ export const usePaymentStore = defineStore({
     },
     setOrderInfo(order: Order) {
       this.orderInfo = order
-    },
+    }
   }
 })

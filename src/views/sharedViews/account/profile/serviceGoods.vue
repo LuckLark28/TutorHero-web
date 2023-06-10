@@ -17,7 +17,7 @@
         size="large"
         v-if="currentProfileUserId === loginStore.userInfo.id"
         @click="$router.push('/become-tutor')"
-      >成为 TutorHero</el-button
+        >成为 TutorHero</el-button
       >
     </el-empty>
   </div>

@@ -8,7 +8,7 @@
           <div style="padding-left: 1rem">
             <div class="tutor-nickname">{{ serviceGood.tutorBasicInfo.nickname }}</div>
             <div class="tutor-authenticated">
-              {{ TUTOR_LEVEL[serviceGood.tutorBasicInfo.level] }}
+              {{ serviceGood.tutorBasicInfo.level }}
             </div>
           </div>
         </div>
@@ -17,11 +17,13 @@
         </div>
         <div class="rank-wrapper">
           <div style="height: 100%; vertical-align: middle">
-            <div v-if="(serviceGood.rateCount || 0) > 0">
-              <StarFilled class="star-filled" />
-              <span class="tutor-rate">{{ serviceGood.averageRate }}</span>
-              <span class="tutor-rate">({{ serviceGood.rateCount }})</span>
-            </div>
+            <el-tag type="warning" v-if="(serviceGood.rateCount || 0) > 0">
+              <div style="display: flex">
+                <StarFilled class="star-filled" />
+                <span class="tutor-rate">{{ serviceGood.averageRate }}</span>
+                <span class="tutor-rate">({{ serviceGood.rateCount }})</span>
+              </div>
+            </el-tag>
             <el-tag v-else>暂无评分</el-tag>
           </div>
           <div class="tutor-rank">
@@ -54,7 +56,6 @@
 import type { ServiceBasicInfo } from '@/model'
 import type { PropType } from 'vue'
 import { stringEllipsis } from '@/utils'
-import { TUTOR_LEVEL } from '@/constants'
 import { useRouter } from 'vue-router'
 
 defineProps({
@@ -114,18 +115,15 @@ const clickServiceGoods = (serviceId: string) => {
   padding: 0 0.5rem;
   .star-filled {
     width: 1.5rem;
-    vertical-align: middle;
     color: orange;
   }
   .tutor-rate {
     margin-left: 2px;
-    color: orange;
     font-size: 1rem;
     line-height: 1.5rem;
   }
   .tutor-rank {
     font-size: 1rem;
-    color: orange;
   }
 }
 </style>

@@ -70,14 +70,19 @@
       </el-row>
     </div>
     <el-divider></el-divider>
-    <div style="padding-bottom: 30px; display: flex; justify-content: center; font-size: 14px; color: gray;" class="block-in-main">
-      <span>
-        沪ICP备2023011320号-2
-      </span>
+    <div
+      style="
+        padding-bottom: 30px;
+        display: flex;
+        justify-content: center;
+        font-size: 14px;
+        color: gray;
+      "
+      class="block-in-main"
+    >
+      <span> 沪ICP备2023011320号-2 </span>
       <el-divider direction="vertical" />
-      <span>
-        Copyright 2023 © 海学升网络科技（上海）有限公司
-      </span>
+      <span> Copyright 2023 © 海学升网络科技（上海）有限公司 </span>
     </div>
   </div>
 </template>

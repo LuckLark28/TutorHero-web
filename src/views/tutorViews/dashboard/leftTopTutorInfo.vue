@@ -9,7 +9,7 @@
         </div>
       </div>
       <el-divider style="margin: 1rem 0" />
-      <el-form label-width="130px" label-position="left">
+      <el-form label-width="100px" label-position="left">
         <el-form-item label="当前 tutor 等级">
           <template #label>
             <span> 当前等级 </span>
@@ -22,46 +22,38 @@
               <el-link href="/tutor-rank">什么是 tutor 的等级？</el-link>
             </el-popover>
           </template>
-          <el-tag>{{ tutorInfo.currentLevel }}</el-tag>
+          <el-tag>{{ tutorInfo?.level }}</el-tag>
         </el-form-item>
         <el-form-item label="整体用户评分">
           <el-rate
-            :model-value="tutorInfo.averageRate"
+            :model-value="tutorStatisticsInfo?.averageRate"
             disabled
             show-score
             text-color="#ff9900"
-            score-template="{value}"
+            :score-template="'{value}(' + tutorStatisticsInfo?.rateCount + ')'"
+            v-if="tutorStatisticsInfo?.rateCount ?? 0 > 0"
           />
+          <el-tag v-else>暂无评价</el-tag>
         </el-form-item>
-        <el-form-item label="消息平均回复时间"> {{ tutorInfo.averageRespondTime }}h </el-form-item>
         <el-form-item label="按时交付率">
           <el-progress
             :text-inside="true"
             :stroke-width="22"
-            :percentage="tutorInfo.orderCompletedRate"
-            :status="progressStatus(tutorInfo.orderCompletedRate)"
+            :percentage="tutorStatisticsInfo?.deliverOnTimeRate!"
+            :status="progressStatus(tutorStatisticsInfo?.deliverOnTimeRate!)"
             style="display: inline-block; width: 15rem"
+            v-if="tutorStatisticsInfo?.deliverOnTimeRate ?? 0 > 0"
           >
-            {{ tutorInfo.deliveredOnTimeRate }}%
+            {{ tutorStatisticsInfo?.deliverOnTimeRate }}%
           </el-progress>
-        </el-form-item>
-        <el-form-item label="订单完成率">
-          <el-progress
-            :text-inside="true"
-            :stroke-width="22"
-            :percentage="tutorInfo.orderCompletedRate"
-            :status="progressStatus(tutorInfo.orderCompletedRate)"
-            style="display: inline-block; width: 15rem"
-          >
-            {{ tutorInfo.orderCompletedRate }}%
-          </el-progress>
+          <el-tag v-else>暂无数据</el-tag>
         </el-form-item>
         <el-divider style="margin: 1rem 0" />
-        <el-form-item label="本月预期收益">
+        <!-- <el-form-item label="本月预期收益">
           <span style="font-size: 1rem; font-style: 800">
             {{ currencyStrFormat(revenue.futureRevenueThisMonth, '¥') }}
           </span>
-        </el-form-item>
+        </el-form-item> -->
         <el-form-item label="本月到账收益">
           <span style="font-size: 1rem; font-style: 800">
             {{ currencyStrFormat(revenue.receivedRevenueThisMonth, '¥') }}
@@ -74,22 +66,22 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { TutorStatisticsInfo } from '@/model'
+import type { Tutor, TutorStatisticsInfo } from '@/model'
 import { currencyStrFormat } from '@/utils'
 import { useLoginStore } from '@/store'
+import { tutorGetTutorStatistics, tutorGetProfile } from '@/api'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
 
-// TODO-API 获取当前 tutor 的一些统计数据
-const tutorInfo = ref<TutorStatisticsInfo>({
-  tutorId: '123',
-  currentLevel: '金牌tutor',
-  averageRate: 4.7,
-  rateCount: 1234,
-  averageRespondTime: 2,
-  deliveredOnTimeRate: 97,
-  orderCompletedRate: 100
+const tutorInfo = ref<Tutor>()
+tutorGetProfile(userInfo.id).then((res) => {
+  tutorInfo.value = res.data
+})
+
+const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
+tutorGetTutorStatistics(userInfo.id).then((res) => {
+  tutorStatisticsInfo.value = res.data
 })
 
 // TODO-API 获取当前 tutor 的当月收益
@@ -109,7 +101,6 @@ const progressStatus = (percentage: number): string => {
 .tutor-info {
   display: flex;
   cursor: pointer;
-  // padding: .7rem 1.4rem;
   .tutor-nickname {
     padding-left: 1rem;
     font-size: 1rem;

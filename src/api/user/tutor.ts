@@ -1,4 +1,10 @@
-import type { ResponseWrapper, TutorEducation, Tutor, CourseCategory, TutorStatisticsInfo } from '@/model'
+import type {
+  ResponseWrapper,
+  TutorEducation,
+  Tutor,
+  CourseCategory,
+  TutorStatisticsInfo
+} from '@/model'
 import { HTTPRequest } from '../request'
 import type { TutorDTO, TutorEducationDTO } from './dto'
 
@@ -86,7 +92,7 @@ export function tutorSaveProfile(payload: TutorDTO): Promise<ResponseWrapper<Tut
  */
 export function tutorGetProfile(tutorId: string): Promise<ResponseWrapper<Tutor>> {
   return httpRequest.get({
-    url: '/user/ua/tutor',
+    url: '/user/ua/tutor/profile',
     params: { tutorId }
   })
 }
@@ -153,7 +159,9 @@ export function tutorGetTutorByCategory(
   })
 }
 
-export function tutorGetTutorStatistics(tutorId: string): Promise<ResponseWrapper<TutorStatisticsInfo>> {
+export function tutorGetTutorStatistics(
+  tutorId: string
+): Promise<ResponseWrapper<TutorStatisticsInfo>> {
   return httpRequest.get({
     url: '/user/ua/tutor/statistics',
     params: { tutorId }

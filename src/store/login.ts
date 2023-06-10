@@ -20,7 +20,6 @@ export const useLoginStore = defineStore('login', {
       id: '',
       nickname: '',
       avatar: '',
-      country: '',
       isTutor: false
     },
     notificationSetting: <NotificationSetting>{

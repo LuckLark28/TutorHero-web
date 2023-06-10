@@ -35,7 +35,9 @@
                       :key="key"
                       :class="activateExtraFieldClass(item[key as keyof SingleServicePricePackage])"
                     >
-                      <template v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) !== -1 && Number(item[key as keyof SingleServicePricePackage]) > 0">
+                      <template
+                        v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) !== -1 && Number(item[key as keyof SingleServicePricePackage]) > 0"
+                      >
                         <el-icon><Check /></el-icon>
                         <span class="extra-field">
                           {{ item[key as keyof SingleServicePricePackage] }}

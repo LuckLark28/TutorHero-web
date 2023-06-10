@@ -54,7 +54,11 @@
               :type="'alipay'"
               v-else-if="paymentMethod === '支付宝'"
             />
-            <qrCodePay @close-payment-dialog="handleCloseDialog" :type="'wechatPay'" v-else-if="paymentMethod === '微信'" />
+            <qrCodePay
+              @close-payment-dialog="handleCloseDialog"
+              :type="'wechatPay'"
+              v-else-if="paymentMethod === '微信'"
+            />
             <!-- <walletPay v-else-if="paymentMethod === '钱包余额'" /> -->
             <otherPayment v-else />
           </div>

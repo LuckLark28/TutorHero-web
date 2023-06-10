@@ -26,7 +26,7 @@
           >
         </p>
         <div class="block-title">学历背景</div>
-        <div v-for="(background, index) in currentProfileTutor.educationBackground" :key="index">
+        <div v-for="(background, index) in educationBackgrounds" :key="index">
           <h4>
             {{ background.universityBasicInfo.chineseName }}
             <el-tag type="warning" v-if="background.verified"> 已认证 </el-tag>
@@ -45,12 +45,24 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { PropType } from 'vue'
-import type { Tutor } from '@/model'
+import type { Tutor, TutorEducation } from '@/model'
+import { tutorGetTutorEducation } from '@/api'
+import { responseUnwrapper } from '@/utils'
 
-defineProps({
+const props = defineProps({
   currentProfileTutor: {
-    type: Object as PropType<Tutor>
+    type: Object as PropType<Tutor>,
+    required: true
+  }
+})
+
+const educationBackgrounds = ref<TutorEducation[]>([])
+tutorGetTutorEducation(props.currentProfileTutor.id).then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    educationBackgrounds.value = data
   }
 })
 </script>

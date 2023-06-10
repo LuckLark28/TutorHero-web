@@ -13,7 +13,9 @@
           }}</el-tag>
         </div>
         <el-row style="margin-top: 0.5rem">
-          <el-tag style="font-size: 0.8rem" v-if="!imStore.isOnline && chatTimeLoad && userStatistics"
+          <el-tag
+            style="font-size: 0.8rem"
+            v-if="!imStore.isOnline && chatTimeLoad && userStatistics"
             >上次登陆: {{ tsToFamiliarStr(userStatistics.lastLogin) }}</el-tag
           >
           <el-tag style="font-size: 0.8rem; margin-left: 0.4rem" type="warning"
@@ -143,16 +145,19 @@ const getHistoryMessages = () => {
             )
           } else if (ele.expansion?.orderStatus === '0') {
             const customOfferId = ele.content.id
-            console.log(customOfferId);
+            console.log(customOfferId)
 
-            getCustomOffer(customOfferId).then(res => {
+            getCustomOffer(customOfferId).then((res) => {
               const data = responseUnwrapper(res)
-              console.log(data);
+              console.log(data)
               if (data && data.status === '被接受') {
-                RongIMLib.updateMessageExpansion({
+                RongIMLib.updateMessageExpansion(
+                  {
                     ...ele.expansion,
                     orderStatus: '1'
-                  }, ele)
+                  },
+                  ele
+                )
               }
             })
           }

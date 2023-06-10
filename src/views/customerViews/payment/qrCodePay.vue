@@ -9,8 +9,14 @@
       本次支付金额:
       <span style="letter-spacing: 2px">{{ currencyFormat(amountToPay) }}</span>
     </h2>
-    <iframe v-if="type==='aliPay'" :srcdoc="qrCodeHtml" frameborder="0" scrolling="no" class="qr-code" />
-    <qrcode-vue v-loading="loading" v-else :value="qrCodeHtml" :size="250" class="qr-code"  />
+    <iframe
+      v-if="type === 'aliPay'"
+      :srcdoc="qrCodeHtml"
+      frameborder="0"
+      scrolling="no"
+      class="qr-code"
+    />
+    <qrcode-vue v-loading="loading" v-else :value="qrCodeHtml" :size="250" class="qr-code" />
   </div>
 </template>
 
@@ -41,7 +47,7 @@ let queryOrderStatusTimer = 0
 
 const loading = ref(true)
 if (props.type === 'wechatPay') {
-  wxpayGetPayUrl(paymentStore.orderInfo.id).then(res => {
+  wxpayGetPayUrl(paymentStore.orderInfo.id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       // 这里返回不是 html，而是一个 url
@@ -52,7 +58,6 @@ if (props.type === 'wechatPay') {
       }, 3000)
     }
   })
-
 } else {
   alipayTradePagePay(paymentStore.orderInfo.id).then((res) => {
     const data = responseUnwrapper(res)

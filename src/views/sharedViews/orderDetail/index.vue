@@ -21,7 +21,12 @@
             </template>
             <orderDelivery />
           </el-tab-pane>
-          <el-tab-pane label="订单评价" name="rate" v-if="orderStore.order.status === '已完成'" class="tab-pane">
+          <el-tab-pane
+            label="订单评价"
+            name="rate"
+            v-if="orderStore.order.status === '已完成'"
+            class="tab-pane"
+          >
             <orderRateTab />
           </el-tab-pane>
         </el-tabs>
@@ -137,7 +142,10 @@
             </el-timeline-item>
           </el-timeline> -->
         </el-card>
-        <el-card style="margin-top: 2rem" v-if="orderStore.order.status === '待评价' || orderStore.order.status === '已完成'">
+        <el-card
+          style="margin-top: 2rem"
+          v-if="orderStore.order.status === '待评价' || orderStore.order.status === '已完成'"
+        >
           <div class="right-main-card-title">订单评价</div>
           <div style="display: flex; justify-content: center">
             <el-form v-if="lastRate">
@@ -154,7 +162,11 @@
                 <el-rate :model-value="lastRate.breakdownScore[2]" disabled />
               </el-form-item>
               <el-form-item label="评价内容">
-                <el-input :model-value="lastRate.content === '' ? '用户没有填写文字评价' : lastRate.content" type="textarea" disabled />
+                <el-input
+                  :model-value="lastRate.content === '' ? '用户没有填写文字评价' : lastRate.content"
+                  type="textarea"
+                  disabled
+                />
               </el-form-item>
               <el-form-item prop="pictures" label="上传图片" v-if="lastRate.images.length > 0">
                 <el-image
@@ -168,9 +180,13 @@
             <el-empty v-else />
           </div>
           <div style="display: flex; justify-content: center">
-            <el-button type="primary" size="large" @click="rateDialogVisible = true" v-if="rateList.length === 0 || rateList[0].rateType === RateTypeEnum.AUTO">{{
-              rateList.length === 1 ? '我要追评' : '立刻评价'
-            }}</el-button>
+            <el-button
+              type="primary"
+              size="large"
+              @click="rateDialogVisible = true"
+              v-if="rateList.length === 0 || rateList[0].rateType === RateTypeEnum.AUTO"
+              >{{ rateList.length === 1 ? '我要追评' : '立刻评价' }}</el-button
+            >
           </div>
         </el-card>
       </el-main>
@@ -357,6 +373,7 @@ setTimeout(() => {
 }
 
 .tab-pane {
-  height: calc(100vh - 100px); overflow-y: scroll;
+  height: calc(100vh - 100px);
+  overflow-y: scroll;
 }
 </style>

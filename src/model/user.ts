@@ -9,7 +9,7 @@ export interface UserBaseInfo {
   id: string
   nickname: string
   avatar: string
-  country: string
+  // country: string
   isTutor?: boolean
   timeCreated: number
 }

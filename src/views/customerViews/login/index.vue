@@ -36,7 +36,11 @@
 
             <div v-else-if="currentLoginMethod === 'phone'">
               <div style="text-align: center; margin: 10px">未注册的手机号将自动创建账号</div>
-              <loginPhone @handleCloseDialog="handleCloseDialog" style="margin-top: 50px" :after-login-redirect="afterLoginRedirect" />
+              <loginPhone
+                @handleCloseDialog="handleCloseDialog"
+                style="margin-top: 50px"
+                :after-login-redirect="afterLoginRedirect"
+              />
             </div>
 
             <div v-else-if="currentLoginMethod === 'email'">

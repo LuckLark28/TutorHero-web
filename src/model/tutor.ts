@@ -29,17 +29,20 @@ export interface EducationBackgroundForm {
 }
 
 export interface Tutor {
-  id?: string
-  name?: string
+  id: string
+  // name?: string
   nickname: string
   avatar: string
-  country?: string
+  // country?: string
 
   biography?: string
   languages?: string[]
-  educationBackground?: TutorEducation[]
-  level: 0 | 1 | 2
+  // educationBackground?: TutorEducation[]
+  level: string
   abilities?: CourseCategory[]
+
+  rateCount?: number
+  averageRate?: number
   timeCreated: number
 }
 
@@ -59,8 +62,7 @@ export interface TutorBasicInfo {
   id: string
   nickname: string
   avatar: string
-  level: 0 | 1 | 2
-  country: string
+  level: string
 
   averageRate?: number
   rateCount?: number

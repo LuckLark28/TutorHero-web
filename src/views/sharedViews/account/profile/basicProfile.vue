@@ -4,14 +4,15 @@
       <div style="width: 100%; text-align: center">
         <el-avatar :size="150" :src="currentProfileUser.avatar" />
         <h2>{{ currentProfileUser.nickname }}</h2>
-        <!-- <p>一句话介绍自己</p> -->
         <div v-if="currentProfileUser.isTutor">
           <el-rate
             :model-value="tutorStatisticsInfo?.averageRate ?? 0"
             disabled
             show-score
             :score-template="`{value} (${tutorStatisticsInfo?.rateCount ?? 0})`"
+            v-if="tutorStatisticsInfo?.rateCount || 0 > 0"
           />
+          <el-tag v-else>暂无评价</el-tag>
         </div>
         <div v-if="userInfo.id != currentProfileUser.id" style="margin-top: 1rem">
           <el-button type="primary" style="width: 150px" @click="handleContact">立刻联系</el-button>
@@ -32,7 +33,10 @@
         </p>
         <p style="display: flex; justify-content: space-between" v-if="currentProfileUser.isTutor">
           <span>订单按时交付率:</span>
-          <span>{{ tutorStatisticsInfo?.deliverOnTimeRate }}</span>
+          <span v-if="tutorStatisticsInfo?.deliverOnTimeRate"
+            >{{ tutorStatisticsInfo?.deliverOnTimeRate }}%</span
+          >
+          <span v-else>暂无数据</span>
         </p>
         <p style="display: flex; justify-content: space-between" v-if="currentProfileUser.isTutor">
           <span>上次在线时间:</span>

@@ -6,7 +6,7 @@
     </div>
     <el-divider></el-divider>
     <div class="form">
-      <el-form label-width="50%" :model="tutorProfile" :rules="formRules" ref="formRef">
+      <el-form label-width="50%" :model="tutorProfileForm" :rules="formRules" ref="formRef">
         <el-form-item class="form-item" prop="nickname">
           <template #label>
             <el-col>
@@ -17,7 +17,7 @@
               </p>
             </el-col>
           </template>
-          <el-input class="form-item-input" size="large" v-model="tutorProfile.nickname" />
+          <el-input class="form-item-input" size="large" v-model="tutorProfileForm.nickname" />
         </el-form-item>
         <el-form-item class="form-item" prop="avatar">
           <template #label>
@@ -28,7 +28,7 @@
             </el-col>
           </template>
           <imgUploader
-            v-model="tutorProfile.avatar"
+            v-model="tutorProfileForm.avatar"
             :max-count="1"
             :shape="'circle'"
             v-if="!loadingImageUploader"
@@ -55,7 +55,7 @@
             min="100"
             step="2"
             resize="vertical"
-            v-model="tutorProfile.biography"
+            v-model="tutorProfileForm.biography"
           />
         </el-form-item>
         <el-form-item class="form-item" prop="languages">
@@ -66,7 +66,7 @@
             </el-col>
           </template>
           <el-select
-            v-model="tutorProfile.languages"
+            v-model="tutorProfileForm.languages"
             multiple
             placeholder="请选择语言，支持多选"
             size="large"
@@ -99,7 +99,7 @@ const emits = defineEmits(['nextStep'])
 
 // form 表单逻辑
 const formRef = ref<FormInstance>()
-const tutorProfile = ref<TutorForm>({
+const tutorProfileForm = ref<TutorForm>({
   nickname: '',
   avatar: '',
   languages: [],
@@ -130,7 +130,7 @@ tutorGetProfile(loginStore.userInfo.id).then((res) => {
   if (res.success) {
     const data = responseUnwrapper(res)
     if (data) {
-      tutorProfile.value = {
+      tutorProfileForm.value = {
         nickname: data.nickname,
         avatar: data.avatar,
         languages: data.languages!,
@@ -139,23 +139,23 @@ tutorGetProfile(loginStore.userInfo.id).then((res) => {
     }
     loadingImageUploader.value = true
   } else {
-    tutorProfile.value.nickname = loginStore.userInfo.nickname
-    tutorProfile.value.avatar = loginStore.userInfo.avatar
+    tutorProfileForm.value.nickname = loginStore.userInfo.nickname
+    tutorProfileForm.value.avatar = loginStore.userInfo.avatar
   }
 })
 
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {
   if (!formEl) return
-  console.log(tutorProfile.value.avatar)
+  console.log(tutorProfileForm.value.avatar)
 
   formEl.validate((valid: boolean) => {
     if (valid) {
       const payload = {
-        nickname: tutorProfile.value.nickname,
-        biography: tutorProfile.value.biography,
-        avatar: tutorProfile.value.avatar,
-        languages: tutorProfile.value.languages
+        nickname: tutorProfileForm.value.nickname,
+        biography: tutorProfileForm.value.biography,
+        avatar: tutorProfileForm.value.avatar,
+        languages: tutorProfileForm.value.languages
       }
       tutorSaveProfile(payload).then((res) => {
         const data = responseUnwrapper(res)

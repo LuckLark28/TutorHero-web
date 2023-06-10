@@ -139,7 +139,7 @@ const handleClick = () => {
         content: form.value.content,
         score: form.value.score,
         breakdownScore: [form.value.breakdown1, form.value.breakdown2, form.value.breakdown3],
-        images: form.value.images,
+        images: form.value.images
       }
       rateCreateNewRate(payload).then((res) => {
         const data = responseUnwrapper(res)

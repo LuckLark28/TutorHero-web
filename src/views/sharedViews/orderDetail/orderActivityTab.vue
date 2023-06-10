@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div>
     <el-alert :type="headerMessage.messageType" :closable="false">
       <template #title>
@@ -146,9 +146,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import advancedInput from '../../../components/advancedInput.vue'
-import { type OrderTimeLineActivities, type UserDetail, ActivityMeta, type Delivery } from '@/model'
+import type { UserDetail, Delivery } from '@/model'
 import TextActionButton from '@/components/textActionButton.vue'
-import orderDelivery from './orderDelivery.vue'
 import { tsToStr, getAssetsFile } from '@/utils'
 
 // TODO-API 根据不同的订单状态，拿到推送不同的信息
@@ -200,17 +199,7 @@ const timelineData = ref<OrderTimeLineActivities[]>([
 ])
 
 // TODO-API 请求所有的 delivery，然后跟做成 deliveryUuid 为 key 的map
-const delivery = ref<Delivery>({
-  deliveryIndex: 2,
-  deliveryUuid: '123',
-  orderId: '123',
-  attachments: [
-    getAssetsFile('service.jpg'),
-    'https://shadow.elemecdn.com/app/element/hamburger.9cf7b091-55e9-11e9-a976-7f4d0b07eef6.png'
-  ],
-  timeDeliveredStr: '2023-04-02 18:32',
-  deliveryMessage: 'abc'
-})
+const delivery = ref<Delivery>()
 
 const watchPlayBack = (playbackUrl: string) => {
   window.open(playbackUrl)
@@ -240,4 +229,4 @@ const inputValue = ref('')
 :deep(.el-collapse-item__header) {
   height: 60px;
 }
-</style>
+</style> -->

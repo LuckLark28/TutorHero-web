@@ -8,8 +8,7 @@ export const useIMStore = defineStore({
     currentUser: <UserBaseInfo>{
       id: '',
       nickname: '',
-      avatar: '',
-      country: ''
+      avatar: ''
     },
     lastestChatMessage: <IAReceivedMessage | null>{},
     // isOnline: false,

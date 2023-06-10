@@ -5,12 +5,13 @@
         <slot name="header"></slot>
       </div>
     </div>
-    <div
-      style="display: flex; justify-content: space-between; flex-wrap: wrap"
-      v-if="services.length > 0"
-    >
-      <serviceGood v-for="(item, index) in services" :key="index" :serviceGood="item" />
-    </div>
+    <el-space v-if="services.length > 0" wrap :size="50">
+      <serviceGood
+        v-for="(serviceGood, index) in services"
+        :key="index"
+        :serviceGood="serviceGood"
+      />
+    </el-space>
     <el-empty v-else description="暂无数据" />
   </div>
 </template>

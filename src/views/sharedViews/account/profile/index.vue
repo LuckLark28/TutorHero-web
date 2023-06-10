@@ -6,7 +6,11 @@
         <el-aside width="30%">
           <basicProfile :current-profile-user="currentProfileUser" />
           <!-- <caseGallery style="margin-top: 2rem" /> -->
-          <biography :current-profile-tutor="currentProfiletutor" style="margin-top: 2rem" />
+          <biography
+            v-if="currentProfiletutor"
+            :current-profile-tutor="currentProfiletutor"
+            style="margin-top: 2rem"
+          />
         </el-aside>
         <el-main style="margin-left: 2rem">
           <serviceGoods

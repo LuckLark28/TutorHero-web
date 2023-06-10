@@ -34,7 +34,7 @@
             </el-tag>
           </el-form-item>
           <el-form-item label="Tutor 等级">
-            <el-tag>{{ TUTOR_LEVEL[currentUserInfo.level] }}</el-tag>
+            <el-tag>{{ currentUserInfo.level }}</el-tag>
           </el-form-item>
           <el-form-item label="综合评价">
             <el-rate
@@ -67,7 +67,6 @@ import { storeToRefs } from 'pinia'
 import { tutorGetTutorHighestEducation } from '@/api'
 import type { TutorEducation } from '@/model'
 import { responseUnwrapper } from '@/utils'
-import { TUTOR_LEVEL } from '@/constants'
 
 const imStore = useIMStore()
 const currentConversationUserInfo = storeToRefs(imStore).currentUser

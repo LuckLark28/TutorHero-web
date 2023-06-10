@@ -82,7 +82,7 @@ const sendCode = (formItemEl: FormItemInstance | undefined) => {
       localCache.setCache('email', account.email)
       countDown.value = 60
       countDownMethod()
-      console.log(valid);
+      console.log(valid)
       sendVerificationCode({
         email: account.email,
         sysType: SystemTypeEnum.WEB
