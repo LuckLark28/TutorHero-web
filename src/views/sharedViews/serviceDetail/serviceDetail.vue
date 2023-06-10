@@ -54,7 +54,9 @@
     </div>
     <div class="service-description" id="service-description">
       <h2>关于这个学术服务</h2>
-      <div v-html="serviceGoods.description"></div>
+      <el-card shadow="never">
+        <div v-html="serviceGoods.description"></div>
+      </el-card>
     </div>
     <div class="about-tutor">
       <h2>关于这个 tutor</h2>
@@ -78,11 +80,7 @@
             </p>
           </el-col>
           <el-col :span="12">
-            <span class="tutor-item-label">所在国家: </span>
-            <p class="tutor-item-value">{{ tutor?.country }}</p>
-          </el-col>
-          <el-col :span="12">
-            <span class="tutor-item-label">tutor注册时间: </span>
+            <span class="tutor-item-label">TutorHero 注册时间: </span>
             <p class="tutor-item-value">
               {{ tutor && tsToStr(tutor.timeCreated).substring(0, 7) }}
             </p>
@@ -272,7 +270,7 @@ import type {
   TutorEducation,
   OrderRate,
   ServiceRateStatistics,
-  TutorStatisticsInfo
+  TutorStatisticsInfo,
 } from '@/model'
 import { TUTOR_LEVEL, SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
 import { ArrowRight } from '@element-plus/icons-vue'

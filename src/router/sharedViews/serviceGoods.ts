@@ -7,7 +7,7 @@ const serviceRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/sharedViews/serviceDetail/index.vue'),
     meta: {
       title: '服务详情',
-      needAuth: true
+      needAuth: false
     }
   }
 ]

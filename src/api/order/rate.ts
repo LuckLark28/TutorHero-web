@@ -24,7 +24,7 @@ export function rateGetRatePage(
   size: number
 ): Promise<ResponseWrapper<PageWrapper<OrderRate>>> {
   return httpRequest.get({
-    url: '/order/rate/page',
+    url: '/order/rate/ua/page',
     params: { serviceGoodsId, page, size }
   })
 }

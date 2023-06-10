@@ -10,7 +10,7 @@
             <el-link class="footer-col-item">澳洲</el-link>
             <el-link class="footer-col-item">加拿大</el-link>
             <el-link class="footer-col-item">香港</el-link>
-            <el-link class="footer-col-item">新加坡</el-link>
+            <el-link class="footer-col-item">其他更多</el-link>
             <!-- <div class="footer-col-title">学业帮忙</div>
             <el-link class="footer-col-item">课程辅导</el-link>
             <el-link class="footer-col-item">作业辅导</el-link>
@@ -68,14 +68,16 @@
           </el-space>
         </el-col>
       </el-row>
-      <el-divider></el-divider>
-      <!-- <div style="padding-bottom: 30px">
-        <el-row>
-          <el-col :span="2"></el-col>
-          <el-col :span="20"> xxx网络科技（xx）有限公司 </el-col>
-          <el-col :span="2"></el-col>
-        </el-row>
-      </div> -->
+    </div>
+    <el-divider></el-divider>
+    <div style="padding-bottom: 30px; display: flex; justify-content: center; font-size: 14px; color: gray;" class="block-in-main">
+      <span>
+        沪ICP备2023011320号-2
+      </span>
+      <el-divider direction="vertical" />
+      <span>
+        Copyright 2023 © 海学升网络科技（上海）有限公司
+      </span>
     </div>
   </div>
 </template>

@@ -16,7 +16,7 @@ const accountRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/sharedViews/account/profile/index.vue'),
     meta: {
       title: '作业/学业帮忙',
-      needAuth: true
+      needAuth: false
     }
   }
 ]

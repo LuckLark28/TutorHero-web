@@ -53,3 +53,9 @@ export interface UserAccountSecuritySetting {
   phone: boolean
   wechat: boolean
 }
+
+export interface UserLastLoginStatus {
+  lastLoginTime: string
+  country: string
+  timezoneOffset: number
+}

@@ -85,8 +85,6 @@ const userStatistics = ref<{
   // country: string
 }>()
 
-// 如果没有上线，则获取最后登录时间
-// if (!imStore.isOnline) {
 imGetLastLogin(currentUser.value.id).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
@@ -99,9 +97,6 @@ imGetLastLogin(currentUser.value.id).then((res) => {
     }
   }
 })
-// }
-// TODO-API 获取平均回复时间
-// const averageReplyTime = ref(20)
 
 const getCurrentConversation = () => {
   return {

@@ -39,7 +39,7 @@
           style="width: 100%; margin-bottom: 1rem"
         >
           <el-descriptions
-            :title="DEGREE_MAP[item.degree] + '-' + item.universityBasicInfo.chineseName"
+            :title="item.degree + '-' + item.universityBasicInfo.chineseName"
             :column="1"
             border
           >
@@ -198,7 +198,6 @@ import {
 import { responseUnwrapper, tsToStr } from '@/utils'
 import imgUploader from '@/components/imgUploader.vue'
 import type { TutorEducationDTO } from '@/api/user/dto'
-import { DEGREE_MAP } from '@/constants'
 import { useLoginStore } from '@/store'
 
 const emits = defineEmits(['lastStep', 'nextStep'])

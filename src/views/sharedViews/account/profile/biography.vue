@@ -32,7 +32,7 @@
             <el-tag type="warning" v-if="background.verified"> 已认证 </el-tag>
           </h4>
           <p class="tutor-item-value">
-            {{ DEGREE_MAP[background.degree] }} -
+            {{ background.degree }} -
             {{ background.endTime * 1000 > Date.now() ? '在读' : '毕业' }}
           </p>
         </div>
@@ -46,7 +46,6 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
-import { DEGREE_MAP } from '@/constants'
 import type { Tutor } from '@/model'
 
 defineProps({

@@ -15,7 +15,6 @@
         </div>
         <div v-if="userInfo.id != currentProfileUser.id" style="margin-top: 1rem">
           <el-button type="primary" style="width: 150px" @click="handleContact">立刻联系</el-button>
-          <!-- <el-button type="primary" style="width: 150px">请求报价</el-button> -->
         </div>
         <div v-else style="margin-top: 1rem">
           <el-button type="warning" style="width: 150px" @click="handleUpdate">修改信息</el-button>
@@ -32,8 +31,8 @@
           <span>{{ tsToStr(currentProfileUser.timeCreated!).substring(0, 7) }}</span>
         </p>
         <p style="display: flex; justify-content: space-between" v-if="currentProfileUser.isTutor">
-          <span>平均回复时间:</span>
-          <span>{{ tutorStatisticsInfo?.averageRespondTime }}h</span>
+          <span>订单按时交付率:</span>
+          <span>{{ tutorStatisticsInfo?.deliverOnTimeRate }}</span>
         </p>
         <p style="display: flex; justify-content: space-between" v-if="currentProfileUser.isTutor">
           <span>上次在线时间:</span>
@@ -99,7 +98,11 @@ const updateUserNicknameAndAvatar = () => {
 }
 
 const handleContact = () => {
-  router.push('/chatroom')
+  if (loginStore.userInfo.id) {
+    router.push('/chatroom')
+  } else {
+    loginStore.showLoginDialog = true
+  }
 }
 
 const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
