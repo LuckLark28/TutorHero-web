@@ -102,7 +102,9 @@ const submitLogin = (formEl: FormInstance | undefined) => {
           })
           .then(() => {
             emit('handleCloseDialog')
-            router.push(props.afterLoginRedirect)
+            if (props.afterLoginRedirect !== '') {
+              router.push(props.afterLoginRedirect)
+            }
           })
           .catch((err) => {
             console.log(err)

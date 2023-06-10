@@ -109,7 +109,7 @@ defineProps({
   afterLoginRedirect: {
     type: String,
     default() {
-      return '/home'
+      return ''
     }
   }
 })
