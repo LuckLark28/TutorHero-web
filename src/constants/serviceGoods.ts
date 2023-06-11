@@ -56,7 +56,7 @@ export const countryOptions = [
   '其他'
 ]
 
-export const degreeOptions = ['本科', '硕士', '博士', '硕博']
+export const degreeOptions = ['本科', '硕士', '博士']
 export const deliveryTimeOptions = [
   {
     label: '1天',

@@ -15,10 +15,26 @@
       <el-button
         type="primary"
         size="large"
-        v-if="currentProfileUserId === loginStore.userInfo.id"
+        v-if="currentProfileUserId === loginStore.userInfo.id && !loginStore.userInfo.isTutor"
         @click="$router.push('/become-tutor')"
         >成为 TutorHero</el-button
       >
+      <el-button
+        type="primary"
+        size="large"
+        v-if="currentProfileUserId === loginStore.userInfo.id && loginStore.userInfo.isTutor"
+        @click="$router.push('/tutor/service-goods')"
+      >
+        查看我的商品
+      </el-button>
+      <el-button
+        type="warning"
+        size="large"
+        v-if="currentProfileUserId === loginStore.userInfo.id && loginStore.userInfo.isTutor"
+        @click="$router.push('/tutor/publish-service')"
+      >
+        发布服务商品
+      </el-button>
     </el-empty>
   </div>
 </template>

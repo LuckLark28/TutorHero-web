@@ -79,7 +79,7 @@ const sendCode = (formItemEl: FormItemInstance | undefined) => {
   if (!formItemEl) return
   formItemEl.validate(account.email, (valid) => {
     if (valid) {
-      localCache.setCache('email', account.email)
+      localStorage.setCache('email', account.email)
       countDown.value = 60
       countDownMethod()
       console.log(valid)

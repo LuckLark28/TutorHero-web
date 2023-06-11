@@ -4,7 +4,7 @@
       <template #header>
         <div class="order-card-header">
           <span style="font-weight: bold; font-size: 1.2rem"> 正在进行的订单({{ total }}) </span>
-          <el-button link type="primary" size="large">查看全部</el-button>
+          <el-button link type="primary" size="large" @click="$router.push('/tutor/orders')">查看全部</el-button>
         </div>
       </template>
       <el-table :data="tableData" :row-class-name="tableRowClassName">

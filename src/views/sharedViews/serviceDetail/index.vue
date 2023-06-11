@@ -21,14 +21,13 @@
       </el-skeleton>
       <div v-else style="display: flex; justify-content: space-between; margin-top: 2rem">
         <div class="left">
-          <serviceDetail v-if="serviceGoods?.title" :service-goods="serviceGoods" />
+          <serviceDetail :service-goods="serviceGoods!" />
         </div>
         <div class="right">
           <pricePackage
-            v-if="serviceGoods?.pricePackages.basic.name"
-            :business-type="serviceGoods.businessType"
-            :price-pakcages="serviceGoods.pricePackages"
-            :tutor-id="serviceGoods.tutorId"
+            :business-type="serviceGoods!.businessType"
+            :price-pakcages="serviceGoods!.pricePackages"
+            :tutor-id="serviceGoods!.tutorId"
             style="position: sticky; top: 2rem"
           />
         </div>

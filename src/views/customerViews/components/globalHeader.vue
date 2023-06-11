@@ -37,7 +37,90 @@
             v-if="userInfo.isTutor"
             >切换到 Tutor</el-button
           >
-          <el-dropdown trigger="click" style="cursor: pointer" @command="handleCommand">
+          <el-button
+            link
+            class="navi modile-hidden"
+            type="primary"
+            @click="handlePostDemand"
+            v-else
+          >发布需求</el-button>
+          <el-popover trigger="click" placement="bottom" width="16rem">
+            <template #reference>
+              <span class="navi icon-navi">
+                <el-avatar :size="30" :src="userInfo.avatar" />
+              </span>
+            </template>
+            <slot name="popover-content">
+              <div class="user-info">
+                <!-- <el-avatar :src="userInfo.avatar" /> -->
+                <div class="user-nickname">
+                  <div>{{ userInfo.nickname }}</div>
+                  <div style="color: var(--el-color-primary)" v-if="loginStore.email !== ''">{{ stringEllipsis(loginStore.email, 15) }}</div>
+                  <el-button type="warning" link v-else>绑定邮箱, 不再错过消息！</el-button>
+                </div>
+              </div>
+              <el-divider style="margin: 10px auto 0" />
+              <el-row>
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="router.push('/account/profile/' + userInfo.id)"
+                  >个人主页</el-button
+                >
+              </el-row>
+              <el-row>
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="invitationDialogVisable = true"
+                  >邀请领现金</el-button
+                >
+              </el-row>
+              <el-row>
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="router.push('/become-tutor')"
+                  type="warning"
+                  >成为 Tutor</el-button
+                >
+              </el-row>
+              <el-row>
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="router.push('/account/setting')"
+                  >设置</el-button
+                >
+              </el-row>
+              <el-divider style="margin: 0" />
+              <el-row>
+                <el-button size="large" text class="popover-item" @click="developingNow"
+                >我的钱包</el-button
+                >
+              </el-row>
+              <el-divider style="margin: 0" />
+              <el-row>
+                <el-button size="large" text class="popover-item" @click="developingNow"
+                >帮助中心</el-button
+                >
+              </el-row>
+              <el-row>
+                <el-button size="large" text class="popover-item" @click="developingNow"
+                >联系客服</el-button
+                >
+              </el-row>
+              <el-divider style="margin: 0" />
+              <el-row>
+                <el-button size="large" text class="popover-item" @click="logout">Logout</el-button>
+              </el-row>
+            </slot>
+          </el-popover>
+          <!-- <el-dropdown trigger="click" style="cursor: pointer" @command="handleCommand">
             <span>
               <el-avatar :size="35" :src="userInfo.avatar" />
             </span>
@@ -58,7 +141,7 @@
                 <el-dropdown-item command="logout" divided>Logout</el-dropdown-item>
               </el-dropdown-menu>
             </template>
-          </el-dropdown>
+          </el-dropdown> -->
         </div>
       </div>
     </div>
@@ -75,7 +158,7 @@ import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
 import { useLoginStore } from '@/store'
-import { developingNow, responseUnwrapper } from '@/utils'
+import { developingNow, responseUnwrapper, stringEllipsis } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import * as RongIMLib from '@rongcloud/imlib-next'
 import { useIMStore } from '@/store'
@@ -89,40 +172,6 @@ const router = useRouter()
 const loginStore = useLoginStore()
 
 const { userInfo } = storeToRefs(loginStore)
-
-const handleCommand = (command: string) => {
-  switch (command) {
-    case 'profile':
-      router.push('/account/profile/' + userInfo.value.id)
-      break
-    case 'invite':
-      showInvitationDialog()
-      break
-    case 'postDemand':
-      developingNow()
-      // showPostDemandDialog.value = true
-      break
-    case 'setting':
-      router.push('/account/setting')
-      break
-    case 'becomeTutor':
-      router.push('/become-tutor')
-      break
-    case 'myWallet':
-      developingNow()
-      break
-    case 'helpCentre':
-      developingNow()
-      break
-    case 'customerService':
-      developingNow()
-      break
-    case 'logout':
-      loginStore.clearAll()
-      router.push('/')
-      break
-  }
-}
 
 const imStore = useIMStore()
 RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
@@ -158,7 +207,17 @@ const showInvitationDialog = () => {
 }
 
 const switchToTutor = () => {
+  loginStore.setCurrentRole('tutor')
   router.push('/tutor/dashboard')
+}
+
+const logout = () => {
+  loginStore.clearAll()
+  router.push('/')
+}
+
+const handlePostDemand = () => {
+  developingNow()
 }
 </script>
 
@@ -197,6 +256,22 @@ const switchToTutor = () => {
     .icon-navi:hover {
       color: var(--el-color-primary);
     }
+  }
+}
+.popover-item {
+  width: 100%;
+  letter-spacing: 2px;
+}
+.user-info {
+  display: flex;
+  justify-content: center;
+  // padding: .7rem 1.4rem;
+  .user-nickname {
+    text-align: center;
+    // line-height: 3rem;
+    // padding-left: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
   }
 }
 

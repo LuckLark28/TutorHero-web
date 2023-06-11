@@ -31,7 +31,7 @@
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
         </el-form-item>
-        <el-form-item class="form-item">
+        <!-- <el-form-item class="form-item">
           <template #label>
             <el-col>
               <div class="form-item-label required">微信</div>
@@ -46,7 +46,7 @@
             >立刻绑定</el-button
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
-        </el-form-item>
+        </el-form-item> -->
         <el-divider></el-divider>
         <div style="display: flex; justify-content: center">
           <el-button size="large" @click="lastStep"> 上一步</el-button>
@@ -129,8 +129,8 @@ const submit = () => {
   if (userInfo.value.email) cnt++
   if (userInfo.value.phone) cnt++
   if (userInfo.value.wechat) cnt++
-  if (cnt < 1) {
-    ElMessage.error('至少需要完成一种认证方式噢～')
+  if (cnt < 2) {
+    ElMessage.error('至少需要完成两种认证方式噢～')
   } else {
     tutorFinishRegister().then((res) => {
       const data = responseUnwrapper(res)

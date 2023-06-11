@@ -12,7 +12,7 @@
             :score-template="`{value} (${tutorStatisticsInfo?.rateCount ?? 0})`"
             v-if="tutorStatisticsInfo?.rateCount || 0 > 0"
           />
-          <el-tag v-else>暂无评价</el-tag>
+          <el-tag type="info" v-else>暂无评价</el-tag>
         </div>
         <div v-if="userInfo.id != currentProfileUser.id" style="margin-top: 1rem">
           <el-button type="primary" style="width: 150px" @click="handleContact">立刻联系</el-button>

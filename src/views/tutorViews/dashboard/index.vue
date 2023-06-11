@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-container style="width: 80%; margin: 0 auto">
+    <el-container class="block-in-main">
       <el-aside width="20rem">
         <leftTopTutorInfo />
         <messageBox />

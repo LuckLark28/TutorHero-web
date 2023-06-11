@@ -9,11 +9,10 @@
             :key="index"
           >
             <div class="package-wrapper">
-              <div style="display: flex; justify-content: space-between">
-                <span class="title">{{ item.name }}</span>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                <span class="title">{{ item.detail }}</span>
                 <span class="price">{{ currencyStrFormat(item.price) }}</span>
               </div>
-              <p class="detail">{{ item.detail }}</p>
               <div style="display: flex">
                 <span class="field-with-icon">
                   <el-icon style="margin-right: 0.3rem"><Clock /></el-icon
@@ -44,7 +43,7 @@
                           {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
                         </span>
                       </template>
-                      <template v-else-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) === -1">
+                      <template v-else-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) === -1 && activateExtraFieldClass(item[key as keyof SingleServicePricePackage]) === 'active-extra-field'">
                         <el-icon><Check /></el-icon>
                         <span class="extra-field">
                           {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}

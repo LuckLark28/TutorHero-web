@@ -1,8 +1,8 @@
 <template>
   <div>
-    <el-result icon="success" title="保存成功！" sub-title="是否要立即上架该商品?">
+    <el-result icon="success" title="保存草稿成功！" sub-title="是否要立即上架该商品?">
       <template #extra>
-        <el-button size="large" @click="backToHome">返回主页</el-button>
+        <el-button size="large" @click="$router.push('/tutor/service-goods')">查看我的商品</el-button>
         <el-button size="large" type="primary" @click="publishService">立即上架</el-button>
       </template>
     </el-result>
@@ -10,19 +10,12 @@
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
 import { useServiceStore } from '@/store'
 import { servicePublishGoods } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { ElMessage } from 'element-plus'
 
 const serviceStore = useServiceStore()
-
-const router = useRouter()
-
-const backToHome = () => {
-  router.push('/tutor/dashboard')
-}
 
 const publishService = () => {
   servicePublishGoods(serviceStore.serviceGoodsId).then((res) => {

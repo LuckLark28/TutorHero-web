@@ -8,15 +8,32 @@
     <el-divider />
     <div>
       <span class="title">商品详情</span>
-      <!-- <el-button type="primary" link @click="dialogVisible = true">查看事例</el-button> -->
+      <el-button type="primary" link @click="dialogVisible = true">不会写？查看示例！</el-button>
     </div>
     <p>详细介绍一下你要发布的服务商品吧！</p>
     <richTextEditor :max-words="1000" ref="rickTextEditorRef" v-model="description" />
     <div style="display: flex; justify-content: space-between; margin-top: 1rem">
       <el-button size="large" @click="handleLastStep">上一步</el-button>
-      <el-button type="primary" size="large" @click="save"> 保存 & 下一步 </el-button>
+      <el-button type="primary" size="large" @click="save"> 存为草稿 </el-button>
     </div>
-    <el-dialog v-model="dialogVisible" title="商品详情事例" width="50%"> 商品详情事例 </el-dialog>
+    <el-dialog v-model="dialogVisible" title="商品详情事例" width="700px" center>
+      <h2>服务流程:</h2>
+      <p>1. 首先我会跟您做一小时的头脑风暴，主要深度挖掘您的经历，背景等所有跟申请有关的材料</p>
+      <p>2. 然后我才会开始写您的个人陈述（Personal Statement）</p>
+      <p>3. 初稿完成后，会及时发给您，通过您的反馈我们会再次进行沟通，然后进行修改和完善</p>
+      <h2>服务优势</h2>
+      <p>1. 头脑风暴，根据您的个人经历，定制化撰写，不存在千篇一律的文书</p>
+      <p>2. 可以针对美国大学申请的要求和标准进行个性化定制</p>
+      <p>3. 提供独特的故事叙述和关键信息的突出，以增加申请的竞争力</p>
+      <h2>关于我自己</h2>
+      <ul>
+        <li>哥大商学院本科一等毕业</li>
+        <li>熟悉美本美硕申请</li>
+        <li>托福117，GRE337，英语语言堪比母语</li>
+        <li>曾帮助学生申请到UCSD、Cornell、Chicago等美国TOP30名校</li>
+      </ul>
+
+    </el-dialog>
   </div>
 </template>
 
@@ -36,7 +53,6 @@ const serviceStore = useServiceStore()
 const images = ref([...serviceStore.description.images])
 const rickTextEditorRef = ref()
 const description = ref(serviceStore.description.description)
-// const imageRef = ref()
 const save = () => {
   if (description.value === '') {
     ElMessage.warning('请填写商品详情')
@@ -44,6 +60,9 @@ const save = () => {
   } else if (rickTextEditorRef.value.editorPureText.length < 50) {
     ElMessage.warning('商品详情至少需要 50 字')
     console.log(rickTextEditorRef.value.editorPureText.length)
+    return
+  } else if (images.value.length === 0) {
+    ElMessage.warning('请上传商品主图')
     return
   }
   serviceStore.setDescription({
@@ -82,14 +101,6 @@ const save = () => {
       }
     })
   }
-  // imageRef.value.startUpload().then((res: string[]) => {
-  //   if (res.length === 0) {
-  //     ElMessage.warning('请上传商品主图')
-  //     return
-  //   } else {
-
-  //   }
-  // })
 }
 
 const handleLastStep = () => {
@@ -104,5 +115,13 @@ const dialogVisible = ref(false)
   font-size: 1.3rem;
   font-weight: bold;
   margin-right: 1rem;
+}
+
+ul li {
+  margin: 20px 0;
+}
+
+:deep(.el-dialog__body) {
+  padding: 0 50px 20px;
 }
 </style>

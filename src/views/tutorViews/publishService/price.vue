@@ -13,8 +13,8 @@
         <el-row :gutter="10">
           <el-col :span="6">
             <div class="row-title"></div>
-            <div class="row-title">套餐名称</div>
-            <div class="row-title" style="height: 73px">详细介绍</div>
+            <!-- <div class="row-title">套餐名称</div> -->
+            <div class="row-title" style="height: 73px">套餐介绍</div>
             <div class="row-title">交付时间</div>
             <div v-if="basicInfo.businessType === '课程辅导'">
               <div class="row-title">课时数</div>

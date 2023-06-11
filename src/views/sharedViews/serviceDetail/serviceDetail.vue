@@ -109,18 +109,14 @@
             </p>
             <p v-else>暂无数据</p>
           </el-col>
-          <!-- <el-col :span="12">
-            <span class="tutor-item-label">上次交付时间: </span>
-            <p class="tutor-item-value">中国</p>
-          </el-col> -->
         </el-row>
         <el-divider style="margin: 0px 0 20px" />
-        <p>{{ tutor?.biography }}</p>
+        <p style="white-space: pre-wrap;">{{ tutor?.biography }}</p>
       </el-card>
     </div>
     <div class="service-reviews" v-if="serviceRateStatistics">
       <h2>{{ serviceRateStatistics.totalRateCount }} 条评论</h2>
-      <el-row>
+      <el-row v-if="serviceRateStatistics.totalRateCount > 0">
         <el-col :span="12">
           <el-form label-width="5rem" label-position="left">
             <el-form-item v-for="(cnt, index) in serviceRateStatistics.rateCountList" :key="index">
@@ -483,6 +479,7 @@ const handleTutorClick = () => {
     }
   }
   .about-tutor__content {
+    width: 80%;
     margin-top: 1rem;
     .tutor-item-label {
       color: var(--el-color-info-dark-2);

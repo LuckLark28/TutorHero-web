@@ -5,7 +5,7 @@
         <el-avatar :src="userInfo.avatar" />
         <div class="tutor-nickname">
           <div>{{ userInfo.nickname }}</div>
-          <div style="color: var(--el-color-primary)">xxxx@xxx.com</div>
+          <div style="color: var(--el-color-primary)">{{ loginStore.email }}</div>
         </div>
       </div>
       <el-divider style="margin: 1rem 0" />
@@ -33,7 +33,7 @@
             :score-template="'{value}(' + tutorStatisticsInfo?.rateCount + ')'"
             v-if="tutorStatisticsInfo?.rateCount ?? 0 > 0"
           />
-          <el-tag v-else>暂无评价</el-tag>
+          <el-tag type="info" v-else>暂无评价</el-tag>
         </el-form-item>
         <el-form-item label="按时交付率">
           <el-progress
@@ -46,7 +46,7 @@
           >
             {{ tutorStatisticsInfo?.deliverOnTimeRate }}%
           </el-progress>
-          <el-tag v-else>暂无数据</el-tag>
+          <el-tag type="info" v-else>暂无数据</el-tag>
         </el-form-item>
         <el-divider style="margin: 1rem 0" />
         <!-- <el-form-item label="本月预期收益">
@@ -81,6 +81,7 @@ tutorGetProfile(userInfo.id).then((res) => {
 
 const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
 tutorGetTutorStatistics(userInfo.id).then((res) => {
+  console.log(res.data)
   tutorStatisticsInfo.value = res.data
 })
 

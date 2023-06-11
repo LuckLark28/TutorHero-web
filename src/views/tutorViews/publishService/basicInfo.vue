@@ -1,25 +1,20 @@
 <template>
   <div>
     <el-form label-width="50%" :model="form" :rules="formRules" ref="formRef" class="form">
-      <el-form-item class="form-item" prop="title">
+      <el-form-item class="form-item" prop="businessType">
         <template #label>
           <el-col>
-            <div class="form-item-label">商品标题</div>
-            <p class="form-item-tip">
-              作为你的服务商品的排面，标题是 <el-tag type="danger">最重要的信息展示区域</el-tag>
-            </p>
-            <p class="form-item-tip">一句话就能让客户注意到你，这句话会是什么呢？</p>
+            <div class="form-item-label">业务类型</div>
+            <p class="form-item-tip">您想发布的商品属于什么业务类型呢？</p>
           </el-col>
         </template>
-        <el-input
-          class="form-item-input"
-          placeholder="我擅长英国美国 统计 statistics 相关的留学文书申请"
-          v-model="form.title"
-          show-word-limit
-          maxlength="80"
-          type="textarea"
-          :rows="2"
-        />
+        <el-select
+          v-model="form.businessType"
+          size="large"
+          :disabled="serviceStore.serviceGoodsId != ''"
+        >
+          <el-option :label="item" :value="item" v-for="item in businessTypeOptions" :key="item" />
+        </el-select>
       </el-form-item>
       <el-form-item class="form-item" prop="courseCategory">
         <template #label>
@@ -39,6 +34,26 @@
           ></el-radio>
         </el-radio-group>
       </el-form-item>
+      <el-form-item class="form-item" prop="title">
+        <template #label>
+          <el-col>
+            <div class="form-item-label">商品标题</div>
+            <p class="form-item-tip">
+              作为服务商品的排面，标题是 <el-tag type="danger">最重要的信息展示区域</el-tag>
+            </p>
+            <p class="form-item-tip">一句话就能让客户注意到你，这句话会是什么呢？</p>
+          </el-col>
+        </template>
+        <el-input
+          class="form-item-input"
+          :placeholder="titlePlaceholder"
+          v-model="form.title"
+          show-word-limit
+          maxlength="50"
+          type="textarea"
+          :rows="2"
+        />
+      </el-form-item>
       <el-form-item class="form-item" prop="searchTags">
         <template #label>
           <el-col>
@@ -47,7 +62,7 @@
             <p class="form-item-tip">尽量写满5个噢～</p>
           </el-col>
         </template>
-        <div style="width: 100%">
+        <!-- <div style="width: 100%">
           <span style="margin-right: 10px">推荐关键词:</span>
           <el-button
             type="primary"
@@ -58,7 +73,7 @@
           >
             {{ item }}
           </el-button>
-        </div>
+        </div> -->
         <el-tag
           v-for="tag in form.searchTags"
           :key="tag"
@@ -87,21 +102,6 @@
         </el-button>
         <el-input style="display: none"></el-input>
       </el-form-item>
-      <el-form-item class="form-item" prop="businessType">
-        <template #label>
-          <el-col>
-            <div class="form-item-label">业务类型</div>
-            <p class="form-item-tip">该商品属于什么业务类型呢？</p>
-          </el-col>
-        </template>
-        <el-select
-          v-model="form.businessType"
-          size="large"
-          :disabled="serviceStore.serviceGoodsId != ''"
-        >
-          <el-option :label="item" :value="item" v-for="item in businessTypeOptions" :key="item" />
-        </el-select>
-      </el-form-item>
       <el-form-item>
         <el-button type="primary" size="large" @click="save(formRef)">下一步</el-button>
       </el-form-item>
@@ -110,7 +110,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick, watch } from 'vue'
+import { ref, nextTick, watch, computed } from 'vue'
 import type { FormInstance, FormRules, ElInput } from 'element-plus'
 import { tutorGetAbilities } from '@/api'
 import { responseUnwrapper } from '@/utils'
@@ -126,10 +126,26 @@ const form = ref<ServiceBasicInfoForm>({
   ...serviceStore.basicInfo
 })
 const formRules = ref<FormRules>({
-  title: [{ required: true, min: 30, max: 80, message: '请输入标题,最少30个字', trigger: 'blur' }],
-  courseCategoryId: [{ required: true, message: '请选择课程分类', trigger: 'change' }],
+  title: [{ required: true, min: 10, max: 50, message: '请输入标题,最少10个字', trigger: 'blur' }],
+  courseCategory: [{ required: true, message: '请选择课程分类', trigger: 'change' }],
   searchTags: [{ required: true, message: '请输入搜索标签', trigger: 'blur' }],
   businessType: [{ required: true, message: '请选择服务类型', trigger: 'blur' }]
+})
+
+const titlePlaceholder = computed(() => {
+  if (form.value.businessType === '' || form.value.courseCategory === '') {
+    return '我擅长...'
+  }
+  switch (form.value.businessType) {
+    case '留学申请':
+      return `我擅长${form.value.courseCategory}相关的留学文书申请，如个人陈述、推荐信、简历等，可以帮忙申请美国英国`
+    case '课程辅导':
+      return `我擅长${form.value.courseCategory}相关的课程辅导，比如专业课程1，专业课程2，专业课程3 `
+    case '作业辅导':
+      return `我擅长${form.value.courseCategory}相关的作业辅导，可以讲解作业习题，考试卷子等`
+    default:
+      return '我擅长...'
+  }
 })
 
 watch(
@@ -153,7 +169,7 @@ tutorGetAbilities(loginStore.userInfo.id).then((res) => {
 })
 
 // 搜索关键词的相关逻辑
-const suggestTags = ref<string[]>(['计算机', '前后端开发', 'java', '英国计算机', '曼大'])
+// const suggestTags = ref<string[]>(['计算机', '前后端开发', 'java', '英国计算机', '曼大'])
 const tagInputVisible = ref(false)
 const tagInput = ref('')
 const InputRef = ref<InstanceType<typeof ElInput>>()
@@ -176,17 +192,17 @@ const showTagInput = () => {
     }
   })
 }
-const addTag = (tag: string) => {
-  if (form.value.searchTags!.includes(tag)) {
-    form.value.searchTags!.splice(form.value.searchTags!.indexOf(tag), 1)
-  } else {
-    if (form.value.searchTags!.length >= 5) return
-    form.value.searchTags!.push(tag)
-  }
-}
+// const addTag = (tag: string) => {
+//   if (form.value.searchTags!.includes(tag)) {
+//     form.value.searchTags!.splice(form.value.searchTags!.indexOf(tag), 1)
+//   } else {
+//     if (form.value.searchTags!.length >= 5) return
+//     form.value.searchTags!.push(tag)
+//   }
+// }
 
 // 业务类型的相关参数
-const businessTypeOptions = ['留学申请', '课程辅导', '作业辅导', '付费咨询']
+const businessTypeOptions = ['留学申请', '课程辅导', '作业辅导']
 
 const save = (formEl: FormInstance | undefined) => {
   if (!formEl) return

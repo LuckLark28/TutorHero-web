@@ -16,6 +16,7 @@ export interface TutorEducation {
 export interface TutorForm {
   nickname: string
   avatar: string
+  gender: string
   biography: string
   languages: string[]
 }
@@ -33,6 +34,7 @@ export interface Tutor {
   // name?: string
   nickname: string
   avatar: string
+  gender: string
   // country?: string
 
   biography?: string

@@ -2,7 +2,7 @@
   <div>
     <div class="col-title">{{ title }}</div>
     <el-form :model="form" :rules="rules" ref="formRef">
-      <el-form-item prop="name">
+      <!-- <el-form-item prop="name">
         <el-input
           :disabled="onlyView"
           size="large"
@@ -10,12 +10,12 @@
           class="col-field"
           v-model="form.name"
         />
-      </el-form-item>
+      </el-form-item> -->
       <el-form-item prop="detail">
         <el-input
           :disabled="onlyView"
           size="large"
-          placeholder="详细介绍一下这个package～"
+          placeholder="简单介绍一下这个package～"
           type="textarea"
           resize="none"
           rows="3"

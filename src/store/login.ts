@@ -4,6 +4,7 @@ import {
   userGetSelfUserBasicInfo,
   userGetNotificationSetting,
   imGetIMToken,
+  userGetSelfEmail,
   imUpdateLastLogin
 } from '@/api'
 import { responseUnwrapper } from '@/utils'
@@ -16,6 +17,7 @@ import { ElMessage } from 'element-plus'
 
 export const useLoginStore = defineStore('login', {
   state: () => ({
+    email: <string>'',
     userInfo: <UserBaseInfo>{
       id: '',
       nickname: '',
@@ -46,7 +48,6 @@ export const useLoginStore = defineStore('login', {
         localStorage.setItem('refreshToken', data.refreshToken)
         // 拿到 userInfo 和 notificationSetting
         const userInfo = responseUnwrapper(await userGetSelfUserBasicInfo())
-        const notificationSetting = responseUnwrapper(await userGetNotificationSetting())
         if (userInfo) {
           localStorage.setItem('currentRole', 'customer')
           this.currentRole = 'customer'
@@ -59,15 +60,22 @@ export const useLoginStore = defineStore('login', {
             this.IMToken = IMToken as string
           }
         }
+        const notificationSetting = responseUnwrapper(await userGetNotificationSetting())
         if (notificationSetting) {
           localStorage.setItem('notificationSetting', JSON.stringify(notificationSetting))
           this.notificationSetting = notificationSetting
+        }
+        const email = responseUnwrapper(await userGetSelfEmail())
+        if (email && email !== '') {
+          localStorage.setItem('email', email)
+          this.email = email
         }
       }
     },
     loadUserInfoFromCache() {
       const userInfo = localStorage.getItem('userInfo')
       this.currentRole = localStorage.getItem('currentRole')
+      this.email = localStorage.getItem('email') || ''
       if (userInfo) {
         this.userInfo = JSON.parse(userInfo)
         if (this.userInfo.avatar === '') {
@@ -112,6 +120,10 @@ export const useLoginStore = defineStore('login', {
     },
     setShowLoginDialog(value: boolean) {
       this.showLoginDialog = value
+    },
+    setCurrentRole(value: string) {
+      localStorage.setItem('currentRole', value)
+      this.currentRole = value
     }
   }
 })

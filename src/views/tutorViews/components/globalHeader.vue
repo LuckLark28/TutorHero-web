@@ -1,6 +1,6 @@
 <template>
   <div style="width: 100%; border-bottom: 1px solid gray">
-    <div class="header">
+    <div class="header block-in-main">
       <div>
         <el-link class="title" :underline="false" href="/tutor/dashboard">TutorHero</el-link>
         <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/dashboard')"
@@ -90,10 +90,10 @@
             </template>
             <slot name="popover-content">
               <div class="tutor-info">
-                <el-avatar :src="userInfo.avatar" />
+                <!-- <el-avatar :src="userInfo.avatar" /> -->
                 <div class="tutor-nickname">
                   <div>{{ userInfo.nickname }}</div>
-                  <div style="color: var(--el-color-primary)">xxxx@xxx.com</div>
+                  <div style="color: var(--el-color-primary)">{{ loginStore.email }}</div>
                 </div>
               </div>
               <el-row>
@@ -158,7 +158,7 @@
 import { ref } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
-import { currencyFormat, developingNow, responseUnwrapper } from '@/utils'
+import { developingNow } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import invitationDialog from '@/views/tutorViews/components/invitationDialog/index.vue'
 // import { walletGetBalance } from '@/api'
@@ -211,6 +211,7 @@ const accountManageArrow = ref(false)
 const learnArrow = ref(false)
 
 const switchToCustomer = () => {
+  loginStore.setCurrentRole('customer')
   router.push('/home')
 }
 
@@ -224,7 +225,6 @@ const logout = () => {
 
 <style scoped lang="less">
 .header {
-  width: 80%;
   margin: 0.8rem auto;
   display: flex;
   justify-content: space-between;
@@ -276,6 +276,7 @@ const logout = () => {
   // padding: .7rem 1.4rem;
   .tutor-nickname {
     // line-height: 3rem;
+    text-align: center;
     padding-left: 1rem;
     font-size: 1rem;
     font-weight: bold;

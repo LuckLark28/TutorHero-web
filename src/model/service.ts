@@ -9,7 +9,6 @@ export interface ServicePricePakcages {
 
 export interface SingleServicePricePackage {
   id?: string
-  name: string
   detail: string
   deliveryTime: string
   price: string

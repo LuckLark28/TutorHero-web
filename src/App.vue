@@ -1,6 +1,6 @@
 <template>
-  <tutorGlobalHeader v-if="$router.currentRoute.value.meta.isTutor" />
-  <customerGlobalHeader v-else-if="loginStore.userInfo.id !== ''" />
+  <tutorGlobalHeader v-if="loginStore.currentRole === 'tutor'" />
+  <customerGlobalHeader v-else-if="loginStore.currentRole === 'customer'" />
   <naviBar v-else />
   <el-config-provider :locale="zhCn">
     <RouterView />

@@ -74,12 +74,12 @@
             <el-tag class="info-content-tag" v-else size="large">{{ accountInfo.phone }}</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-            <!-- <el-button type="primary" @click="handleOpenDialog('phone')">
-              {{ !accountInfo?.phone ? '绑定手机' : '修改' }}
-            </el-button> -->
-            <el-button type="primary" @click="developingNow">
+            <el-button :type="!accountInfo?.phone ? 'primary' : 'warning'" @click="handleOpenDialog('phone')">
               {{ !accountInfo?.phone ? '绑定手机' : '修改' }}
             </el-button>
+            <!-- <el-button type="primary" @click="developingNow">
+              {{ !accountInfo?.phone ? '绑定手机' : '修改' }}
+            </el-button> -->
           </el-col>
         </el-row>
       </div>
@@ -144,16 +144,18 @@
         :after-login-redirect="'/customer/account'"
         :button-text="'立即绑定'"
         v-if="openDialogType === 'email'"
-        @handleCloseDialog="dialogVisible = false"
+        @handleCloseDialog="handleCloseLoginDialog"
       />
       <login-weixin
+        :after-login-redirect="'/customer/account'"
+        :button-text="'立即绑定'"
         v-else-if="openDialogType === 'wechat'"
-        @handleCloseDialog="dialogVisible = false"
+        @handleCloseDialog="handleCloseLoginDialog"
       />
       <login-phone
         :button-text="'立即绑定'"
         v-else-if="openDialogType === 'phone'"
-        @handleCloseDialog="dialogVisible = false"
+        @handleCloseDialog="handleCloseLoginDialog"
       />
     </el-dialog>
   </div>
@@ -256,6 +258,11 @@ const handleOpenDialog = (type: string) => {
       break
   }
   dialogVisible.value = true
+}
+
+const handleCloseLoginDialog = () => {
+  dialogVisible.value = false
+  location.reload()
 }
 </script>
 

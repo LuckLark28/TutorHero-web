@@ -115,13 +115,13 @@
         </el-table-column>
         <el-table-column label="评价数" sortable>
           <template #default="scope">
-            <span>{{ scope.row.rateCount ?? 0 }}</span>
+            <span>{{ scope.row.rateCount }}</span>
           </template>
         </el-table-column>
         <el-table-column label="平均评分" sortable>
           <template #default="scope">
             <el-tag type="info">
-              {{ scope.row.averageRate ?? '暂无评分' }}
+              {{ scope.row.rateCount > 0 ? scope.row.averageRate : '暂无评分' }}
             </el-tag>
           </template>
         </el-table-column>
@@ -146,7 +146,7 @@
               @click="publish(scope.row.id)"
               v-if="scope.row.status === SERVICE_GOODS_STATUS.DRAFT"
             >
-              发布服务
+              立即发布
             </textActionButton>
             <textActionButton
               type="success"
@@ -253,7 +253,7 @@ const publish = (id: string) => {
     servicePublishGoods(id).then((res) => {
       const data = responseUnwrapper(res)
       if (data) {
-        ElMessage.success(data)
+        ElMessage.success('发布成功！审核通过之后，客户就可以看到您的商品啦～')
         loadData()
       }
     })

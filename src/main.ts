@@ -46,9 +46,16 @@ router.beforeEach(async (to, _, next) => {
     next('/home')
     return
   } else if (to.path.split('/')[1] === 'tutor' && !userInfo.isTutor) {
-    // 如果是要访问 tutor 页面，但是不是导师，跳转到首页
-    next({ path: '/home' })
-    return
+    if (!userInfo.isTutor) {
+      // 如果是要访问 tutor 页面，但是不是导师，跳转到首页
+      next({ path: '/home' })
+      return
+    } else {
+      // 如果是要访问 tutor 页面，是导师，跳转到 tutor 页面
+      loginStore.currentRole = 'tutor'
+      next()
+      return
+    }
   }
   next()
 })

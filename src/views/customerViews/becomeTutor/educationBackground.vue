@@ -17,7 +17,8 @@
         <template #label>
           <el-col>
             <div class="form-item-label required">姓名</div>
-            <p class="form-item-tip">个人的真实姓名，作为隐私信息，其他用户不可见。</p>
+            <p class="form-item-tip">需要填写真实姓名，在给 Tutor 结算账单时需要核对</p>
+            <p>作为隐私信息，其他用户不可见</p>
           </el-col>
         </template>
         <el-input class="form-item-input" size="large" v-model="educationBackground.name" />
@@ -90,6 +91,7 @@
                 :remote-method="queryUniversity"
                 :loading="loading"
                 class="form-item-input"
+                placeholder="请输入高校名称"
               >
                 <el-option
                   v-for="item in universityOptions"
@@ -173,6 +175,7 @@
         <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
       </div>
     </el-form>
+    <div style="width: 100%; height: 100px;"></div>
   </div>
 </template>
 

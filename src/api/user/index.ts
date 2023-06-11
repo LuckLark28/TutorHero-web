@@ -41,6 +41,12 @@ export function userGetUserDetail(): Promise<ResponseWrapper<UserDetail>> {
   })
 }
 
+export function userGetSelfEmail(): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/user/email'
+  })
+}
+
 /**
  * 用户修改邮箱
  * @param auth

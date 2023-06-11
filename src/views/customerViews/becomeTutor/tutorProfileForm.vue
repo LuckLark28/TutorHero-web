@@ -11,7 +11,7 @@
           <template #label>
             <el-col>
               <div class="form-item-label required">昵称</div>
-              <p class="form-item-tip">在平台通用显示的昵称，其他用户是可以看到的。</p>
+              <p class="form-item-tip">在平台显示的昵称，其他用户是可以看到的。</p>
               <p class="form-item-tip">
                 建议使用 技能 + 名字 的组合，比如 <el-tag>擅长统计学的 Carrie</el-tag>
               </p>
@@ -34,10 +34,22 @@
             v-if="!loadingImageUploader"
           />
         </el-form-item>
+        <el-form-item class="form-item" prop="nickname">
+          <template #label>
+            <el-col>
+              <div class="form-item-label required">性别</div>
+              <p class="form-item-tip">请真实选择自己的性别噢～</p>
+            </el-col>
+          </template>
+          <el-radio-group v-model="tutorProfileForm.gender" size="large">
+            <el-radio-button label="男生" />
+            <el-radio-button label="女生" />
+          </el-radio-group>
+        </el-form-item>
         <el-form-item class="form-item" prop="biography">
           <template #label>
             <el-col>
-              <div class="form-item-label required">详细介绍</div>
+              <div class="form-item-label required">个人简介</div>
               <p class="form-item-tip">详细介绍一下自己吧！让你的客户更了解你，更信任你！</p>
               <p class="form-item-tip">
                 请填写100-1000字的个人介绍, 介绍你的专业知识、个人经历、擅长的领域等。
@@ -61,7 +73,7 @@
         <el-form-item class="form-item" prop="languages">
           <template #label>
             <el-col>
-              <div class="form-item-label required">使用语言</div>
+              <div class="form-item-label required">语言能力</div>
               <p class="form-item-tip">选择可以使用的语言，支持多选噢！</p>
             </el-col>
           </template>
@@ -80,6 +92,7 @@
           <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
         </div>
       </el-form>
+      <div style="width: 100%; height: 100px;"></div>
     </div>
   </div>
 </template>
@@ -102,6 +115,7 @@ const formRef = ref<FormInstance>()
 const tutorProfileForm = ref<TutorForm>({
   nickname: '',
   avatar: '',
+  gender: '',
   languages: [],
   biography: ''
 })
@@ -124,7 +138,7 @@ const formRules = reactive<FormRules>({
   languages: [{ required: true, message: '请选择语言', trigger: 'blur' }]
 })
 
-const loadingImageUploader = ref(false)
+const loadingImageUploader = ref(true)
 const loginStore = useLoginStore()
 tutorGetProfile(loginStore.userInfo.id).then((res) => {
   if (res.success) {
@@ -133,11 +147,12 @@ tutorGetProfile(loginStore.userInfo.id).then((res) => {
       tutorProfileForm.value = {
         nickname: data.nickname,
         avatar: data.avatar,
+        gender: data.gender,
         languages: data.languages!,
         biography: data.biography!
       }
+      loadingImageUploader.value = false
     }
-    loadingImageUploader.value = true
   } else {
     tutorProfileForm.value.nickname = loginStore.userInfo.nickname
     tutorProfileForm.value.avatar = loginStore.userInfo.avatar
@@ -147,15 +162,11 @@ tutorGetProfile(loginStore.userInfo.id).then((res) => {
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {
   if (!formEl) return
-  console.log(tutorProfileForm.value.avatar)
-
   formEl.validate((valid: boolean) => {
     if (valid) {
       const payload = {
-        nickname: tutorProfileForm.value.nickname,
-        biography: tutorProfileForm.value.biography,
-        avatar: tutorProfileForm.value.avatar,
-        languages: tutorProfileForm.value.languages
+        ...tutorProfileForm.value,
+        gender: tutorProfileForm.value.gender === '男生' ? 1 : 0,
       }
       tutorSaveProfile(payload).then((res) => {
         const data = responseUnwrapper(res)
