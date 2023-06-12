@@ -417,8 +417,8 @@ const handleTutorClick = () => {
 .goods-image {
   margin-top: 1rem;
   .main-image {
-    width: 40.5rem;
-    height: 18rem;
+    width: 45rem;
+    height: 25rem;
     border: solid 1px black;
   }
 

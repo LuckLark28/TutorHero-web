@@ -37,7 +37,7 @@
           :autoCrop="true"
           :centerBox="true"
           outputType="jpg"
-          enlarge="2"
+          enlarge="3"
           :infoTrue="true"
         />
       </div>
