@@ -104,12 +104,12 @@ const checkHide = () => {
   }
 }
 
-const uploadData = ref({
+const uploadData = {
   token: '',
   key: '',
-})
+}
 
-const handleBeforeUpload = (rawFile: UploadRawFile) => {
+const handleBeforeUpload = async (rawFile: UploadRawFile) => {
   // JPG, jpg, jepg 或 png
   const leagalFileType = ['image/jpeg', 'image/jpg', 'image/png'].indexOf(rawFile.type) !== -1
   const isLt2M = rawFile.size / 1024 / 1024 < 2
@@ -119,16 +119,14 @@ const handleBeforeUpload = (rawFile: UploadRawFile) => {
   if (!isLt2M) {
     ElMessage.error('上传图片大小不能超过 2MB!')
   }
-  ossGetTokens(rawFile.name).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      uploadData.value.token = data.token
-      uploadData.value.key = data.key
-    } else {
-      ElMessage.error('上传失败，请重试')
-      return false
-    }
-  })
+  const data = responseUnwrapper(await ossGetTokens(rawFile.name))
+  if (data) {
+    uploadData.token = data.token
+    uploadData.key = data.key
+  } else {
+    ElMessage.error('上传失败，请重试')
+    return false
+  }
   return leagalFileType && isLt2M
 }
 
