@@ -4,7 +4,7 @@
       <span class="title">商品主图</span>
     </div>
     <p>图片 宽高比 为 9:5, 第一张主图尤其重要噢～</p>
-    <imgUploader :max-count="5" v-model="images" ref="imageRef" />
+    <imageCropperUpload :max-count="5" v-model="images" ref="imageRef" />
     <el-divider />
     <div>
       <span class="title">商品详情</span>
@@ -32,7 +32,6 @@
         <li>托福117，GRE337，英语语言堪比母语</li>
         <li>曾帮助学生申请到UCSD、Cornell、Chicago等美国TOP30名校</li>
       </ul>
-
     </el-dialog>
   </div>
 </template>
@@ -45,7 +44,8 @@ import type { ServiceDTO } from '@/api/service/dto'
 import { ElMessage } from 'element-plus'
 import { serviceSaveServiceGoods } from '@/api'
 import { responseUnwrapper } from '@/utils'
-import imgUploader from '@/components/imgUploader.vue'
+// import imgUploader from '@/components/imgUploader.vue'
+import imageCropperUpload from '@/components/imageCropperUpload.vue'
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 const serviceStore = useServiceStore()
@@ -119,9 +119,5 @@ const dialogVisible = ref(false)
 
 ul li {
   margin: 20px 0;
-}
-
-:deep(.el-dialog__body) {
-  padding: 0 50px 20px;
 }
 </style>

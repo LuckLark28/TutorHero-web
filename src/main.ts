@@ -45,7 +45,7 @@ router.beforeEach(async (to, _, next) => {
     loginStore.reloadUserInfo()
     next('/home')
     return
-  } else if (to.path.split('/')[1] === 'tutor' && !userInfo.isTutor) {
+  } else if (to.path.split('/')[1] === 'tutor') {
     if (!userInfo.isTutor) {
       // 如果是要访问 tutor 页面，但是不是导师，跳转到首页
       next({ path: '/home' })
