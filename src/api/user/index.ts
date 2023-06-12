@@ -31,6 +31,17 @@ export function userGetSelfUserBasicInfo(): Promise<ResponseWrapper<UserBaseInfo
   })
 }
 
+export function userUpdateSelfBasicInfo(nicknameAndAvatarAndGender: {
+  nickname: string
+  avatar: string
+  gender: string
+}): Promise<ResponseWrapper<String>> {
+  return httpRequest.put({
+    url: '/user/basic-info',
+    data: nicknameAndAvatarAndGender
+  })
+}
+
 /**
  * 获取用户的详细信息
  * @returns
@@ -41,6 +52,9 @@ export function userGetUserDetail(): Promise<ResponseWrapper<UserDetail>> {
   })
 }
 
+/**
+ * 获取自己的邮箱
+ */
 export function userGetSelfEmail(): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
     url: '/user/email'

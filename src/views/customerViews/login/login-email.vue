@@ -34,7 +34,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { ElForm, type FormInstance, ElMessage, type FormItemInstance } from 'element-plus'
-import localCache from '@/utils/cache'
 import { emailRules, verificationCodeRules } from './form-rules'
 import { useLoginStore } from '@/store'
 import { SystemTypeEnum } from '@/model'
@@ -59,7 +58,7 @@ const emit = defineEmits(['handleCloseDialog'])
 const countDown = ref(0)
 
 const account = reactive({
-  email: localCache.getCache('email') ?? '',
+  email: localStorage.getItem('email') ?? '',
   verificationCode: ''
 })
 
@@ -77,12 +76,17 @@ const countDownMethod = () => {
 
 const sendCode = (formItemEl: FormItemInstance | undefined) => {
   if (!formItemEl) return
-  formItemEl.validate(account.email, (valid) => {
+  console.log('=======');
+
+  formItemEl.validate(account.email, (valid, fields) => {
+    console.log(valid);
+    console.log(fields);
+
+
     if (valid) {
-      localStorage.setCache('email', account.email)
+      localStorage.setItem('email', account.email)
       countDown.value = 60
       countDownMethod()
-      console.log(valid)
       sendVerificationCode({
         email: account.email,
         sysType: SystemTypeEnum.WEB

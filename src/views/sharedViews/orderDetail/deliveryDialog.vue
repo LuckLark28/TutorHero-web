@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { activityCreateActivity, ossDeleteFile, ossGetTokens } from '@/api'
+import { activityCreateActivity, ossDeleteFiles, ossGetTokens } from '@/api'
 import { ActivityType } from '@/constants/activity'
 import { useLoginStore } from '@/store/login'
 import type { UploadFile, UploadUserFile, UploadRawFile } from 'element-plus'
@@ -69,13 +69,8 @@ const formRules = ref({
 const formRef = ref()
 
 const uploadData = ref({
-  token: ''
-})
-ossGetTokens().then((res) => {
-  const token = responseUnwrapper(res)
-  if (token) {
-    uploadData.value.token = token
-  }
+  token: '',
+  key: '',
 })
 
 const handleCloseDialog = () => {
@@ -120,7 +115,7 @@ const handleSubmit = () => {
 
 const handleRemove = (file: UploadFile) => {
   if (file.response) {
-    ossDeleteFile((file.response as { key: string }).key)
+    ossDeleteFiles([(file.response as { key: string }).key])
   }
 }
 
@@ -133,6 +128,14 @@ const handleBeforeUpload = (rawFile: UploadRawFile) => {
   if (!isLt500M) {
     ElMessage.error('上传图片大小不能超过 500 MB!')
   }
+  ossGetTokens(rawFile.name).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      uploadData.value.token = data.token
+      uploadData.value.key = data.key
+    }
+  })
+
   return leagalFileType && isLt500M
 }
 

@@ -108,7 +108,7 @@ import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
 import { useLoginStore, useIMStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { ossGetTokens, ossDeleteFile, notificationCreateNormalEmail } from '@/api'
+import { ossGetTokens, ossDeleteFiles, notificationCreateNormalEmail } from '@/api'
 import * as qiniu from 'qiniu-js'
 import type { CustomOffer } from '@/model'
 
@@ -292,18 +292,18 @@ const fileProgressList = ref<number[]>([])
 
 // 处理文件删除的逻辑
 const handleRemoveFile = (url: string) => {
-  ossDeleteFile(url.replace(import.meta.env.VITE_APP_OSS_URL, ''))
+  ossDeleteFiles([url.replace(import.meta.env.VITE_APP_OSS_URL, '')])
   fileList.value = fileList.value.filter((file) => file.url !== url)
 }
 
 // 处理文件上传的逻辑
 const handleUploadFile = (toUploadFileList: File[]) => {
-  ossGetTokens().then((res) => {
-    const token = responseUnwrapper(res)
-    if (token) {
-      for (let index = 0; index < toUploadFileList.length; index++) {
-        const file = toUploadFileList[index]
-        const observable = qiniu.upload(file, null, token)
+  for (let index = 0; index < toUploadFileList.length; index++) {
+    const file = toUploadFileList[index]
+    ossGetTokens(file.name).then((res) => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        const observable = qiniu.upload(file, data.key, data.token)
         const progressIndex = fileList.value.indexOf(file)
         observable.subscribe({
           next: (res) => {
@@ -324,8 +324,9 @@ const handleUploadFile = (toUploadFileList: File[]) => {
           }
         })
       }
-    }
-  })
+    })
+  }
+
 }
 // 处理文件预览的逻辑
 const previewDialogVisible = ref(false)

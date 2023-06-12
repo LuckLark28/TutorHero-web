@@ -14,6 +14,7 @@
       :multiple="maxCount > 1"
       :limit="maxCount"
       :data="uploadData"
+      accept="image/*"
     >
       <el-icon><Plus /></el-icon>
     </el-upload>
@@ -32,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type PropType } from 'vue'
 import { ElMessage } from 'element-plus'
 import type {
   UploadRawFile,
@@ -41,7 +42,7 @@ import type {
   UploadFiles,
   UploadUserFile
 } from 'element-plus'
-import { ossGetTokens, ossDeleteFile } from '@/api'
+import { ossGetTokens, ossDeleteFiles } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 const props = defineProps({
@@ -56,6 +57,17 @@ const props = defineProps({
   shape: {
     type: String,
     default: 'square'
+  },
+  handleDelete: {
+    type: Function as PropType<(uploadFile: UploadFile, uploadFiles: UploadFiles) => void>,
+    default: (uploadFile: UploadFile) => {
+      if (uploadFile.url) {
+        const fileName = uploadFile.url.replace(import.meta.env.VITE_APP_OSS_URL, '')
+        if (fileName) {
+          ossDeleteFiles([fileName])
+        }
+      }
+    }
   }
 })
 
@@ -94,14 +106,7 @@ const checkHide = () => {
 
 const uploadData = ref({
   token: '',
-  'x-qn-meta-name': ''
-})
-
-ossGetTokens().then((res) => {
-  const token = responseUnwrapper(res)
-  if (token) {
-    uploadData.value.token = token
-  }
+  key: '',
 })
 
 const handleBeforeUpload = (rawFile: UploadRawFile) => {
@@ -114,17 +119,21 @@ const handleBeforeUpload = (rawFile: UploadRawFile) => {
   if (!isLt2M) {
     ElMessage.error('上传图片大小不能超过 2MB!')
   }
-  uploadData.value['x-qn-meta-name'] = rawFile.name
+  ossGetTokens(rawFile.name).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      uploadData.value.token = data.token
+      uploadData.value.key = data.key
+    } else {
+      ElMessage.error('上传失败，请重试')
+      return false
+    }
+  })
   return leagalFileType && isLt2M
 }
 
 const handleRemove = (uploadFile: UploadFile, uploadFiles: UploadFiles) => {
-  if (uploadFile.url) {
-    const fileName = uploadFile.url.replace(import.meta.env.VITE_APP_OSS_URL, '')
-    if (fileName) {
-      ossDeleteFile(fileName)
-    }
-  }
+  props.handleDelete(uploadFile, uploadFiles)
   _updateModelValue(uploadFiles)
 }
 

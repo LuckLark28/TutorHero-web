@@ -4,7 +4,7 @@
       <span class="title">商品主图</span>
     </div>
     <p>图片 宽高比 为 9:5, 第一张主图尤其重要噢～</p>
-    <imageCropperUpload :max-count="5" v-model="images" ref="imageRef" />
+    <imageCropperUpload :max-count="5" v-model="images" ref="imageRef" :handle-delete="handleImageDelete" />
     <el-divider />
     <div>
       <span class="title">商品详情</span>
@@ -41,14 +41,28 @@ import { ref, toRaw } from 'vue'
 import richTextEditor from '@/components/richTextEditor.vue'
 import { useServiceStore } from '@/store'
 import type { ServiceDTO } from '@/api/service/dto'
-import { ElMessage } from 'element-plus'
-import { serviceSaveServiceGoods } from '@/api'
+import { ElMessage, type UploadFile } from 'element-plus'
+import { serviceSaveServiceGoods, ossDeleteFiles } from '@/api'
 import { responseUnwrapper } from '@/utils'
-// import imgUploader from '@/components/imgUploader.vue'
 import imageCropperUpload from '@/components/imageCropperUpload.vue'
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 const serviceStore = useServiceStore()
+
+const toRemoveUrls: string[] = []
+const handleImageDelete = (uploadFile: UploadFile) => {
+  if (uploadFile.url) {
+    if (serviceStore.serviceGoodsId) {
+      const fileName = uploadFile.url.replace(import.meta.env.VITE_APP_OSS_URL, '')
+      if (fileName) {
+        toRemoveUrls.push(fileName)
+        // ossDeleteFile(fileName)
+      }
+    } else {
+      ossDeleteFiles([uploadFile.url])
+    }
+  }
+}
 
 const images = ref([...serviceStore.description.images])
 const rickTextEditorRef = ref()
@@ -91,6 +105,10 @@ const save = () => {
         emits('handleNextStep', 3)
       }
     })
+    // 如果有删除的图片，删除
+    if (toRemoveUrls.length > 0) {
+      ossDeleteFiles(toRemoveUrls)
+    }
   } else {
     // 新增
     serviceSaveServiceGoods(payload).then((res) => {

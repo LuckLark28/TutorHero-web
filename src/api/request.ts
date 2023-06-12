@@ -114,7 +114,12 @@ export class HTTPRequest {
   delete<T>(config: HTTPRequestConfig<T>): Promise<T> {
     return this.request({
       ...config,
-      method: 'DELETE'
+      method: 'DELETE',
+      paramsSerializer: {
+        serialize: (params: Record<string, any>): string => {
+          return qs.stringify(params, { arrayFormat: 'repeat' })
+        }
+      }
     })
   }
 }

@@ -32,6 +32,7 @@
             :max-count="1"
             :shape="'circle'"
             v-if="!loadingImageUploader"
+            :handle-delete="handleDeleteAvatar"
           />
         </el-form-item>
         <el-form-item class="form-item" prop="nickname">
@@ -100,11 +101,12 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import type { TutorForm } from '@/model'
-import { ElMessage, type FormRules, type FormInstance } from 'element-plus'
+import { ElMessage } from 'element-plus'
+import type { UploadFile, FormRules, FormInstance } from 'element-plus'
 import 'element-plus/theme-chalk/el-input.css'
 import 'element-plus/theme-chalk/el-select.css'
 import imgUploader from '@/components/imgUploader.vue'
-import { tutorSaveProfile, tutorGetProfile } from '@/api'
+import { tutorSaveProfile, tutorGetProfile, ossDeleteFiles } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { useLoginStore } from '@/store'
 
@@ -159,6 +161,11 @@ tutorGetProfile(loginStore.userInfo.id).then((res) => {
   }
 })
 
+const toRemoveAvatar: string[] = []
+const handleDeleteAvatar = (uploadFile: UploadFile) => {
+  if (uploadFile.url) toRemoveAvatar.push(uploadFile.url)
+}
+
 // 保存表单
 const save = (formEl: FormInstance | undefined) => {
   if (!formEl) return
@@ -175,6 +182,9 @@ const save = (formEl: FormInstance | undefined) => {
           emits('nextStep')
         }
       })
+      if (toRemoveAvatar.length > 0) {
+        ossDeleteFiles(toRemoveAvatar)
+      }
     } else {
       ElMessage.error('保存失败, 请检查填写是否正确')
       return false

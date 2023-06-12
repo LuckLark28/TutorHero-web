@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type PropType } from 'vue'
 import { ElMessage } from 'element-plus'
 import type {
   UploadRawFile,
@@ -59,7 +59,7 @@ import type {
   UploadFiles,
   UploadUserFile
 } from 'element-plus'
-import { ossGetTokens, ossDeleteFile } from '@/api'
+import { ossGetTokens } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import 'vue-cropper/dist/index.css'
 import { VueCropper }  from "vue-cropper";
@@ -79,6 +79,10 @@ const props = defineProps({
     default() {
       return [9, 5]
     }
+  },
+  handleDelete: {
+    type: Function as PropType<(uploadFile: UploadFile, uploadFiles: UploadFiles) => void>,
+    default: () => {}
   }
 })
 
@@ -113,25 +117,18 @@ const checkHide = () => {
 
 const uploadData = ref({
   token: '',
-  'x-qn-meta-name': ''
-})
-
-ossGetTokens().then((res) => {
-  const token = responseUnwrapper(res)
-  if (token) {
-    uploadData.value.token = token
-  }
+  'x-qn-meta-name': '',
+  key: ''
 })
 
 const handleImageChange = (uploadFile: UploadFile) => {
   if (uploadFile.status === 'ready' && !realUpload.value) {
     imageCropVisible.value = true
-    console.log(uploadFile)
     cropperImage.value = URL.createObjectURL(uploadFile.raw!)
   }
 }
 
-const handleBeforeUpload = (rawFile: UploadRawFile) => {
+const handleBeforeUpload = async (rawFile: UploadRawFile) => {
   // JPG, jpg, jepg 或 png
   const leagalFileType = ['image/jpeg', 'image/jpg', 'image/png'].indexOf(rawFile.type) !== -1
   const isLt2M = rawFile.size / 1024 / 1024 < 2
@@ -141,31 +138,34 @@ const handleBeforeUpload = (rawFile: UploadRawFile) => {
   if (!isLt2M) {
     ElMessage.error('上传图片大小不能超过 2MB!')
   }
-  uploadData.value['x-qn-meta-name'] = rawFile.name
 
+  const data = responseUnwrapper(await ossGetTokens(rawFile.name))
+  if (data) {
+    uploadData.value.token = data.token
+    uploadData.value['x-qn-meta-name'] = rawFile.name
+    uploadData.value.key = data.key
+  } else{
+    ElMessage.error('上传失败! 请重试！')
+    return false
+  }
   return leagalFileType && isLt2M
 }
 
 const handleRemove = (uploadFile: UploadFile, uploadFiles: UploadFiles) => {
-  if (uploadFile.url) {
-    const fileName = uploadFile.url.replace(import.meta.env.VITE_APP_OSS_URL, '')
-    if (fileName) {
-      ossDeleteFile(fileName)
-    }
-  }
+  props.handleDelete(uploadFile, uploadFiles)
   _updateModelValue(uploadFiles)
 }
 
 const handleSuccess = (response: any, uploadFile: UploadFile, uploadFiles: UploadFiles) => {
   const downloadUrl = import.meta.env.VITE_APP_OSS_URL + response.key
   uploadFile.url = downloadUrl
-  realUpload.value = false
   _updateModelValue(uploadFiles)
   // 删除 el-upload 组件的提示删除的信息
   const closeTipHtml = document.getElementsByClassName('el-icon--close-tip')
   for (let i = 0; i < closeTipHtml.length; i++) {
     closeTipHtml[i].innerHTML = ''
   }
+  realUpload.value = false
 }
 
 const handleExceed = () => {

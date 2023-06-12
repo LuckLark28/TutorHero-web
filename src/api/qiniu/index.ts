@@ -6,9 +6,15 @@ const httpRequest = new HTTPRequest({})
 /**
  * 从服务器获取 qiniu token
  */
-export function ossGetTokens(): Promise<ResponseWrapper<string>> {
+export function ossGetTokens(fileName: string): Promise<ResponseWrapper<{
+  token: string
+  key: string
+}>> {
   return httpRequest.get({
-    url: '/business/oss/token'
+    url: '/business/oss/token',
+    params: {
+      fileName
+    }
   })
 }
 
@@ -17,9 +23,9 @@ export function ossGetTokens(): Promise<ResponseWrapper<string>> {
  * @param key 图片的路径
  * @returns
  */
-export function ossDeleteFile(key: string): Promise<ResponseWrapper<string>> {
+export function ossDeleteFiles(keys: string[]): Promise<ResponseWrapper<string>> {
   return httpRequest.delete({
     url: '/business/oss',
-    params: { key }
+    params: { keys }
   })
 }
