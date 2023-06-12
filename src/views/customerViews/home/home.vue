@@ -113,9 +113,6 @@ serviceGetHomeRecommendedService().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     services.value = data.slice(0, 4)
-    for (let i = 0; i < 7; i++) {
-      services.value = services.value.concat(data.slice(0, 4))
-    }
   }
 })
 </script>

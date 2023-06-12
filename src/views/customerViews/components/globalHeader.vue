@@ -110,7 +110,7 @@
                 >
               </el-row>
               <el-row>
-                <el-button size="large" text class="popover-item" @click="developingNow"
+                <el-button size="large" text class="popover-item" @click="showCustomerServiceDialog"
                 >联系客服</el-button
                 >
               </el-row>
@@ -147,7 +147,11 @@
     </div>
     <invitationDialog
       v-if="invitationDialogVisable"
-      @closeDialog="invitationDialogVisable = false"
+      @close-dialog="invitationDialogVisable = false"
+    />
+    <customerServiceDialog
+      v-if="customerServiceDialogVisable"
+      @close-dialog="customerServiceDialogVisable = false"
     />
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
@@ -166,6 +170,7 @@ import { userGetPublicInfos } from '@/api'
 import type { UserBaseInfo } from '@/model'
 import { storeToRefs } from 'pinia'
 import invitationDialog from '@/views/customerViews/components/invitationDialog/index.vue'
+import customerServiceDialog from './customerServiceDialog/customerServiceDialog.vue'
 
 const showPostDemandDialog = ref(false)
 const router = useRouter()
@@ -204,6 +209,10 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
 const invitationDialogVisable = ref(false)
 const showInvitationDialog = () => {
   invitationDialogVisable.value = true
+}
+const customerServiceDialogVisable = ref(false)
+const showCustomerServiceDialog = () => {
+  customerServiceDialogVisable.value = true
 }
 
 const switchToTutor = () => {

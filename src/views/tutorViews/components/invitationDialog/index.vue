@@ -11,7 +11,7 @@
             border-radius: 10px;
             padding: 2px 6px;
           "
-          >服务费限免特权</span
+          >佣金10%减免券</span
         >
       </h1>
       <h2 class="subtitle">

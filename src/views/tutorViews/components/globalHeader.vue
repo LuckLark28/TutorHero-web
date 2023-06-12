@@ -63,22 +63,19 @@
       </div>
       <div>
         <div class="navi-group">
-          <el-button link class="navi" @click="developingNow"> 邀请小伙伴 </el-button>
-          <!-- <el-popover trigger="click">
+          <el-button link class="navi" @click="invitationDialogVisable = true"> 邀请领奖励 </el-button>
+          <chatBoxPopover />
+          <el-popover>
             <template #reference>
               <span class="navi icon-navi">
-                <el-badge is-dot class="item">
-                  <el-icon size="22px"><Bell /></el-icon>
-                </el-badge>
+                <el-icon size="22px"><Headset /></el-icon>
               </span>
             </template>
-
-            消息通知，开发中，暂无内容
-          </el-popover> -->
-          <chatBoxPopover />
-          <el-button link class="navi icon-navi" @click="developingNow">
-            <el-icon size="22px"><Headset /></el-icon>
-          </el-button>
+            <slot name="popover-content">
+              <h4 style="margin: 5px 0; text-align: center;">微信扫码添加您的专属服务顾问</h4>
+              <el-image src="http://oss.tutorhero.top/%E7%8E%8B%E6%B0%B8%E9%92%A2.png" />
+            </slot>
+          </el-popover>
           <!-- <el-button plain style="margin-left: 0;" class="navi icon-navi" @click="developingNow">
             <span style="font-size: 18px; font-weight: 400;">{{ currencyFormat(balance) }}</span>
           </el-button> -->
@@ -101,7 +98,7 @@
                   style="width: 80%; margin: 0.5rem auto"
                   type="primary"
                   @click="switchToCustomer"
-                  >切换到用户端</el-button
+                  >切换到客户端</el-button
                 >
               </el-row>
               <el-divider style="margin: 0" />
