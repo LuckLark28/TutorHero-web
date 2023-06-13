@@ -76,12 +76,11 @@ const countDownMethod = () => {
 
 const sendCode = (formItemEl: FormItemInstance | undefined) => {
   if (!formItemEl) return
-  console.log('=======');
+  console.log('=======')
 
   formItemEl.validate(account.email, (valid, fields) => {
-    console.log(valid);
-    console.log(fields);
-
+    console.log(valid)
+    console.log(fields)
 
     if (valid) {
       localStorage.setItem('email', account.email)

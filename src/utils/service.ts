@@ -1,19 +1,19 @@
-import type { PricePackageExtraFields } from "@/model"
+import type { PricePackageExtraFields } from '@/model'
 
 export function renderPriceExtraFields(businessType: string) {
   switch (businessType) {
     case '留学申请':
       return (item: PricePackageExtraFields, ignoreFields?: string[]) => {
-        const res = []
+        const res: string[] = []
         if (ignoreFields?.indexOf('country') === -1) {
-          if (item.country && (item.country instanceof Array) && item.country.length > 0) {
+          if (item.country && item.country instanceof Array && item.country.length > 0) {
             res.push('可申请国家: ' + item.country!.join(', '))
           } else {
             res.push('可申请国家: ' + item.country)
           }
         }
         if (ignoreFields?.indexOf('degree') === -1) {
-          if (item.degree && (item.degree instanceof Array) && item.degree.length > 0) {
+          if (item.degree && item.degree instanceof Array && item.degree.length > 0) {
             res.push('可申请学位: ' + item.degree!.join(', '))
           } else {
             res.push('可申请学位: ' + item.degree)
@@ -38,7 +38,7 @@ export function renderPriceExtraFields(businessType: string) {
       }
     case '课程辅导':
       return (item: PricePackageExtraFields) => {
-        const res = []
+        const res: string[] = []
         if (Number(item.lessonCount ?? 0) > 0) {
           res.push(`${item.lessonCount!} 小时课程辅导`)
         }
@@ -58,18 +58,18 @@ export function renderPriceExtraFields(businessType: string) {
       }
     case '作业辅导':
     default:
-    return (item: PricePackageExtraFields) => {
-      const res = []
-      if (Number(item.homeworkCount ?? 0) > 0) {
-        res.push(`${item.homeworkCount!} 份作业辅导`)
+      return (item: PricePackageExtraFields) => {
+        const res: string[] = []
+        if (Number(item.homeworkCount ?? 0) > 0) {
+          res.push(`${item.homeworkCount!} 份作业辅导`)
+        }
+        if (item.includingOriginal) {
+          res.push('提供原稿')
+        }
+        if (item.includingTutorial) {
+          res.push('提供讲解')
+        }
+        return res
       }
-      if (item.includingOriginal) {
-        res.push('提供原稿')
-      }
-      if (item.includingTutorial) {
-        res.push('提供讲解')
-      }
-      return res
-    }
   }
 }

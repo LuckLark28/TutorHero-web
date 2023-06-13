@@ -3,7 +3,7 @@
     <el-card>
       <div class="block-title">个人详情</div>
       <div v-if="currentProfileTutor">
-        <p style="white-space: pre-wrap;">{{ currentProfileTutor.biography }}</p>
+        <p style="white-space: pre-wrap">{{ currentProfileTutor.biography }}</p>
         <el-divider />
         <div class="block-title">语言能力</div>
         <p>
@@ -29,7 +29,9 @@
         <div v-for="(background, index) in educationBackgrounds" :key="index">
           <h4>
             {{ background.universityBasicInfo.chineseName }}
-            <el-tag :type="background.verified ? 'warning' : 'info'"> {{ background.verified ? '已认证' : '未认证' }} </el-tag>
+            <el-tag :type="background.verified ? 'warning' : 'info'">
+              {{ background.verified ? '已认证' : '未认证' }}
+            </el-tag>
           </h4>
           <p class="tutor-item-value">
             {{ background.degree }} -

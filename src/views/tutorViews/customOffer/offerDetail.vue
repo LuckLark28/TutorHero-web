@@ -335,7 +335,7 @@ const handleSent = () => {
             },
             {
               fieldKey: 'degree',
-              fieldValue: form.value.degree!
+              fieldValue: form.value.degree! as string
             }
           ]
         } else if (props.businessType === '课程辅导') {

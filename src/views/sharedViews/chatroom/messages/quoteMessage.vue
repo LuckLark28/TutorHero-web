@@ -51,7 +51,11 @@
         </el-row>
 
         <div style="display: flex; flex-wrap: wrap; margin-top: 0.3rem">
-          <el-tag v-for="(tag, index) in renderExtraFields(message.content.extraFields!, ['country', 'degree'])" :key="index" style="margin: 5px;">
+          <el-tag
+            v-for="(tag, index) in renderExtraFields(message.content.extraFields!, ['country', 'degree'])"
+            :key="index"
+            style="margin: 5px"
+          >
             {{ tag }}
           </el-tag>
         </div>
@@ -78,7 +82,12 @@
           >
           <div v-else-if="message.expansion?.orderStatus == '1'">
             <el-button type="info" disabled size="large" style="margin-top: 1rem">已成交</el-button>
-            <el-button link type="primary" size="large" style="margin-top: 1rem"
+            <el-button
+              link
+              type="primary"
+              size="large"
+              style="margin-top: 1rem"
+              @click="jumpToOrders"
               >查看订单</el-button
             >
           </div>
@@ -99,7 +108,7 @@ import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 import { currencyStrFormat, responseUnwrapper, tsToStr, renderPriceExtraFields } from '@/utils'
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import type { CustomOffer } from '@/model'
-import { usePaymentStore } from '@/store'
+import { usePaymentStore, useLoginStore } from '@/store'
 import { orderCreateOrderByOffer } from '@/api'
 
 const props = defineProps({
@@ -128,6 +137,15 @@ const openPaymentDialog = (message: IAReceivedMessage) => {
 }
 
 const renderExtraFields = renderPriceExtraFields(props.message.content.businessType)
+
+const loginStore = useLoginStore()
+const jumpToOrders = () => {
+  if (loginStore.currentRole === 'tutor') {
+    window.open('/tutor/orders')
+  } else {
+    window.open('/orders')
+  }
+}
 </script>
 
 <style scoped lang="less">

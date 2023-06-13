@@ -166,7 +166,7 @@ export function userGetPublicInfos(userIds: string[]): Promise<ResponseWrapper<U
  */
 export function userGetInviteCode(): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
-    url: '/user/invitation-code',
+    url: '/user/invitation-code'
   })
 }
 

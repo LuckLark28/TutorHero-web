@@ -27,13 +27,17 @@
       </div> -->
       <div class="search-bar">
         <el-space :size="40">
-          <filterInputPopover :button-title="'申请方向'" :width="'400px'" v-if="pathParams.name === 'application'">
+          <filterInputPopover
+            :button-title="'申请方向'"
+            :width="'400px'"
+            v-if="pathParams.name === 'application'"
+          >
             <template #popover-content>
               <h3 class="popover-subtitle">申请国家</h3>
               <el-checkbox-group v-model="searchForm.applicationCountry">
                 <el-checkbox v-for="item in countryList" :key="item" :label="item" />
               </el-checkbox-group>
-              <el-divider style="margin: 10px 0;" />
+              <el-divider style="margin: 10px 0" />
               <h3 class="popover-subtitle">专业方向</h3>
               <el-cascader-panel
                 multiple
@@ -41,13 +45,17 @@
                 :props="defaultProps"
                 :options="treeData"
               />
-                <!-- @change="handleChangeAbilities" -->
+              <!-- @change="handleChangeAbilities" -->
               <!-- <el-checkbox-group v-model="searchForm.courseCategoryId">
                 <el-checkbox v-for="item in courseCategoryOptions" :key="item.id" :label="item">{{ item.chineseName }}</el-checkbox>
               </el-checkbox-group> -->
             </template>
           </filterInputPopover>
-          <filterInputPopover :button-title="'专业方向'" :width="'400px'" v-if="pathParams.name !== 'application'">
+          <filterInputPopover
+            :button-title="'专业方向'"
+            :width="'400px'"
+            v-if="pathParams.name !== 'application'"
+          >
             <template #popover-content>
               <el-cascader-panel
                 multiple
@@ -79,7 +87,7 @@
             <template #popover-content>
               <el-row :gutter="10">
                 <el-col :span="12">
-                  <h4 class="popover-subtitle">最少: </h4>
+                  <h4 class="popover-subtitle">最少:</h4>
                   <el-input placeholder="任意值" v-model="searchForm.budgetFrom">
                     <template #prefix>
                       <span>¥ </span>
@@ -87,7 +95,7 @@
                   </el-input>
                 </el-col>
                 <el-col :span="12">
-                  <h4 class="popover-subtitle">最多: </h4>
+                  <h4 class="popover-subtitle">最多:</h4>
                   <el-input placeholder="任意值" v-model="searchForm.budgetTo">
                     <template #prefix><span>¥ </span></template>
                   </el-input>
@@ -106,8 +114,17 @@
             </template>
           </filterInputPopover>
         </el-space>
-        <div style="margin-top: 10px;">
-          <el-tag size="large" type="info" style="margin-right: 8px;" v-for="(item, index) in searchTags" :key="index" closable @close="handleCloseTag(item)">{{ item.tagName }}</el-tag>
+        <div style="margin-top: 10px">
+          <el-tag
+            size="large"
+            type="info"
+            style="margin-right: 8px"
+            v-for="(item, index) in searchTags"
+            :key="index"
+            closable
+            @close="handleCloseTag(item)"
+            >{{ item.tagName }}</el-tag
+          >
         </div>
       </div>
       <div class="service-goods" v-loading="dataLoading" v-if="services.length > 0">
@@ -119,7 +136,7 @@
         />
       </div>
       <el-empty v-else description="暂无数据，换个搜索条件看看吧～" />
-      <div style="display: flex; justify-content: end;">
+      <div style="display: flex; justify-content: end">
         <el-pagination
           background
           layout="total, prev, pager, next, jumper"
@@ -172,7 +189,7 @@ const searchForm = ref({
   tutorCountry: [],
   budgetFrom: '',
   budgetTo: '',
-  deliveryTime: 0,
+  deliveryTime: 0
 })
 
 const loadData = (query?: object) => {
@@ -182,7 +199,7 @@ const loadData = (query?: object) => {
 }
 
 loadData({
-  businessType,
+  businessType
 })
 
 const showPostDemandDialog = ref(false)
@@ -203,12 +220,12 @@ watch(searchForm.value, (newVal) => {
 
 const reloadTags = (newVal: typeof searchForm.value) => {
   searchTags.value = []
-  newVal.applicationCountry.forEach(e => {
+  newVal.applicationCountry.forEach((e) => {
     const tagName = e + '申请'
     searchTags.value.push({
       tagName,
       type: 'applicationCountry',
-      value: e,
+      value: e
     })
   })
   newVal.courseCategoryId.forEach((e) => {
@@ -216,18 +233,18 @@ const reloadTags = (newVal: typeof searchForm.value) => {
     searchTags.value.push({
       tagName,
       type: 'courseCategoryId',
-      value: e,
+      value: e
     })
   })
-  newVal.languages.forEach(e => {
+  newVal.languages.forEach((e) => {
     searchTags.value.push(e)
   })
-  newVal.tutorCountry.forEach(e => {
+  newVal.tutorCountry.forEach((e) => {
     const tagName = '时区: ' + e
     searchTags.value.push({
       tagName,
       type: 'tutorCountry',
-      value: e,
+      value: e
     })
   })
 
@@ -236,7 +253,7 @@ const reloadTags = (newVal: typeof searchForm.value) => {
     searchTags.value.push({
       tagName,
       type: 'deliveryTime',
-      value: newVal.deliveryTime,
+      value: newVal.deliveryTime
     })
   }
 
@@ -249,40 +266,39 @@ const reloadTags = (newVal: typeof searchForm.value) => {
       searchTags.value.push({
         tagName: '预算最少: ' + newVal.budgetFrom,
         type: 'budgetFrom',
-        value: newVal.budgetFrom,
+        value: newVal.budgetFrom
       })
       searchTags.value.push({
         tagName: '预算最多: ' + newVal.budgetTo,
         type: 'budgetTo',
-        value: newVal.budgetTo,
+        value: newVal.budgetTo
       })
     }
   } else if (newVal.budgetFrom !== '') {
     searchTags.value.push({
       tagName: '预算最少: ' + newVal.budgetFrom,
       type: 'budgetFrom',
-      value: newVal.budgetFrom,
+      value: newVal.budgetFrom
     })
   } else if (newVal.budgetTo !== '') {
     searchTags.value.push({
       tagName: '预算最多: ' + newVal.budgetTo,
       type: 'budgetTo',
-      value: newVal.budgetTo,
+      value: newVal.budgetTo
     })
   }
 
   const payload = {
     businessType,
     ...searchForm.value,
-    courseCategoryId: searchForm.value.courseCategoryId.map((e: string[]) => e[1]),
+    courseCategoryId: searchForm.value.courseCategoryId.map((e: string[]) => e[1])
   }
-  console.log(payload);
+  console.log(payload)
   loadData(payload)
-
 }
 
 const courseCategoryOptions = ref<CourseCategory[]>([])
-courseGetCourseCategoriesByLevel(1).then(res => {
+courseGetCourseCategoriesByLevel(1).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     courseCategoryOptions.value = data
@@ -311,13 +327,17 @@ const handleCloseTag = (tag: TagType) => {
   searchTags.value.splice(searchTags.value.indexOf(tag), 1)
   switch (tag.type) {
     case 'applicationCountry':
-      searchForm.value.applicationCountry = searchForm.value.applicationCountry.filter(e => e !== tag.value)
+      searchForm.value.applicationCountry = searchForm.value.applicationCountry.filter(
+        (e) => e !== tag.value
+      )
       break
     case 'courseCategoryId':
-      searchForm.value.courseCategoryId = searchForm.value.courseCategoryId.filter(e => e !== tag.value)
+      searchForm.value.courseCategoryId = searchForm.value.courseCategoryId.filter(
+        (e) => e !== tag.value
+      )
       break
     case 'tutorCountry':
-      searchForm.value.tutorCountry = searchForm.value.tutorCountry.filter(e => e !== tag.value)
+      searchForm.value.tutorCountry = searchForm.value.tutorCountry.filter((e) => e !== tag.value)
       break
     case 'deliveryTime':
       searchForm.value.deliveryTime = 0
@@ -342,9 +362,36 @@ universityGetAllCourseCategories().then((res) => {
   }
 })
 
-const countryList = ['英国', '美国', '澳大利亚', '加拿大', '新西兰', '中国/中国香港', '新加坡', '马来西亚']
-const countryTimezoneList = ['中国/中国香港/新加坡', '英国', '美国', '澳大利亚', '加拿大', '马来西亚']
-const langeageOptions = ['中文', '英语', '德语', '法语', '西班牙语', '意大利语', '日语', '韩语', '俄语', '其他语言']
+const countryList = [
+  '英国',
+  '美国',
+  '澳大利亚',
+  '加拿大',
+  '新西兰',
+  '中国/中国香港',
+  '新加坡',
+  '马来西亚'
+]
+const countryTimezoneList = [
+  '中国/中国香港/新加坡',
+  '英国',
+  '美国',
+  '澳大利亚',
+  '加拿大',
+  '马来西亚'
+]
+const langeageOptions = [
+  '中文',
+  '英语',
+  '德语',
+  '法语',
+  '西班牙语',
+  '意大利语',
+  '日语',
+  '韩语',
+  '俄语',
+  '其他语言'
+]
 </script>
 
 <style scoped lang="less">

@@ -70,7 +70,7 @@ const formRef = ref()
 
 const uploadData = ref({
   token: '',
-  key: '',
+  key: ''
 })
 
 const handleCloseDialog = () => {

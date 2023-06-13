@@ -24,7 +24,11 @@
       </el-descriptions-item>
       <el-descriptions-item label="服务包括" align="center">
         <div style="display: flex; flex-wrap: wrap">
-          <el-tag v-for="(tag, index) in renderExtraFields(customOffer.extraFields!)" :key="index" style="margin: 5px">
+          <el-tag
+            v-for="(tag, index) in renderExtraFields(customOffer.extraFields!)"
+            :key="index"
+            style="margin: 5px"
+          >
             {{ tag }}
           </el-tag>
         </div>

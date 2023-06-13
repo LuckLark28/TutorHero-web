@@ -71,8 +71,7 @@ const props = defineProps({
   }
 })
 
-console.log(props.modelValue instanceof Array);
-
+console.log(props.modelValue instanceof Array)
 
 const emits = defineEmits(['update:modelValue'])
 const renderImages = ref<UploadUserFile[]>([])
@@ -109,7 +108,7 @@ const checkHide = () => {
 
 const uploadData = {
   token: '',
-  key: '',
+  key: ''
 }
 
 const handleBeforeUpload = async (rawFile: UploadRawFile) => {

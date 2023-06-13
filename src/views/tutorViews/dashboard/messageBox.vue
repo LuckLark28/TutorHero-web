@@ -27,7 +27,7 @@ import chatBoxPreviewList from '@/components/globalChatBox/chatBoxPreviewList.vu
 :deep(.el-card__header) {
   padding: 10px 10px 10px 20px;
 }
-:deep(.el-card-body)  {
+:deep(.el-card-body) {
   padding: 0;
 }
 </style>

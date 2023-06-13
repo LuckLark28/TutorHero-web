@@ -2,8 +2,15 @@
   <div>
     <el-card class="profile">
       <div style="width: 100%; text-align: center">
-        <el-avatar :size="150" :src="userInfo.id != currentProfileUser.id ? currentProfileUser.avatar : userInfo.avatar" />
-        <h2>{{ userInfo.id != currentProfileUser.id ? currentProfileUser.nickname : userInfo.nickname }}</h2>
+        <el-avatar
+          :size="150"
+          :src="userInfo.id != currentProfileUser.id ? currentProfileUser.avatar : userInfo.avatar"
+        />
+        <h2>
+          {{
+            userInfo.id != currentProfileUser.id ? currentProfileUser.nickname : userInfo.nickname
+          }}
+        </h2>
         <div v-if="currentProfileUser.isTutor">
           <el-rate
             :model-value="tutorStatisticsInfo?.averageRate ?? 0"
@@ -47,7 +54,13 @@
     <el-dialog v-model="updateBasicInfoDialogVisible" title="修改信息" center width="30%">
       <el-form>
         <el-form-item>
-          <imgUploader v-model="avatar" :max-count="1" :shape="'circle'" ref="uploadRef" :handle-delete="handleDeleteAvatar" />
+          <imgUploader
+            v-model="avatar"
+            :max-count="1"
+            :shape="'circle'"
+            ref="uploadRef"
+            :handle-delete="handleDeleteAvatar"
+          />
         </el-form-item>
         <el-form-item style="margin-top: 1rem">
           <el-input style="width: 200px" v-model="nickname" />
@@ -75,7 +88,12 @@ import type { PropType } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
 import imgUploader from '@/components/imgUploader.vue'
-import { tutorGetTutorStatistics, imGetLastLogin, ossDeleteFiles, userUpdateSelfBasicInfo } from '@/api'
+import {
+  tutorGetTutorStatistics,
+  imGetLastLogin,
+  ossDeleteFiles,
+  userUpdateSelfBasicInfo
+} from '@/api'
 import { ElMessage, type UploadFile } from 'element-plus'
 import { storeToRefs } from 'pinia'
 

@@ -39,7 +39,11 @@
       <h3 class="subtitle">
         同时您可以在 <el-link type="primary">我的优惠券</el-link> 中查看优惠券
       </h3>
-      <h3 class="subtitle">被他人邀请？<el-button link type="primary" @click="handleEnterCode">填写他的邀请码</el-button></h3>
+      <h3 class="subtitle">
+        被他人邀请？<el-button link type="primary" @click="handleEnterCode"
+          >填写他的邀请码</el-button
+        >
+      </h3>
     </el-dialog>
   </div>
 </template>
@@ -58,7 +62,7 @@ const handleCloseDialog = () => {
 
 const link = ref('')
 const code = ref('')
-userGetInviteCode().then(res => {
+userGetInviteCode().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     code.value = data
@@ -74,7 +78,6 @@ const copyCode = () => {
   navigator.clipboard.writeText(code.value)
 }
 
-
 const handleEnterCode = () => {
   ElMessageBox.prompt('请输入邀请码', '提示', {
     confirmButtonText: '确定',
@@ -82,18 +85,20 @@ const handleEnterCode = () => {
     // inputPattern: /\d{6}/,
     inputPattern: /^[a-zA-Z0-9]{12}$/,
     inputErrorMessage: '邀请码格式不正确'
-  }).then(({ value }) => {
-    if (value === code.value) {
-      ElMessage.error('不能填写自己的邀请码')
-      return
-    }
-    tutorGetInvited(value).then(res => {
-      const data = responseUnwrapper(res)
-      if (data) {
-        ElMessage.success('成功绑定邀请关系！')
+  })
+    .then(({ value }) => {
+      if (value === code.value) {
+        ElMessage.error('不能填写自己的邀请码')
+        return
       }
+      tutorGetInvited(value).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          ElMessage.success('成功绑定邀请关系！')
+        }
+      })
     })
-  }).catch(() => { })
+    .catch(() => {})
 }
 </script>
 

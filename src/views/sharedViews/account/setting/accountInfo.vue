@@ -74,7 +74,10 @@
             <el-tag class="info-content-tag" v-else size="large">{{ accountInfo.phone }}</el-tag>
           </el-col>
           <el-col :span="4" :offset="1">
-            <el-button :type="!accountInfo?.phone ? 'primary' : 'warning'" @click="handleOpenDialog('phone')">
+            <el-button
+              :type="!accountInfo?.phone ? 'primary' : 'warning'"
+              @click="handleOpenDialog('phone')"
+            >
               {{ !accountInfo?.phone ? '绑定手机' : '修改' }}
             </el-button>
             <!-- <el-button type="primary" @click="developingNow">

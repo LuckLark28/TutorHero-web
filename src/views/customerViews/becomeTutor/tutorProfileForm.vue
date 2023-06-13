@@ -52,7 +52,9 @@
             <el-col>
               <div class="form-item-label required">
                 个人简介
-                <el-button type="primary" link @click="demoDialogVisible = true">查看模版 & 示例</el-button>
+                <el-button type="primary" link @click="demoDialogVisible = true"
+                  >查看模版 & 示例</el-button
+                >
               </div>
               <p class="form-item-tip">详细介绍一下自己吧！让你的客户更了解你，更信任你！</p>
               <p class="form-item-tip">
@@ -96,19 +98,13 @@
           <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
         </div>
       </el-form>
-      <div style="width: 100%; height: 100px;"></div>
+      <div style="width: 100%; height: 100px"></div>
     </div>
-    <el-dialog
-      width="700px"
-      v-model="demoDialogVisible"
-      title="个人简介"
-      center
-    >
-      <h3 class="demo-dialog-title" style="margin-top: 0;">模板</h3>
+    <el-dialog width="700px" v-model="demoDialogVisible" title="个人简介" center>
+      <h3 class="demo-dialog-title" style="margin-top: 0">模板</h3>
       <p class="demo-dialog-content">{{ biographyTemplate }}</p>
       <h3 class="demo-dialog-title">示例</h3>
       <p class="demo-dialog-content">{{ biographyExample }}</p>
-
     </el-dialog>
   </div>
 </template>
@@ -188,7 +184,7 @@ const save = (formEl: FormInstance | undefined) => {
     if (valid) {
       const payload = {
         ...tutorProfileForm.value,
-        gender: tutorProfileForm.value.gender === '男生' ? 1 : 0,
+        gender: tutorProfileForm.value.gender === '男生' ? 1 : 0
       }
       tutorSaveProfile(payload).then((res) => {
         const data = responseUnwrapper(res)
@@ -208,8 +204,10 @@ const save = (formEl: FormInstance | undefined) => {
 }
 
 const demoDialogVisible = ref(false)
-const biographyTemplate = "教育背景：【本科一等荣誉xx专业毕业于xx大学】+【硕士/博士】 \n个人经历：实习、奖学金、交换、语言成绩等高光时刻或是能辅助学生判断你能力的经历 \n擅长：【擅长的领域 - 留学申请、简历修改、辅导等】+【擅长的科目】 \ntutoring经验：【具体年份】年开始担任Tutor、机构或平台经历"
-const biographyExample = "教育背景：本科一等荣誉经济学专业毕业于UCL，硕士就读于Cambridge经济学。\n经历：丰富的金融实习，在华泰证券、花旗银行、摩根士丹利均实习过；国家奖学金获得者；TOEFL 112 GRE 331 \n擅长：擅长经济学辅导，经济、金融以及泛商科专业的英国硕士或本科留学申请 \ntutoring经验：2020年在某东方有过经济学辅导经验，熟人介绍帮助学弟妹申请过英本。"
+const biographyTemplate =
+  '教育背景：【本科一等荣誉xx专业毕业于xx大学】+【硕士/博士】 \n个人经历：实习、奖学金、交换、语言成绩等高光时刻或是能辅助学生判断你能力的经历 \n擅长：【擅长的领域 - 留学申请、简历修改、辅导等】+【擅长的科目】 \ntutoring经验：【具体年份】年开始担任Tutor、机构或平台经历'
+const biographyExample =
+  '教育背景：本科一等荣誉经济学专业毕业于UCL，硕士就读于Cambridge经济学。\n经历：丰富的金融实习，在华泰证券、花旗银行、摩根士丹利均实习过；国家奖学金获得者；TOEFL 112 GRE 331 \n擅长：擅长经济学辅导，经济、金融以及泛商科专业的英国硕士或本科留学申请 \ntutoring经验：2020年在某东方有过经济学辅导经验，熟人介绍帮助学弟妹申请过英本。'
 </script>
 
 <style scoped lang="less">
@@ -221,6 +219,10 @@ const biographyExample = "教育背景：本科一等荣誉经济学专业毕业
   text-align: center;
 }
 .demo-dialog-content {
-  background-color: lightgray; padding: 20px; border-radius: 10px; line-height: 20px; white-space: pre-wrap;
+  background-color: lightgray;
+  padding: 20px;
+  border-radius: 10px;
+  line-height: 20px;
+  white-space: pre-wrap;
 }
 </style>

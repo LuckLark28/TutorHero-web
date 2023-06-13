@@ -34,7 +34,7 @@ defineProps({
   },
   width: {
     type: String,
-    default: '150px',
+    default: '150px'
   }
 })
 

@@ -11,7 +11,7 @@
         </el-breadcrumb-item>
       </el-breadcrumb>
     </div> -->
-    <h2 style="margin-top: 0;">
+    <h2 style="margin-top: 0">
       {{ serviceGoods.title }}
     </h2>
     <div class="tutor-info">
@@ -111,7 +111,7 @@
           </el-col>
         </el-row>
         <el-divider style="margin: 0px 0 20px" />
-        <p style="white-space: pre-wrap;">{{ tutor?.biography }}</p>
+        <p style="white-space: pre-wrap">{{ tutor?.biography }}</p>
       </el-card>
     </div>
     <div class="service-reviews" v-if="serviceRateStatistics">
@@ -350,8 +350,7 @@ breadScrumb.value.push({
   path: ''
 })
 
-console.log(breadScrumb.value);
-
+console.log(breadScrumb.value)
 
 const mainImageIndex = ref(0)
 const changeMainImage = (index: number) => {

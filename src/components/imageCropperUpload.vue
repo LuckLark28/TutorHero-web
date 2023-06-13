@@ -19,7 +19,11 @@
     >
       <el-icon><Plus /></el-icon>
     </el-upload>
-    <imagePreviewDialog v-if="imagePreviewVisible" :dialog-image-url="dialogImageUrl" @close-dialog="imagePreviewVisible = false" />
+    <imagePreviewDialog
+      v-if="imagePreviewVisible"
+      :dialog-image-url="dialogImageUrl"
+      @close-dialog="imagePreviewVisible = false"
+    />
     <el-dialog
       v-model="imageCropVisible"
       :show-close="false"
@@ -28,7 +32,7 @@
       :close-on-click-modal="false"
       :close-on-press-escape="false"
     >
-      <div style="width: 810px; height: 450px;">
+      <div style="width: 810px; height: 450px">
         <VueCropper
           ref="cropper"
           :img="cropperImage"
@@ -41,7 +45,7 @@
           :infoTrue="true"
         />
       </div>
-      <div style="display: flex; justify-content: center; margin-top: 1rem;">
+      <div style="display: flex; justify-content: center; margin-top: 1rem">
         <el-button @click="cropperClosed">取消</el-button>
         <el-button type="primary" @click="cropperComplete">确定</el-button>
       </div>
@@ -62,7 +66,7 @@ import type {
 import { ossGetTokens } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import 'vue-cropper/dist/index.css'
-import { VueCropper }  from "vue-cropper";
+import { VueCropper } from 'vue-cropper'
 import imagePreviewDialog from './imagePreviewDialog.vue'
 
 const props = defineProps({
@@ -144,7 +148,7 @@ const handleBeforeUpload = async (rawFile: UploadRawFile) => {
     uploadData.value.token = data.token
     uploadData.value['x-qn-meta-name'] = rawFile.name
     uploadData.value.key = data.key
-  } else{
+  } else {
     ElMessage.error('上传失败! 请重试！')
     return false
   }

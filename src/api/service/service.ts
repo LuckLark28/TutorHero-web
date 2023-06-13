@@ -104,7 +104,9 @@ export function serviceOnSaleGoods(serviceGoodsId: string): Promise<ResponseWrap
 /**
  * 拿到用户的首页推荐商品
  */
-export function serviceGetHomeRecommendedService(businessType: string): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+export function serviceGetHomeRecommendedService(
+  businessType: string
+): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
     url: '/service/ua/home-recommend',
     params: { businessType }

@@ -63,7 +63,9 @@
       </div>
       <div>
         <div class="navi-group">
-          <el-button link class="navi" @click="invitationDialogVisable = true"> 邀请领奖励 </el-button>
+          <el-button link class="navi" @click="invitationDialogVisable = true">
+            邀请领奖励
+          </el-button>
           <chatBoxPopover />
           <el-popover>
             <template #reference>
@@ -72,7 +74,7 @@
               </span>
             </template>
             <slot name="popover-content">
-              <h4 style="margin: 5px 0; text-align: center;">微信扫码添加您的专属服务顾问</h4>
+              <h4 style="margin: 5px 0; text-align: center">微信扫码添加您的专属服务顾问</h4>
               <el-image src="http://oss.tutorhero.top/%E7%8E%8B%E6%B0%B8%E9%92%A2.png" />
             </slot>
           </el-popover>

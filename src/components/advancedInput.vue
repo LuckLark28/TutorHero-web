@@ -274,7 +274,7 @@ const beforeUploadFile = (files: FileList) => {
     ElMessage.error('最多只可以上传 5 个文件噢!')
     return
   }
-  const tmp = []
+  const tmp: File[] = []
   for (let i = 0; i < files.length; i++) {
     if (files[i].size > 1024 * 1024 * 500) {
       ElMessage.error('文件大小不能超过 500M 噢!')
@@ -326,7 +326,6 @@ const handleUploadFile = (toUploadFileList: File[]) => {
       }
     })
   }
-
 }
 // 处理文件预览的逻辑
 const previewDialogVisible = ref(false)

@@ -1,12 +1,8 @@
 <template>
   <div>
     <el-dialog :model-value="true" width="500px" top="12vh" @close="handleCloseDialog">
-      <h1 class="title">
-        添加客服，问题随时问～
-      </h1>
-      <h2 class="subtitle">
-        还有各种留学社群和精彩活动，等你来加入～
-      </h2>
+      <h1 class="title">添加客服，问题随时问～</h1>
+      <h2 class="subtitle">还有各种留学社群和精彩活动，等你来加入～</h2>
       <el-divider></el-divider>
       <div class="invitation">
         <el-card>

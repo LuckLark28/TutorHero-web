@@ -9,7 +9,7 @@
             :key="index"
           >
             <div class="package-wrapper">
-              <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 1rem">
                 <span class="title">{{ item.detail }}</span>
                 <span class="price">{{ currencyStrFormat(item.price) }}</span>
               </div>
@@ -29,7 +29,11 @@
               <div>
                 <el-collapse v-model="activeCollapse">
                   <el-collapse-item apse-item title="服务包括" name="1">
-                    <p v-for="key in renderPricePackageExtraFields(item)" :key="key" class="active-extra-field">
+                    <p
+                      v-for="key in renderPricePackageExtraFields(item)"
+                      :key="key"
+                      class="active-extra-field"
+                    >
                       <el-icon><Check /></el-icon>
                       <span class="extra-field">
                         {{ key }}
@@ -116,7 +120,6 @@ const handleContact = () => {
 
 // 右侧 price package 的渲染 extra fields
 const renderPricePackageExtraFields = renderPriceExtraFields(props.businessType)
-
 </script>
 
 <style scoped lang="less">

@@ -37,13 +37,9 @@
             v-if="userInfo.isTutor"
             >切换到 Tutor</el-button
           >
-          <el-button
-            link
-            class="navi modile-hidden"
-            type="primary"
-            @click="handlePostDemand"
-            v-else
-          >发布需求</el-button>
+          <el-button link class="navi modile-hidden" type="primary" @click="handlePostDemand" v-else
+            >发布需求</el-button
+          >
           <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
               <span class="navi icon-navi">
@@ -55,7 +51,9 @@
                 <!-- <el-avatar :src="userInfo.avatar" /> -->
                 <div class="user-nickname">
                   <div>{{ userInfo.nickname }}</div>
-                  <div style="color: var(--el-color-primary)" v-if="loginStore.email !== ''">{{ stringEllipsis(loginStore.email, 15) }}</div>
+                  <div style="color: var(--el-color-primary)" v-if="loginStore.email !== ''">
+                    {{ stringEllipsis(loginStore.email, 15) }}
+                  </div>
                   <el-button type="warning" link v-else>绑定邮箱, 不再错过消息！</el-button>
                 </div>
               </div>
@@ -100,18 +98,18 @@
               <el-divider style="margin: 0" />
               <el-row>
                 <el-button size="large" text class="popover-item" @click="developingNow"
-                >我的钱包</el-button
+                  >我的钱包</el-button
                 >
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
                 <el-button size="large" text class="popover-item" @click="developingNow"
-                >帮助中心</el-button
+                  >帮助中心</el-button
                 >
               </el-row>
               <el-row>
                 <el-button size="large" text class="popover-item" @click="showCustomerServiceDialog"
-                >联系客服</el-button
+                  >联系客服</el-button
                 >
               </el-row>
               <el-divider style="margin: 0" />

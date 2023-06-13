@@ -5,8 +5,11 @@
     <welcomeBanner @openPostDemandDialog="showPostDemandDialog = true" />
 
     <template v-for="(homeService, index) in homeServices" :key="index">
-
-      <goodsCardLayout v-if="index % 2 === 0" class="block-in-main" :services="homeService.services">
+      <goodsCardLayout
+        v-if="index % 2 === 0"
+        class="block-in-main"
+        :services="homeService.services"
+      >
         <template #header>
           <div style="display: flex; justify-content: space-between">
             <div style="display: flex; align-items: center">
@@ -32,7 +35,11 @@
         </template>
       </goodsCardLayout>
 
-      <goodsPlainLayout  v-if="index % 2 === 1" class="block-in-main" :services="homeService.services">
+      <goodsPlainLayout
+        v-if="index % 2 === 1"
+        class="block-in-main"
+        :services="homeService.services"
+      >
         <template #header>
           <div style="display: flex; justify-content: space-between">
             <div style="display: flex; align-items: center">
@@ -86,29 +93,35 @@ import textActionButton from '@/components/textActionButton.vue'
 
 const showPostDemandDialog = ref(false)
 
-const homeServices = ref<{
-  title: string
-  seeMorePath: string
-  services: ServiceBasicInfo[]
-  businessType: string
-}[]>([{
-  title: '留学申请',
-  seeMorePath: '/application',
-  services: [],
-  businessType: '留学申请'
-}, {
-  title: '作业辅导',
-  seeMorePath: '/homework',
-  services: [],
-  businessType: '作业辅导'
-}, {
-  title: '课程辅导',
-  seeMorePath: '/tutorial',
-  services: [],
-  businessType: '课程辅导'
-}])
+const homeServices = ref<
+  {
+    title: string
+    seeMorePath: string
+    services: ServiceBasicInfo[]
+    businessType: string
+  }[]
+>([
+  {
+    title: '留学申请',
+    seeMorePath: '/application',
+    services: [],
+    businessType: '留学申请'
+  },
+  {
+    title: '作业辅导',
+    seeMorePath: '/homework',
+    services: [],
+    businessType: '作业辅导'
+  },
+  {
+    title: '课程辅导',
+    seeMorePath: '/tutorial',
+    services: [],
+    businessType: '课程辅导'
+  }
+])
 
-homeServices.value.forEach(e => {
+homeServices.value.forEach((e) => {
   serviceGetHomeRecommendedService(e.businessType).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
@@ -116,7 +129,6 @@ homeServices.value.forEach(e => {
     }
   })
 })
-
 </script>
 
 <style scoped lang="less"></style>

@@ -175,7 +175,7 @@
         <el-button type="primary" size="large" @click="save(formRef)">保存 & 下一步</el-button>
       </div>
     </el-form>
-    <div style="width: 100%; height: 100px;"></div>
+    <div style="width: 100%; height: 100px"></div>
   </div>
 </template>
 

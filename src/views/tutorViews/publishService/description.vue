@@ -4,7 +4,12 @@
       <span class="title">商品主图</span>
     </div>
     <p>图片 宽高比 为 9:5, 第一张主图尤其重要噢～</p>
-    <imageCropperUpload :max-count="5" v-model="images" ref="imageRef" :handle-delete="handleImageDelete" />
+    <imageCropperUpload
+      :max-count="5"
+      v-model="images"
+      ref="imageRef"
+      :handle-delete="handleImageDelete"
+    />
     <el-divider />
     <div>
       <span class="title">商品详情</span>

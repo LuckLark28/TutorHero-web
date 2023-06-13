@@ -12,7 +12,7 @@ const applicationRoutes: RouteRecordRaw[] = [
       title: '留学申请',
       subTitle: '申请过的学长姐带你避坑！',
       businessType: 1,
-      needAuth: false,
+      needAuth: false
     }
   },
   {
@@ -22,7 +22,7 @@ const applicationRoutes: RouteRecordRaw[] = [
     meta: {
       title: '留学申请',
       businessType: 1,
-      needAuth: false,
+      needAuth: false
     }
   },
   /**

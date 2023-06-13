@@ -4,7 +4,7 @@
       <el-checkbox v-model="balanceFirst" @change="handleBalanceFirstChange" />
       优先使用钱包余额: {{ currencyFormat(balance) }}
     </h3> -->
-    <h1>{{ type === 'alipay' ? '支付宝扫码一键支付' : '微信扫码一键支付'}}</h1>
+    <h1>{{ type === 'alipay' ? '支付宝扫码一键支付' : '微信扫码一键支付' }}</h1>
     <h2>
       本次支付金额:
       <span style="letter-spacing: 2px">{{ currencyFormat(amountToPay) }}</span>

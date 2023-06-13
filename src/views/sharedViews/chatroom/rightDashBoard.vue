@@ -57,10 +57,18 @@
     <div class="history-order" v-else-if="currentConversationUserInfo.id">
       <div class="chatroom-card-title">与 ta 成交过的订单</div>
       <template v-if="historyOrders.length > 0">
-        <el-card v-for="item in historyOrders" :key="item.id" class="order-card" shadow="never" @click="handleClickOrderCard(item)">
-          <div style="display: flex;">
+        <el-card
+          v-for="item in historyOrders"
+          :key="item.id"
+          class="order-card"
+          shadow="never"
+          @click="handleClickOrderCard(item)"
+        >
+          <div style="display: flex">
             <el-image class="order-card__image" :src="item.serviceGoods?.image" />
-            <div style="font-size: 15px;">{{ stringEllipsis(item.offerMessage || item.demandTitle!, 25) }}</div>
+            <div style="font-size: 15px">
+              {{ stringEllipsis(item.offerMessage || item.demandTitle!, 25) }}
+            </div>
           </div>
           <div class="order-card__footer">
             <el-tag>{{ item.status }}</el-tag>
@@ -86,7 +94,12 @@
 import { ref } from 'vue'
 import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
-import { tutorGetTutorHighestEducation, orderGetOrderWithAsTutor, tutorGetTutorStatistics, tutorGetProfile } from '@/api'
+import {
+  tutorGetTutorHighestEducation,
+  orderGetOrderWithAsTutor,
+  tutorGetTutorStatistics,
+  tutorGetProfile
+} from '@/api'
 import type { Order, TutorEducation, TutorStatisticsInfo, Tutor } from '@/model'
 import { currencyStrFormat, responseUnwrapper, stringEllipsis } from '@/utils'
 import { useLoginStore, useOrderStore } from '@/store'
@@ -101,7 +114,7 @@ const highestEducation = ref<TutorEducation>()
 const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
 const tutorInfo = ref<Tutor>()
 if (loginStore.currentRole === 'customer') {
-  tutorGetTutorStatistics(currentConversationUserInfo.value.id).then(res => {
+  tutorGetTutorStatistics(currentConversationUserInfo.value.id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       tutorStatisticsInfo.value = data
@@ -121,8 +134,8 @@ if (loginStore.currentRole === 'customer') {
 
 const historyOrders = ref<Order[]>([])
 if (loginStore.currentRole === 'tutor') {
-  orderGetOrderWithAsTutor(currentConversationUserInfo.value.id).then(res => {
-    console.log(res);
+  orderGetOrderWithAsTutor(currentConversationUserInfo.value.id).then((res) => {
+    console.log(res)
     const data = responseUnwrapper(res)
     if (data) {
       historyOrders.value = data
@@ -166,12 +179,17 @@ const handleClickOrderCard = (order: Order) => {
 .history-order {
   padding-left: 1rem;
   .order-card {
-    width: 95%; margin-bottom: 10px; cursor: pointer;
+    width: 95%;
+    margin-bottom: 10px;
+    cursor: pointer;
     .order-card__image {
-      min-width: 90px; height: 50px
+      min-width: 90px;
+      height: 50px;
     }
     .order-card__footer {
-      margin-top: 10px; display: flex; justify-content: space-between;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
     }
   }
 }

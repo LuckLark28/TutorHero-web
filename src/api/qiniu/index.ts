@@ -6,10 +6,12 @@ const httpRequest = new HTTPRequest({})
 /**
  * 从服务器获取 qiniu token
  */
-export function ossGetTokens(fileName: string): Promise<ResponseWrapper<{
-  token: string
-  key: string
-}>> {
+export function ossGetTokens(fileName: string): Promise<
+  ResponseWrapper<{
+    token: string
+    key: string
+  }>
+> {
   return httpRequest.get({
     url: '/business/oss/token',
     params: {
