@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="bread-crumb">
+    <!-- <div class="bread-crumb">
       <el-breadcrumb :separator-icon="ArrowRight" style="font-size: 1rem">
         <el-breadcrumb-item
           :to="{ path: item.path }"
@@ -10,8 +10,8 @@
           {{ item.name }}
         </el-breadcrumb-item>
       </el-breadcrumb>
-    </div>
-    <h2>
+    </div> -->
+    <h2 style="margin-top: 0;">
       {{ serviceGoods.title }}
     </h2>
     <div class="tutor-info">
@@ -288,7 +288,7 @@ import type {
   TutorStatisticsInfo
 } from '@/model'
 import { SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
-import { ArrowRight } from '@element-plus/icons-vue'
+// import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
 import { getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
 import {
@@ -329,30 +329,29 @@ const breadScrumb = ref<BreadScrumb[]>([
   }
 ])
 const getCourseCategoryFullPath = (courseCategory: CourseCategory): string => {
+  let fullPath = ''
   if (courseCategory.parent) {
-    const fullPath =
+    fullPath =
       getCourseCategoryFullPath(courseCategory.parent) +
       '/' +
       lowerCase(courseCategory.englishName).split(' ').join('_')
-    breadScrumb.value.push({
-      name: courseCategory.chineseName,
-      path: fullPath
-    })
-    return fullPath
   } else {
-    const fullPath = lowerCase(courseCategory.englishName).split(' ').join('_')
-    breadScrumb.value.push({
-      name: courseCategory.chineseName,
-      path: fullPath
-    })
-    return fullPath
+    fullPath = lowerCase(courseCategory.englishName).split(' ').join('_')
   }
+  breadScrumb.value.push({
+    name: courseCategory.chineseName,
+    path: `${SERVICE_TYPE_URL_MAP[props.serviceGoods.businessType]}/${fullPath}`
+  })
+  return fullPath
 }
 getCourseCategoryFullPath(props.serviceGoods.courseCategory!)
 breadScrumb.value.push({
   name: '当前位置',
   path: ''
 })
+
+console.log(breadScrumb.value);
+
 
 const mainImageIndex = ref(0)
 const changeMainImage = (index: number) => {

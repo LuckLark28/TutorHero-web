@@ -32,7 +32,7 @@
         </el-card>
       </div> -->
       <el-divider />
-      <goodsPagination :services="services" style="margin: 1rem 0 3rem" />
+      <!-- <goodsPagination :services="services" style="margin: 1rem 0 3rem" /> -->
     </div>
     <globalFooter />
   </div>
@@ -47,7 +47,6 @@ import { useRouter } from 'vue-router'
 import { ArrowRight } from '@element-plus/icons-vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
-import goodsPagination from '@/views/customerViews/components/serviceGoods/goodsPagination.vue'
 
 import {
   courseGetCourseCategoryById,

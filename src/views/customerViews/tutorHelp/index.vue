@@ -27,7 +27,7 @@
       </div> -->
       <div class="search-bar">
         <el-space :size="40">
-          <filterInputPopover :button-title="'申请方向'" :width="'300px'" v-if="pathParams.name === 'application'">
+          <filterInputPopover :button-title="'申请方向'" :width="'400px'" v-if="pathParams.name === 'application'">
             <template #popover-content>
               <h3 class="popover-subtitle">申请国家</h3>
               <el-checkbox-group v-model="searchForm.applicationCountry">
@@ -35,16 +35,26 @@
               </el-checkbox-group>
               <el-divider style="margin: 10px 0;" />
               <h3 class="popover-subtitle">专业方向</h3>
-              <el-checkbox-group v-model="searchForm.courseCategoryId">
+              <el-cascader-panel
+                multiple
+                v-model="searchForm.courseCategoryId"
+                :props="defaultProps"
+                :options="treeData"
+              />
+                <!-- @change="handleChangeAbilities" -->
+              <!-- <el-checkbox-group v-model="searchForm.courseCategoryId">
                 <el-checkbox v-for="item in courseCategoryOptions" :key="item.id" :label="item">{{ item.chineseName }}</el-checkbox>
-              </el-checkbox-group>
+              </el-checkbox-group> -->
             </template>
           </filterInputPopover>
-          <filterInputPopover :button-title="'专业方向'" :width="'300px'" v-if="pathParams.name !== 'application'">
+          <filterInputPopover :button-title="'专业方向'" :width="'400px'" v-if="pathParams.name !== 'application'">
             <template #popover-content>
-              <el-checkbox-group v-model="searchForm.courseCategoryId">
-                <el-checkbox v-for="item in courseCategoryOptions" :key="item.id" :label="item">{{ item.chineseName }}</el-checkbox>
-              </el-checkbox-group>
+              <el-cascader-panel
+                multiple
+                v-model="searchForm.courseCategoryId"
+                :props="defaultProps"
+                :options="treeData"
+              />
             </template>
           </filterInputPopover>
 
@@ -135,7 +145,7 @@ import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 import serviceGood from '@/views/customerViews/components/serviceGoods/serviceGood.vue'
-import { courseGetCourseCategoriesByLevel } from '@/api'
+import { courseGetCourseCategoriesByLevel, universityGetAllCourseCategories } from '@/api'
 import { responseUnwrapper, developingNow } from '@/utils'
 import { useRouter } from 'vue-router'
 import type { CourseCategory } from '@/model'
@@ -201,8 +211,8 @@ const reloadTags = (newVal: typeof searchForm.value) => {
       value: e,
     })
   })
-  newVal.courseCategoryId.forEach((e: CourseCategory) => {
-    const tagName = e.chineseName + '申请'
+  newVal.courseCategoryId.forEach((e) => {
+    const tagName = getAbilityName(e) + '专业方向'
     searchTags.value.push({
       tagName,
       type: 'courseCategoryId',
@@ -264,8 +274,9 @@ const reloadTags = (newVal: typeof searchForm.value) => {
   const payload = {
     businessType,
     ...searchForm.value,
-    courseCategoryId: searchForm.value.courseCategoryId.map((e: CourseCategory) => e.id),
+    courseCategoryId: searchForm.value.courseCategoryId.map((e: string[]) => e[1]),
   }
+  console.log(payload);
   loadData(payload)
 
 }
@@ -277,6 +288,24 @@ courseGetCourseCategoriesByLevel(1).then(res => {
     courseCategoryOptions.value = data
   }
 })
+const defaultProps = {
+  label: 'chineseName',
+  children: 'children',
+  multiple: true,
+  value: 'id'
+}
+// 最多两级目录
+const getAbilityName = (id: string[]) => {
+  const parent = treeData.value.find((item) => item.id === id[0])
+  if (parent) {
+    const child = parent.children.find((item) => item.id === id[1])
+    if (child) {
+      return `${parent.chineseName} > ${child.chineseName}`
+    } else {
+      return parent.chineseName
+    }
+  }
+}
 
 const handleCloseTag = (tag: TagType) => {
   searchTags.value.splice(searchTags.value.indexOf(tag), 1)
@@ -303,6 +332,15 @@ const handleCloseTag = (tag: TagType) => {
       break
   }
 }
+
+// 专业能力多选框
+const treeData = ref<CourseCategory[]>([])
+universityGetAllCourseCategories().then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    treeData.value = data
+  }
+})
 
 const countryList = ['英国', '美国', '澳大利亚', '加拿大', '新西兰', '中国/中国香港', '新加坡', '马来西亚']
 const countryTimezoneList = ['中国/中国香港/新加坡', '英国', '美国', '澳大利亚', '加拿大', '马来西亚']

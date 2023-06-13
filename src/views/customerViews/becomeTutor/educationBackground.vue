@@ -367,7 +367,7 @@ const getAbilityName = (id: string[]) => {
 }
 const handleChangeAbilities = () => {
   if (educationBackground.abilities.length > 8) {
-    ElMessage.error('最多只能选择10个专业能力')
+    ElMessage.error('最多只能选择8个专业能力')
     educationBackground.abilities = educationBackground.abilities.slice(0, 8)
   }
 }

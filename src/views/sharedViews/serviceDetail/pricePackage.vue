@@ -29,26 +29,11 @@
               <div>
                 <el-collapse v-model="activeCollapse">
                   <el-collapse-item apse-item title="服务包括" name="1">
-                    <p
-                      v-for="key in businessTypeExtraFieldsMap[businessType]"
-                      :key="key"
-                      :class="activateExtraFieldClass(item[key as keyof SingleServicePricePackage])"
-                    >
-                      <template
-                        v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) !== -1 && Number(item[key as keyof SingleServicePricePackage]) > 0"
-                      >
-                        <el-icon><Check /></el-icon>
-                        <span class="extra-field">
-                          {{ item[key as keyof SingleServicePricePackage] }}
-                          {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
-                        </span>
-                      </template>
-                      <template v-else-if="EXTRA_FIELD_IN_NUMBER.indexOf(key) === -1 && activateExtraFieldClass(item[key as keyof SingleServicePricePackage]) === 'active-extra-field'">
-                        <el-icon><Check /></el-icon>
-                        <span class="extra-field">
-                          {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
-                        </span>
-                      </template>
+                    <p v-for="key in renderPricePackageExtraFields(item)" :key="key" class="active-extra-field">
+                      <el-icon><Check /></el-icon>
+                      <span class="extra-field">
+                        {{ key }}
+                      </span>
                     </p>
                   </el-collapse-item>
                 </el-collapse>
@@ -80,13 +65,6 @@ import type {
   PricePackageExtraFields
 } from '@/model'
 import { currencyStrFormat } from '@/utils'
-import {
-  PRICE_PACKAGE_EXTRA_FIELD_MAP,
-  EXTRA_FIELD_IN_NUMBER,
-  APPLICATION_EXTRA_FIELDS,
-  TUTORIAL_EXTRA_FIELDS,
-  HOMEWORK_EXTRA_FIELDS
-} from '@/constants'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
 
@@ -107,16 +85,6 @@ const props = defineProps({
     required: true
   }
 })
-
-const businessTypeExtraFieldsMap = {
-  留学申请: APPLICATION_EXTRA_FIELDS,
-  课程辅导: TUTORIAL_EXTRA_FIELDS,
-  作业辅导: HOMEWORK_EXTRA_FIELDS
-}
-
-const activateExtraFieldClass = (value: any) => {
-  return value && value !== false && value !== 0 ? 'active-extra-field' : 'inactive-extra-field'
-}
 
 const activeCollapse = ref<string[]>(['1'])
 
@@ -143,6 +111,73 @@ const handleContact = () => {
     } else {
       loginStore.setShowLoginDialog(true)
     }
+  }
+}
+
+// 右侧 price package 的渲染 extra fields
+let renderPricePackageExtraFields: (item: SingleServicePricePackage) => string[]
+switch (props.businessType) {
+  case '留学申请':
+    renderPricePackageExtraFields = (item: SingleServicePricePackage & PricePackageExtraFields) => {
+      const res = []
+      if (item.country?.length ?? 0 > 0) {
+        res.push('可申请国家: ' + item.country!.join(', '))
+      }
+      if (item.degree?.length ?? 0 > 0) {
+        res.push('可申请学位: ' + item.degree!.join(', '))
+      }
+      if (item.includingDraft) {
+        res.push('提供初稿')
+      }
+      if (item.personalStatementCount ?? 0 > 0) {
+        res.push(`${item.personalStatementCount!} 篇 Personal Statement`)
+      }
+      if (item.recommendLetterCount ?? 0 > 0) {
+        res.push(`${item.recommendLetterCount!} 封推荐信`)
+      }
+      if (item.researchProposalCount ?? 0 > 0) {
+        res.push(`${item.researchProposalCount!} 篇 Research Proposal`)
+      }
+      if (item.resumeCount ?? 0 > 0) {
+        res.push(`${item.resumeCount!} 份 CV/Resume`)
+      }
+      return res
+    }
+    break
+  case '课程辅导':
+    renderPricePackageExtraFields = (item: SingleServicePricePackage & PricePackageExtraFields) => {
+      const res = []
+      if (item.lessonCount ?? 0 > 0) {
+        res.push(`${item.lessonCount!} 小时课程辅导`)
+      }
+      if (item.includingPlayback) {
+        res.push('提供课程回放')
+      }
+      if (item.isFreeAnswer) {
+        res.push(`免费答疑`)
+      }
+      if (item.isCustomize) {
+        res.push('定制化备课')
+      }
+      if (item.isExplainQuestion) {
+        res.push('可以讲解习题')
+      }
+      return res
+    }
+    break
+  case '作业辅导':
+  renderPricePackageExtraFields = (item: SingleServicePricePackage & PricePackageExtraFields) => {
+    const res = []
+    if (item.homeworkCount ?? 0 > 0) {
+      res.push(`${item.homeworkCount!} 份作业辅导`)
+    }
+    if (item.includingOriginal) {
+      res.push('提供原稿')
+    }
+    if (item.includingTutorial) {
+      res.push('提供讲解')
+    }
+    return res
   }
 }
 </script>

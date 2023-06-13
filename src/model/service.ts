@@ -29,7 +29,7 @@ export interface PricePackageExtraFields {
   includingDraft?: boolean // 是否提供初稿
   revisionTimes?: number // 提供修改次数
   country?: string[]
-  degree?: string
+  degree?: string[]
   // 作业辅导相关的字段
   homeworkCount?: number
   includingOriginal?: boolean // 是否提供原稿
