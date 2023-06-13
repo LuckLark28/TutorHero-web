@@ -167,3 +167,10 @@ export function tutorGetTutorStatistics(
     params: { tutorId }
   })
 }
+
+export function tutorGetInvited(invitationCode: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/user/tutor/invite',
+    params: { invitationCode }
+  })
+}

@@ -158,3 +158,23 @@ export function userGetPublicInfos(userIds: string[]): Promise<ResponseWrapper<U
     }
   })
 }
+
+/**
+ * 获得用户的邀请码
+ * @param userId
+ * @returns 邀请码
+ */
+export function userGetInviteCode(): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/user/invitation-code',
+  })
+}
+
+export function userGetInvited(invitationCode: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/user/invite',
+    params: {
+      invitationCode
+    }
+  })
+}

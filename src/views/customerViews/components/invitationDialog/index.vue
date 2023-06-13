@@ -23,7 +23,7 @@
         <el-card>
           <h2>专属邀请码</h2>
           <h4>朋友输入邀请码完成注册，即算邀请成功</h4>
-          <h1 class="invitation-code">{{ code.substring(0, 4) + ' ' + code.substring(4, 8) }}</h1>
+          <h1 class="invitation-code">{{ code }}</h1>
           <el-button type="primary" size="large" @click="copyCode">复制邀请码</el-button>
         </el-card>
         <el-card>
@@ -39,12 +39,16 @@
       <h3 class="subtitle">
         同时您可以在 <el-link type="primary">我的优惠券</el-link> 中查看优惠券
       </h3>
+      <h3 class="subtitle">被他人邀请？<el-button link type="primary" @click="handleEnterCode">填写他的邀请码</el-button></h3>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { userGetInviteCode, userGetInvited } from '@/api'
+import { responseUnwrapper } from '@/utils'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const emits = defineEmits(['closeDialog'])
 
@@ -52,8 +56,15 @@ const handleCloseDialog = () => {
   emits('closeDialog')
 }
 
-const link = ref('www.tutorhero.top/s2/shfswfus')
-const code = ref('12345678')
+const link = ref('')
+const code = ref('')
+userGetInviteCode().then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    code.value = data
+    link.value = `www.tutorhero.top/s2/${data}`
+  }
+})
 
 const copyLink = () => {
   navigator.clipboard.writeText(link.value)
@@ -61,6 +72,27 @@ const copyLink = () => {
 
 const copyCode = () => {
   navigator.clipboard.writeText(code.value)
+}
+
+const handleEnterCode = () => {
+  ElMessageBox.prompt('请输入邀请码', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    // inputPattern: /\d{6}/,
+    inputPattern: /^[a-zA-Z0-9]{12}$/,
+    inputErrorMessage: '邀请码格式不正确'
+  }).then(({ value }) => {
+    if (value === code.value) {
+      ElMessage.error('不能填写自己的邀请码')
+      return
+    }
+    userGetInvited(value).then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success('成功绑定邀请关系！')
+      }
+    })
+  }).catch(() => { })
 }
 </script>
 
