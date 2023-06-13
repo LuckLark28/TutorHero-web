@@ -1,4 +1,5 @@
 import type {
+  PageWrapper,
   ResponseWrapper,
   Service,
   ServiceBasicInfo,
@@ -103,9 +104,10 @@ export function serviceOnSaleGoods(serviceGoodsId: string): Promise<ResponseWrap
 /**
  * 拿到用户的首页推荐商品
  */
-export function serviceGetHomeRecommendedService(): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
+export function serviceGetHomeRecommendedService(businessType: string): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
   return httpRequest.get({
-    url: '/service/ua/home-recommend'
+    url: '/service/ua/home-recommend',
+    params: { businessType }
   })
 }
 
@@ -125,6 +127,17 @@ export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
       courseCategoryId,
       businessType
     }
+  })
+}
+
+export function serviceGetServicesPage(
+  pageNum: number,
+  pageSize: number,
+  payload: object
+): Promise<ResponseWrapper<PageWrapper<ServiceBasicInfo>>> {
+  return httpRequest.get({
+    url: '/service/ua/service-page',
+    params: { pageNum, pageSize, ...payload }
   })
 }
 

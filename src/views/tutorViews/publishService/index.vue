@@ -32,13 +32,13 @@ import price from './price.vue'
 import preview from './preview.vue'
 import { useRouter } from 'vue-router'
 import { serviceGetServiceGoods } from '@/api'
-import { useLoginStore, useServiceStore } from '@/store'
+import { useLoginStore, useCreateServiceStore } from '@/store'
 import { responseUnwrapper } from '@/utils'
 
 const router = useRouter()
 const serviceGoodsId = router.currentRoute.value.query.id as string
 
-const store = useServiceStore()
+const store = useCreateServiceStore()
 const loaded = ref(false)
 const userStore = useLoginStore()
 

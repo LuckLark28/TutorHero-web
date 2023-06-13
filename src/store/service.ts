@@ -1,78 +1,28 @@
-import type { ServiceBasicInfoForm } from '@/views/tutorViews/publishService/form'
-import type { SingleServicePricePackage } from '@/model'
+import type { ServiceBasicInfo } from '@/model'
 import { defineStore } from 'pinia'
-import type { ServiceDTO } from '@/api/service/dto'
+import { serviceGetServicesPage } from '@/api'
+import { responseUnwrapper } from '@/utils'
 
 export const useServiceStore = defineStore({
   id: 'service',
   state: () => ({
-    service: <ServiceDTO & { courseCategory: string }>{
-      title: '',
-      courseCategoryId: '',
-      courseCategory: '',
-      searchTags: [],
-      businessType: '',
-      pricePackage: {},
-      description: '',
-      images: []
-    },
-    serviceGoodsId: <string>''
+    services: <ServiceBasicInfo[]>[],
+    currentPage: 1,
+    pageSize: 12,
+    total: '0',
   }),
   getters: {
-    basicInfo(): ServiceBasicInfoForm {
-      const { title, courseCategoryId, courseCategory, searchTags, businessType } = this.service
-      return {
-        title,
-        courseCategoryId,
-        courseCategory,
-        searchTags,
-        businessType
-      }
-    },
-    pricePackage(): {
-      basic?: SingleServicePricePackage
-      standard?: SingleServicePricePackage
-      premium?: SingleServicePricePackage
-    } {
-      return {
-        basic: this.service.pricePackage.basic,
-        standard: this.service.pricePackage.standard,
-        premium: this.service.pricePackage.premium
-      }
-    },
-    description(): {
-      description: string
-      images: string[]
-    } {
-      return {
-        description: this.service.description,
-        images: this.service.images
-      }
-    }
   },
   actions: {
-    setBasicInfo(payload: ServiceBasicInfoForm) {
-      this.service.businessType = payload.businessType
-      this.service.courseCategoryId = payload.courseCategoryId
-      this.service.courseCategory = payload.courseCategory
-      this.service.searchTags = payload.searchTags
-      this.service.title = payload.title
+    async loadData(currentPage: number, payload: object) {
+      this.currentPage = currentPage
+      const res = await serviceGetServicesPage(this.currentPage, this.pageSize, payload)
+      console.log(res);
+      const data = responseUnwrapper(res)
+      if (data) {
+        this.services = data.list
+        this.total = data.total
+      }
     },
-    setPricePackage(payload: {
-      basic: SingleServicePricePackage
-      standard?: SingleServicePricePackage
-      premium?: SingleServicePricePackage
-    }) {
-      this.service.pricePackage.basic = payload.basic
-      this.service.pricePackage.standard = payload.standard
-      this.service.pricePackage.premium = payload.premium
-    },
-    setDescription(payload: { description: string; images: string[] }) {
-      this.service.description = payload.description
-      this.service.images = payload.images
-    },
-    setServiceGoodsId(payload: string) {
-      this.serviceGoodsId = payload
-    }
   }
 })

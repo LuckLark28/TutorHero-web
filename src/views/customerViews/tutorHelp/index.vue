@@ -25,16 +25,101 @@
           艺术作品集
         </el-card>
       </div> -->
-      <goodsPlainLayout
-        :courseCategoryId="randomCategories[index].id"
-        :services="categoryIdSeriveGoodsMap.get(randomCategories[index].id) || []"
-        v-for="(services, index) in randomCategories"
-        :key="index"
-      >
-        <template #header>
-          <h3>{{ randomCategories[index].chineseName }}</h3>
-        </template>
-      </goodsPlainLayout>
+      <div class="search-bar">
+        <el-space :size="40">
+          <filterInputPopover :button-title="'申请方向'" :width="'300px'" v-if="pathParams.name === 'application'">
+            <template #popover-content>
+              <h3 class="popover-subtitle">申请国家</h3>
+              <el-checkbox-group v-model="searchForm.applicationCountry">
+                <el-checkbox v-for="item in countryList" :key="item" :label="item" />
+              </el-checkbox-group>
+              <el-divider style="margin: 10px 0;" />
+              <h3 class="popover-subtitle">专业方向</h3>
+              <el-checkbox-group v-model="searchForm.courseCategoryId">
+                <el-checkbox v-for="item in courseCategoryOptions" :key="item.id" :label="item">{{ item.chineseName }}</el-checkbox>
+              </el-checkbox-group>
+            </template>
+          </filterInputPopover>
+          <filterInputPopover :button-title="'专业方向'" :width="'300px'" v-if="pathParams.name !== 'application'">
+            <template #popover-content>
+              <el-checkbox-group v-model="searchForm.courseCategoryId">
+                <el-checkbox v-for="item in courseCategoryOptions" :key="item.id" :label="item">{{ item.chineseName }}</el-checkbox>
+              </el-checkbox-group>
+            </template>
+          </filterInputPopover>
+
+          <!-- <filterInputPopover :button-title="'Tutor'" :width="'300px'">
+            <template #popover-content>
+              <h3 class="popover-subtitle">TutorHero 等级</h3>
+              <el-checkbox-group v-model="searchForm.tutorLevel">
+                <el-checkbox v-for="item in ['金牌tutor', '银牌tutor', '铜牌tutor']" :key="item" :label="item" />
+              </el-checkbox-group>
+              <h3 class="popover-subtitle">语言能力</h3>
+              <el-checkbox-group v-model="searchForm.languages">
+                <el-checkbox v-for="item in langeageOptions" :key="item" :label="item" />
+              </el-checkbox-group>
+              <el-divider style="margin: 10px 0;" />
+              <h3 class="popover-subtitle">所在国家/时区</h3>
+              <el-checkbox-group v-model="searchForm.tutorCountry">
+                <el-checkbox v-for="item in countryTimezoneList" :key="item" :label="item" />
+              </el-checkbox-group>
+            </template>
+          </filterInputPopover> -->
+          <filterInputPopover :button-title="'预算'" :width="'250px'">
+            <template #popover-content>
+              <el-row :gutter="10">
+                <el-col :span="12">
+                  <h4 class="popover-subtitle">最少: </h4>
+                  <el-input placeholder="任意值" v-model="searchForm.budgetFrom">
+                    <template #prefix>
+                      <span>¥ </span>
+                    </template>
+                  </el-input>
+                </el-col>
+                <el-col :span="12">
+                  <h4 class="popover-subtitle">最多: </h4>
+                  <el-input placeholder="任意值" v-model="searchForm.budgetTo">
+                    <template #prefix><span>¥ </span></template>
+                  </el-input>
+                </el-col>
+              </el-row>
+            </template>
+          </filterInputPopover>
+          <filterInputPopover :popover-title="'交付时间'" :button-title="'交付时间'">
+            <template #popover-content>
+              <el-radio-group v-model="searchForm.deliveryTime">
+                <el-radio :label="1">24小时内</el-radio>
+                <el-radio :label="3">3天内</el-radio>
+                <el-radio :label="7">7天内</el-radio>
+                <el-radio :label="0">任意时间</el-radio>
+              </el-radio-group>
+            </template>
+          </filterInputPopover>
+        </el-space>
+        <div style="margin-top: 10px;">
+          <el-tag size="large" type="info" style="margin-right: 8px;" v-for="(item, index) in searchTags" :key="index" closable @close="handleCloseTag(item)">{{ item.tagName }}</el-tag>
+        </div>
+      </div>
+      <div class="service-goods" v-loading="dataLoading" v-if="services.length > 0">
+        <serviceGood
+          v-for="(item, index) in services"
+          :key="index"
+          :serviceGood="item"
+          style="margin: 1rem 0"
+        />
+      </div>
+      <el-empty v-else description="暂无数据，换个搜索条件看看吧～" />
+      <div style="display: flex; justify-content: end;">
+        <el-pagination
+          background
+          layout="total, prev, pager, next, jumper"
+          :total="Number(total)"
+          v-model:current-page="currentPage"
+          :page-size="20"
+          @current-change="loadData"
+          class="pagination"
+        />
+      </div>
     </div>
     <globalFullBanner />
     <globalFooter />
@@ -43,55 +128,185 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import filterInputPopover from '@/views/customerViews/components/filterInputPopover.vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
-import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/goodsPlainLayout.vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
-import {
-  courseGetCourseCategoriesByLevel,
-  serviceGetRecommendedServiceByCourseCategoryAndBusinessType
-} from '@/api'
-import { responseUnwrapper, getRandomArr, developingNow } from '@/utils'
+import serviceGood from '@/views/customerViews/components/serviceGoods/serviceGood.vue'
+import { courseGetCourseCategoriesByLevel } from '@/api'
+import { responseUnwrapper, developingNow } from '@/utils'
 import { useRouter } from 'vue-router'
-import type { ServiceBasicInfo, CourseCategory } from '@/model'
+import type { CourseCategory } from '@/model'
+import { ElMessage } from 'element-plus'
+import lodash from 'lodash'
+import { useServiceStore } from '@/store'
+import { storeToRefs } from 'pinia'
+
+const serviceStore = useServiceStore()
+const { services, currentPage, total } = storeToRefs(serviceStore)
 
 const router = useRouter()
 const pathParams = router.currentRoute.value
 
+const businessType = pathParams.meta.businessType as number
 const title = ref<string>(pathParams.meta.title as string)
 const subTitle = ref<string>(pathParams.meta.subTitle as string)
 
-const randomCategories = ref<CourseCategory[]>([])
-const categoryIdSeriveGoodsMap = ref(new Map())
-courseGetCourseCategoriesByLevel(1).then((res) => {
-  const data = responseUnwrapper(res)
-  console.log(data)
+const searchForm = ref({
+  applicationCountry: [],
+  courseCategoryId: [],
+  tutorLevel: [],
+  languages: [],
+  tutorCountry: [],
+  budgetFrom: '',
+  budgetTo: '',
+  deliveryTime: 0,
+})
 
-  if (data) {
-    randomCategories.value = getRandomArr(data, 3)
-    const randomCategoryIds = randomCategories.value.map((e) => e.id)
-    randomCategoryIds.forEach((element) => {
-      serviceGetRecommendedServiceByCourseCategoryAndBusinessType(element, title.value).then(
-        (res) => {
-          const serviceGoodsData = res.data
-          console.log(res.data)
+const loadData = (query?: object) => {
+  serviceStore.loadData(currentPage.value, query || {}).then(() => {
+    dataLoading.value = false
+  })
+}
 
-          // 由于是用 course category id 去拿 service，所以 service goods 里面没有带 course category 的中文名字
-          // 所以需要把 course category id 对应的中文名字加到 service 里面
-          const courseCategory = randomCategories.value.filter((e) => e.id === element)[0]
-          serviceGoodsData.forEach((element: ServiceBasicInfo) => {
-            element.courseCategoryChineseName = courseCategory.chineseName
-          })
-          categoryIdSeriveGoodsMap.value.set(element, res.data as ServiceBasicInfo[])
-        }
-      )
-    })
-  }
+loadData({
+  businessType,
 })
 
 const showPostDemandDialog = ref(false)
+
+interface TagType {
+  tagName: string
+  type: string
+  value: any
+}
+const searchTags = ref<TagType[]>([])
+const dataLoading = ref(false)
+watch(searchForm.value, (newVal) => {
+  dataLoading.value = true
+  lodash.debounce(() => {
+    reloadTags(newVal)
+  }, 500)()
+})
+
+const reloadTags = (newVal: typeof searchForm.value) => {
+  searchTags.value = []
+  newVal.applicationCountry.forEach(e => {
+    const tagName = e + '申请'
+    searchTags.value.push({
+      tagName,
+      type: 'applicationCountry',
+      value: e,
+    })
+  })
+  newVal.courseCategoryId.forEach((e: CourseCategory) => {
+    const tagName = e.chineseName + '申请'
+    searchTags.value.push({
+      tagName,
+      type: 'courseCategoryId',
+      value: e,
+    })
+  })
+  newVal.languages.forEach(e => {
+    searchTags.value.push(e)
+  })
+  newVal.tutorCountry.forEach(e => {
+    const tagName = '时区: ' + e
+    searchTags.value.push({
+      tagName,
+      type: 'tutorCountry',
+      value: e,
+    })
+  })
+
+  if (newVal.deliveryTime !== 0) {
+    const tagName = (newVal.deliveryTime === 1 ? '24 小时' : newVal.deliveryTime + ' 天') + '交付'
+    searchTags.value.push({
+      tagName,
+      type: 'deliveryTime',
+      value: newVal.deliveryTime,
+    })
+  }
+
+  if (newVal.budgetFrom !== '' && newVal.budgetTo !== '') {
+    if (Number(newVal.budgetFrom) >= Number(newVal.budgetTo)) {
+      newVal.budgetTo = ''
+      ElMessage.error('最少金额不能大于最多金额')
+      return
+    } else {
+      searchTags.value.push({
+        tagName: '预算最少: ' + newVal.budgetFrom,
+        type: 'budgetFrom',
+        value: newVal.budgetFrom,
+      })
+      searchTags.value.push({
+        tagName: '预算最多: ' + newVal.budgetTo,
+        type: 'budgetTo',
+        value: newVal.budgetTo,
+      })
+    }
+  } else if (newVal.budgetFrom !== '') {
+    searchTags.value.push({
+      tagName: '预算最少: ' + newVal.budgetFrom,
+      type: 'budgetFrom',
+      value: newVal.budgetFrom,
+    })
+  } else if (newVal.budgetTo !== '') {
+    searchTags.value.push({
+      tagName: '预算最多: ' + newVal.budgetTo,
+      type: 'budgetTo',
+      value: newVal.budgetTo,
+    })
+  }
+
+  const payload = {
+    businessType,
+    ...searchForm.value,
+    courseCategoryId: searchForm.value.courseCategoryId.map((e: CourseCategory) => e.id),
+  }
+  loadData(payload)
+
+}
+
+const courseCategoryOptions = ref<CourseCategory[]>([])
+courseGetCourseCategoriesByLevel(1).then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    courseCategoryOptions.value = data
+  }
+})
+
+const handleCloseTag = (tag: TagType) => {
+  searchTags.value.splice(searchTags.value.indexOf(tag), 1)
+  switch (tag.type) {
+    case 'applicationCountry':
+      searchForm.value.applicationCountry = searchForm.value.applicationCountry.filter(e => e !== tag.value)
+      break
+    case 'courseCategoryId':
+      searchForm.value.courseCategoryId = searchForm.value.courseCategoryId.filter(e => e !== tag.value)
+      break
+    case 'tutorCountry':
+      searchForm.value.tutorCountry = searchForm.value.tutorCountry.filter(e => e !== tag.value)
+      break
+    case 'deliveryTime':
+      searchForm.value.deliveryTime = 0
+      break
+    case 'budgetFrom':
+      searchForm.value.budgetFrom = ''
+      break
+    case 'budgetTo':
+      searchForm.value.budgetTo = ''
+      break
+    default:
+      break
+  }
+}
+
+const countryList = ['英国', '美国', '澳大利亚', '加拿大', '新西兰', '中国/中国香港', '新加坡', '马来西亚']
+const countryTimezoneList = ['中国/中国香港/新加坡', '英国', '美国', '澳大利亚', '加拿大', '马来西亚']
+const langeageOptions = ['中文', '英语', '德语', '法语', '西班牙语', '意大利语', '日语', '韩语', '俄语', '其他语言']
 </script>
 
 <style scoped lang="less">
@@ -123,10 +338,10 @@ const showPostDemandDialog = ref(false)
     margin-top: 2rem;
   }
 }
-
-.category-card {
-  width: 12rem;
-  height: 6rem;
-  cursor: pointer;
+.search-bar {
+  margin: 1rem 0;
+  .popover-subtitle {
+    margin: 5px 0;
+  }
 }
 </style>

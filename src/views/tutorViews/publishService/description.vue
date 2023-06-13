@@ -39,7 +39,7 @@
 <script setup lang="ts">
 import { ref, toRaw } from 'vue'
 import richTextEditor from '@/components/richTextEditor.vue'
-import { useServiceStore } from '@/store'
+import { useCreateServiceStore } from '@/store'
 import type { ServiceDTO } from '@/api/service/dto'
 import { ElMessage, type UploadFile } from 'element-plus'
 import { serviceSaveServiceGoods, ossDeleteFiles } from '@/api'
@@ -47,12 +47,12 @@ import { responseUnwrapper } from '@/utils'
 import imageCropperUpload from '@/components/imageCropperUpload.vue'
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
-const serviceStore = useServiceStore()
+const createServiceStore = useCreateServiceStore()
 
 const toRemoveUrls: string[] = []
 const handleImageDelete = (uploadFile: UploadFile) => {
   if (uploadFile.url) {
-    if (serviceStore.serviceGoodsId) {
+    if (createServiceStore.serviceGoodsId) {
       const fileName = uploadFile.url.replace(import.meta.env.VITE_APP_OSS_URL, '')
       if (fileName) {
         toRemoveUrls.push(fileName)
@@ -64,9 +64,9 @@ const handleImageDelete = (uploadFile: UploadFile) => {
   }
 }
 
-const images = ref([...serviceStore.description.images])
+const images = ref([...createServiceStore.description.images])
 const rickTextEditorRef = ref()
-const description = ref(serviceStore.description.description)
+const description = ref(createServiceStore.description.description)
 const save = () => {
   if (description.value === '') {
     ElMessage.warning('请填写商品详情')
@@ -79,12 +79,12 @@ const save = () => {
     ElMessage.warning('请上传商品主图')
     return
   }
-  serviceStore.setDescription({
+  createServiceStore.setDescription({
     description: description.value,
     images: images.value
   })
-  const { title, courseCategoryId, searchTags, businessType } = serviceStore.basicInfo
-  const servicePricePackage = serviceStore.pricePackage
+  const { title, courseCategoryId, searchTags, businessType } = createServiceStore.basicInfo
+  const servicePricePackage = createServiceStore.pricePackage
   const payload: ServiceDTO = {
     title: title,
     courseCategoryId: courseCategoryId,
@@ -95,9 +95,9 @@ const save = () => {
     images: images.value
   }
   // 查看是不是修改
-  if (serviceStore.serviceGoodsId) {
+  if (createServiceStore.serviceGoodsId) {
     // 修改
-    payload.id = serviceStore.serviceGoodsId
+    payload.id = createServiceStore.serviceGoodsId
     console.log(payload)
     serviceSaveServiceGoods(payload).then((res) => {
       const serviceGoodsId = responseUnwrapper(res)
@@ -114,7 +114,7 @@ const save = () => {
     serviceSaveServiceGoods(payload).then((res) => {
       const serviceGoodsId = responseUnwrapper(res)
       if (serviceGoodsId) {
-        serviceStore.setServiceGoodsId(serviceGoodsId)
+        createServiceStore.setServiceGoodsId(serviceGoodsId)
         emits('handleNextStep', 3)
       }
     })

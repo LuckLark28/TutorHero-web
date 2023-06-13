@@ -136,7 +136,7 @@
 
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
-import { useServiceStore } from '@/store'
+import { useCreateServiceStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import type { ServicePricePakcages } from '@/model/service'
 import priceColumn from './components/priceColumn.vue'
@@ -159,8 +159,8 @@ const props = defineProps({
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
 
-const serviceStore = useServiceStore()
-const { basicInfo, pricePackage } = storeToRefs(serviceStore)
+const createsServiceStore = useCreateServiceStore()
+const { basicInfo, pricePackage } = storeToRefs(createsServiceStore)
 
 const isMorePackage = ref(props.onlyView)
 if (pricePackage.value.standard != undefined) {
@@ -188,7 +188,7 @@ const saveAndNextStep = () => {
         }
         console.log(payload)
 
-        serviceStore.setPricePackage(payload)
+        createsServiceStore.setPricePackage(payload)
         emits('hasChanged', false)
         emits('handleNextStep', 2)
       }
@@ -199,7 +199,7 @@ const saveAndNextStep = () => {
       .then((valid: boolean) => {
         if (valid) {
           const payload = { basic: basicRef.value.form }
-          serviceStore.setPricePackage(payload)
+          createsServiceStore.setPricePackage(payload)
           emits('hasChanged', false)
           emits('handleNextStep', 2)
         }

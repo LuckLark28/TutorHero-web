@@ -11,7 +11,7 @@
         <el-select
           v-model="form.businessType"
           size="large"
-          :disabled="serviceStore.serviceGoodsId != ''"
+          :disabled="createsServiceStore.serviceGoodsId != ''"
         >
           <el-option :label="item" :value="item" v-for="item in businessTypeOptions" :key="item" />
         </el-select>
@@ -116,14 +116,14 @@ import { tutorGetAbilities } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { CourseCategory } from '@/model'
 import type { ServiceBasicInfoForm } from './form'
-import { useLoginStore, useServiceStore } from '@/store'
+import { useLoginStore, useCreateServiceStore } from '@/store'
 
 const emits = defineEmits(['handleNextStep', 'hasChanged'])
-const serviceStore = useServiceStore()
+const createsServiceStore = useCreateServiceStore()
 
 const formRef = ref<FormInstance>()
 const form = ref<ServiceBasicInfoForm>({
-  ...serviceStore.basicInfo
+  ...createsServiceStore.basicInfo
 })
 const formRules = ref<FormRules>({
   title: [{ required: true, min: 10, max: 50, message: '请输入标题,最少10个字', trigger: 'blur' }],
@@ -215,7 +215,7 @@ const save = (formEl: FormInstance | undefined) => {
           (item) => item.chineseName === form.value.courseCategory
         )[0].id
       }
-      serviceStore.setBasicInfo(payload)
+      createsServiceStore.setBasicInfo(payload)
       emits('hasChanged', false)
       emits('handleNextStep', 1)
     } else {

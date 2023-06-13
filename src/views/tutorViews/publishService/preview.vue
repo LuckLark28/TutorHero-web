@@ -10,15 +10,15 @@
 </template>
 
 <script setup lang="ts">
-import { useServiceStore } from '@/store'
+import { useCreateServiceStore } from '@/store'
 import { servicePublishGoods } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { ElMessage } from 'element-plus'
 
-const serviceStore = useServiceStore()
+const createServiceStore = useCreateServiceStore()
 
 const publishService = () => {
-  servicePublishGoods(serviceStore.serviceGoodsId).then((res) => {
+  servicePublishGoods(createServiceStore.serviceGoodsId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       ElMessage.success('启动上架成功, 等待审核！')

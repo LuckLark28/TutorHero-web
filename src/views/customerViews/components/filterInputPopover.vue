@@ -2,10 +2,10 @@
   <div class="wrapper">
     <el-popover
       trigger="click"
-      :title="popoverTitle"
       placement="bottom-start"
       @before-enter="toggleClick"
       @before-leave="toggleClick"
+      :width="width"
     >
       <template #reference>
         <el-button size="large" class="search-bar-item" ref="buttonRef">
@@ -20,43 +20,38 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 
-export default defineComponent({
-  name: 'filterInputPopover',
-  props: {
-    popoverTitle: {
-      type: String,
-      required: true
-    },
-    buttonTitle: {
-      type: String,
-      required: true
-    }
+defineProps({
+  // popoverTitle: {
+  //   type: String,
+  //   required: true
+  // },
+  buttonTitle: {
+    type: String,
+    required: true
   },
-  setup() {
-    const buttonRef = ref()
-
-    const status = ref(false)
-
-    const toggleClick = () => {
-      status.value = !status.value
-
-      if (!status.value) {
-        buttonRef.value.ref.blur()
-        buttonRef.value.ref.style.setProperty('--hover-background', '#FFF')
-      } else {
-        buttonRef.value.ref.style.setProperty('--hover-background', '#ecf5ff')
-      }
-    }
-    return {
-      buttonRef,
-      status,
-      toggleClick
-    }
+  width: {
+    type: String,
+    default: '150px',
   }
 })
+
+const buttonRef = ref()
+
+const status = ref(false)
+
+const toggleClick = () => {
+  status.value = !status.value
+
+  if (!status.value) {
+    buttonRef.value.ref.blur()
+    buttonRef.value.ref.style.setProperty('--hover-background', '#FFF')
+  } else {
+    buttonRef.value.ref.style.setProperty('--hover-background', '#ecf5ff')
+  }
+}
 </script>
 
 <style scoped lang="less">

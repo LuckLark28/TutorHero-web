@@ -4,83 +4,60 @@
 
     <welcomeBanner @openPostDemandDialog="showPostDemandDialog = true" />
 
-    <goodsCardLayout class="block-in-main" :services="services">
-      <template #header>
-        <div style="display: flex; justify-content: space-between">
-          <div style="display: flex; align-items: center">
-            <el-button
-              link
-              style="font-size: 1.8rem"
-              type="primary"
-              @click="$router.push('/application')"
-            >
-              留学申请
-            </el-button>
-            <!-- <span>不会写？学长学姐帮你写！</span> -->
-          </div>
-          <textActionButton
-            style="font-size: 1.2rem"
-            type="primary"
-            :underline="false"
-            @click="$router.push('/application')"
-          >
-            查看更多
-          </textActionButton>
-        </div>
-      </template>
-    </goodsCardLayout>
+    <template v-for="(homeService, index) in homeServices" :key="index">
 
-    <goodsPlainLayout class="block-in-main" :services="services">
-      <template #header>
-        <div style="display: flex; justify-content: space-between">
-          <div style="display: flex; align-items: center">
-            <el-button
-              link
-              style="font-size: 1.8rem"
+      <goodsCardLayout v-if="index % 2 === 0" class="block-in-main" :services="homeService.services">
+        <template #header>
+          <div style="display: flex; justify-content: space-between">
+            <div style="display: flex; align-items: center">
+              <el-button
+                link
+                style="font-size: 1.8rem"
+                type="primary"
+                @click="$router.push(homeService.seeMorePath)"
+              >
+                {{ homeService.title }}
+              </el-button>
+              <!-- <span>不会写？学长学姐帮你写！</span> -->
+            </div>
+            <textActionButton
+              style="font-size: 1.2rem"
               type="primary"
-              @click="$router.push('/homework')"
+              :underline="false"
+              @click="$router.push(homeService.seeMorePath)"
             >
-              作业辅导
-            </el-button>
-            <!-- <span>搞不定？TutorHero 来帮忙！</span> -->
+              查看更多
+            </textActionButton>
           </div>
-          <textActionButton
-            style="font-size: 1.2rem"
-            type="primary"
-            :underline="false"
-            @click="$router.push('/homework')"
-          >
-            查看更多
-          </textActionButton>
-        </div>
-      </template>
-    </goodsPlainLayout>
+        </template>
+      </goodsCardLayout>
 
-    <goodsCardLayout class="block-in-main" :title="'海外课程辅导'" :services="services">
-      <template #header>
-        <div style="display: flex; justify-content: space-between">
-          <div style="display: flex; align-items: center">
-            <el-button
-              link
-              style="font-size: 1.8rem"
+      <goodsPlainLayout  v-if="index % 2 === 1" class="block-in-main" :services="homeService.services">
+        <template #header>
+          <div style="display: flex; justify-content: space-between">
+            <div style="display: flex; align-items: center">
+              <el-button
+                link
+                style="font-size: 1.8rem"
+                type="primary"
+                @click="$router.push(homeService.seeMorePath)"
+              >
+                {{ homeService.title }}
+              </el-button>
+              <!-- <span>搞不定？TutorHero 来帮忙！</span> -->
+            </div>
+            <textActionButton
+              style="font-size: 1.2rem"
               type="primary"
-              @click="$router.push('/tutorial')"
+              :underline="false"
+              @click="$router.push(homeService.seeMorePath)"
             >
-              课程辅导
-            </el-button>
-            <!-- <span>学不懂？不存在的！</span> -->
+              查看更多
+            </textActionButton>
           </div>
-          <textActionButton
-            style="font-size: 1.2rem"
-            type="primary"
-            :underline="false"
-            @click="$router.push('/tutorial')"
-          >
-            查看更多
-          </textActionButton>
-        </div>
-      </template>
-    </goodsCardLayout>
+        </template>
+      </goodsPlainLayout>
+    </template>
 
     <globalFullBanner />
 
@@ -105,16 +82,41 @@ import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper } from '@/utils'
 import textActionButton from '@/components/textActionButton.vue'
 
-const services = ref<ServiceBasicInfo[]>([])
+// const applicationServices = ref<ServiceBasicInfo[]>([])
 
 const showPostDemandDialog = ref(false)
 
-serviceGetHomeRecommendedService().then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    services.value = data.slice(0, 4)
-  }
+const homeServices = ref<{
+  title: string
+  seeMorePath: string
+  services: ServiceBasicInfo[]
+  businessType: string
+}[]>([{
+  title: '留学申请',
+  seeMorePath: '/application',
+  services: [],
+  businessType: '留学申请'
+}, {
+  title: '作业辅导',
+  seeMorePath: '/homework',
+  services: [],
+  businessType: '作业辅导'
+}, {
+  title: '课程辅导',
+  seeMorePath: '/tutorial',
+  services: [],
+  businessType: '课程辅导'
+}])
+
+homeServices.value.forEach(e => {
+  serviceGetHomeRecommendedService(e.businessType).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      e.services = data.slice(0, 4)
+    }
+  })
 })
+
 </script>
 
 <style scoped lang="less"></style>
