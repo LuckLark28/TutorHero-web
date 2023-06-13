@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       v-model="centerDialogVisible"
-      width="45%"
+      width="800px"
       top="16vh"
       center
       @close="handleCloseDialog"

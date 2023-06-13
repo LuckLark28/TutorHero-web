@@ -71,6 +71,9 @@ const props = defineProps({
   }
 })
 
+console.log(props.modelValue instanceof Array);
+
+
 const emits = defineEmits(['update:modelValue'])
 const renderImages = ref<UploadUserFile[]>([])
 

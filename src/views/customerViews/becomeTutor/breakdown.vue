@@ -4,7 +4,7 @@
       <el-container>
         <el-aside width="50%" style="height: 100%; margin: auto">
           <el-image
-            :src="getAssetsFile('becomeTutor/breakdown-banner.jpg')"
+            :src="getAssetsFile('becomeTutor/breakdown-banner.gif')"
             style="margin-right: 3rem"
           />
         </el-aside>
@@ -44,18 +44,18 @@ import { useRouter } from 'vue-router'
 
 const steps = [
   {
-    title: '注册',
-    description: '完善 tutor 个人资料，上传学历相关证明',
-    icon: 'edit'
-  },
-  {
     title: '了解平台规约',
-    description: '了解怎么样才能成为一个优秀的 tutor hero',
+    description: '熟悉平台所允许和不允许的行为，确保您总是在正确的轨道上',
     icon: 'document'
   },
   {
+    title: '完成您的 TutorHero 注册',
+    description: '完善您的个人资料，让您的简介更专业, 上传学历相关证明，让您的资质更真实',
+    icon: 'edit'
+  },
+  {
     title: '发布服务商品',
-    description: '根据您的能力和兴趣，发布对应的服务商品',
+    description: '为您提供的不同服务创建对应的商品，立即上架开启你的TutorHero之旅',
     icon: 'present'
   }
 ]

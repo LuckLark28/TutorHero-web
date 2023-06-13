@@ -16,22 +16,8 @@
       <el-button size="large" @click="handleLastStep">上一步</el-button>
       <el-button type="primary" size="large" @click="save"> 存为草稿 </el-button>
     </div>
-    <el-dialog v-model="dialogVisible" title="商品详情事例" width="700px" center>
-      <h2>服务流程:</h2>
-      <p>1. 首先我会跟您做一小时的头脑风暴，主要深度挖掘您的经历，背景等所有跟申请有关的材料</p>
-      <p>2. 然后我才会开始写您的个人陈述（Personal Statement）</p>
-      <p>3. 初稿完成后，会及时发给您，通过您的反馈我们会再次进行沟通，然后进行修改和完善</p>
-      <h2>服务优势</h2>
-      <p>1. 头脑风暴，根据您的个人经历，定制化撰写，不存在千篇一律的文书</p>
-      <p>2. 可以针对美国大学申请的要求和标准进行个性化定制</p>
-      <p>3. 提供独特的故事叙述和关键信息的突出，以增加申请的竞争力</p>
-      <h2>关于我自己</h2>
-      <ul>
-        <li>哥大商学院本科一等毕业</li>
-        <li>熟悉美本美硕申请</li>
-        <li>托福117，GRE337，英语语言堪比母语</li>
-        <li>曾帮助学生申请到UCSD、Cornell、Chicago等美国TOP30名校</li>
-      </ul>
+    <el-dialog v-model="dialogVisible" title="商品详情示例" width="700px" center>
+      <div v-html="descriptionDemo" />
     </el-dialog>
   </div>
 </template>
@@ -73,7 +59,6 @@ const save = () => {
     return
   } else if (rickTextEditorRef.value.editorPureText.length < 50) {
     ElMessage.warning('商品详情至少需要 50 字')
-    console.log(rickTextEditorRef.value.editorPureText.length)
     return
   } else if (images.value.length === 0) {
     ElMessage.warning('请上传商品主图')
@@ -126,6 +111,64 @@ const handleLastStep = () => {
 }
 
 const dialogVisible = ref(false)
+let descriptionDemo = ''
+switch (createServiceStore.basicInfo.businessType) {
+  case '留学申请':
+    descriptionDemo = `<h2>服务流程:</h2>
+      <p>1. 首先我会跟您做一小时的头脑风暴，主要深度挖掘您的经历，背景等所有跟申请有关的材料</p>
+      <p>2. 然后我才会开始写您的个人陈述（Personal Statement）</p>
+      <p>3. 初稿完成后，会及时发给您，通过您的反馈我们会再次进行沟通，然后进行修改和完善</p>
+      <h2>服务优势</h2>
+      <p>1. 头脑风暴，根据您的个人经历，定制化撰写，不存在千篇一律的文书</p>
+      <p>2. 可以针对美国大学申请的要求和标准进行个性化定制</p>
+      <p>3. 提供独特的故事叙述和关键信息的突出，以增加申请的竞争力</p>
+      <h2>关于我自己</h2>
+      <ul>
+        <li>哥大商学院本科 honor degree</li>
+        <li>熟悉美本美硕申请</li>
+        <li>托福117，GRE337，英语语言堪比母语</li>
+        <li>曾帮助学生申请到UCSD、Cornell、Chicago等美国TOP30名校</li>
+      </ul>`
+    break
+  case '课程辅导':
+    descriptionDemo = `<h2>服务流程:</h2>
+      <p>1. 成交之前确定需要辅导的课程大概内容以及大概的课时方案</p>
+      <p>2. 可以试听一小时，试听课不讲习题/作业，需要提前 2 - 3 天给我发需要讲的东西，我提前备课</p>
+      <p>3. 课程中我更注重交互，因为是一对一，我讲的时候不懂请一定要打断我，同时我也会给你不定时给你抛问题，看你有没有理解</p>
+      <p>4. 课后我可能会布置一些习题，需要在下一节课至少前 1 天给到我</p>
+      <p>5. 课后作业讲解，如果问题比较大，我会占用课时时间，如果是小问题，我简单回复就 pass 的话，不占用课时时间</p>
+      <h2>服务优势</h2>
+      <p>1. 100% 1 对 1 的定制化备课，你的课程内容我也会学（如果有内容我不熟悉）</p>
+      <p>2. 交互性强，确保你懂，再往下讲，而且会要求你有一定的举一反三</p>
+      <p>3. 如果包整个学期的某一个课程辅导，我可以附带讲解课程的作业和最后的 past paper</p>
+      <p>4. 我的课程主要根据学校课内的上课节奏，希望功夫花在平时，而不是最后临时抱佛脚。(临时抱佛脚我收费贵)</p>
+      <h2>关于我自己</h2>
+      <ul>
+        <li>哥大计算机硕士，大学绩点 3.9</li>
+        <li>阿里、腾讯、华为 offer holder</li>
+        <li>对知识理解深入浅出，代码能力强。</li>
+      </ul>`
+    break
+  case '作业辅导':
+    descriptionDemo = `<h2>服务流程:</h2>
+      <p>1. 成交之前请先联系我，给我发一下需要辅导的内容</p>
+      <p>2. 我会评估作业完成的工作量</p>
+      <p>3. 相关的课件资料需要全部一次性发给我</p>
+      <p>4. 完成约定好的内容以后，我会给 2 小时的视频会议，集中讲解和答疑</p>
+      <p>5. 超出的时间可能需要额外补价格</p>
+      <h2>服务优势</h2>
+      <p>1. 100% 原创解答，不会有任何学术问题，而且我是要教会你，拒绝学术代写！</p>
+      <p>2. 不可能来自 chatGPT，again 我会教会你，前提肯定我自己懂</p>
+      <p>3. 论文辅导我会提供论文大纲思路，可以参考的 reading，然后做 proofreading，我只辅助，拒绝代写！</p>
+      <p>4. 价格公道，提前跟我约时间，价格都可以商量，(加急的单子我收费贵)</p>
+      <h2>关于我自己</h2>
+      <ul>
+        <li>哥大商学院硕士</li>
+        <li>托福117，GRE337，英语语言堪比母语</li>
+        <li>擅长宏微观经济，金融，管理相关类目的内容</li>
+      </ul>`
+    break
+}
 </script>
 
 <style scoped lang="less">
@@ -136,6 +179,6 @@ const dialogVisible = ref(false)
 }
 
 ul li {
-  margin: 20px 0;
+  margin: 10px 0;
 }
 </style>

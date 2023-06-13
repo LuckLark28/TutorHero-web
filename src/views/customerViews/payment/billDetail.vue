@@ -24,7 +24,10 @@
       </el-descriptions-item>
       <el-descriptions-item label="服务包括" align="center">
         <div style="display: flex; flex-wrap: wrap">
-          <div v-for="(value, key) in customOffer.extraFields" :key="key">
+          <el-tag v-for="(tag, index) in renderExtraFields(customOffer.extraFields!)" :key="index">
+            {{ tag }}
+          </el-tag>
+          <!-- <div v-for="(value, key) in customOffer.extraFields" :key="key">
             <el-tag
               v-if="PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) && value != 0"
               style="margin: 0.25rem 0.5rem 0.25rem 0"
@@ -39,7 +42,7 @@
                 {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
               </div>
             </el-tag>
-          </div>
+          </div> -->
         </div>
       </el-descriptions-item>
     </el-descriptions>
@@ -49,15 +52,16 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import type { CustomOffer } from '@/model'
-import { tsToStr } from '@/utils'
-import { PRICE_PACKAGE_EXTRA_FIELD_MAP, EXTRA_FIELD_IN_NUMBER } from '@/constants'
+import { tsToStr, renderPriceExtraFields } from '@/utils'
 
-defineProps({
+const props = defineProps({
   customOffer: {
     type: Object as PropType<CustomOffer>,
     required: true
   }
 })
+
+const renderExtraFields = renderPriceExtraFields(props.customOffer.businessType)
 </script>
 
 <style scoped lang="less"></style>
