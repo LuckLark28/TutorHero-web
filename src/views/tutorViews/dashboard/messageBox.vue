@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card style="margin-top: 2rem" :body-style="{ padding: '0 0 0 10px' }">
+    <el-card style="margin-top: 2rem" :body-style="{ padding: '0' }">
       <template #header>
         <div class="chat-card-header">
           <span>聊天消息</span>
@@ -23,28 +23,11 @@ import chatBoxPreviewList from '@/components/globalChatBox/chatBoxPreviewList.vu
   align-items: center;
   font-weight: 800;
 }
-.chat-room {
-  display: flex;
-  border-bottom: solid 1px var(--el-border-color-light);
-  padding: 0.7rem 0.5rem;
-  cursor: pointer;
-  .chat-avatar {
-    width: 3rem;
-  }
-  .chat-nickname {
-    font-size: 1rem;
-    font-weight: bold;
-  }
-  .chat-message {
-    margin-top: 2px;
-    font-size: 0.8rem;
-  }
-}
-.chat-room:hover {
-  background-color: var(--el-fill-color);
-}
 
 :deep(.el-card__header) {
   padding: 10px 10px 10px 20px;
+}
+:deep(.el-card-body)  {
+  padding: 0;
 }
 </style>

@@ -2,7 +2,7 @@
   <div>
     <div
       class="for-customer"
-      v-if="currentConversationUserInfo.id && currentConversationUserInfo.isTutor"
+      v-if="currentConversationUserInfo.id && loginStore.currentRole === 'customer'"
     >
       <div class="about-tutor">
         <div class="chatroom-card-title">
@@ -34,16 +34,18 @@
             </el-tag>
           </el-form-item>
           <el-form-item label="Tutor 等级">
-            <el-tag>{{ currentUserInfo.level }}</el-tag>
+            <el-tag>{{ tutorInfo?.level }}</el-tag>
           </el-form-item>
           <el-form-item label="综合评价">
             <el-rate
               size="small"
               disabled
-              :model-value="currentUserInfo.rate"
+              :model-value="tutorStatisticsInfo.averageRate"
               show-score
               :score-template="'{value}'"
+              v-if="tutorStatisticsInfo?.averageRate"
             />
+            <el-tag v-else type="info">暂无数据</el-tag>
           </el-form-item>
         </el-form>
       </div>
@@ -54,9 +56,29 @@
     </div>
     <div class="history-order" v-else-if="currentConversationUserInfo.id">
       <div class="chatroom-card-title">与 ta 成交过的订单</div>
-      <el-empty></el-empty>
+      <template v-if="historyOrders.length > 0">
+        <el-card v-for="item in historyOrders" :key="item.id" class="order-card" shadow="never" @click="handleClickOrderCard(item)">
+          <div style="display: flex;">
+            <el-image class="order-card__image" :src="item.serviceGoods?.image" />
+            <div style="font-size: 15px;">{{ stringEllipsis(item.offerMessage || item.demandTitle!, 25) }}</div>
+          </div>
+          <div class="order-card__footer">
+            <el-tag>{{ item.status }}</el-tag>
+            <span>{{ currencyStrFormat(item.price) }}</span>
+          </div>
+        </el-card>
+      </template>
+      <el-empty v-else></el-empty>
     </div>
-    <el-empty v-else></el-empty>
+    <el-drawer
+      v-if="orderDrawerVisible"
+      v-model="orderDrawerVisible"
+      direction="ltr"
+      size="70%"
+      :with-header="false"
+    >
+      <orderDetail />
+    </el-drawer>
   </div>
 </template>
 
@@ -64,15 +86,31 @@
 import { ref } from 'vue'
 import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
-import { tutorGetTutorHighestEducation } from '@/api'
-import type { TutorEducation } from '@/model'
-import { responseUnwrapper } from '@/utils'
+import { tutorGetTutorHighestEducation, orderGetOrderWithAsTutor, tutorGetTutorStatistics, tutorGetProfile } from '@/api'
+import type { Order, TutorEducation, TutorStatisticsInfo, Tutor } from '@/model'
+import { currencyStrFormat, responseUnwrapper, stringEllipsis } from '@/utils'
+import { useLoginStore, useOrderStore } from '@/store'
+import orderDetail from '@/views/sharedViews/orderDetail/index.vue'
 
 const imStore = useIMStore()
 const currentConversationUserInfo = storeToRefs(imStore).currentUser
 
+const loginStore = useLoginStore()
+
 const highestEducation = ref<TutorEducation>()
-if (currentConversationUserInfo.value.isTutor) {
+const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
+const tutorInfo = ref<Tutor>()
+if (loginStore.currentRole === 'customer') {
+  tutorGetTutorStatistics(currentConversationUserInfo.value.id).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      tutorStatisticsInfo.value = data
+    }
+  })
+  tutorGetProfile(currentConversationUserInfo.value.id).then((res) => {
+    const data = responseUnwrapper(res)
+    tutorInfo.value = data
+  })
   tutorGetTutorHighestEducation(currentConversationUserInfo.value.id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
@@ -81,19 +119,26 @@ if (currentConversationUserInfo.value.isTutor) {
   })
 }
 
-// TODO-API
-const currentUserInfo = ref({
-  eductionBackgroud: '本科',
-  level: 1,
-  averageRepondTime: '1小时',
-  rate: 4.5,
-  rateCount: 100,
-  isTutor: false,
-  country: '中国'
-})
+const historyOrders = ref<Order[]>([])
+if (loginStore.currentRole === 'tutor') {
+  orderGetOrderWithAsTutor(currentConversationUserInfo.value.id).then(res => {
+    console.log(res);
+    const data = responseUnwrapper(res)
+    if (data) {
+      historyOrders.value = data
+    }
+  })
+}
 
 const handleUserClick = (userId: string) => {
   window.open(`/account/profile/${userId}`, '_blank')
+}
+
+const orderStore = useOrderStore()
+const orderDrawerVisible = ref(false)
+const handleClickOrderCard = (order: Order) => {
+  orderStore.setOrder(order)
+  orderDrawerVisible.value = true
 }
 </script>
 
@@ -120,5 +165,14 @@ const handleUserClick = (userId: string) => {
 
 .history-order {
   padding-left: 1rem;
+  .order-card {
+    width: 95%; margin-bottom: 10px; cursor: pointer;
+    .order-card__image {
+      min-width: 90px; height: 50px
+    }
+    .order-card__footer {
+      margin-top: 10px; display: flex; justify-content: space-between;
+    }
+  }
 }
 </style>

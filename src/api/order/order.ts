@@ -78,3 +78,12 @@ export function orderGetOrderCount(
     params: { isTutor }
   })
 }
+
+export function orderGetOrderWithAsTutor(customerId: string): Promise<ResponseWrapper<Order[]>> {
+  return httpRequest.get({
+    url: '/order/orders-with',
+    params: {
+      customerId
+    }
+  })
+}

@@ -145,11 +145,9 @@ const getHistoryMessages = () => {
             )
           } else if (ele.expansion?.orderStatus === '0') {
             const customOfferId = ele.content.id
-            console.log(customOfferId)
 
             getCustomOffer(customOfferId).then((res) => {
               const data = responseUnwrapper(res)
-              console.log(data)
               if (data && data.status === '被接受') {
                 RongIMLib.updateMessageExpansion(
                   {

@@ -36,7 +36,7 @@ export const useLoginStore = defineStore('login', {
     },
     IMToken: '',
     showLoginDialog: false,
-    currentRole: <string | null>null
+    currentRole: <'customer' | 'tutor' | null>null
   }),
   getters: {},
   actions: {
@@ -75,7 +75,7 @@ export const useLoginStore = defineStore('login', {
     },
     loadUserInfoFromCache() {
       const userInfo = localStorage.getItem('userInfo')
-      this.currentRole = localStorage.getItem('currentRole')
+      this.currentRole = localStorage.getItem('currentRole') as 'customer' | 'tutor' | null
       this.email = localStorage.getItem('email') || ''
       if (userInfo) {
         this.userInfo = JSON.parse(userInfo)
@@ -122,7 +122,7 @@ export const useLoginStore = defineStore('login', {
     setShowLoginDialog(value: boolean) {
       this.showLoginDialog = value
     },
-    setCurrentRole(value: string) {
+    setCurrentRole(value: 'customer' | 'tutor') {
       localStorage.setItem('currentRole', value)
       this.currentRole = value
     }

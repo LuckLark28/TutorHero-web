@@ -18,7 +18,7 @@
       <div style="margin-left: 0.5rem; width: 100%">
         <div class="conversation-title">
           <div class="conversation-name">
-            {{ userIdUserMap.get(conversation.targetId)?.nickname }}
+            {{ stringEllipsis(userIdUserMap.get(conversation.targetId)?.nickname!, 12) }}
             <el-tag v-if="userIdIsOnlineMap.get(conversation.targetId)">在线</el-tag>
             <el-tag v-else type="info">离线</el-tag>
           </div>
@@ -102,7 +102,7 @@ setInterval(() => {
     // margin-bottom: 0.5rem;
     line-height: 1.2rem;
     .conversation-name {
-      font-size: 1.2rem;
+      font-size: 1rem;
       font-weight: bold;
       line-height: 1.2rem;
     }

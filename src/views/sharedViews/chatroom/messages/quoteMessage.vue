@@ -51,22 +51,9 @@
         </el-row>
 
         <div style="display: flex; flex-wrap: wrap; margin-top: 0.3rem">
-          <div v-for="(value, key) in message.content.extraFields" :key="key">
-            <el-tag
-              v-if="PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) && value != 0"
-              style="margin: 0.5rem 0.5rem 0 0"
-            >
-              <div
-                style="margin-left: 0.3rem"
-                v-if="EXTRA_FIELD_IN_NUMBER.indexOf(key as unknown as string) !== -1"
-              >
-                {{ value + ' ' + PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
-              </div>
-              <div style="margin-left: 0.3rem" v-else>
-                {{ PRICE_PACKAGE_EXTRA_FIELD_MAP.get(key) }}
-              </div>
-            </el-tag>
-          </div>
+          <el-tag v-for="(tag, index) in renderExtraFields(message.content.extraFields!, ['country', 'degree'])" :key="index" style="margin: 5px;">
+            {{ tag }}
+          </el-tag>
         </div>
         <el-divider />
         <div style="text-align: center">
@@ -82,12 +69,12 @@
             >接受报价</el-button
           >
           <el-button
-            type="warning"
+            type="info"
+            disabled
             size="large"
             style="margin-top: 1rem"
             v-else-if="message.expansion?.orderStatus == '0' && !isOther"
-            @click="openPaymentDialog(message.content)"
-            >修改报价</el-button
+            >等待对方接受</el-button
           >
           <div v-else-if="message.expansion?.orderStatus == '1'">
             <el-button type="info" disabled size="large" style="margin-top: 1rem">已成交</el-button>
@@ -109,14 +96,13 @@
 import { ref } from 'vue'
 import type { PropType } from 'vue'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
-import { currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils'
-import { PRICE_PACKAGE_EXTRA_FIELD_MAP, EXTRA_FIELD_IN_NUMBER } from '@/constants'
+import { currencyStrFormat, responseUnwrapper, tsToStr, renderPriceExtraFields } from '@/utils'
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import type { CustomOffer } from '@/model'
 import { usePaymentStore } from '@/store'
 import { orderCreateOrderByOffer } from '@/api'
 
-defineProps({
+const props = defineProps({
   message: {
     type: Object as PropType<IAReceivedMessage>,
     required: true
@@ -140,6 +126,8 @@ const openPaymentDialog = (message: IAReceivedMessage) => {
     }
   })
 }
+
+const renderExtraFields = renderPriceExtraFields(props.message.content.businessType)
 </script>
 
 <style scoped lang="less">

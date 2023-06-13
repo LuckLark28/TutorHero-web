@@ -101,12 +101,11 @@ import { currencyFormat, responseUnwrapper, tsToStr, getAssetsFile } from '@/uti
 import { getCustomOffer } from '@/api'
 import currency from 'currency.js'
 import billDetail from '@/views/customerViews/payment/billDetail.vue'
-import { useRouter } from 'vue-router'
-import { useOrderStore } from '@/store'
+import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
 
-const router = useRouter()
-const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
+const loginStore = useLoginStore()
+const isTutorView = loginStore.currentRole === 'tutor'
 
 const orderStore = useOrderStore()
 

@@ -215,17 +215,16 @@ import {
   getAssetsFile
 } from '@/utils'
 import currency from 'currency.js'
-import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import deliveryDialog from './deliveryDialog.vue'
-import { useOrderStore } from '@/store'
+import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { activityGetActivities } from '@/api'
 import rateFormDialog from '@/views/customerViews/rateForm/rateFormDialog.vue'
 import { RateTypeEnum } from '@/constants'
 
-const router = useRouter()
-const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
+const loginStore = useLoginStore()
+const isTutorView = loginStore.currentRole === 'tutor'
 
 const orderStore = useOrderStore()
 const { order, rateList } = storeToRefs(orderStore)
