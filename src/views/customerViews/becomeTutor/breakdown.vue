@@ -4,7 +4,7 @@
       <el-container>
         <el-aside width="50%" style="height: 100%; margin: auto">
           <el-image
-            :src="getOssFile('become-tutor/breakdown-banner.gif')"
+            :src="getOssFile('static/become-tutor/breakdown-banner.gif')"
             style="margin-right: 3rem"
           />
         </el-aside>

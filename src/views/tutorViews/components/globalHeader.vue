@@ -75,7 +75,7 @@
             </template>
             <slot name="popover-content">
               <h4 style="margin: 5px 0; text-align: center">微信扫码添加您的专属服务顾问</h4>
-              <el-image src="http://oss.tutorhero.top/%E7%8E%8B%E6%B0%B8%E9%92%A2.png" />
+              <el-image :src="getOssFile('static/PC%20-%20Tutor%20%E5%AE%A2%E6%9C%8D.png')" />
             </slot>
           </el-popover>
           <!-- <el-button plain style="margin-left: 0;" class="navi icon-navi" @click="developingNow">
@@ -157,7 +157,7 @@
 import { ref } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
-import { developingNow } from '@/utils'
+import { developingNow, getOssFile } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import invitationDialog from '@/views/tutorViews/components/invitationDialog/index.vue'
 // import { walletGetBalance } from '@/api'

@@ -3,7 +3,7 @@
     <el-card>
       <div class="block-title">个人详情</div>
       <div v-if="currentProfileTutor">
-        <p style="white-space: pre-wrap">{{ currentProfileTutor.biography }}</p>
+        <p style="white-space: pre-wrap; line-height: 24px;">{{ currentProfileTutor.biography }}</p>
         <el-divider />
         <div class="block-title">语言能力</div>
         <p>
