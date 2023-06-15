@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-upload
-      action="http://up-cn-east-2.qiniup.com"
+      action="https://up-cn-east-2.qiniup.com"
       ref="uploadRef"
       :class="{ 'avatar-uploader': isAvatar, hide: checkHide() }"
       :before-upload="handleBeforeUpload"

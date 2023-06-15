@@ -17,8 +17,9 @@
         <template #label>
           <el-col>
             <div class="form-item-label required">姓名</div>
-            <p class="form-item-tip">需要填写真实姓名，在给 Tutor 结算账单时需要核对</p>
-            <p>作为隐私信息，其他用户不可见</p>
+            <p class="form-item-tip">
+              需要填写真实姓名(隐私数据，其他用户不可见)，在给您结算账单时会核对，请正确填写～
+            </p>
           </el-col>
         </template>
         <el-input class="form-item-input" size="large" v-model="educationBackground.name" />
@@ -29,7 +30,10 @@
             <div class="form-item-label required">学历背景</div>
             <p class="form-item-tip">填写您的学历背景，用户会更信任你噢！</p>
             <p class="form-item-tip">
-              平台会对学历证书进行认证，要求与姓名一致，且图片清晰，内容完整
+              学历证明可以是：在校学生证，毕业证，即将入学的 offer 等
+            </p>
+            <p class="form-item-tip">
+              平台会对学历证明进行认证，要求与姓名一致，且图片清晰，内容完整
             </p>
           </el-col>
         </template>
@@ -126,7 +130,7 @@
                 :unlink-panels="true"
               />
             </el-form-item>
-            <el-form-item label="学位证书" prop="certificate">
+            <el-form-item label="学历证明" prop="certificate">
               <imgUploader v-model="backgroundSubForm.certificate" :max-count="2" />
             </el-form-item>
             <el-form-item>

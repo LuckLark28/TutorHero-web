@@ -17,6 +17,10 @@ export function getAssetsFile(url: string): string {
   return new URL(`../assets/${url}`, import.meta.url).href
 }
 
+export function getOssFile(url: string): string {
+  return import.meta.env.VITE_APP_OSS_URL + url
+}
+
 export function mapFileTypeToDefaultIcon(mimeType: string): string {
   switch (mimeType) {
     case 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':

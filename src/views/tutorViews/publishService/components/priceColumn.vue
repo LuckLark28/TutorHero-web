@@ -183,6 +183,7 @@
             size="large"
             border
             v-model="form.includingTutorial"
+            disabled
           />
         </el-form-item>
         <el-form-item prop="homeworkCount">
@@ -249,7 +250,7 @@ const props = defineProps({
         // 作业辅导相关的字段
         homeworkCount: 0,
         includingOriginal: false,
-        includingTutorial: false
+        includingTutorial: true
       }
     }
   }

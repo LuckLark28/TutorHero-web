@@ -4,7 +4,7 @@
       <el-container>
         <el-aside width="50%" style="height: 100%; margin: auto">
           <el-image
-            :src="getAssetsFile('becomeTutor/breakdown-banner.gif')"
+            :src="getOssFile('become-tutor/breakdown-banner.gif')"
             style="margin-right: 3rem"
           />
         </el-aside>
@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { useLoginStore } from '@/store'
-import { getAssetsFile } from '@/utils'
+import { getOssFile } from '@/utils'
 import { useRouter } from 'vue-router'
 
 const steps = [

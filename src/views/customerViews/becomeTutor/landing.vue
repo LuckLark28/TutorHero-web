@@ -9,63 +9,72 @@
         preload="auto"
       />
       <div class="banner-text">
-        <div class="banner-text-title">Become Tutor Hero</div>
+        <div class="banner-text-title">Become TutorHero</div>
         <div class="banner-text-subtitle">传播个人价值，获得丰厚收入</div>
         <el-button type="primary" class="banner-text-button" @click="handleAction"
           >成为 Tutor</el-button
         >
       </div>
     </div>
-    <div class="join-us">
-      <div class="join-us-title">加入 Tutor Heroes 大家庭！</div>
+    <div class="join-us block-in-main">
+      <div class="join-us-title">加入 TutorHero 大家庭！</div>
       <el-row :gutter="50" class="tutor-cards-row">
-        <el-col :span="6" v-for="item in 4" :key="item">
+        <el-col :span="6" v-for="item in tutorCases" :key="item">
           <el-card class="tutur-card" :body-style="{ padding: 0 }">
-            <el-image :src="getAssetsFile('home/banner.svg')"></el-image>
-            <div class="tutor-card-title">我可以辅导数学相关课程</div>
-          </el-card>
-        </el-col>
-      </el-row>
-      <el-row :gutter="50" class="tutor-cards-row">
-        <el-col :span="6" v-for="item in 3" :key="item">
-          <el-card class="tutur-card" :body-style="{ padding: 0 }">
-            <el-image :src="getAssetsFile('home/banner.svg')"></el-image>
-            <div class="tutor-card-title">帝国理工大学-计算机</div>
+            <el-image :src="item.image"></el-image>
+            <div class="tutor-card-title">{{ item.head }}</div>
           </el-card>
         </el-col>
         <el-col :span="6">
-          <el-card>
-            <div class="tutor-card-title">你擅长什么呢？</div>
-            <el-button type="primary" @click="handleAction">成为 Tutor</el-button>
+          <el-card class="tutur-card" :body-style="{ padding: 0 }">
+            <el-image :src="getOssFile('static/become-tutor/tutorCases/8.png')" />
+            <div class="cover">
+              <h3 style="margin-top: 40%">你擅长什么呢？</h3>
+              <el-button type="primary" @click="handleAction" size="large"
+                >成为 TutorHero</el-button
+              >
+            </div>
           </el-card>
         </el-col>
       </el-row>
     </div>
     <div class="how-it-works">
       <div class="how-it-works-title">How it works</div>
-      <div class="how-it-works-content">
+      <div class="how-it-works-content block-in-main">
         <div class="how-it-works-block">
-          <h2>1. 注册 tutor</h2>
-          <p>免费注册，完善 tutor 个人资料，上传学历相关证明</p>
+          <div style="display: flex; justify-content: center">
+            <el-image :src="getAssetsFile('becomeTutor/注册.svg')" style="width: 100px" />
+          </div>
+          <h2 class="how-it-works__title">1. 注册 tutor</h2>
+          <p class="how-it-works__title">免费注册，完善 tutor 个人资料，上传学历相关证明</p>
         </div>
         <div class="how-it-works-block">
-          <h2>2. 发布服务商品</h2>
-          <p>根据您的能力和兴趣，发布对应的服务商品</p>
+          <div style="display: flex; justify-content: center">
+            <el-image :src="getAssetsFile('becomeTutor/发布商品.svg')" style="width: 100px" />
+          </div>
+          <h2 class="how-it-works__title">2. 发布服务商品</h2>
+          <p class="how-it-works__title">根据您的能力和兴趣，发布对应的服务商品</p>
         </div>
         <div class="how-it-works-block">
-          <h2>3. 完美交付服务</h2>
-          <p>与客户沟通细节，并在系统中及时跟进订单情况</p>
+          <div style="display: flex; justify-content: center">
+            <el-image :src="getAssetsFile('becomeTutor/完美交付.svg')" style="width: 100px" />
+          </div>
+          <h2 class="how-it-works__title">3. 完美交付服务</h2>
+          <p class="how-it-works__title">与客户沟通细节，并在系统中及时跟进订单情况</p>
         </div>
         <div class="how-it-works-block">
-          <h2>4. 获得报酬</h2>
-          <p>客户确认订单完成后，即可获得报酬，报酬支持随时提现！</p>
+          <div style="display: flex; justify-content: center">
+            <el-image :src="getAssetsFile('becomeTutor/获得报酬.svg')" style="width: 100px" />
+          </div>
+          <h2 class="how-it-works__title">4. 获得报酬</h2>
+          <p class="how-it-works__title">客户确认订单完成后，即可获得报酬，报酬支持随时提现！</p>
         </div>
       </div>
     </div>
     <!-- <div class="buyer-stories">
       <div class="buyer-stories-title">买家的小故事</div>
     </div> -->
-    <div class="q-and-a">
+    <div class="q-and-a block-in-main">
       <div class="q-and-a-title">Q&A</div>
       <el-collapse v-model="collapseActiveName" accordion>
         <el-row :gutter="50">
@@ -96,14 +105,7 @@
       <p>现在注册，并发布一个属于你的服务商品吧！</p>
       <el-button type="primary" class="get-start-btn" @click="handleAction">立即注册</el-button>
     </div>
-    <el-divider />
-    <div style="padding-bottom: 30px">
-      <el-row>
-        <el-col :span="2"></el-col>
-        <el-col :span="20"> xxx网络科技（xx）有限公司 </el-col>
-        <el-col :span="2"></el-col>
-      </el-row>
-    </div>
+    <globalFooter />
   </div>
   <login
     @handleCloseDialog="handleLoginDialogClosed"
@@ -116,7 +118,8 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import login from '@/views/customerViews/login/index.vue'
-import { getAssetsFile } from '@/utils'
+import { getAssetsFile, getOssFile } from '@/utils'
+import globalFooter from '../components/globalFooter.vue'
 
 const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}')
 
@@ -127,8 +130,6 @@ const handleLoginDialogClosed = () => {
 const router = useRouter()
 
 const handleAction = () => {
-  console.log(userInfo.id)
-
   if (!userInfo.id) {
     showLoginDialog.value = true
   } else {
@@ -137,6 +138,37 @@ const handleAction = () => {
 }
 
 const collapseActiveName = ref()
+
+const tutorCases = [
+  {
+    head: '剑桥大学数学系，我可以辅导理论数学相关的课程',
+    image: getOssFile('static/become-tutor/tutorCases/1.png')
+  },
+  {
+    head: '帝国理工的硕士，我可以辅导计算机相关的作业',
+    image: getOssFile('static/become-tutor/tutorCases/2.png')
+  },
+  {
+    head: '伦敦政经的硕士，我可以帮忙申请英国商科本硕',
+    image: getOssFile('static/become-tutor/tutorCases/3.png')
+  },
+  {
+    head: '我在英国工作，可以做海外求职咨询/规划',
+    image: getOssFile('static/become-tutor/tutorCases/4.png')
+  },
+  {
+    head: '我在香港做 RA，研究可解释型 AI，AI方向可以辅导',
+    image: getOssFile('static/become-tutor/tutorCases/5.png')
+  },
+  {
+    head: '我雅思 8.5，口语8.0，可以辅导雅思托福等语言考试',
+    image: getOssFile('static/become-tutor/tutorCases/6.png')
+  },
+  {
+    head: '我擅长撰写留学申请文书，修改简历等',
+    image: getOssFile('static/become-tutor/tutorCases/7.png')
+  }
+]
 const questions = [
   {
     label: '我可以卖什么？',
@@ -162,7 +194,7 @@ const questions = [
   {
     label: '获得报酬会有账期吗？',
     content:
-      '客户会有14天的时间去确认订单的情况，一旦客户确认商品完成，报酬就会立刻到你的账户。不需要等待 30 - 90 天的确认时间'
+      '客户会有最多7天的时间去确认订单的交付情况，一旦客户确认商品完成，报酬就会立刻到你的账户。不需要等待 30 - 90 天的确认时间'
   }
 ]
 </script>
@@ -202,7 +234,6 @@ const questions = [
 }
 
 .join-us {
-  width: 80%;
   margin: 4rem auto;
   .join-us-title {
     font-size: 2rem;
@@ -214,12 +245,25 @@ const questions = [
     margin-top: 1rem;
     .tutur-card {
       position: relative;
+      height: 420px;
       .tutor-card-title {
         position: absolute;
         z-index: 999;
         width: 100%;
-        height: 40px;
+        height: 80px;
         background: rgba(0, 0, 0, 0.3);
+        font-size: 1.5rem;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        line-height: 40px;
+        bottom: 0;
+      }
+      .cover {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
         font-size: 1.5rem;
         color: white;
         font-weight: bold;
@@ -239,12 +283,13 @@ const questions = [
     text-align: center;
   }
   .how-it-works-content {
-    width: 80%;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     .how-it-works-block {
       width: 15rem;
+      .how-it-works__title {
+        text-align: center;
+      }
     }
   }
 }

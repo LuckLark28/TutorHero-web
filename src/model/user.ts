@@ -12,7 +12,7 @@ export interface UserBaseInfo {
   gender: string
   // country: string
   isTutor?: boolean
-  timeCreated: number
+  timeCreated: string
 }
 
 export interface UserDetail {

@@ -35,7 +35,7 @@ const applicationRoutes: RouteRecordRaw[] = [
     meta: {
       title: '作业辅导',
       subTitle: '最快 30 分钟获得解答过程, 附带思路讲解和答疑。',
-      businessType: 2,
+      businessType: 3,
       needAuth: false
     }
   },
@@ -45,7 +45,7 @@ const applicationRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/customerViews/tutorHelp/business.vue'),
     meta: {
       title: '作业辅导',
-      businessType: 2,
+      businessType: 3,
       needAuth: false
     }
   },
@@ -59,7 +59,7 @@ const applicationRoutes: RouteRecordRaw[] = [
     meta: {
       title: '课程辅导',
       subTitle: '一对一的定制化课程辅导',
-      businessType: 3,
+      businessType: 2,
       needAuth: false
     }
   },
@@ -69,7 +69,7 @@ const applicationRoutes: RouteRecordRaw[] = [
     component: () => import('@/views/customerViews/tutorHelp/business.vue'),
     meta: {
       title: '课程辅导',
-      businessType: 3,
+      businessType: 2,
       needAuth: false
     }
   }

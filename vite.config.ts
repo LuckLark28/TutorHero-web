@@ -18,12 +18,11 @@ export default defineConfig({
         {
           name: 'vue',
           var: 'Vue',
-          path:'https://unpkg.com/vue@3.2.47/dist/vue.global.js'
+          path:'https://unpkg.com/vue@3.2.47/dist/vue.global.prod.js'
         },
         {
           name: 'vue-demi',
           var: 'VueDemi',
-          // path: 'https://cdn.jsdelivr.net/npm/vue-demi@0.13.7'
           path: 'https://unpkg.com/vue-demi@0.13.7'
         },
         {

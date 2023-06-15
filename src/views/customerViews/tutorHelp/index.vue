@@ -132,7 +132,7 @@
           v-for="(item, index) in services"
           :key="index"
           :serviceGood="item"
-          style="margin: 1rem 0"
+          style="margin: 1rem 1rem 0 0"
         />
       </div>
       <el-empty v-else description="暂无数据，换个搜索条件看看吧～" />

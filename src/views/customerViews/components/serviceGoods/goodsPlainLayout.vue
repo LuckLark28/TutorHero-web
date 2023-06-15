@@ -6,10 +6,10 @@
       </div>
     </div>
     <el-space v-if="services.length > 0" wrap :size="50">
-      <serviceGood
+      <serviceGoodView
+        :serviceGood="serviceGood"
         v-for="(serviceGood, index) in services"
         :key="index"
-        :serviceGood="serviceGood"
       />
     </el-space>
     <el-empty v-else description="暂无数据" />
@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
-import serviceGood from './serviceGood.vue'
+import serviceGoodView from '@/views/customerViews/components/serviceGoods/serviceGood.vue'
 import type { ServiceBasicInfo } from '@/model'
 
 defineProps({

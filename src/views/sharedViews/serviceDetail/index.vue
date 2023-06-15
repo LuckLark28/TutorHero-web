@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="wrapper">
+    <div class="wrapper block-in-main">
       <el-skeleton v-if="loading" :rows="10" animated style="margin-top: 2rem">
         <template #template>
           <div style="display: flex; justify-content: space-between; margin-top: 2rem">
@@ -65,8 +65,8 @@ serviceGetServiceGoods(serviceGoodsId).then((res) => {
 
 <style scoped lang="less">
 .wrapper {
-  width: 70%;
-  margin: 0 auto;
+  // width: 70%;
+  // margin: 0 auto;
   margin-bottom: 2rem;
   position: relative;
 }

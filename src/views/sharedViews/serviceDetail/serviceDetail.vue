@@ -111,7 +111,7 @@
           </el-col>
         </el-row>
         <el-divider style="margin: 0px 0 20px" />
-        <p style="white-space: pre-wrap">{{ tutor?.biography }}</p>
+        <p style="white-space: pre-wrap; line-height: 24px;">{{ tutor?.biography }}</p>
       </el-card>
     </div>
     <div class="service-reviews" v-if="serviceRateStatistics">
@@ -306,6 +306,9 @@ const props = defineProps({
   }
 })
 
+console.log(props.serviceGoods);
+
+
 const tutor = ref<Tutor>()
 const tutorEducation = ref<TutorEducation>()
 // 获取 tutor 的信息
@@ -349,8 +352,6 @@ breadScrumb.value.push({
   name: '当前位置',
   path: ''
 })
-
-console.log(breadScrumb.value)
 
 const mainImageIndex = ref(0)
 const changeMainImage = (index: number) => {
@@ -415,12 +416,13 @@ const handleTutorClick = () => {
 .goods-image {
   margin-top: 1rem;
   .main-image {
-    width: 45rem;
-    height: 25rem;
+    // width: 45rem;
+    // height: 25rem;
     border: solid 1px black;
   }
 
   .lazy-container {
+    margin-top: .5rem;
     .preview-item {
       margin-block-start: 0;
       margin-block-end: 0;
@@ -477,7 +479,7 @@ const handleTutorClick = () => {
     }
   }
   .about-tutor__content {
-    width: 80%;
+    // width: 80%;
     margin-top: 1rem;
     .tutor-item-label {
       color: var(--el-color-info-dark-2);

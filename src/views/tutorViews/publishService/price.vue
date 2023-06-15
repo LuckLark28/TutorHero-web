@@ -75,7 +75,17 @@
             </div>
             <div v-else-if="basicInfo.businessType === '作业辅导'">
               <div class="row-title">提供原稿</div>
-              <div class="row-title">提供讲解</div>
+              <div class="row-title">
+                提供讲解
+                <el-tooltip
+                  class="box-item"
+                  effect="dark"
+                  content="必须可以提供讲解噢～"
+                  placement="bottom"
+                >
+                  <el-icon><QuestionFilled /></el-icon>
+                </el-tooltip>
+              </div>
               <div class="row-title">作业数量</div>
               <div class="row-title">修改次数</div>
             </div>
@@ -172,8 +182,6 @@ const standardRef = ref()
 const premiumRef = ref()
 
 const saveAndNextStep = () => {
-  console.log(isMorePackage.value)
-
   if (isMorePackage.value) {
     Promise.all([
       basicRef.value.validateForm(),
@@ -186,6 +194,7 @@ const saveAndNextStep = () => {
           standard: standardRef.value.form,
           premium: premiumRef.value.form
         }
+        console.log(payload);
         createsServiceStore.setPricePackage(payload)
         emits('hasChanged', false)
         emits('handleNextStep', 2)
@@ -197,6 +206,7 @@ const saveAndNextStep = () => {
       .then((valid: boolean) => {
         if (valid) {
           const payload = { basic: basicRef.value.form }
+          console.log(payload);
           createsServiceStore.setPricePackage(payload)
           emits('hasChanged', false)
           emits('handleNextStep', 2)

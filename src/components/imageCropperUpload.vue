@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-upload
-      action="http://up-cn-east-2.qiniup.com"
+      action="https://up-cn-east-2.qiniup.com"
       list-type="picture-card"
       :auto-upload="false"
       ref="uploadRef"

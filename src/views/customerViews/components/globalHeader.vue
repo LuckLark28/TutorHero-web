@@ -54,7 +54,9 @@
                   <div style="color: var(--el-color-primary)" v-if="loginStore.email !== ''">
                     {{ stringEllipsis(loginStore.email, 15) }}
                   </div>
-                  <el-button type="warning" link v-else>绑定邮箱, 不再错过消息！</el-button>
+                  <el-button type="warning" link v-else href="/account/setting"
+                    >绑定邮箱, 不再错过消息！</el-button
+                  >
                 </div>
               </div>
               <el-divider style="margin: 10px auto 0" />
@@ -151,6 +153,23 @@
       v-if="customerServiceDialogVisable"
       @close-dialog="customerServiceDialogVisable = false"
     />
+    <el-dialog v-model="showQRCodeDialog" width="500px">
+      <div class="qr-code">
+        <h1>公测用户专享优惠！</h1>
+        <h2 class="qr-code-text">
+          扫码添加客服微信, 领
+          <span class="discount">9折优惠券</span>
+        </h2>
+        <img
+          src="http://rw8eh9re3.bkt.clouddn.com/static/%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png"
+          alt=""
+        />
+        <div>
+          <el-button link @click="handleCloseQRCodeDialog(true)">不再显示</el-button>
+          <el-button @click="handleCloseQRCodeDialog(false)" type="primary">关闭</el-button>
+        </div>
+      </div>
+    </el-dialog>
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
@@ -174,7 +193,7 @@ const showPostDemandDialog = ref(false)
 const router = useRouter()
 const loginStore = useLoginStore()
 
-const { userInfo } = storeToRefs(loginStore)
+const { userInfo, showQRCodeDialog } = storeToRefs(loginStore)
 
 const imStore = useIMStore()
 RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
@@ -225,6 +244,13 @@ const logout = () => {
 
 const handlePostDemand = () => {
   developingNow()
+}
+
+const handleCloseQRCodeDialog = (neverShow: boolean) => {
+  if (neverShow) {
+    localStorage.setItem('neverShowNewUserQR', 'true')
+  }
+  showQRCodeDialog.value = false
 }
 </script>
 
@@ -279,6 +305,17 @@ const handlePostDemand = () => {
     // padding-left: 1rem;
     font-size: 1rem;
     font-weight: bold;
+  }
+}
+
+.qr-code {
+  text-align: center;
+  .discount {
+    font-size: 1.4rem;
+    background-color: var(--el-color-danger);
+    color: white;
+    border-radius: 10px;
+    padding: 2px 6px;
   }
 }
 

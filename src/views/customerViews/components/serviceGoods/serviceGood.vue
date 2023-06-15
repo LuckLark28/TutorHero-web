@@ -1,7 +1,7 @@
 <template>
   <div class="card-wrapper">
     <el-card :body-style="{ padding: '0px' }" style="height: 100%" shadow="hover">
-      <div @click="clickServiceGoods(serviceGood.id)">
+      <div @click="$router.push(`/service/${serviceGood.id}`)">
         <el-image class="main-image" :src="serviceGood.image" />
         <div class="tutor-info" v-if="serviceGood.tutorBasicInfo">
           <el-avatar class="avatar" :src="serviceGood.tutorBasicInfo.avatar" />
@@ -56,7 +56,6 @@
 import type { ServiceBasicInfo } from '@/model'
 import type { PropType } from 'vue'
 import { stringEllipsis } from '@/utils'
-import { useRouter } from 'vue-router'
 
 defineProps({
   serviceGood: {
@@ -64,12 +63,6 @@ defineProps({
     required: true
   }
 })
-
-const router = useRouter()
-
-const clickServiceGoods = (serviceId: string) => {
-  router.push(`/service/${serviceId}`)
-}
 </script>
 
 <style scoped lang="less">

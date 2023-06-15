@@ -129,7 +129,7 @@ const submitLogin = (formEl: FormInstance | undefined) => {
         }).then((res) => {
           if (res.success) {
             ElMessage.success('手机绑定成功！')
-            emit('handleCloseDialog')
+            emit('handleCloseDialog', 'phone')
           } else {
             ElMessage.error('手机绑定失败')
           }

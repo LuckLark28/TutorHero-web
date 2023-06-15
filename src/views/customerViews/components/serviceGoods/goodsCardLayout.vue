@@ -9,7 +9,7 @@
         </div>
       </template>
       <el-space v-if="services.length > 0" wrap :size="40">
-        <serviceGood
+        <serviceGoodView
           v-for="(serviceGood, index) in services"
           :key="index"
           :serviceGood="serviceGood"
@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import type { ServiceBasicInfo } from '@/model'
-import serviceGood from './serviceGood.vue'
+import serviceGoodView from './serviceGood.vue'
 
 defineProps({
   services: {

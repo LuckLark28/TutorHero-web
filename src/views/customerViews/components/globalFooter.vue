@@ -5,7 +5,7 @@
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">留学申请</div>
-            <el-link class="footer-col-item">英国</el-link>
+            <el-link class="footer-col-item" href="/application?country=英国">英国</el-link>
             <el-link class="footer-col-item">美国</el-link>
             <el-link class="footer-col-item">澳洲</el-link>
             <el-link class="footer-col-item">加拿大</el-link>

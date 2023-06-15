@@ -6,7 +6,7 @@ import * as RongIMLib from '@rongcloud/imlib-next'
 import { ElNotification } from 'element-plus'
 
 // 应用初始化以获取 RongIMLib 实例对象，请务必保证此过程只被执行一次
-RongIMLib.init({ appkey: '82hegw5u86nxx' })
+RongIMLib.init({ appkey: import.meta.env.VITE_APP_IM_APP_KEY })
 
 export const ChatMessageType = registerMessageType<ChatMessage>(
   't:ChatMessage',

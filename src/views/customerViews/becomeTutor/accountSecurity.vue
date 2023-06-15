@@ -59,16 +59,16 @@
         :after-login-redirect="'#'"
         :button-text="'立即绑定'"
         v-if="openDialogType === 'email'"
-        @handleCloseDialog="dialogVisible = false"
+        @handleCloseDialog="handleDialogClosed"
       />
       <login-weixin
         v-else-if="openDialogType === 'wechat'"
-        @handleCloseDialog="dialogVisible = false"
+        @handleCloseDialog="handleDialogClosed"
       />
       <login-phone
         :button-text="'立即绑定'"
         v-else-if="openDialogType === 'phone'"
-        @handleCloseDialog="dialogVisible = false"
+        @handleCloseDialog="handleDialogClosed"
       />
     </el-dialog>
   </div>
@@ -129,8 +129,8 @@ const submit = () => {
   if (userInfo.value.email) cnt++
   if (userInfo.value.phone) cnt++
   if (userInfo.value.wechat) cnt++
-  if (cnt < 2) {
-    ElMessage.error('至少需要完成两种认证方式噢～')
+  if (cnt < 1) {
+    ElMessage.error('至少需要完成一种认证方式噢～')
   } else {
     tutorFinishRegister().then((res) => {
       const data = responseUnwrapper(res)
@@ -143,6 +143,16 @@ const submit = () => {
         }, 500)
       }
     })
+  }
+}
+
+const handleDialogClosed = (type: string) => {
+  if (type === 'email') {
+    userInfo.value.email = true
+  } else if (type === 'phone') {
+    userInfo.value.phone = true
+  } else if (type === 'wechat') {
+    userInfo.value.wechat = true
   }
 }
 </script>

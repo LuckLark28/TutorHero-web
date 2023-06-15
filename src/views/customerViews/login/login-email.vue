@@ -76,12 +76,7 @@ const countDownMethod = () => {
 
 const sendCode = (formItemEl: FormItemInstance | undefined) => {
   if (!formItemEl) return
-  console.log('=======')
-
-  formItemEl.validate(account.email, (valid, fields) => {
-    console.log(valid)
-    console.log(fields)
-
+  formItemEl.validate(account.email, (valid) => {
     if (valid) {
       localStorage.setItem('email', account.email)
       countDown.value = 60
@@ -133,7 +128,8 @@ const submitLogin = (formEl: FormInstance | undefined) => {
         }).then((res) => {
           if (res.success) {
             ElMessage.success('邮箱绑定成功')
-            emit('handleCloseDialog')
+            loginStore.email = account.email
+            emit('handleCloseDialog', 'email')
           } else {
             ElMessage.error('邮箱绑定失败')
           }

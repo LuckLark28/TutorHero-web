@@ -14,10 +14,10 @@
             <div class="slogan">「让留学更简单」</div>
             <div class="service">
               <el-space direction="vertical" :size="20" alignment="start">
-                <div>2000+ 专业 tutor</div>
-                <div>10000+ 专业课程资料</div>
+                <div>200+ 专业 tutor</div>
+                <div>1000+ 专业留学服务</div>
                 <div>直接对接老师, 效率倍增</div>
-                <div>平台担保, 挂科退款</div>
+                <div>平台担保, 支付无忧</div>
                 <div>全视频云端存储, 无限回放</div>
               </el-space>
             </div>
@@ -62,7 +62,11 @@
               >
                 <el-button @click="developingNow">
                   <!-- <el-button @click="switchLoginMethod('weixin')"> -->
-                  <el-icon size="20"><Message /></el-icon>
+                  <!-- <el-icon size="20"><Message /></el-icon> -->
+                  <el-image
+                    :src="getAssetsFile('globalStatic/wechat-logo.svg')"
+                    style="width: 25px"
+                  />
                 </el-button>
               </el-tooltip>
               <el-tooltip
@@ -107,7 +111,7 @@ import { ref } from 'vue'
 import loginWeixin from './login-weixin.vue'
 import loginPhone from './login-phone.vue'
 import loginEmail from './login-email.vue'
-import { developingNow } from '@/utils'
+import { developingNow, getAssetsFile } from '@/utils'
 
 defineProps({
   afterLoginRedirect: {

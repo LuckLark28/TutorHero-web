@@ -3,16 +3,7 @@
     <el-dialog :model-value="true" width="50%" top="12vh" @close="handleCloseDialog">
       <h1 class="title">
         邀请朋友，两人都可以获得
-        <span
-          style="
-            font-size: 1.4rem;
-            background-color: var(--el-color-danger);
-            color: white;
-            border-radius: 10px;
-            padding: 2px 6px;
-          "
-          >9 折优惠券</span
-        >
+        <span class="discount">9 折优惠券</span>
       </h1>
       <h2 class="subtitle">
         您已成功推荐 1 位朋友
@@ -106,6 +97,13 @@ const handleEnterCode = () => {
 .title {
   text-align: center;
   color: var(--el-color-black);
+  .discount {
+    font-size: 1.4rem;
+    background-color: var(--el-color-danger);
+    color: white;
+    border-radius: 10px;
+    padding: 2px 6px;
+  }
 }
 
 .subtitle {

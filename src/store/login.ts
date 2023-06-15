@@ -23,7 +23,8 @@ export const useLoginStore = defineStore('login', {
       nickname: '',
       avatar: '',
       gender: '',
-      isTutor: false
+      isTutor: false,
+      timeCreated: ''
     },
     notificationSetting: <NotificationSetting>{
       chatroomNotification: false,
@@ -36,6 +37,7 @@ export const useLoginStore = defineStore('login', {
     },
     IMToken: '',
     showLoginDialog: false,
+    showQRCodeDialog: false,
     currentRole: <'customer' | 'tutor' | null>null
   }),
   getters: {},
@@ -50,6 +52,13 @@ export const useLoginStore = defineStore('login', {
         // 拿到 userInfo 和 notificationSetting
         const userInfo = responseUnwrapper(await userGetSelfUserBasicInfo())
         if (userInfo) {
+          // 新注册一天内，没有展示过客服二维码，就展示
+          if (Date.now() - Number(userInfo.timeCreated) * 1000 < 86400000) {
+            if (localStorage.getItem('neverShowNewUserQR') === 'true') {
+              this.showQRCodeDialog = true
+            }
+          }
+
           localStorage.setItem('currentRole', 'customer')
           this.currentRole = 'customer'
           localStorage.setItem('userInfo', JSON.stringify(userInfo))
@@ -60,16 +69,16 @@ export const useLoginStore = defineStore('login', {
             localStorage.setItem('IMToken', IMToken as string)
             this.IMToken = IMToken as string
           }
-        }
-        const notificationSetting = responseUnwrapper(await userGetNotificationSetting())
-        if (notificationSetting) {
-          localStorage.setItem('notificationSetting', JSON.stringify(notificationSetting))
-          this.notificationSetting = notificationSetting
-        }
-        const email = responseUnwrapper(await userGetSelfEmail())
-        if (email && email !== '') {
-          localStorage.setItem('email', email)
-          this.email = email
+          const notificationSetting = responseUnwrapper(await userGetNotificationSetting())
+          if (notificationSetting) {
+            localStorage.setItem('notificationSetting', JSON.stringify(notificationSetting))
+            this.notificationSetting = notificationSetting
+          }
+          const email = responseUnwrapper(await userGetSelfEmail())
+          if (email && email !== '') {
+            localStorage.setItem('email', email)
+            this.email = email
+          }
         }
       }
     },
