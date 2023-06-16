@@ -28,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, toRaw } from 'vue'
+import { computed, ref, toRaw } from 'vue'
 import richTextEditor from '@/components/richTextEditor.vue'
 import { useCreateServiceStore } from '@/store'
 import type { ServiceDTO } from '@/api/service/dto'
@@ -118,9 +118,13 @@ const handleLastStep = () => {
 }
 
 const dialogVisible = ref(false)
-let descriptionDemo = ''
-if (createServiceStore.basicInfo.businessType === '留学申请') {
-  descriptionDemo = `<h2>服务流程:</h2>
+console.log(createServiceStore.service.businessType);
+console.log(createServiceStore.basicInfo);
+
+
+let descriptionDemo = computed(() => {
+  if (createServiceStore.service.businessType === '留学申请') {
+    return `<h2>服务流程:</h2>
       <p>1. 首先我会跟您做一小时的头脑风暴，主要深度挖掘您的经历，背景等所有跟申请有关的材料</p>
       <p>2. 然后我才会开始写您的个人陈述（Personal Statement）</p>
       <p>3. 初稿完成后，会及时发给您，通过您的反馈我们会再次进行沟通，然后进行修改和完善</p>
@@ -135,43 +139,43 @@ if (createServiceStore.basicInfo.businessType === '留学申请') {
         <li>托福117，GRE337，英语语言堪比母语</li>
         <li>曾帮助学生申请到UCSD、Cornell、Chicago等美国TOP30名校</li>
       </ul>`
-} else if (createServiceStore.basicInfo.businessType === '作业辅导') {
-  descriptionDemo = `<h2>服务流程:</h2>
-      <p>1. 成交之前确定需要辅导的课程大概内容以及大概的课时方案</p>
-      <p>2. 可以试听一小时，试听课不讲习题/作业，需要提前 2 - 3 天给我发需要讲的东西，我提前备课</p>
-      <p>3. 课程中我更注重交互，因为是一对一，我讲的时候不懂请一定要打断我，同时我也会给你不定时给你抛问题，看你有没有理解</p>
-      <p>4. 课后我可能会布置一些习题，需要在下一节课至少前 1 天给到我</p>
-      <p>5. 课后作业讲解，如果问题比较大，我会占用课时时间，如果是小问题，我简单回复就 pass 的话，不占用课时时间</p>
-      <h2>服务优势</h2>
-      <p>1. 100% 1 对 1 的定制化备课，你的课程内容我也会学（如果有内容我不熟悉）</p>
-      <p>2. 交互性强，确保你懂，再往下讲，而且会要求你有一定的举一反三</p>
-      <p>3. 如果包整个学期的某一个课程辅导，我可以附带讲解课程的作业和最后的 past paper</p>
-      <p>4. 我的课程主要根据学校课内的上课节奏，希望功夫花在平时，而不是最后临时抱佛脚。(临时抱佛脚我收费贵)</p>
-      <h2>关于我自己</h2>
-      <ul>
-        <li>哥大计算机硕士，大学绩点 3.9</li>
-        <li>阿里、腾讯、华为 offer holder</li>
-        <li>对知识理解深入浅出，代码能力强。</li>
-      </ul>`
-} else if (createServiceStore.basicInfo.businessType === '课程辅导') {
-  descriptionDemo = `<h2>服务流程:</h2>
-      <p>1. 成交之前确定需要辅导的课程大概内容以及大概的课时方案</p>
-      <p>2. 可以试听一小时，试听课不讲习题/作业，需要提前 2 - 3 天给我发需要讲的东西，我提前备课</p>
-      <p>3. 课程中我更注重交互，因为是一对一，我讲的时候不懂请一定要打断我，同时我也会给你不定时给你抛问题，看你有没有理解</p>
-      <p>4. 课后我可能会布置一些习题，需要在下一节课至少前 1 天给到我</p>
-      <p>5. 课后作业讲解，如果问题比较大，我会占用课时时间，如果是小问题，我简单回复就 pass 的话，不占用课时时间</p>
-      <h2>服务优势</h2>
-      <p>1. 100% 1 对 1 的定制化备课，你的课程内容我也会学（如果有内容我不熟悉）</p>
-      <p>2. 交互性强，确保你懂，再往下讲，而且会要求你有一定的举一反三</p>
-      <p>3. 如果包整个学期的某一个课程辅导，我可以附带讲解课程的作业和最后的 past paper</p>
-      <p>4. 我的课程主要根据学校课内的上课节奏，希望功夫花在平时，而不是最后临时抱佛脚。(临时抱佛脚我收费贵)</p>
-      <h2>关于我自己</h2>
-      <ul>
-        <li>哥大计算机硕士，大学绩点 3.9</li>
-        <li>阿里、腾讯、华为 offer holder</li>
-        <li>对知识理解深入浅出，代码能力强。</li>
-      </ul>`
+  } else if (createServiceStore.service.businessType === '作业辅导') {
+    return `<h2>服务流程:</h2>
+        <p>1. 成交之前确定需要辅导的作业大概内容，确定能辅导我才会接</p>
+        <p>2. 成交后请一次性把相关的资料发给我，如果有可能中途补充材料，请提前说明</p>
+        <p>3. 作业我需要花很久时间做完并备课，所以越早找我越早开始越好</p>
+        <p>4. 加急的订单会额外收费</p>
+        <p>5. 作业提供讲解和免费答疑</p>
+        <h2>服务优势</h2>
+        <p>1. 100% 1 对 1 的定制化备课</p>
+        <p>1. 100% 原创工作</p>
+        <p>2. 作业会讲解，确保你能搞懂</p>
+        <h2>关于我自己</h2>
+        <ul>
+          <li>哥大计算机硕士，大学绩点 3.9</li>
+          <li>阿里、腾讯、华为 offer holder</li>
+          <li>对知识理解深入浅出，代码能力强。</li>
+        </ul>`
+  } else {
+    return `<h2>服务流程:</h2>
+        <p>1. 成交之前确定需要辅导的课程大概内容以及大概的课时方案</p>
+        <p>2. 可以试听一小时，试听课不讲习题/作业，需要提前 2 - 3 天给我发需要讲的东西，我提前备课</p>
+        <p>3. 课程中我更注重交互，因为是一对一，我讲的时候不懂请一定要打断我，同时我也会给你不定时给你抛问题，看你有没有理解</p>
+        <p>4. 课后我可能会布置一些习题，需要在下一节课至少前 1 天给到我</p>
+        <p>5. 课后作业讲解，如果问题比较大，我会占用课时时间，如果是小问题，我简单回复就 pass 的话，不占用课时时间</p>
+        <h2>服务优势</h2>
+        <p>1. 100% 1 对 1 的定制化备课，你的课程内容我也会学（如果有内容我不熟悉）</p>
+        <p>2. 交互性强，确保你懂，再往下讲，而且会要求你有一定的举一反三</p>
+        <p>3. 如果包整个学期的某一个课程辅导，我可以附带讲解课程的作业和最后的 past paper</p>
+        <p>4. 我的课程主要根据学校课内的上课节奏，希望功夫花在平时，而不是最后临时抱佛脚。(临时抱佛脚我收费贵)</p>
+        <h2>关于我自己</h2>
+        <ul>
+          <li>哥大计算机硕士，大学绩点 3.9</li>
+          <li>阿里、腾讯、华为 offer holder</li>
+          <li>对知识理解深入浅出，代码能力强。</li>
+        </ul>`
 }
+})
 </script>
 
 <style scoped lang="less">

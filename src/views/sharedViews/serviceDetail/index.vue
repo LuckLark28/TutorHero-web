@@ -24,12 +24,25 @@
           <serviceDetail :service-goods="serviceGoods!" />
         </div>
         <div class="right">
-          <pricePackage
-            :business-type="serviceGoods!.businessType"
-            :price-pakcages="serviceGoods!.pricePackages"
-            :tutor-id="serviceGoods!.tutorId"
-            style="position: sticky; top: 2rem"
-          />
+          <div style="position: sticky; top: 2rem">
+            <pricePackage
+              :business-type="serviceGoods!.businessType"
+              :price-pakcages="serviceGoods!.pricePackages"
+              :tutor-id="serviceGoods!.tutorId"
+              style="position: sticky; top: 2rem"
+            />
+            <!-- TODO：公测结束删除 -->
+            <el-card style="margin-top: 1rem; width: 100%; text-align: center;">
+              <div>
+                <h2 style="margin: 0 0 10px 0;">公测限时优惠</h2>
+                添加客服，直接领 <span class="discount">9 折</span> 现金优惠券
+              </div>
+              <img
+                src="https://oss.tutorhero.top/static/%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png"
+                style="max-width: 150px; margin-top: 20px;"
+              />
+            </el-card>
+          </div>
         </div>
       </div>
     </div>
@@ -75,35 +88,12 @@ serviceGetServiceGoods(serviceGoodsId).then((res) => {
 }
 .right {
   width: 35%;
-  .tutor-info {
-    display: flex;
-    padding: 0.7rem 1.4rem;
-    .avatar {
-      width: 5rem;
-    }
-    .tutor-nickname {
-      font-size: 1.5rem;
-      font-weight: bold;
-    }
-    .tutor-rank {
-      font-size: 1.2rem;
-      color: orange;
-    }
-  }
-  .tutor-detail {
-    height: 30rem;
+  .discount {
+    font-size: 1rem;
+    background-color: var(--el-color-danger);
+    color: white;
     border-radius: 10px;
-    border: solid 1px black;
-    padding: 5%;
-
-    .top-label {
-      font-size: 1rem;
-      color: gray;
-    }
-    .top-value {
-      font-size: 1rem;
-      font-weight: bold;
-    }
+    padding: 2px 6px;
   }
 }
 </style>

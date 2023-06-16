@@ -54,7 +54,7 @@ export const useLoginStore = defineStore('login', {
         if (userInfo) {
           // 新注册一天内，没有展示过客服二维码，就展示
           if (Date.now() - Number(userInfo.timeCreated) * 1000 < 86400000) {
-            if (localStorage.getItem('neverShowNewUserQR') === 'true') {
+            if (!localStorage.getItem('neverShowNewUserQR')) {
               this.showQRCodeDialog = true
             }
           }
@@ -125,7 +125,13 @@ export const useLoginStore = defineStore('login', {
       }
     },
     clearAll() {
-      localStorage.clear()
+      localStorage.removeItem('accessToken')
+      localStorage.removeItem('refreshToken')
+      localStorage.removeItem('userInfo')
+      localStorage.removeItem('IMToken')
+      localStorage.removeItem('notificationSetting')
+      localStorage.removeItem('currentRole')
+      localStorage.removeItem('lastLoginUpdated')
       this.$reset()
     },
     setShowLoginDialog(value: boolean) {

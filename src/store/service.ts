@@ -16,7 +16,6 @@ export const useServiceStore = defineStore({
     async loadData(currentPage: number, payload: object) {
       this.currentPage = currentPage
       const res = await serviceGetServicesPage(this.currentPage, this.pageSize, payload)
-      console.log(res)
       const data = responseUnwrapper(res)
       if (data) {
         this.services = data.list

@@ -1,7 +1,7 @@
 <template>
   <div>
     <subheader />
-    <div class="block-in-main">
+    <div class="block-in-main" style="width: 70%">
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
         <div class="banner-subtitle">{{ subTitle }}</div>
@@ -132,7 +132,7 @@
           v-for="(item, index) in services"
           :key="index"
           :serviceGood="item"
-          style="margin: 1rem 1rem 0 0"
+          style="margin: 2rem 2rem 0 0"
         />
       </div>
       <el-empty v-else description="暂无数据，换个搜索条件看看吧～" />
@@ -293,7 +293,6 @@ const reloadTags = (newVal: typeof searchForm.value) => {
     ...searchForm.value,
     courseCategoryId: searchForm.value.courseCategoryId.map((e: string[]) => e[1])
   }
-  console.log(payload)
   loadData(payload)
 }
 
@@ -428,5 +427,9 @@ const langeageOptions = [
   .popover-subtitle {
     margin: 5px 0;
   }
+}
+.service-goods {
+  display: flex;
+  flex-wrap: wrap;
 }
 </style>

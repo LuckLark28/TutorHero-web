@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card style="position: sticky; top: 2rem">
+    <el-card>
       <div>
         <el-tabs type="border-card">
           <el-tab-pane

@@ -55,9 +55,10 @@
           </span>
         </el-form-item> -->
         <el-form-item label="本月到账收益">
-          <span style="font-size: 1rem; font-style: 800">
+          <el-tag type="info">暂无数据</el-tag>
+          <!-- <span style="font-size: 1rem; font-style: 800">
             {{ currencyStrFormat(revenue.receivedRevenueThisMonth, '¥') }}
-          </span>
+          </span> -->
         </el-form-item>
       </el-form>
     </el-card>

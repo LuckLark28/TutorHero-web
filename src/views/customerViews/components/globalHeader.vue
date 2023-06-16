@@ -153,6 +153,7 @@
       v-if="customerServiceDialogVisable"
       @close-dialog="customerServiceDialogVisable = false"
     />
+    <!-- TODO：公测结束删除 -->
     <el-dialog v-model="showQRCodeDialog" width="500px">
       <div class="qr-code">
         <h1>公测用户专享优惠！</h1>
@@ -161,7 +162,7 @@
           <span class="discount">9折优惠券</span>
         </h2>
         <img
-          src="http://rw8eh9re3.bkt.clouddn.com/static/%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png"
+          src="https://oss.tutorhero.top/static/%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png"
           alt=""
         />
         <div>

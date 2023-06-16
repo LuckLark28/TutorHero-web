@@ -44,7 +44,9 @@ export const useIMStore = defineStore({
       this.conversationList = conversationList
     },
     setUserIdUserMap(map: Map<string, UserBaseInfo>) {
-      this.userIdUserMap = map
+      map.forEach((value, key) => {
+        this.userIdUserMap.set(key, value)
+      })
     },
     setUserIdIsOnlineMap(map: Map<string, boolean>) {
       this.userIdIsOnlineMap = map

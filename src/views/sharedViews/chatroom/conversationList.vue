@@ -43,9 +43,10 @@
 import { ref } from 'vue'
 import { responseUnwrapper, stringEllipsis, tsToFamiliarStr } from '@/utils'
 import type { IAReceivedConversation } from '@rongcloud/imlib-next'
-import { userGetUserBasicInfo } from '@/api'
+import { userGetUserBasicInfo, imGetOnlineStatus } from '@/api'
 import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
+import * as RongIMLib from '@rongcloud/imlib-next'
 
 const emits = defineEmits(['changeConversation'])
 
@@ -71,6 +72,24 @@ const handleChooseConversationByTargetId = (targetId: string) => {
   userGetUserBasicInfo(targetId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
+      // 如果这个用户本来不存在会话列表中，则需要添加该用户
+      if (!conversationList.value.find((item) => item.targetId === targetId)) {
+        conversationList.value.push({
+          conversationType: RongIMLib.ConversationType.PRIVATE,
+          targetId,
+          unreadMessageCount: 0,
+          latestMessage: null
+        })
+        userIdUserMap.value.set(targetId, data)
+        imGetOnlineStatus([targetId]).then((res) => {
+          const onlineData = responseUnwrapper(res)
+          if (onlineData) {
+            Object.keys(onlineData).forEach((key) => {
+              userIdIsOnlineMap.value.set(key, data[key])
+            })
+          }
+        })
+      }
       currentSelectedUserId.value = targetId
       imStore.setCurrentUser(data)
       emits('changeConversation')

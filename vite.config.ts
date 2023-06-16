@@ -50,13 +50,13 @@ export default defineConfig({
       'components': '@/components'
     }
   },
-  server: {
-    proxy: {
-      '/api': {
-        target: 'https://f48f-117-83-222-19.ngrok-free.app',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
-      }
-    }
-  },
+  // server: {
+  //   proxy: {
+  //     '/api': {
+  //       target: 'https://f48f-117-83-222-19.ngrok-free.app',
+  //       changeOrigin: true,
+  //       rewrite: (path) => path.replace(/^\/api/, ''),
+  //     }
+  //   }
+  // },
 })
