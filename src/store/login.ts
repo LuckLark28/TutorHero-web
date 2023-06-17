@@ -125,13 +125,15 @@ export const useLoginStore = defineStore('login', {
       }
     },
     clearAll() {
-      localStorage.removeItem('accessToken')
-      localStorage.removeItem('refreshToken')
-      localStorage.removeItem('userInfo')
-      localStorage.removeItem('IMToken')
-      localStorage.removeItem('notificationSetting')
-      localStorage.removeItem('currentRole')
-      localStorage.removeItem('lastLoginUpdated')
+      const email = localStorage.getItem('email')
+      const neverShowNewUserQR = localStorage.getItem('neverShowNewUserQR')
+      localStorage.clear()
+      if (email) {
+        localStorage.setItem('email', email)
+      }
+      if (neverShowNewUserQR) {
+        localStorage.setItem('neverShowNewUserQR', neverShowNewUserQR)
+      }
       this.$reset()
     },
     setShowLoginDialog(value: boolean) {

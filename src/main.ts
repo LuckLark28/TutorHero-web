@@ -46,20 +46,20 @@ router.beforeEach(async (to, _, next) => {
     // 清除 token
     loginStore.reloadUserInfo()
     next('/home')
-    return
   } else if (to.path.split('/')[1] === 'tutor') {
     if (!userInfo.isTutor) {
       // 如果是要访问 tutor 页面，但是不是导师，跳转到首页
       next({ path: '/home' })
-      return
     } else {
-      // 如果是要访问 tutor 页面，是导师，跳转到 tutor 页面
+      // 如果是要访问 tutor 页面，同时是导师，跳转到 tutor 页面
       loginStore.currentRole = 'tutor'
       next()
-      return
     }
+  } else {
+    // 如果是要访问非 tutor 页面，跳转到非 tutor 页面
+    loginStore.currentRole = 'customer'
+    next()
   }
-  next()
 })
 
 app.mount('#app')

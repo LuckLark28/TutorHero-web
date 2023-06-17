@@ -29,9 +29,7 @@
           <el-col>
             <div class="form-item-label required">学历背景</div>
             <p class="form-item-tip">填写您的学历背景，用户会更信任你噢！</p>
-            <p class="form-item-tip">
-              学历证明可以是：在校学生证，毕业证，即将入学的 offer 等
-            </p>
+            <p class="form-item-tip">学历证明可以是：在校学生证，毕业证，即将入学的 offer 等</p>
             <p class="form-item-tip">
               平台会对学历证明进行认证，要求与姓名一致，且图片清晰，内容完整
             </p>

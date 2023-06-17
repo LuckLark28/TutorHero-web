@@ -46,7 +46,7 @@
       <h1>仅需 4 步，获得专属 TutorHero 的服务吧！</h1>
       <div class="steps">
         <div v-for="step in fourSteps" :key="step.title">
-          <el-image :src="getOssFile(step.image)" style="width: 200px;" />
+          <el-image :src="getOssFile(step.image)" style="width: 200px" />
           <h2>{{ step.title }}</h2>
           <p v-for="item in step.text" :key="item">{{ item }}</p>
         </div>

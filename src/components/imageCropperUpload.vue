@@ -1,21 +1,18 @@
 <template>
   <div>
+    <!-- action="https://up-cn-east-2.qiniup.com" -->
     <el-upload
-      action="https://up-cn-east-2.qiniup.com"
       list-type="picture-card"
       :auto-upload="false"
       ref="uploadRef"
       accept="image/*"
       :class="{ hide: checkHide() }"
-      :before-upload="handleBeforeUpload"
       :on-preview="handlePreview"
       :on-remove="handleRemove"
-      :on-success="handleSuccess"
       :on-exceed="handleExceed"
       :on-change="handleImageChange"
       v-model:file-list="renderImages"
       :limit="maxCount"
-      :data="uploadData"
     >
       <el-icon><Plus /></el-icon>
     </el-upload>
@@ -56,18 +53,13 @@
 <script setup lang="ts">
 import { ref, type PropType } from 'vue'
 import { ElMessage } from 'element-plus'
-import type {
-  UploadRawFile,
-  UploadProps,
-  UploadFile,
-  UploadFiles,
-  UploadUserFile
-} from 'element-plus'
+import type { UploadProps, UploadFile, UploadFiles, UploadUserFile } from 'element-plus'
 import { ossGetTokens } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import 'vue-cropper/dist/index.css'
 import { VueCropper } from 'vue-cropper'
 import imagePreviewDialog from './imagePreviewDialog.vue'
+import * as qiniu from 'qiniu-js'
 
 const props = defineProps({
   maxCount: {
@@ -119,40 +111,11 @@ const checkHide = () => {
   }
 }
 
-const uploadData = ref({
-  token: '',
-  'x-qn-meta-name': '',
-  key: ''
-})
-
 const handleImageChange = (uploadFile: UploadFile) => {
-  if (uploadFile.status === 'ready' && !realUpload.value) {
+  if (uploadFile.status === 'ready') {
     imageCropVisible.value = true
     cropperImage.value = URL.createObjectURL(uploadFile.raw!)
   }
-}
-
-const handleBeforeUpload = async (rawFile: UploadRawFile) => {
-  // JPG, jpg, jepg 或 png
-  const leagalFileType = ['image/jpeg', 'image/jpg', 'image/png'].indexOf(rawFile.type) !== -1
-  const isLt2M = rawFile.size / 1024 / 1024 < 2
-  if (!leagalFileType) {
-    ElMessage.error('上传图片只能是 jpg 或 png 格式!')
-  }
-  if (!isLt2M) {
-    ElMessage.error('上传图片大小不能超过 2MB!')
-  }
-
-  const data = responseUnwrapper(await ossGetTokens(rawFile.name))
-  if (data) {
-    uploadData.value.token = data.token
-    uploadData.value['x-qn-meta-name'] = rawFile.name
-    uploadData.value.key = data.key
-  } else {
-    ElMessage.error('上传失败! 请重试！')
-    return false
-  }
-  return leagalFileType && isLt2M
 }
 
 const handleRemove = (uploadFile: UploadFile, uploadFiles: UploadFiles) => {
@@ -160,23 +123,11 @@ const handleRemove = (uploadFile: UploadFile, uploadFiles: UploadFiles) => {
   _updateModelValue(uploadFiles)
 }
 
-const handleSuccess = (response: any, uploadFile: UploadFile, uploadFiles: UploadFiles) => {
-  const downloadUrl = import.meta.env.VITE_APP_OSS_URL + response.key
-  uploadFile.url = downloadUrl
-  _updateModelValue(uploadFiles)
-  // 删除 el-upload 组件的提示删除的信息
-  const closeTipHtml = document.getElementsByClassName('el-icon--close-tip')
-  for (let i = 0; i < closeTipHtml.length; i++) {
-    closeTipHtml[i].innerHTML = ''
-  }
-  realUpload.value = false
-}
-
 const handleExceed = () => {
   ElMessage.warning(`最多只能上传 ${props.maxCount} 张图片`)
 }
 
-const _updateModelValue = (uploadFiles: UploadFiles) => {
+const _updateModelValue = (uploadFiles: UploadUserFile[]) => {
   if (props.modelValue instanceof Array) {
     emits(
       'update:modelValue',
@@ -200,7 +151,6 @@ const cropperImage = ref('')
 const imageCropVisible = ref(false)
 
 const uploadRef = ref()
-const realUpload = ref(false)
 
 const cropperClosed = () => {
   cropperImage.value = ''
@@ -208,12 +158,41 @@ const cropperClosed = () => {
   imageCropVisible.value = false
 }
 const cropperComplete = () => {
-  cropper.value.getCropBlob((data: Blob) => {
-    const fileName = renderImages.value[renderImages.value.length - 1].name
-    renderImages.value.splice(renderImages.value.length - 1, 1)
-    realUpload.value = true
-    uploadRef.value.handleStart(new File([data], fileName, { type: 'image/jpg' }))
-    uploadRef.value.submit()
+  cropper.value.getCropBlob(async (data: Blob) => {
+    const progressIndex = renderImages.value.length - 1
+    const fileName = renderImages.value[progressIndex].name
+    renderImages.value.splice(progressIndex, 1)
+    renderImages.value.push({
+      url: URL.createObjectURL(data),
+      name: fileName
+    })
+
+    const token = responseUnwrapper(await ossGetTokens(fileName))
+    if (token) {
+      const observable = qiniu.upload(
+        new File([data], fileName, { type: 'image/jpg' }),
+        token.key,
+        token.token
+      )
+      observable.subscribe({
+        next: (res) => {
+          if (res.total.percent !== 100) {
+            renderImages.value[progressIndex].percentage = Math.floor(res.total.percent * 100) / 100
+          }
+        },
+        error: (err) => {
+          console.log(err)
+        },
+        complete: (res) => {
+          renderImages.value[progressIndex].url = import.meta.env.VITE_APP_OSS_URL + res.key
+          renderImages.value[progressIndex].percentage = 100
+          _updateModelValue(renderImages.value)
+        }
+      })
+    } else {
+      ElMessage.error('上传失败! 请重试！')
+      return false
+    }
   })
 
   imageCropVisible.value = false

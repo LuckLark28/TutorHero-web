@@ -1,17 +1,15 @@
 <template>
   <div>
-    <div
-      class="for-customer"
-      v-if="currentConversationUserInfo.id && loginStore.currentRole === 'customer'"
-    >
-      <div class="about-tutor">
+    <div class="for-customer">
+      <div
+        class="about-tutor"
+        v-if="currentConversationUserInfo.id && currentConversationUserInfo.isTutor"
+      >
         <div class="chatroom-card-title">
           关于
-          <span
-            style="text-decoration: underline; cursor: pointer"
-            @click="handleUserClick(currentConversationUserInfo.id)"
-            >{{ currentConversationUserInfo.nickname }}</span
-          >
+          <span class="tutor-nickname" @click="handleUserClick(currentConversationUserInfo.id)">{{
+            currentConversationUserInfo.nickname
+          }}</span>
         </div>
         <el-form label-width="80px" label-position="left">
           <el-form-item>
@@ -49,34 +47,34 @@
           </el-form-item>
         </el-form>
       </div>
-      <div class="recommend">
+      <!-- <div class="recommend">
         <div class="recommend__title">你可能感兴趣</div>
         <el-empty></el-empty>
-      </div>
-    </div>
-    <div class="history-order" v-else-if="currentConversationUserInfo.id">
-      <div class="chatroom-card-title">与 ta 成交过的订单</div>
-      <template v-if="historyOrders.length > 0">
-        <el-card
-          v-for="item in historyOrders"
-          :key="item.id"
-          class="order-card"
-          shadow="never"
-          @click="handleClickOrderCard(item)"
-        >
-          <div style="display: flex">
-            <el-image class="order-card__image" :src="item.serviceGoods?.image" />
-            <div style="font-size: 15px">
-              {{ stringEllipsis(item.offerMessage || item.demandTitle!, 25) }}
+      </div> -->
+      <div class="history-order">
+        <div class="chatroom-card-title">与 ta 成交过的订单</div>
+        <template v-if="historyOrders.length > 0">
+          <el-card
+            v-for="item in historyOrders"
+            :key="item.id"
+            class="order-card"
+            shadow="never"
+            @click="handleClickOrderCard(item)"
+          >
+            <div style="display: flex">
+              <el-image class="order-card__image" :src="item.serviceGoods?.image" />
+              <div style="font-size: 15px">
+                {{ stringEllipsis(item.offerMessage || item.demandTitle!, 25) }}
+              </div>
             </div>
-          </div>
-          <div class="order-card__footer">
-            <el-tag>{{ item.status }}</el-tag>
-            <span>{{ currencyStrFormat(item.price) }}</span>
-          </div>
-        </el-card>
-      </template>
-      <el-empty v-else></el-empty>
+            <div class="order-card__footer">
+              <el-tag>{{ item.status }}</el-tag>
+              <span>{{ currencyStrFormat(item.price) }}</span>
+            </div>
+          </el-card>
+        </template>
+        <el-empty v-else></el-empty>
+      </div>
     </div>
     <el-drawer
       v-if="orderDrawerVisible"
@@ -113,7 +111,7 @@ const loginStore = useLoginStore()
 const highestEducation = ref<TutorEducation>()
 const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
 const tutorInfo = ref<Tutor>()
-if (loginStore.currentRole === 'customer') {
+if (currentConversationUserInfo.value.isTutor) {
   tutorGetTutorStatistics(currentConversationUserInfo.value.id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
@@ -160,6 +158,10 @@ const handleClickOrderCard = (order: Order) => {
   font-size: 1rem;
   font-weight: bold;
   padding: 1rem 0;
+  .tutor-nickname {
+    text-decoration: underline;
+    cursor: pointer;
+  }
 }
 .for-customer {
   .about-tutor {

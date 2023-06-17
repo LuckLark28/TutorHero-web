@@ -202,6 +202,7 @@ const questions = [
 <style scoped lang="less">
 .banner {
   position: relative;
+  min-width: 1080px;
   width: 100%;
   height: 30rem;
   overflow: hidden;
@@ -245,14 +246,13 @@ const questions = [
     margin-top: 1rem;
     .tutur-card {
       position: relative;
-      height: 420px;
       .tutor-card-title {
         position: absolute;
         z-index: 999;
         width: 100%;
         height: 80px;
         background: rgba(0, 0, 0, 0.3);
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         color: white;
         font-weight: bold;
         text-align: center;

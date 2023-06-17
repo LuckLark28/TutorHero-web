@@ -100,7 +100,7 @@ const save = () => {
       ossDeleteFiles(toRemoveUrls)
     }
   } else {
-    console.log(payload);
+    console.log(payload)
 
     // 新增
     serviceSaveServiceGoods(payload).then((res) => {
@@ -118,9 +118,8 @@ const handleLastStep = () => {
 }
 
 const dialogVisible = ref(false)
-console.log(createServiceStore.service.businessType);
-console.log(createServiceStore.basicInfo);
-
+console.log(createServiceStore.service.businessType)
+console.log(createServiceStore.basicInfo)
 
 let descriptionDemo = computed(() => {
   if (createServiceStore.service.businessType === '留学申请') {
@@ -174,7 +173,7 @@ let descriptionDemo = computed(() => {
           <li>阿里、腾讯、华为 offer holder</li>
           <li>对知识理解深入浅出，代码能力强。</li>
         </ul>`
-}
+  }
 })
 </script>
 

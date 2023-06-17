@@ -31,14 +31,14 @@
               :tutor-id="serviceGoods!.tutorId"
             />
             <!-- TODO：公测结束删除 -->
-            <el-card style="margin-top: 1rem; width: 100%; text-align: center;">
+            <el-card style="margin-top: 1rem; width: 100%; text-align: center">
               <div>
-                <h2 style="margin: 0 0 10px 0;">公测限时优惠</h2>
+                <h2 style="margin: 0 0 10px 0">公测限时优惠</h2>
                 添加客服，直接领 <span class="discount">9 折</span> 现金优惠券
               </div>
               <img
                 src="https://oss.tutorhero.top/static/%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png"
-                style="max-width: 150px; margin-top: 20px;"
+                style="max-width: 150px; margin-top: 20px"
               />
             </el-card>
           </div>

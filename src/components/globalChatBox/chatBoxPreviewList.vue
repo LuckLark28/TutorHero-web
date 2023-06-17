@@ -19,11 +19,11 @@
         </div>
         <div style="padding-left: 1rem; width: 80%">
           <div class="title">
-            <div>
-              <span class="chat-nickname">{{ userIdUserMap.get(chat.targetId)?.nickname }}</span>
+            <div class="left-nickname">
+              <span class="chat-nickname">{{ stringEllipsis('TutorHero_小王', 12) }}</span>
               <el-tag
                 size="small"
-                style="margin-left: 0.5rem"
+                style="margin-left: 0.3rem"
                 :type="userIdIsOnlineMap.get(chat.targetId) ? '' : 'info'"
                 >{{ userIdIsOnlineMap.get(chat.targetId) ? '在线' : '离线' }}</el-tag
               >
@@ -83,9 +83,11 @@ const naviToChat = (chat: IAReceivedConversation) => {
     display: flex;
     justify-content: space-between;
     line-height: 1rem;
-    .chat-nickname {
-      font-size: 1rem;
-      font-weight: bold;
+    .left-nickname {
+      .chat-nickname {
+        font-size: 1rem;
+        font-weight: bold;
+      }
     }
     .chat-time {
       font-size: 0.8rem;

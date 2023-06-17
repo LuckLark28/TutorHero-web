@@ -22,6 +22,17 @@ export function stringEllipsis(value: string, wordCount: number): string {
   return value
 }
 
+export function getStringLen(value: string) {
+  let len: number, code: number
+  if (value == null || value == '') return 0
+  len = value.length
+  for (let i = 0; i < value.length; i++) {
+    code = value.charCodeAt(i)
+    if (code > 255) len++
+  }
+  return len
+}
+
 export function fileNameEllipsis(fileName: string, wordCount: number): string {
   if (!fileName) return ''
   const fileNameList = fileName.split('.')

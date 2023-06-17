@@ -1,5 +1,5 @@
 <template>
-  <el-popover trigger="click" width="300px">
+  <el-popover trigger="click" width="350px">
     <template #reference>
       <span class="navi icon-navi">
         <el-icon size="22px"><Message /></el-icon>

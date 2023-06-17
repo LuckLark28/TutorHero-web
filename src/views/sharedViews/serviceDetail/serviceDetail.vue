@@ -111,7 +111,7 @@
           </el-col>
         </el-row>
         <el-divider style="margin: 0px 0 20px" />
-        <p style="white-space: pre-wrap; line-height: 24px;">{{ tutor?.biography }}</p>
+        <p style="white-space: pre-wrap; line-height: 24px">{{ tutor?.biography }}</p>
       </el-card>
     </div>
     <div class="service-reviews" v-if="serviceRateStatistics">
@@ -306,8 +306,7 @@ const props = defineProps({
   }
 })
 
-console.log(props.serviceGoods);
-
+console.log(props.serviceGoods)
 
 const tutor = ref<Tutor>()
 const tutorEducation = ref<TutorEducation>()
@@ -422,7 +421,7 @@ const handleTutorClick = () => {
   }
 
   .lazy-container {
-    margin-top: .5rem;
+    margin-top: 0.5rem;
     .preview-item {
       margin-block-start: 0;
       margin-block-end: 0;
