@@ -9,8 +9,8 @@
     >
       <div style="width: 50px">
         <el-badge
-          :value="conversation.unreadMessageCount"
-          :hidden="conversation.unreadMessageCount === 0"
+          is-dot
+          type="primary"
         >
           <el-avatar :size="45" :src="userIdUserMap.get(conversation.targetId)?.avatar"></el-avatar>
         </el-badge>
@@ -19,20 +19,25 @@
         <div class="conversation-title">
           <div class="conversation-name">
             {{ stringEllipsis(userIdUserMap.get(conversation.targetId)?.nickname!, 12) }}
-            <el-tag v-if="userIdIsOnlineMap.get(conversation.targetId)">在线</el-tag>
-            <el-tag v-else type="info">离线</el-tag>
+            <!-- <el-tag v-if="userIdIsOnlineMap.get(conversation.targetId)">在线</el-tag> -->
+            <!-- <el-tag v-else type="info">离线</el-tag> -->
           </div>
           <div v-if="chatTimeLoad" class="conversation-time">
             {{ tsToFamiliarStr(conversation.latestMessage?.sentTime!) }}
           </div>
         </div>
         <div class="conversation-content">
-          <span v-if="conversation.latestMessage?.messageType === 't:ChatMessage'">{{
-            stringEllipsis(conversation.latestMessage?.content.text, 10)
-          }}</span>
-          <span v-else-if="conversation.latestMessage?.messageType === 't:Quote'"
-            >[定制化报价单]</span
-          >
+          <div style="width: calc(100% - 20px);">
+            <span v-if="conversation.latestMessage?.messageType === 't:ChatMessage'">{{
+              stringEllipsis(conversation.latestMessage?.content.text, 20)
+            }}</span>
+            <span v-else-if="conversation.latestMessage?.messageType === 't:Quote'"
+              >[定制化报价单]</span
+            >
+          </div>
+          <div style="width: 20px;">
+            <el-badge style="margin-top: 10px;" :value="conversation.unreadMentionedCount" :hidden="conversation.unreadMentionedCount === 0" />
+          </div>
         </div>
       </div>
     </div>
@@ -101,7 +106,7 @@ defineExpose({
   handleChooseConversationByTargetId
 })
 
-const chatTimeLoad = ref(false)
+const chatTimeLoad = ref(true)
 // 60 秒重新渲染发送时间
 setInterval(() => {
   chatTimeLoad.value = false
@@ -132,11 +137,16 @@ setInterval(() => {
     }
   }
   .conversation-content {
+    display: flex;
     font-size: 0.9rem;
     color: gray;
   }
 }
 .selected {
   background-color: var(--el-color-info-light-7);
+}
+:deep(.el-badge__content--primary) {
+  width: 12px;
+  height: 12px;
 }
 </style>

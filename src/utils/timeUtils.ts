@@ -53,7 +53,11 @@ export function tsToFamiliarStr(ts: number) {
     return `${Math.floor(timeDifference / (60 * 60 * 24))}天前`
   } else {
     const date = new Date(ts * 1000)
-    return formatDate(date).substring(0, 10)
+    if (date.getFullYear() === new Date().getFullYear()) {
+      return formatDate(date).substring(5, 10)
+    } else {
+      return formatDate(date).substring(0, 10)
+    }
   }
 }
 
