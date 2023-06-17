@@ -1,37 +1,29 @@
 <template>
   <div>
-    <el-card class="chatroom-card">
+    <el-card class="block-in-main">
       <div class="chatroom-card__main">
-        <el-row>
-          <el-col style="height: 100%" :span="5">
-            <div class="chatroom-card__left_list">
-              <conversationList
-                ref="conversationListRef"
-                @changeConversation="changeConversation"
-              />
+          <div class="chatroom-card__left_list">
+            <conversationList
+              ref="conversationListRef"
+              @changeConversation="changeConversation"
+            />
+          </div>
+          <div class="chatroom-main__content">
+            <div class="message-area">
+              <messageList v-if="loadMessageList" ref="messageListRef" />
             </div>
-          </el-col>
-          <el-col :span="14">
-            <div class="chatroom-main__content">
-              <div class="message-area">
-                <messageList v-if="loadMessageList" ref="messageListRef" />
-              </div>
-              <advancedInput
-                class="sending-area"
-                :input-rows="4"
-                :target-user-id="currentUser.id"
-                :allow-customer-offer="true"
-                :disabled="!currentUser.id"
-                @sendMessage="onNewMessage"
-              />
-            </div>
-          </el-col>
-          <el-col :span="5">
-            <div class="chatroom-card-right">
-              <rightDashBoard v-if="currentUser.id" />
-            </div>
-          </el-col>
-        </el-row>
+            <advancedInput
+              class="sending-area"
+              :input-rows="4"
+              :target-user-id="currentUser.id"
+              :allow-customer-offer="true"
+              :disabled="!currentUser.id"
+              @sendMessage="onNewMessage"
+            />
+          </div>
+          <div class="chatroom-card-right">
+            <rightDashBoard v-if="currentUser.id" />
+          </div>
       </div>
     </el-card>
   </div>
@@ -92,19 +84,18 @@ const onNewMessage = (message: IAReceivedMessage) => {
 </script>
 
 <style scoped lang="less">
-.chatroom-card {
-  width: 80%;
-  margin: 1rem auto;
-}
-
 .chatroom-card__main {
   width: 100%;
   border: 1px solid #ccc;
+  display: flex;
   .chatroom-card__left_list {
     border-right: 1px solid #ccc;
+    width: 280px;
     height: 52rem;
   }
   .chatroom-main__content {
+    width: calc(100% - 530px);
+    // min-width: 910px;
     position: relative;
     border-right: 1px solid #ccc;
     height: 52rem;
@@ -121,6 +112,7 @@ const onNewMessage = (message: IAReceivedMessage) => {
   }
 
   .chatroom-card-right {
+    width: 250px;
     height: 52rem;
     border-left: 1px solid #ccc;
   }
