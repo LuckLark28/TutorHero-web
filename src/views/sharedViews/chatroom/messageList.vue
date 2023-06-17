@@ -250,14 +250,15 @@ onMounted(() => {
   // 监听滚动事件
   chatThreadRef.value.addEventListener('scroll', onScroll)
   // 设置聊天的头像
-  document
-    .getElementById('chat-thread')
-    ?.style.setProperty('--self-background-image', `url(${userInfo.avatar})`)
-  if (currentUser.value.avatar) {
-    document
-      .getElementById('chat-thread')
-      ?.style.setProperty('--other-background-image', `url(${currentUser.value.avatar})`)
+  const style = document.getElementById('chat-thread')?.style
+  if (style) {
+    style.setProperty('--self-background-image', `url('${userInfo.avatar}')`)
+    if (currentUser.value.avatar && currentUser.value.avatar !== '') {
+      console.log(currentUser.value.avatar);
+      style.setProperty('--other-background-image', `url('${currentUser.value.avatar}')`)
+    }
   }
+
   // 监听拓展信息更新
   RongIMLib.addEventListener(RongIMLib.Events.EXPANSION, expansionUpdatedListener)
   // 监听新消息的到来
