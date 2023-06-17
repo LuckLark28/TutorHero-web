@@ -18,7 +18,7 @@ export function getAssetsFile(url: string): string {
 }
 
 export function getOssFile(url: string): string {
-  return import.meta.env.VITE_APP_OSS_URL + url
+  return 'https://oss.tutorhero.top/static/' + url
 }
 
 export function mapFileTypeToDefaultIcon(mimeType: string): string {

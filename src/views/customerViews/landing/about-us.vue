@@ -19,7 +19,7 @@
           style="margin: 0 2rem"
           v-for="image in universityList"
           :key="image"
-          :src="getAssetsFile(image)"
+          :src="getOssFile(image)"
         ></el-image>
       </div>
     </div>
@@ -29,7 +29,7 @@
         class="image"
         :fit="'cover'"
         v-if="index % 2 == 1"
-        :src="getAssetsFile(feature.image)"
+        :src="getOssFile(feature.image)"
       ></el-image>
       <div class="text">
         <h1>{{ feature.title }}</h1>
@@ -39,27 +39,28 @@
         class="image"
         :fit="'cover'"
         v-if="index % 2 == 0"
-        :src="getAssetsFile(feature.image)"
+        :src="getOssFile(feature.image)"
       ></el-image>
     </div>
     <div class="step-to-service block-in-main">
-      <h1>仅需 4 步，获得专属Tutor的服务吧！</h1>
+      <h1>仅需 4 步，获得专属 TutorHero 的服务吧！</h1>
       <div class="steps">
         <div v-for="step in fourSteps" :key="step.title">
+          <el-image :src="getOssFile(step.image)" style="width: 200px;" />
           <h2>{{ step.title }}</h2>
           <p v-for="item in step.text" :key="item">{{ item }}</p>
         </div>
       </div>
     </div>
-    <div class="q-and-a block-in-main">
+    <!-- <div class="q-and-a block-in-main">
       <h1>Q & A</h1>
-    </div>
+    </div> -->
     <globalFooter />
   </div>
 </template>
 
 <script setup lang="ts">
-import { getAssetsFile } from '@/utils'
+import { getOssFile } from '@/utils'
 import globalFooter from '../components/globalFooter.vue'
 
 const whyTutorHeroReason = [
@@ -134,18 +135,22 @@ const featureList = [
 
 const fourSteps = [
   {
+    image: 'about-us/搜索&筛选.png',
     title: '搜索 & 筛选',
     text: ['个性化申请方案和学业辅导计划', '一站式全环节的留学服务和全科目的留学辅导']
   },
   {
+    image: 'about-us/1v1沟通.png',
     title: '1V1 沟通',
     text: ['与 Tutor 讨论具体的服务需求和预期目标', '定制化申请辅导或学科辅导计划']
   },
   {
+    image: 'about-us/开始服务.png',
     title: '开始服务',
     text: ['选择合适的支付方式安全支付', '付款完成，Tutor按照约定完成服务']
   },
   {
+    image: 'about-us/交付&评价.png',
     title: '交付 & 评价',
     text: ['Tutor 交付约定的服务，同学确认交付', '分享对 Tutor 服务的评价和反馈']
   }

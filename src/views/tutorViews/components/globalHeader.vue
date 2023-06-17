@@ -75,7 +75,7 @@
             </template>
             <slot name="popover-content">
               <h4 style="margin: 5px 0; text-align: center">微信扫码添加您的专属服务顾问</h4>
-              <el-image :src="getOssFile('static/PC%20-%20Tutor%20%E5%AE%A2%E6%9C%8D.png')" />
+              <el-image :src="getOssFile('PC%20-%20Tutor%20%E5%AE%A2%E6%9C%8D.png')" />
             </slot>
           </el-popover>
           <!-- <el-button plain style="margin-left: 0;" class="navi icon-navi" @click="developingNow">

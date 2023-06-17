@@ -27,7 +27,7 @@
         </el-col>
         <el-col :span="6">
           <el-card class="tutur-card" :body-style="{ padding: 0 }">
-            <el-image :src="getOssFile('static/become-tutor/tutorCases/8.png')" />
+            <el-image :src="getOssFile('become-tutor/tutorCases/8.png')" />
             <div class="cover">
               <h3 style="margin-top: 40%">你擅长什么呢？</h3>
               <el-button type="primary" @click="handleAction" size="large"
@@ -142,31 +142,31 @@ const collapseActiveName = ref()
 const tutorCases = [
   {
     head: '剑桥大学数学系，我可以辅导理论数学相关的课程',
-    image: getOssFile('static/become-tutor/tutorCases/1.png')
+    image: getOssFile('become-tutor/tutorCases/1.png')
   },
   {
     head: '帝国理工的硕士，我可以辅导计算机相关的作业',
-    image: getOssFile('static/become-tutor/tutorCases/2.png')
+    image: getOssFile('become-tutor/tutorCases/2.png')
   },
   {
     head: '伦敦政经的硕士，我可以帮忙申请英国商科本硕',
-    image: getOssFile('static/become-tutor/tutorCases/3.png')
+    image: getOssFile('become-tutor/tutorCases/3.png')
   },
   {
     head: '我在英国工作，可以做海外求职咨询/规划',
-    image: getOssFile('static/become-tutor/tutorCases/4.png')
+    image: getOssFile('become-tutor/tutorCases/4.png')
   },
   {
     head: '我在香港做 RA，研究可解释型 AI，AI方向可以辅导',
-    image: getOssFile('static/become-tutor/tutorCases/5.png')
+    image: getOssFile('become-tutor/tutorCases/5.png')
   },
   {
     head: '我雅思 8.5，口语8.0，可以辅导雅思托福等语言考试',
-    image: getOssFile('static/become-tutor/tutorCases/6.png')
+    image: getOssFile('become-tutor/tutorCases/6.png')
   },
   {
     head: '我擅长撰写留学申请文书，修改简历等',
-    image: getOssFile('static/become-tutor/tutorCases/7.png')
+    image: getOssFile('become-tutor/tutorCases/7.png')
   }
 ]
 const questions = [
