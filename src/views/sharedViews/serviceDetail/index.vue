@@ -29,7 +29,6 @@
               :business-type="serviceGoods!.businessType"
               :price-pakcages="serviceGoods!.pricePackages"
               :tutor-id="serviceGoods!.tutorId"
-              style="position: sticky; top: 2rem"
             />
             <!-- TODO：公测结束删除 -->
             <el-card style="margin-top: 1rem; width: 100%; text-align: center;">

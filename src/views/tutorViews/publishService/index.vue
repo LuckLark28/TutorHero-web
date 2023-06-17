@@ -1,11 +1,11 @@
 <template>
   <div>
     <div style="background-color: var(--el-fill-color-light)">
-      <div style="width: 80%; margin: 0 auto">
+      <div class="block-in-main" style="margin: 0 auto">
         <flexStepper v-model="stepValue" :step-titles="stepTitles" :freeze="!stepJumpEnabeld" />
       </div>
     </div>
-    <div class="wrapper">
+    <div class="block-in-main">
       <el-card
         style="width: 60rem; margin: 2rem auto; padding: 1rem 2rem"
         v-if="!serviceGoodsId || loaded"
@@ -87,8 +87,4 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="less">
-.wrapper {
-  width: 80%;
-  margin: 0 auto;
-}
 </style>

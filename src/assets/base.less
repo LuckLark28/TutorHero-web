@@ -10,8 +10,21 @@ body,
   height: 100%;
 }
 
+.global-header {
+  min-width: 1080px;
+  width: 100%;
+  border-bottom: 1px solid gray
+}
+
 .block-in-main {
   width: 80%;
+  min-width: 1080px;
   max-width: 1440px;
   margin: 2rem auto;
+}
+
+@media screen and (max-width: 1440px) {
+  .block-in-main {
+    width: 90%;
+  }
 }

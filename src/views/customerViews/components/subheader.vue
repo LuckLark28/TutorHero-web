@@ -1,5 +1,5 @@
 <template>
-  <div style="border-bottom: 1px solid gray">
+  <div class="global-header">
     <div class="sub-header block-in-main">
       <el-link class="navi-tab" :underline="false" href="/application">留学申请</el-link>
       <el-link class="navi-tab" :underline="false" href="/homework">作业辅导</el-link>

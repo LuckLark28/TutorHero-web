@@ -63,12 +63,12 @@ const postDemand = () => {
 .welcome-box {
   margin: 1.8rem auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
+  justify-content: space-between;
 
   .welcome-left {
+    width: 25%;
+    min-width: 300px;
     text-align: center;
-    flex: 1 0 20rem;
     min-height: 15rem;
 
     .welcome-title {
@@ -89,7 +89,8 @@ const postDemand = () => {
   }
 
   .welcome-right {
-    flex: 100 0 30rem;
+    width: 70%;
+    max-width: calc(100% - 300px);
     max-height: 300px;
     .banner {
       width: 100%;

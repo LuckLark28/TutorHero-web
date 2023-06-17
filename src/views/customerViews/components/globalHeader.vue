@@ -1,5 +1,5 @@
 <template>
-  <div style="width: 100%; border-bottom: 1px solid gray">
+  <div class="global-header">
     <div class="header block-in-main">
       <div>
         <el-link class="title" :underline="false" href="/">TutorHero</el-link>

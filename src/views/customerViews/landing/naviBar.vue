@@ -1,5 +1,5 @@
 <template>
-  <div class="wrapper">
+  <div class="wrapper global-header">
     <div class="header">
       <el-button link class="title" :underline="false" @click="routerTo('/home')"
         >TutorHero</el-button
