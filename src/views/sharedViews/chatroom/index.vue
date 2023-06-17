@@ -95,7 +95,6 @@ const onNewMessage = (message: IAReceivedMessage) => {
   }
   .chatroom-main__content {
     width: calc(100% - 530px);
-    // min-width: 910px;
     position: relative;
     border-right: 1px solid #ccc;
     height: 52rem;
