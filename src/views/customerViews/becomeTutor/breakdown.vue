@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="wrapper">
+    <div class="wrapper block-in-main">
       <el-container>
         <el-aside width="50%" style="height: 100%; margin: auto">
           <el-image
@@ -82,7 +82,6 @@ const start = () => {
   }
 }
 .wrapper {
-  width: 80%;
   margin: 3rem auto;
 }
 .step-title {

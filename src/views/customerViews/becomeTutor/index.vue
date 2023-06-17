@@ -1,9 +1,11 @@
 <template>
   <div>
-    <el-steps :space="200" :active="activeStep" simple finish-status="success">
-      <el-step v-for="item in stepTitles" :key="item" :title="item" />
-    </el-steps>
-    <div class="wrapper">
+    <div style="min-width: 1080px;">
+      <el-steps :space="200" :active="activeStep" simple finish-status="success">
+        <el-step v-for="item in stepTitles" :key="item" :title="item" />
+      </el-steps>
+    </div>
+    <div class="wrapper block-in-main">
       <tutorProfileForm :hidden="activeStep !== 0" @next-step="activeStep = 1" />
       <educationBackground
         :hidden="activeStep !== 1"
@@ -51,7 +53,6 @@ onUnmounted(() => {
   background-color: white;
 }
 .wrapper {
-  width: 80%;
   margin: 3rem auto;
 }
 </style>

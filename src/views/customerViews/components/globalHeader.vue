@@ -319,10 +319,4 @@ const handleCloseQRCodeDialog = (neverShow: boolean) => {
     padding: 2px 6px;
   }
 }
-
-@media screen and (max-width: 768px) {
-  .modile-hidden {
-    display: none;
-  }
-}
 </style>

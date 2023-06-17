@@ -275,6 +275,7 @@ const questions = [
   }
 }
 .how-it-works {
+  min-width: 1080px;
   background-color: lightgray;
   padding: 4rem 0;
   .how-it-works-title {

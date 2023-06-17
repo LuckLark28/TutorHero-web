@@ -133,7 +133,7 @@
             </el-form-item>
             <el-form-item>
               <el-button type="primary" size="large" @click="addBackground(subFormRef)"
-                >添加</el-button
+                >保存</el-button
               >
               <el-button
                 v-if="tutorEducationBackground.length > 0"
@@ -381,7 +381,7 @@ const lastStep = () => {
 // 最后的完成按钮
 const save = (formRef: any) => {
   if (tutorEducationBackground.value.length === 0) {
-    ElMessage.error('请至少填写一条学历背景, 如果已经填写，记得按「添加」保存噢～')
+    ElMessage.error('请至少填写一条学历背景, 如果已经填写，记得按「保存」噢～')
     return
   }
   formRef.validate((valid: boolean) => {
