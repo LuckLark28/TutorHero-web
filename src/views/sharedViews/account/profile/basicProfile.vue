@@ -83,7 +83,7 @@
 <script setup lang="ts">
 import type { TutorStatisticsInfo, UserBaseInfo } from '@/model'
 import { ref } from 'vue'
-import { tsToStr, responseUnwrapper, tsToFamiliarStr, getStringLen } from '@/utils'
+import { tsToStr, responseUnwrapper, tsToFamiliarStr, getGBStringLen } from '@/utils'
 import type { PropType } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
@@ -131,7 +131,7 @@ const updateUserNicknameAndAvatar = () => {
     ElMessage.warning('记得填写昵称噢～')
     return
   }
-  if (getStringLen(nickname.value) > 20) {
+  if (getGBStringLen(nickname.value) > 20) {
     ElMessage.warning('昵称长度不能超过20个字符, 汉子算2个字符哦～')
     return
   }

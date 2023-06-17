@@ -22,7 +22,7 @@ export function stringEllipsis(value: string, wordCount: number): string {
   return value
 }
 
-export function getStringLen(value: string) {
+export function getGBStringLen(value: string) {
   let len: number, code: number
   if (value == null || value == '') return 0
   len = value.length
