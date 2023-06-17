@@ -37,6 +37,9 @@ router.beforeEach(async (to, _, next) => {
   loginStore.loadUserInfoFromCache()
   const userInfo = loginStore.userInfo
   if (!to.meta.needAuth) {
+    if (loginStore.currentRole === 'tutor') {
+      loginStore.currentRole = 'customer'
+    }
     next()
     return
   }

@@ -30,11 +30,11 @@ export default defineConfig({
           var:'VueRouter',
           path:'https://cdnjs.cloudflare.com/ajax/libs/vue-router/4.1.6/vue-router.global.prod.min.js'
         },
-        {
-          name: 'qiniu-js',
-          var: 'QiNiuJs',
-          path: 'https://cdnjs.cloudflare.com/ajax/libs/qiniu-js/3.4.1/qiniu.min.js'
-        },
+        // {
+        //   name: 'qiniu-js',
+        //   var: 'QiNiuJs',
+        //   path: 'https://cdnjs.cloudflare.com/ajax/libs/qiniu-js/3.4.1/qiniu.min.js'
+        // },
         {
           name: 'element-plus',
           var: 'ElementPlus',

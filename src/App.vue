@@ -1,6 +1,6 @@
 <template>
-  <tutorGlobalHeader v-if="loginStore.currentRole === 'tutor'" />
-  <customerGlobalHeader v-else-if="loginStore.currentRole === 'customer'" />
+  <tutorGlobalHeader v-if="showTutorHeader" />
+  <customerGlobalHeader v-else-if="loginStore.userInfo.id !== ''" />
   <naviBar v-else />
   <el-config-provider :locale="zhCn">
     <RouterView />
@@ -14,8 +14,21 @@ import { useLoginStore } from '@/store'
 import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
 import tutorGlobalHeader from './views/tutorViews/components/globalHeader.vue'
 import naviBar from '@/views/customerViews/landing/naviBar.vue'
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 
 const loginStore = useLoginStore()
+const router = useRouter()
+
+const showTutorHeader = computed(() => {
+  if (loginStore.currentRole === 'tutor') return true
+  else if (loginStore.userInfo.isTutor) {
+    const path = router.currentRoute.value.path
+    console.log(path);
+    if (path.startsWith('/chatroom') || path.startsWith('/account')) return true
+  }
+  return false
+})
 </script>
 
 <style scoped></style>

@@ -196,8 +196,8 @@ const save = (formEl: FormInstance | undefined) => {
         const data = responseUnwrapper(res)
         if (data) {
           ElMessage.success('保存成功')
-          loginStore.userInfo.nickname = data.nickname
-          loginStore.userInfo.avatar = data.avatar
+          loginStore.userInfo.nickname = tutorProfileForm.value.nickname
+          loginStore.userInfo.avatar = tutorProfileForm.value.avatar
           emits('nextStep')
         }
       })

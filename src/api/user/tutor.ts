@@ -78,7 +78,7 @@ export function tutorRemoveTutorEducation(
  * @param payload
  * @returns
  */
-export function tutorSaveProfile(payload: TutorDTO): Promise<ResponseWrapper<Tutor>> {
+export function tutorSaveProfile(payload: TutorDTO): Promise<ResponseWrapper<string>> {
   return httpRequest.post({
     url: '/user/tutor/save-profile',
     data: payload
