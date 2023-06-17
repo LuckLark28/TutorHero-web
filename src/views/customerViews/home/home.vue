@@ -88,6 +88,12 @@ import { serviceGetHomeRecommendedService } from '@/api'
 import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper } from '@/utils'
 import textActionButton from '@/components/textActionButton.vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+if (router.currentRoute.value.query.inv) {
+  localStorage.setItem('inv', router.currentRoute.value.query.inv as string)
+}
 
 // const applicationServices = ref<ServiceBasicInfo[]>([])
 

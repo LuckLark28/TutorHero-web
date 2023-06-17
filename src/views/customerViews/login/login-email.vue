@@ -37,7 +37,7 @@ import { ElForm, type FormInstance, ElMessage, type FormItemInstance } from 'ele
 import { emailRules, verificationCodeRules } from './form-rules'
 import { useLoginStore } from '@/store'
 import { SystemTypeEnum } from '@/model'
-import { sendVerificationCode, userUpdateUserEmail } from '@/api'
+import { sendVerificationCode, userUpdateUserEmail, userGetInvited } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import router from '@/router'
 
@@ -111,10 +111,15 @@ const submitLogin = (formEl: FormInstance | undefined) => {
             sysType: SystemTypeEnum.WEB
           })
           .then(() => {
+            const invitationCode = localStorage.getItem('inv')
+            if (invitationCode) {
+              userGetInvited(invitationCode)
+            }
             emit('handleCloseDialog')
             if (props.afterLoginRedirect !== '') {
               router.push(props.afterLoginRedirect)
             }
+
           })
           .catch((err) => {
             console.log(err)

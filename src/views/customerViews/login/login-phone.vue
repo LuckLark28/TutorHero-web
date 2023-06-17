@@ -45,7 +45,7 @@ import { phoneRules, verificationCodeRules } from './form-rules'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
 import { SystemTypeEnum } from '@/model'
-import { sendVerificationCode, userUpdateUserPhone } from '@/api'
+import { sendVerificationCode, userUpdateUserPhone, userGetInvited } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 const props = defineProps({
@@ -85,6 +85,10 @@ const sendCode = (formItemEl: FormItemInstance | undefined) => {
         sysType: SystemTypeEnum.WEB
       })
         .then((res) => {
+          const invitationCode = localStorage.getItem('inv')
+          if (invitationCode) {
+            userGetInvited(invitationCode)
+          }
           const successMessage = responseUnwrapper(res)
           if (successMessage) {
             ElMessage.success('验证码发送成功!')

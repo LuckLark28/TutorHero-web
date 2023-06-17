@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :model-value="true" width="50%" top="12vh" @close="handleCloseDialog">
+    <el-dialog :model-value="true" width="680px" top="12vh" @close="handleCloseDialog">
       <h1 class="title">
         邀请朋友，两人都可以获得
         <span class="discount">9 折优惠券</span>
@@ -57,7 +57,7 @@ userGetInviteCode().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     code.value = data
-    link.value = `www.tutorhero.top/s2/${data}`
+    link.value = `www.tutorhero.top?inv=${data}`
   }
 })
 
@@ -113,7 +113,6 @@ const handleEnterCode = () => {
 
 .invitation {
   display: flex;
-  flex-wrap: wrap;
   text-align: center;
   justify-content: space-evenly;
   .invitation-code {
