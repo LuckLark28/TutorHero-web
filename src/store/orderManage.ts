@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import type { Order } from '@/model'
+import type { OrderQueryDTO } from '@/api/order/dto'
 import { orderGetOrderPage, orderGetOrderCount } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
@@ -17,7 +18,7 @@ export const useOrderManageStore = defineStore({
   }),
   getters: {},
   actions: {
-    async loadTableData(pageNum: number, pageSize: number, query: object, isTutorView: boolean) {
+    async loadTableData(pageNum: number, pageSize: number, query: OrderQueryDTO, isTutorView: boolean) {
       const res = await orderGetOrderPage(pageNum, pageSize, query, isTutorView)
       const data = responseUnwrapper(res)
       if (data) {

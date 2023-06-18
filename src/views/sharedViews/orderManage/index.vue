@@ -107,8 +107,15 @@ const handleTabsChange = (tab: TabsPaneContext) => {
 
 const handleFilter = () => {
   const payload: OrderQueryDTO = {
-    ...searchForm.value,
     status: []
+  }
+  if (searchForm.value.timeCreated.length > 0) {
+    payload.timeCreatedFrom = searchForm.value.timeCreated[0]
+    payload.timeCreatedTo = searchForm.value.timeCreated[1]
+  }
+  if (searchForm.value.timeToDeliver.length > 0) {
+    payload.timeToDeliverFrom = searchForm.value.timeToDeliver[0]
+    payload.timeToDeliverTo = searchForm.value.timeToDeliver[1]
   }
   if (searchForm.value.status !== OrderStatusEnum.ALL) {
     payload.status = [searchForm.value.status]
