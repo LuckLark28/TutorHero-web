@@ -10,7 +10,7 @@
       <div style="width: 50px">
         <el-badge
           is-dot
-          type="primary"
+          :type="userIdIsOnlineMap.get(conversation.targetId) ? 'primary' : 'info'"
         >
           <el-avatar :size="45" :src="userIdUserMap.get(conversation.targetId)?.avatar"></el-avatar>
         </el-badge>
@@ -146,6 +146,10 @@ setInterval(() => {
   background-color: var(--el-color-info-light-7);
 }
 :deep(.el-badge__content--primary) {
+  width: 12px;
+  height: 12px;
+}
+:deep(.el-badge__content--info) {
   width: 12px;
   height: 12px;
 }

@@ -50,10 +50,10 @@ export function fileNameEllipsis(fileName: string, wordCount: number): string {
   return fileName
 }
 
-export function currencyStrFormat(value: string, symbol: string = '¥') {
+export function currencyStrFormat(value: string, symbol: string = '¥ ') {
   return currency(value, { symbol }).format()
 }
 
-export function currencyFormat(value: currency, symbol: string = '¥') {
+export function currencyFormat(value: currency, symbol: string = '¥ ') {
   return value.format({ symbol })
 }
