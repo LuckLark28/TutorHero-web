@@ -192,7 +192,7 @@ import type {
 import { ElMessage, type FormRules, type FormInstance, ElMessageBox } from 'element-plus'
 import {
   universityGetAllUniversityList,
-  tutorGetTutorEducation,
+  tutorGetSelfTutorEducation,
   tutorSaveTutorEducation,
   tutorRemoveTutorEducation,
   universityGetAllCourseCategories,
@@ -260,7 +260,7 @@ tutorGetTutorName().then((res) => {
   }
 })
 // 加载已经填写的学历背景
-tutorGetTutorEducation(loginStore.userInfo.id).then((res) => {
+tutorGetSelfTutorEducation().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     tutorEducationBackground.value = data

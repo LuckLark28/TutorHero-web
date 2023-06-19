@@ -41,6 +41,15 @@ export function tutorGetTutorEducation(
 }
 
 /**
+ *
+ */
+export function tutorGetSelfTutorEducation(): Promise<ResponseWrapper<TutorEducation[]>> {
+  return httpRequest.get({
+    url: '/user/tutor/self-tutor-education',
+  })
+}
+
+/**
  * 获取 tutor 的认证的最高学历背景
  * 如果学历都没有认证，则返回未认证的最高学历背景
  * @param tutorId

@@ -66,6 +66,8 @@ export interface TutorBasicInfo {
   avatar: string
   level: string
 
+  highestEducation?: TutorEducation
+
   averageRate?: number
   rateCount?: number
 }

@@ -83,7 +83,6 @@ import goodsCardLayout from '@/views/customerViews/components/serviceGoods/goods
 import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/goodsPlainLayout.vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
-
 import { serviceGetHomeRecommendedService } from '@/api'
 import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper } from '@/utils'

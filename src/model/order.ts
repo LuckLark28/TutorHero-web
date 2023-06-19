@@ -1,5 +1,4 @@
 import type { PricePackageExtraFields, ServiceBasicInfo } from './service'
-import type { TutorBasicInfo } from './tutor'
 import type { UserBaseInfo } from './user'
 
 export interface Order {
@@ -16,7 +15,7 @@ export interface Order {
   serviceGoods?: ServiceBasicInfo
 
   customerInfo?: UserBaseInfo
-  tutorInfo?: TutorBasicInfo
+  tutorInfo?: UserBaseInfo
 
   timeToDeliver: number
 

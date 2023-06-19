@@ -8,7 +8,9 @@
           <div style="padding-left: 1rem">
             <div class="tutor-nickname">{{ serviceGood.tutorBasicInfo.nickname }}</div>
             <div class="tutor-authenticated">
-              {{ serviceGood.tutorBasicInfo.level }}
+              {{ serviceGood.tutorBasicInfo.highestEducation?.universityBasicInfo.chineseName }} -
+              {{ serviceGood.tutorBasicInfo.highestEducation?.degree }}
+              <el-tag size="small" :type="serviceGood.tutorBasicInfo.highestEducation?.verified ? 'warning' : 'info'">已认证</el-tag>
             </div>
           </div>
         </div>
@@ -90,9 +92,9 @@ defineProps({
     font-weight: bold;
   }
   .tutor-authenticated {
-    font-size: 0.8rem;
-    margin-top: 0.2rem;
-    color: orange;
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+    // color: orange;
   }
 
   .service-title {
