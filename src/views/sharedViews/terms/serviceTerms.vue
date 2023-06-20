@@ -306,7 +306,7 @@
       <p class="rules-content">本协议条款无论因何种原因部分无效或不可执行，其余条款仍有效，对双方具有约束力。</p>
       <p class="rules-content">如您对本协议有任何意见或建议，您可向TutorHero平台客户与支持团队反馈，我们会给予您必要的帮助。</p>
       <div style="display: flex; justify-content: center;">
-        <el-button @click="agree" type="primary" size="large" :disabled="countDown > 0">我已知悉<span v-if="countDown > 0">{{ ' ' + countDown }}</span></el-button>
+        <el-button @click="agree" type="primary" size="large" :disabled="countDown > 0">我已阅读并同意《服务协议》<span v-if="countDown > 0">{{ ' ' + countDown }}</span></el-button>
       </div>
     </div>
   </div>
