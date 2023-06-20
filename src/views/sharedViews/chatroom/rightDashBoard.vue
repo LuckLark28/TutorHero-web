@@ -22,7 +22,7 @@
               </el-tag>
             </el-tooltip>
           </el-form-item>
-          <el-form-item label="相关专业">
+          <el-form-item label="所学专业">
             <el-tag>
               {{ highestEducation?.major }}
             </el-tag>
@@ -32,9 +32,9 @@
               {{ highestEducation?.verified ? '已认证' : '未认证' }}
             </el-tag>
           </el-form-item>
-          <el-form-item label="Tutor 等级">
+          <!-- <el-form-item label="Tutor 等级">
             <el-tag>{{ tutorInfo?.level }}</el-tag>
-          </el-form-item>
+          </el-form-item> -->
           <el-form-item label="综合评价">
             <el-rate
               size="small"

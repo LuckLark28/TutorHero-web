@@ -8,8 +8,12 @@
           <div style="padding-left: 1rem">
             <div class="tutor-nickname">{{ serviceGood.tutorBasicInfo.nickname }}</div>
             <div class="tutor-authenticated">
-              {{ serviceGood.tutorBasicInfo.highestEducation?.universityBasicInfo.chineseName }} -
-              {{ serviceGood.tutorBasicInfo.highestEducation?.degree }}
+              <el-tooltip
+                :content="`${serviceGood.tutorBasicInfo.highestEducation?.universityBasicInfo.chineseName} - ${serviceGood.tutorBasicInfo.highestEducation?.degree}`"
+              >
+                {{ stringEllipsis(serviceGood.tutorBasicInfo.highestEducation?.universityBasicInfo.chineseName || "", 4) }} -
+                {{ serviceGood.tutorBasicInfo.highestEducation?.degree }}
+              </el-tooltip>
               <el-tag size="small" :type="serviceGood.tutorBasicInfo.highestEducation?.verified ? 'warning' : 'info'">已认证</el-tag>
             </div>
           </div>

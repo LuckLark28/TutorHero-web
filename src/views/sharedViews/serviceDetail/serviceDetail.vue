@@ -25,8 +25,8 @@
         <span class="tutor-nickname" style="cursor: pointer" @click="handleTutorClick">{{
           tutor?.nickname
         }}</span>
-        <el-divider direction="vertical" />
-        <div class="tutor-rank">{{ tutor && tutor.level }}</div>
+        <!-- <el-divider direction="vertical" /> -->
+        <!-- <div class="tutor-rank">{{ tutor && tutor.level }}</div> -->
         <el-divider direction="vertical" v-if="tutorStatisticsInfo" />
         <div style="height: 100%; vertical-align: middle" v-if="tutorStatisticsInfo">
           <el-rate
