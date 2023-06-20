@@ -5,12 +5,12 @@
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">留学申请</div>
-            <el-link class="footer-col-item" href="/application?country=英国">英国</el-link>
-            <el-link class="footer-col-item">美国</el-link>
-            <el-link class="footer-col-item">澳洲</el-link>
-            <el-link class="footer-col-item">加拿大</el-link>
-            <el-link class="footer-col-item">香港</el-link>
-            <el-link class="footer-col-item">其他更多</el-link>
+            <el-link class="footer-col-item" href="/application?applicationCountry=英国">英国</el-link>
+            <el-link class="footer-col-item" href="/application?applicationCountry=美国">美国</el-link>
+            <el-link class="footer-col-item" href="/application?applicationCountry=澳大利亚">澳大利亚</el-link>
+            <el-link class="footer-col-item" href="/application?applicationCountry=加拿大">加拿大</el-link>
+            <el-link class="footer-col-item" href="/application?applicationCountry=中国香港">中国香港</el-link>
+            <el-link class="footer-col-item" href="/application">其他更多</el-link>
             <!-- <div class="footer-col-title">学业帮忙</div>
             <el-link class="footer-col-item">课程辅导</el-link>
             <el-link class="footer-col-item">作业辅导</el-link>
@@ -21,13 +21,12 @@
         </el-col>
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
-            <div class="footer-col-title">课程/作业辅导</div>
-            <el-link class="footer-col-item">数学/统计</el-link>
-            <el-link class="footer-col-item">计算机</el-link>
-            <el-link class="footer-col-item">商科/管理</el-link>
-            <el-link class="footer-col-item">人文/社科</el-link>
-            <el-link class="footer-col-item">理工科</el-link>
-            <el-link class="footer-col-item">艺术作品集</el-link>
+            <div class="footer-col-title">作业/课程辅导</div>
+            <el-link class="footer-col-item" href="/homework">理科大类</el-link>
+            <el-link class="footer-col-item" href="/homework">工科大类</el-link>
+            <el-link class="footer-col-item" href="/homework">商科大类</el-link>
+            <el-link class="footer-col-item" href="/homework">人文&社科</el-link>
+            <el-link class="footer-col-item" href="/homework">艺术大类</el-link>
             <!-- <div class="footer-col-title">留学资料库</div>
             <el-link class="footer-col-item">学霸笔记</el-link>
             <el-link class="footer-col-item">past paper</el-link>
@@ -51,10 +50,10 @@
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">帮助 & 支持</div>
-            <el-link class="footer-col-item">帮助中心</el-link>
-            <el-link class="footer-col-item">信任 & 安全</el-link>
-            <el-link class="footer-col-item">买家指南</el-link>
-            <el-link class="footer-col-item">卖家指南</el-link>
+            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/ZvOgwVLzbiiQ9pkOQbRcmR1mnNe')">帮助中心</el-link>
+            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/Gy1xwQHwVioR5iklAkfcq0i2nlg')">信任 & 安全</el-link>
+            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/C6L0wR9i9iECzYk1IcycwuB7nSh')">买家指南</el-link>
+            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/E3yGwc5mmiyOU6k2H69cyzZPnke')">卖家指南</el-link>
             <el-link class="footer-col-item">客服中心</el-link>
           </el-space>
         </el-col>
@@ -87,7 +86,11 @@
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const newWindow = (url: string) => {
+  window.open(url, '_blank')
+}
+</script>
 
 <style scoped lang="less">
 .footer {

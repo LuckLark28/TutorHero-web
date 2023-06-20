@@ -191,6 +191,13 @@ const searchForm = ref({
   deliveryTime: 0
 })
 
+Object.keys(searchForm.value).forEach(e => {
+  console.log(pathParams.query[e]);
+  if (pathParams.query[e]) {
+    searchForm.value[e].push(pathParams.query[e])
+  }
+})
+
 const currentPage = ref(1)
 watch(currentPage, () => {
   reloadTags(searchForm.value)
@@ -375,7 +382,7 @@ const countryList = [
   '澳大利亚',
   '加拿大',
   '新西兰',
-  '中国/中国香港',
+  '中国香港',
   '新加坡',
   '马来西亚'
 ]

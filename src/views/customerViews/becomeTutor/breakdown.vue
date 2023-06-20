@@ -30,17 +30,28 @@
               <el-divider />
             </div>
           </div>
-          <el-button class="start-btn" type="primary" @click="start">开始吧！</el-button>
+          <el-button class="start-btn" type="primary" @click="rulesDialogVisible=true">开始吧！</el-button>
         </el-main>
       </el-container>
     </div>
+    <el-dialog
+      v-if="rulesDialogVisible"
+      v-model="rulesDialogVisible"
+      top="10vh"
+      width="600px"
+      center
+    >
+      <serviceTerms @agree="start" />
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useLoginStore } from '@/store'
 import { getOssFile } from '@/utils'
 import { useRouter } from 'vue-router'
+import serviceTerms from '@/views/sharedViews/terms/serviceTerms.vue'
 
 const steps = [
   {
@@ -65,8 +76,11 @@ const userInfo = loginStore.userInfo
 
 const router = useRouter()
 const start = () => {
+  rulesDialogVisible.value = false
   router.push(`/become-tutor-progress?isTutor=${userInfo.isTutor}&id=${userInfo.id}`)
 }
+
+const rulesDialogVisible = ref(false)
 </script>
 
 <style scoped lang="less">
