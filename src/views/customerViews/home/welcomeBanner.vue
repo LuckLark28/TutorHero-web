@@ -36,7 +36,9 @@ const showWelcomeLeft = ref(true)
 const topCarousel = ref<Banner[]>([])
 
 const openBanner = (url: string) => {
-  window.open(url, '_blank')
+  if (url !== '/') {
+    window.open(url, '_blank')
+  }
 }
 
 bannerGetBanners('/home#top').then((res) => {
