@@ -130,7 +130,7 @@ homeServices.value.forEach((e) => {
   serviceGetHomeRecommendedService(e.businessType).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
-      e.services = data.slice(0, 4)
+      e.services = data
     }
   })
 })

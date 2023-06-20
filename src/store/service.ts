@@ -7,15 +7,12 @@ export const useServiceStore = defineStore({
   id: 'service',
   state: () => ({
     services: <ServiceBasicInfo[]>[],
-    currentPage: 1,
-    pageSize: 12,
     total: '0'
   }),
   getters: {},
   actions: {
     async loadData(currentPage: number, payload: object) {
-      this.currentPage = currentPage
-      const res = await serviceGetServicesPage(this.currentPage, this.pageSize, payload)
+      const res = await serviceGetServicesPage(currentPage, 12, payload)
       const data = responseUnwrapper(res)
       if (data) {
         this.services = data.list

@@ -1,7 +1,7 @@
 <template>
   <div>
     <subheader />
-    <div class="block-in-main" style="width: 70%">
+    <div class="block-in-main" style="width: 80%">
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
         <div class="banner-subtitle">{{ subTitle }}</div>
@@ -142,8 +142,7 @@
           layout="total, prev, pager, next, jumper"
           :total="Number(total)"
           v-model:current-page="currentPage"
-          :page-size="20"
-          @current-change="loadData"
+          :page-size="12"
           class="pagination"
         />
       </div>
@@ -172,7 +171,7 @@ import { useServiceStore } from '@/store'
 import { storeToRefs } from 'pinia'
 
 const serviceStore = useServiceStore()
-const { services, currentPage, total } = storeToRefs(serviceStore)
+const { services, total } = storeToRefs(serviceStore)
 
 const router = useRouter()
 const pathParams = router.currentRoute.value
@@ -192,15 +191,18 @@ const searchForm = ref({
   deliveryTime: 0
 })
 
+const currentPage = ref(1)
+watch(currentPage, () => {
+  reloadTags(searchForm.value)
+})
+
+const dataLoading = ref(false)
 const loadData = (query?: object) => {
+  dataLoading.value = true
   serviceStore.loadData(currentPage.value, query || {}).then(() => {
     dataLoading.value = false
   })
 }
-
-loadData({
-  businessType
-})
 
 const showPostDemandDialog = ref(false)
 
@@ -210,11 +212,15 @@ interface TagType {
   value: any
 }
 const searchTags = ref<TagType[]>([])
-const dataLoading = ref(false)
 watch(searchForm.value, (newVal) => {
   dataLoading.value = true
   lodash.debounce(() => {
-    reloadTags(newVal)
+    if (currentPage.value !== 1) {
+      // 修改 currentPage 会自动触发 watch(currentPage)
+      currentPage.value = 1
+    } else {
+      reloadTags(newVal)
+    }
   }, 500)()
 })
 
@@ -295,6 +301,8 @@ const reloadTags = (newVal: typeof searchForm.value) => {
   }
   loadData(payload)
 }
+
+reloadTags(searchForm.value)
 
 const courseCategoryOptions = ref<CourseCategory[]>([])
 courseGetCourseCategoriesByLevel(1).then((res) => {
