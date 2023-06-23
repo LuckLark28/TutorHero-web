@@ -67,7 +67,7 @@ import { useRouter } from 'vue-router';
 import { demandGetDemand, bidGetTutorBidOnDemand, bidGetAllBidsOfDemand } from '@/api'
 import { currencyStrFormat, responseUnwrapper, tsToStr, getFileType, mapFileTypeToDefaultIcon } from '@/utils';
 import { useLoginStore } from '@/store';
-import postBidView from '@/views/tutorViews/postBid/index.vue'
+import postBidView from '@/views/tutorViews/bid/postBid/index.vue'
 import type { Bid } from '@/model';
 import singleBid from './singleBid.vue';
 

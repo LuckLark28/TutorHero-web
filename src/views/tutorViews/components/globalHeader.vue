@@ -32,6 +32,7 @@
               <el-dropdown-item command="profile">个人主页</el-dropdown-item>
               <el-dropdown-item command="serviceGoods">我的商品</el-dropdown-item>
               <el-dropdown-item command="myOrders">我的订单</el-dropdown-item>
+              <el-dropdown-item command="bids">我的竞价</el-dropdown-item>
               <el-dropdown-item command="myIncome" divided>我的收入</el-dropdown-item>
             </el-dropdown-menu>
           </template>
@@ -192,6 +193,9 @@ const handleCommand = (command: string) => {
       break
     case 'tutorLevel':
       developingNow()
+      break
+    case 'bids':
+      router.push('/tutor/bid-manage')
       break
   }
 }

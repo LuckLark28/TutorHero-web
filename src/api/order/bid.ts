@@ -1,5 +1,5 @@
 import { HTTPRequest } from '../request'
-import type { Bid, ResponseWrapper } from '@/model'
+import type { Bid, PageWrapper, ResponseWrapper } from '@/model'
 import type { BidDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
@@ -26,6 +26,17 @@ export function bidGetTutorBidOnDemand(demandId: string): Promise<ResponseWrappe
     url: '/order/bid/tutor-bid-by-demand',
     params: {
       demandId
+    }
+  })
+}
+
+export function bidGetBidsPageByTutor(pageNum: number, pageSize: number, bidStatus: number): Promise<ResponseWrapper<PageWrapper<Bid>>> {
+  return httpRequest.get({
+    url: '/order/bid/self-bids',
+    params: {
+      pageNum,
+      pageSize,
+      bidStatus
     }
   })
 }

@@ -9,10 +9,9 @@
       <el-pagination
         v-model:current-page="currentPage"
         v-model:page-size="pageSize"
-        :page-sizes="[5, 15, 30, 50]"
         small
         background
-        layout="total, sizes, prev, pager, next"
+        layout="total, prev, pager, next"
         :total="total"
       />
     </div>
@@ -20,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useDemandManageStore } from '@/store'
 import type { TabsPaneContext } from 'element-plus'
 import { storeToRefs } from 'pinia';
@@ -44,6 +43,10 @@ const handleTabsChange = (tab: TabsPaneContext) => {
   status.value = tab.props.name! as number
   loadData()
 }
+
+watch(currentPage, () => {
+  loadData()
+})
 
 const demandStatusOptions = [{
   label: 'TutorHero 竞价中',

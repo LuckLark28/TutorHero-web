@@ -44,7 +44,6 @@ import { ref } from 'vue';
 import { useDemandManageStore } from '@/store';
 import { storeToRefs } from 'pinia';
 import { currencyStrFormat, tsToStr } from '@/utils';
-import type { DemandBasicInfo } from '@/model';
 
 const demandManageStore = useDemandManageStore()
 const { tableData, currentPage, pageSize } = storeToRefs(demandManageStore)
