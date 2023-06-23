@@ -1,0 +1,85 @@
+<template>
+  <div>
+    <el-table :data="tableData" :row-class-name="tableRowClassName">
+      <el-table-column type="index" :index="tableIndexMethod" />
+      <el-table-column label="创建时间" width="180">
+        <template #default="scope">
+          <span>{{ tsToStr(scope.row.timeCreated) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="业务类型">
+        <template #default="scope">
+          <el-tag :type="businessTagType(scope.row.businessType)">{{ scope.row.businessType }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="专业方向">
+        <template #default="scope">
+          <el-tag>{{ scope.row.ability.chineseName }}</el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="需求描述" prop="description" show-overflow-tooltip></el-table-column>
+      <el-table-column label="期望交付时间" width="180">
+        <template #default="scope">
+          <span>{{ tsToStr(scope.row.deadline) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="预算" width="150">
+        <template #default="scope">
+          <span>{{ currencyStrFormat(scope.row.budget) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" fixed="right">
+        <template #default="scope">
+          <el-button link type="success" size="small" @click="newWindowTo(scope.row.id)">
+            查看详情
+          </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useDemandManageStore } from '@/store';
+import { storeToRefs } from 'pinia';
+import { currencyStrFormat, tsToStr } from '@/utils';
+import type { DemandBasicInfo } from '@/model';
+
+const demandManageStore = useDemandManageStore()
+const { tableData, currentPage, pageSize } = storeToRefs(demandManageStore)
+
+
+const newWindowTo = (id: string) => {
+  window.open(`/demands/${id}`, '_blank')
+}
+
+const tableIndexMethod = (index: number) => {
+  return (currentPage.value - 1) * pageSize.value + index + 1
+}
+
+const businessTagType = (businessType: string) => {
+  switch (businessType) {
+    case '留学申请':
+      return 'success'
+    case '作业辅导':
+      return 'warning'
+    case '课程辅导':
+      return 'primary'
+  }
+}
+
+const tableRowClassName = ({ row }: { row: any; rowIndex: number }) => {
+  const dueTs = Date.parse(row.dueDate)
+  if (dueTs - Date.now() <= 86400) {
+    return 'danger-row'
+  } else if (dueTs - Date.now() <= 86400 * 3) {
+    return 'warning-row'
+  }
+  return ''
+}
+</script>
+
+<style scoped lang="less">
+
+</style>

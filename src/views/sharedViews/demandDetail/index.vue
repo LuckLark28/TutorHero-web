@@ -1,0 +1,156 @@
+<template>
+  <div class="block-in-main">
+    <h2>需求详情</h2>
+    <el-descriptions
+      :column="3"
+      size="large"
+      border
+      v-loading="demandLoading"
+    >
+      <el-descriptions-item label="id">{{ demand?.id }}</el-descriptions-item>
+      <el-descriptions-item label="发布时间">{{ tsToStr(demand?.timeCreated!) }}</el-descriptions-item>
+      <el-descriptions-item label="发布者">
+        <el-button link type="primary">
+          <el-avatar :src="demand?.userBasicInfo.avatar" :size="35" />
+          <span style="margin-left: .5rem; font-size: 1rem;">{{ demand?.userBasicInfo.nickname }}</span>
+        </el-button>
+      </el-descriptions-item>
+      <el-descriptions-item label="服务类别">
+        <el-tag size="large" :type="businessTagType(demand?.businessType)">{{ demand?.businessType }}</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item label="专业方向">
+        <el-tag size="large">{{ demand?.ability.chineseName }}</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item label="需求状态">
+        <el-tag size="large" :type="statusTagType(demand?.status)">{{ demand?.status }}</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item label="需求详情" :span="3">
+        <span>{{ demand?.description }}</span>
+      </el-descriptions-item>
+      <el-descriptions-item label="相关附件" :span="3">
+        <div v-for="(file, index) in demand?.fileUrls" :key="index">
+          <el-image :src="file" v-if="getFileType(file) === 'image'" />
+          <canvas style="width: 100%" v-else-if="getFileType(file) === 'pdf'"></canvas>
+          <el-image v-else :src="mapFileTypeToDefaultIcon(file)" />
+        </div>
+        <el-tag size="large">暂无数据</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item label="预期交付时间">
+        <span>{{ tsToStr(demand?.deadline!) }}</span>
+      </el-descriptions-item>
+      <el-descriptions-item label="预算">
+        <span>{{ currencyStrFormat(demand?.budget!) }}</span>
+      </el-descriptions-item>
+    </el-descriptions>
+    <el-divider content-position="center"></el-divider>
+    <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id" v-loading="bidLoading">
+      <h2>
+        我的竞价
+      </h2>
+      <singleBid @modify-bid="handlePostBid" v-if="myBid" :bid="myBid" />
+      <el-empty description="您还没有发起竞价" v-else>
+        <el-button size="large" type="primary" @click="handlePostBid">发起竞价</el-button>
+      </el-empty>
+    </div>
+    <div v-else v-loading="bidLoading">
+      <h2>TutorHero 的竞价</h2>
+      <singleBid v-for="bid in allBids" :key="bid.id" :bid="bid" style="margin-bottom: 1rem;" />
+    </div>
+    <postBidView :demand-id="demandId" :bid="myBid" @handle-close-dialog="handleClosePostBidDialog" v-if="showBidDialog" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { Demand } from '@/model';
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { demandGetDemand, bidGetTutorBidOnDemand, bidGetAllBidsOfDemand } from '@/api'
+import { currencyStrFormat, responseUnwrapper, tsToStr, getFileType, mapFileTypeToDefaultIcon } from '@/utils';
+import { useLoginStore } from '@/store';
+import postBidView from '@/views/tutorViews/postBid/index.vue'
+import type { Bid } from '@/model';
+import singleBid from './singleBid.vue';
+
+const router = useRouter()
+const demandId = router.currentRoute.value.params.id as string
+
+const loginStore = useLoginStore()
+
+const showBidDialog = ref(false)
+const handlePostBid = () => {
+  showBidDialog.value = true
+}
+
+const demand = ref<Demand>()
+const demandLoading = ref(true)
+const bidLoading = ref(true)
+demandGetDemand(demandId).then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    demand.value = data
+    demandLoading.value = false
+    if (loginStore.userInfo.id !== demand.value?.userBasicInfo.id) {
+      loadMyBid()
+    } else {
+      loadAllBids()
+    }
+  }
+})
+
+const myBid = ref<Bid>()
+const loadMyBid = () => {
+  bidGetTutorBidOnDemand(demandId).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      myBid.value = data
+      bidLoading.value = false
+    }
+  })
+}
+
+const allBids = ref<Bid[]>([])
+const loadAllBids = () => {
+  bidGetAllBidsOfDemand(demandId).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      allBids.value = data
+      bidLoading.value = false
+    }
+  })
+}
+
+const handleClosePostBidDialog = (reload: boolean) => {
+  if (reload) {
+    loadMyBid()
+  }
+  showBidDialog.value = false
+}
+
+const businessTagType = (businessType?: string) => {
+  switch (businessType) {
+    case '留学申请':
+      return 'success'
+    case '作业辅导':
+      return 'warning'
+    case '课程辅导':
+    default:
+      return ''
+  }
+}
+
+const statusTagType = (status?: string) => {
+  switch (status) {
+    case 'TutorHero 竞价中':
+      return 'warning'
+    case '已成交':
+      return 'success'
+    case '已超时失效':
+    default:
+      return 'info'
+  }
+}
+</script>
+
+<style scoped lang="less">
+
+</style>

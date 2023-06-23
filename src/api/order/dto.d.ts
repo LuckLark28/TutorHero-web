@@ -14,6 +14,17 @@ export declare interface CustomOfferExtraFieldsDTO {
   fieldValue: string
 }
 
+export interface DemandDTO {
+  businessType: string
+  courseCategoryId: string
+  description: string
+  fileUrl: string[]
+  universityId?: string
+  courseCode?: string
+  deadline?: string
+  budget?: number
+}
+
 export declare interface OrderDTO {
   demandId?: string
   offerId?: string
@@ -21,6 +32,15 @@ export declare interface OrderDTO {
   tutorId: string
   timeToDeliver: number
   price: string
+}
+
+export declare interface BidDTO {
+  id?: string
+  biddingPrice: string
+  demandId: string
+  serviceGoodsId: string
+  biddingNote: string
+  deliveryDate: string
 }
 
 export declare interface OrderQueryDTO {

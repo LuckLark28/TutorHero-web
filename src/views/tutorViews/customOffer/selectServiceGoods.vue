@@ -6,7 +6,7 @@
         v-for="item in serviceGoods"
         :key="item.id"
         class="service-goods-card"
-        @click="chooseServiceGoods(item.id, item.businessType, item.title)"
+        @click="chooseServiceGoods(item)"
       >
         <div class="card-inner">
           <el-image :src="item.image" class="service-image" />
@@ -41,12 +41,8 @@ serviceGetSelfServiceGoods(SERVICE_GOODS_STATUS.ON_SALE).then((res) => {
   }
 })
 
-const chooseServiceGoods = (
-  serviceGoodsId: string,
-  businessType: string,
-  serviceGoodsName: string
-) => {
-  emits('nextStep', serviceGoodsId, businessType, serviceGoodsName)
+const chooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
+  emits('nextStep', serviceGoods)
 }
 </script>
 

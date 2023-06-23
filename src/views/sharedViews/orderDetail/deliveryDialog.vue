@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { activityCreateActivity, ossDeleteFiles, ossGetTokens } from '@/api'
+import { activityCreateActivity, ossDeleteFiles, ossGetToken } from '@/api'
 import { ActivityType } from '@/constants/activity'
 import { useLoginStore } from '@/store/login'
 import type { UploadFile, UploadUserFile, UploadRawFile } from 'element-plus'
@@ -128,7 +128,7 @@ const handleBeforeUpload = (rawFile: UploadRawFile) => {
   if (!isLt500M) {
     ElMessage.error('上传图片大小不能超过 500 MB!')
   }
-  ossGetTokens(rawFile.name).then((res) => {
+  ossGetToken(rawFile.name).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       uploadData.value.token = data.token

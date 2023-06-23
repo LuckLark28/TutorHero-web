@@ -9,7 +9,7 @@ export interface TutorEducation {
   major: string
   startTime: number
   endTime: number
-  verified: string
+  verified: number
   certificate?: string[]
 }
 
@@ -39,7 +39,6 @@ export interface Tutor {
 
   biography?: string
   languages?: string[]
-  // educationBackground?: TutorEducation[]
   level: string
   abilities?: CourseCategory[]
 

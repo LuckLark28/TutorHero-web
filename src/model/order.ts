@@ -1,5 +1,6 @@
 import type { PricePackageExtraFields, ServiceBasicInfo } from './service'
 import type { UserBaseInfo } from './user'
+import type { CourseCategory, UniversityBasicInfo } from "./university"
 
 export interface Order {
   timeCreated: number
@@ -65,3 +66,47 @@ interface CustomOfferCore {
 }
 
 export type CustomOffer = CustomOfferCore
+
+export interface DemandBasicInfo {
+  userId: string
+  timeCreated: string
+  businessType: string
+  ability: CourseCategory
+  description: string
+  deadline: number
+  budget: string
+  status: string
+}
+
+export interface Demand {
+  timeCreated: string
+  id: string
+  userId: string
+  userBasicInfo: UserBaseInfo
+
+  // 服务类别
+  businessType: string
+  ability: CourseCategory
+
+  university: UniversityBasicInfo
+  courseCode?: string
+
+  description: string
+  fileUrls: string[]
+  deadline: number
+  budget: string
+  status?: string
+}
+
+export interface Bid {
+  timeCreated?: string
+  id: string
+  tutorId: string
+  demand: DemandBasicInfo
+  serviceGoodsBasicInfo: ServiceBasicInfo
+
+  biddingPrice: string
+  biddingNote: string
+  deliveryDate: string
+}
+

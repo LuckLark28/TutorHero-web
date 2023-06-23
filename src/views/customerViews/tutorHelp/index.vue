@@ -192,7 +192,6 @@ const searchForm = ref({
 })
 
 Object.keys(searchForm.value).forEach(e => {
-  console.log(pathParams.query[e]);
   if (pathParams.query[e]) {
     searchForm.value[e].push(pathParams.query[e])
   }

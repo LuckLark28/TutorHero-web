@@ -1,19 +1,22 @@
 <template>
   <div>
     <div style="display: flex; justify-content: space-around">
-      <h1>发布成功！快去邀请 tutor 帮助学业吧！</h1>
+      <h2>发布成功！快去邀请 TutorHero 吧！</h2>
     </div>
     <el-scrollbar>
       <div style="display: flex">
-        <tutorCard
-          v-for="(tutor, index) in tutorList"
+        <el-card
+          v-for="(service, index) in serviceGoodsList"
           :key="index"
-          :tutor="tutor"
-          style="margin: 10px"
-          :action-button-text="'立刻邀请'"
-          @actionButtonCallBack="inviteNow"
-          :actionButtonDisabled="hasInvitedTutorUuids.indexOf(tutor.id!) !== -1"
-        />
+        >
+          <serviceGoodView
+            :service-good="service"
+            style="margin: 10px"
+          />
+          <el-button type="primary" @click="inviteNow(service)" :disabled="hasInvitedServiceIds.includes(service.id)">
+            立即邀请
+          </el-button>
+        </el-card>
       </div>
     </el-scrollbar>
     <div style="display: flex; justify-content: space-around; margin-top: 20px">
@@ -24,60 +27,45 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, type PropType } from 'vue'
-import tutorCard from '../tutorCard.vue'
-import { tutorGetTutorByCategory, postInviteTutor } from '@/api'
-import type { Tutor } from '@/model'
+<script setup lang="ts">
+import { ref } from 'vue'
+// import tutorCard from '../tutorCard.vue'
+import { serviceGetServicesPage } from '@/api'
+import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper } from '@/utils'
-import type { Demand } from '@/model'
 import { ElMessage } from 'element-plus'
+import { usePostDemandStore } from '@/store'
+import { SERVICE_TYPE_NUMBER_MAP } from '@/constants'
+import serviceGoodView from '../serviceGoods/serviceGood.vue'
 
-export default defineComponent({
-  name: 'PostSuccess',
-  props: {
-    demandObject: {
-      type: Object as PropType<Demand>,
-      default() {
-        return {}
-      }
-    }
-  },
-  components: {
-    tutorCard
-  },
-  setup(props, { emit }) {
-    const tutorList = ref<Tutor[]>([])
+const postDemandStore = usePostDemandStore()
 
-    const hasInvitedTutorUuids = ref<String[]>([])
+const serviceGoodsList = ref<ServiceBasicInfo[]>([])
+const hasInvitedServiceIds = ref<String[]>([])
 
-    tutorGetTutorByCategory(
-      props.demandObject.category,
-      props.demandObject.majorDirection.join(',')
-    ).then((res) => {
-      tutorList.value = res.data
-    })
-
-    const inviteNow = (tutorId: string) => {
-      postInviteTutor(tutorId, props.demandObject.id!).then((res) => {
-        if (res.success) {
-          hasInvitedTutorUuids.value.push(tutorId)
-          ElMessage.success('成功发送邀请！')
-        }
-      })
-    }
-
-    const emitClose = () => {
-      emit('handleCloseDialog')
-    }
-    return {
-      tutorList,
-      hasInvitedTutorUuids,
-      inviteNow,
-      emitClose
-    }
+serviceGetServicesPage(1, 10, {
+  courseCategoryId: [postDemandStore.demandForm.courseCategoryId[1]],
+  businessType: SERVICE_TYPE_NUMBER_MAP[postDemandStore.demandForm.businessType]
+}).then((res) => {
+  const page = responseUnwrapper(res)
+  if (page) {
+    serviceGoodsList.value = page.list
   }
 })
+
+const inviteNow = (service: ServiceBasicInfo) => {
+  // postInviteTutor(tutorId, postDemandStore.demandForm.id).then((res) => {
+  //   const data = responseUnwrapper(res)
+  //   if (data) {
+  //     hasInvitedServiceIds.value.push(tutorId)
+  //     ElMessage.success('成功发送邀请！')
+  //   }
+  // })
+}
+
+const emitClose = () => {
+  postDemandStore.showPostDemandDialog = false
+}
 </script>
 
 <style scoped lang="less"></style>

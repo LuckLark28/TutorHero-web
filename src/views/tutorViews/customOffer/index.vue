@@ -29,7 +29,7 @@ import { ref } from 'vue'
 import selectServiceGoods from '../../tutorViews/customOffer/selectServiceGoods.vue'
 import OfferDetail from '../../tutorViews/customOffer/offerDetail.vue'
 import type { BaseMessage } from '@rongcloud/imlib-next'
-import type { CustomOffer } from '@/model'
+import type { CustomOffer, ServiceBasicInfo } from '@/model'
 
 defineProps({
   targetUserId: {
@@ -47,14 +47,10 @@ const chosedBusinessType = ref('')
 const chosedServiceId = ref('')
 const chosedServiceGoodsName = ref('')
 
-const handleChooseServiceGoods = (
-  serviceGoodsId: string,
-  businessType: string,
-  serviceGoodsName: string
-) => {
-  chosedBusinessType.value = businessType
-  chosedServiceId.value = serviceGoodsId
-  chosedServiceGoodsName.value = serviceGoodsName
+const handleChooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
+  chosedBusinessType.value = serviceGoods.businessType
+  chosedServiceId.value = serviceGoods.id
+  chosedServiceGoodsName.value = serviceGoods.title
   activeStep.value = 1
 }
 

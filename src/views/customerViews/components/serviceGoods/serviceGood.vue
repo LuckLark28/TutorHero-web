@@ -14,7 +14,9 @@
                 {{ stringEllipsis(serviceGood.tutorBasicInfo.highestEducation?.universityBasicInfo.chineseName || "", 4) }} -
                 {{ serviceGood.tutorBasicInfo.highestEducation?.degree }}
               </el-tooltip>
-              <el-tag size="small" :type="serviceGood.tutorBasicInfo.highestEducation?.verified ? 'warning' : 'info'">已认证</el-tag>
+              <el-tag size="small" :type="serviceGood.tutorBasicInfo.highestEducation?.verified ? 'warning' : 'info'">
+                {{ serviceGood.tutorBasicInfo.highestEducation?.verified === 1 ? '已认证' : '未认证' }}
+              </el-tag>
             </div>
           </div>
         </div>

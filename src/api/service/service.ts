@@ -7,7 +7,7 @@ import type {
   ServiceRateStatistics
 } from '@/model'
 import { HTTPRequest } from '../request'
-import type { ServiceDTO } from './dto'
+import type { ServiceDTO, ServiceQueryDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
 
@@ -135,7 +135,7 @@ export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
 export function serviceGetServicesPage(
   pageNum: number,
   pageSize: number,
-  payload: object
+  payload: ServiceQueryDTO
 ): Promise<ResponseWrapper<PageWrapper<ServiceBasicInfo>>> {
   return httpRequest.get({
     url: '/service/ua/service-page',

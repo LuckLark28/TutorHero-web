@@ -2,7 +2,7 @@
   <div>
     <subheader />
 
-    <welcomeBanner @openPostDemandDialog="showPostDemandDialog = true" />
+    <welcomeBanner />
 
     <template v-for="(homeService, index) in homeServices" :key="index">
       <goodsCardLayout
@@ -69,8 +69,6 @@
     <globalFullBanner />
 
     <globalFooter />
-
-    <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
   </div>
 </template>
 
@@ -81,7 +79,6 @@ import welcomeBanner from './welcomeBanner.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 import goodsCardLayout from '@/views/customerViews/components/serviceGoods/goodsCardLayout.vue'
 import goodsPlainLayout from '@/views/customerViews/components/serviceGoods/goodsPlainLayout.vue'
-import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 import { serviceGetHomeRecommendedService } from '@/api'
 import type { ServiceBasicInfo } from '@/model'
@@ -96,7 +93,6 @@ if (router.currentRoute.value.query.inv) {
 
 // const applicationServices = ref<ServiceBasicInfo[]>([])
 
-const showPostDemandDialog = ref(false)
 
 const homeServices = ref<
   {

@@ -74,17 +74,9 @@
                   size="large"
                   text
                   class="popover-item"
-                  @click="invitationDialogVisable = true"
-                  >邀请领现金</el-button
-                >
-              </el-row>
-              <el-row>
-                <el-button
-                  size="large"
-                  text
-                  class="popover-item"
                   @click="router.push('/become-tutor')"
                   type="warning"
+                  v-if="!loginStore.userInfo.isTutor"
                   >成为 Tutor</el-button
                 >
               </el-row>
@@ -101,6 +93,11 @@
               <el-row>
                 <el-button size="large" text class="popover-item" @click="developingNow"
                   >我的钱包</el-button
+                >
+              </el-row>
+              <el-row>
+                <el-button size="large" text class="popover-item" @click="$router.push('/demands')"
+                  >我的需求</el-button
                 >
               </el-row>
               <el-divider style="margin: 0" />
@@ -189,8 +186,10 @@ import type { UserBaseInfo } from '@/model'
 import { storeToRefs } from 'pinia'
 import invitationDialog from '@/views/customerViews/components/invitationDialog/index.vue'
 import customerServiceDialog from './customerServiceDialog/customerServiceDialog.vue'
+import { usePostDemandStore } from '@/store'
 
-const showPostDemandDialog = ref(false)
+const postDemandStore = usePostDemandStore()
+const { showPostDemandDialog } = storeToRefs(postDemandStore)
 const router = useRouter()
 const loginStore = useLoginStore()
 

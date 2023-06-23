@@ -1,13 +1,13 @@
 <template>
   <div>
     <el-dialog
-      v-model="centerDialogVisible"
+      :model-value="true"
       width="50%"
       top="10vh"
       center
       :close-on-press-escape="false"
       :close-on-click-modal="false"
-      @close="handleCloseDialog"
+      @close="postDemandStore.showPostDemandDialog = false"
     >
       <template #header>
         <h2>发布学业需求</h2>
@@ -18,84 +18,28 @@
           <el-step title="时间和预算" :icon="Calendar" />
           <el-step title="发布成功" :icon="SuccessFilled" />
         </el-steps>
-        <briefDescriptionForm
-          :hidden="currentStep !== 0"
-          @saveBriefDescription="saveBriefDescription"
-        />
-        <timeAndBudgetForm
-          :hidden="currentStep !== 1"
-          @saveTimeAndBudget="saveTimeAndBudget"
-          @lastStep="currentStep = 0"
-        />
-        <postSuccess
-          v-if="currentStep === 3"
-          @handleCloseDialog="handleCloseDialog"
-          :demandObject="demandObject"
-        />
+        <briefDescriptionForm :hidden="currentStep !== 0" />
+        <timeAndBudgetForm :hidden="currentStep !== 1" />
+        <postSuccess v-if="currentStep === 2" />
       </div>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import { Edit, Calendar, SuccessFilled } from '@element-plus/icons-vue'
 import briefDescriptionForm from './briefDescriptionForm.vue'
 import timeAndBudgetForm from './timeAndBudgetForm.vue'
 import postSuccess from './postSuccess.vue'
-import type { BriefInformationForm, TimeAndBudgetForm } from './model'
-import type { Demand } from '@/model'
-import { demandCreateDemand } from '@/api'
-import { responseUnwrapper } from '@/utils'
-import { ElMessage } from 'element-plus'
+import { usePostDemandStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
-const emit = defineEmits(['closePostDemandDialog'])
-
-const centerDialogVisible = ref(true)
-const currentStep = ref(0)
-
-const demandObject: Demand = {
-  id: '123',
-  userId: '123',
-  category: '',
-  majorDirection: [],
-  title: '',
-  detail: '',
-  attachments: [],
-  timeToDeliver: 0,
-  budget: 0
-}
-
-const handleCloseDialog = () => {
-  emit('closePostDemandDialog')
-}
-
-const saveBriefDescription = (data: BriefInformationForm) => {
-  demandObject.category = data.primaryCategory
-  demandObject.majorDirection = data.majorDirection
-  demandObject.detail = data.demandDetail
-  demandObject.attachments = data.attachments
-  demandObject.universityId = data.universityId
-  demandObject.courseCode = data.courseCode
-  currentStep.value = 1
-}
-
-const saveTimeAndBudget = (data: TimeAndBudgetForm) => {
-  demandObject.budget = data.hasBudget ? 0 : data.budget!
-  demandObject.timeToDeliver = data.hasTimeLimit ? 0 : data.timeToDeliverTs
-
-  // postDemand(demandObject).then((res) => {
-  //   const resData = responseUnwrapper(res)
-  //   if (resData) {
-  //     demandObject.id = resData.id
-  //     demandObject.timeToDeliver = resData.timeToDeliver
-  //     currentStep.value = 3
-  //   } else {
-  //     ElMessage.error('提交需求失败，请重新提交！')
-  //   }
-  // })
-  currentStep.value = 3
-}
+const postDemandStore = usePostDemandStore()
+const { currentStep } = storeToRefs(postDemandStore)
 </script>
 
-<style scoped lang="less"></style>
+<style scoped lang="less">
+:deep(.el-dialog) {
+  border-radius: 20px;
+}
+</style>

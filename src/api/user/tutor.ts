@@ -149,25 +149,6 @@ export function tutorFinishRegister(): Promise<ResponseWrapper<string>> {
   })
 }
 
-/**
- * 根据业务类别和专业方向获取推荐的 tutor
- * @param primaryCategory
- * @param majorDirection
- * @returns
- */
-export function tutorGetTutorByCategory(
-  primaryCategory: string,
-  majorDirection: string
-): Promise<ResponseWrapper<Tutor[]>> {
-  return httpRequest.get({
-    url: 'https://console-mock.apipost.cn/mock/031a2f63-35d7-46f5-8e6d-d958295f6d9a/demand/recommended_tutors',
-    params: {
-      primaryCategory,
-      majorDirection
-    }
-  })
-}
-
 export function tutorGetTutorStatistics(
   tutorId: string
 ): Promise<ResponseWrapper<TutorStatisticsInfo>> {

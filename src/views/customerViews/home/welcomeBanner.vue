@@ -3,7 +3,7 @@
     <el-card class="welcome-left" v-if="showWelcomeLeft">
       <div class="welcome-title">Hi, {{ userInfo.nickname }}</div>
       <div class="welcome-message">课程跟不上? 快去配对专属你的tutor!</div>
-      <el-button class="welcome-btn" type="primary" size="large" @click="postDemand" disabled>
+      <el-button class="welcome-btn" type="primary" size="large" @click="postDemand">
         发布需求
       </el-button>
     </el-card>
@@ -24,13 +24,11 @@
 import { nextTick, ref } from 'vue'
 import { responseUnwrapper } from '@/utils'
 import type { Banner } from '@/model'
-import { useLoginStore } from '@/store'
-import { bannerGetBanners } from '@/api'
+import { useLoginStore, usePostDemandStore } from '@/store'
+import { bannerGetBanners, login } from '@/api'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
-
-const emit = defineEmits(['openPostDemandDialog'])
 
 const showWelcomeLeft = ref(true)
 const topCarousel = ref<Banner[]>([])
@@ -56,8 +54,13 @@ bannerGetBanners('/home#top').then((res) => {
   }
 })
 
+const postDemandStore = usePostDemandStore()
 const postDemand = () => {
-  emit('openPostDemandDialog')
+  if (loginStore.userInfo.id) {
+    postDemandStore.showPostDemandDialog = true
+  } else {
+    loginStore.showLoginDialog = true
+  }
 }
 </script>
 

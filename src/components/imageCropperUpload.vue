@@ -1,6 +1,5 @@
 <template>
   <div>
-    <!-- action="https://up-cn-east-2.qiniup.com" -->
     <el-upload
       list-type="picture-card"
       :auto-upload="false"
@@ -54,7 +53,7 @@
 import { ref, type PropType } from 'vue'
 import { ElMessage } from 'element-plus'
 import type { UploadProps, UploadFile, UploadFiles, UploadUserFile } from 'element-plus'
-import { ossGetTokens } from '@/api'
+import { ossGetToken } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import 'vue-cropper/dist/index.css'
 import { VueCropper } from 'vue-cropper'
@@ -167,7 +166,7 @@ const cropperComplete = () => {
       name: fileName
     })
 
-    const token = responseUnwrapper(await ossGetTokens(fileName))
+    const token = responseUnwrapper(await ossGetToken(fileName))
     if (token) {
       const observable = qiniu.upload(
         new File([data], fileName, { type: 'image/jpg' }),

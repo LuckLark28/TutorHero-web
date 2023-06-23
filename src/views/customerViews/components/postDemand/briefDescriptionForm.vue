@@ -4,65 +4,61 @@
       label-width="100px"
       label-position="top"
       :rules="requestRules"
-      :model="requestFormModel"
+      :model="demandForm"
       ref="formRef"
     >
       <el-row :gutter="20">
         <el-col :span="10">
-          <el-form-item label="需求类型" prop="primaryCategory">
+          <el-form-item label="需求类型" prop="businessType">
             <el-select
               size="large"
-              v-model="requestFormModel.primaryCategory"
+              v-model="demandForm.businessType"
               placeholder="请选择需求类型"
               style="width: 100%"
             >
               <el-option
-                v-for="(item, index) in primaryCategoryOptions"
+                v-for="(item, index) in businessTypeOptions"
                 :key="index"
-                :label="item.label"
-                :value="item.value"
+                :label="item"
+                :value="item"
               />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="14">
-          <el-form-item label="专业方向" prop="majorDirection">
+          <el-form-item label="专业方向" prop="courseCategoryId">
             <el-cascader
               size="large"
-              v-model="requestFormModel.majorDirection"
-              :options="majorDirectionOptions"
-              :props="{ expandTrigger: 'hover' as const }"
-              style="width: 100%"
-              placeholder="请选择专业方向"
+              v-model="demandForm.courseCategoryId"
+              :props="defaultProps"
+              :options="courseCategoryTree"
+              style="width: 100%;"
             />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="文字描述" prop="demandDetail">
+      <el-form-item label="文字描述" prop="description">
         <el-input
-          v-model="requestFormModel.demandDetail"
+          v-model="demandForm.description"
           :autosize="{ minRows: 4, maxRows: 8 }"
           type="textarea"
-          :placeholder="requestDescriptionPlaceholder"
+          :placeholder="descriptionPlaceholder"
           minlength="50"
           maxlength="500"
           show-word-limit
-          @on-change="handleUploadChange"
         />
       </el-form-item>
-      <el-form-item
-        label="上传相关文件"
-        :required="requestFormModel.primaryCategory === 'resume_tutorial'"
-      >
+      <el-form-item label="上传相关文件">
         <el-upload
           v-model:file-list="uploadedFiles"
+          action="https://up-cn-east-2.qiniup.com"
           class="upload"
+          :data="uploadData"
           drag
-          action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15"
           multiple
-          with-credentials
-          :limit="10"
+          :limit="5"
           :before-upload="beforeUpload"
+          :on-remove="handleRemove"
           list-type="picture"
         >
           <el-icon class="el-icon--upload"><upload-filled /></el-icon>
@@ -74,20 +70,13 @@
           </template>
         </el-upload>
       </el-form-item>
-      <el-row v-if="requestFormModel.primaryCategory" :gutter="20">
+      <el-row :gutter="20" v-if="demandForm.businessType && demandForm.businessType !== '留学申请'">
         <el-col :span="12">
-          <el-form-item
-            label="就读高校"
-            prop="universityId"
-            v-if="
-              requestFormModel.primaryCategory !== 'statement_tutorial' &&
-              requestFormModel.primaryCategory !== 'resume_tutorial'
-            "
-          >
+          <el-form-item label="就读高校" prop="universityId">
             <el-select
               size="large"
               style="width: 100%"
-              v-model="requestFormModel.universityId"
+              v-model="demandForm.universityId"
               filterable
               remote
               reserve-keyword
@@ -105,17 +94,10 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item
-            label="课程编号"
-            prop="courseCode"
-            v-if="
-              requestFormModel.primaryCategory !== 'statement_tutorial' &&
-              requestFormModel.primaryCategory !== 'resume_tutorial'
-            "
-          >
+          <el-form-item label="课程编号" prop="courseCode">
             <el-input
               size="large"
-              v-model="requestFormModel.courseCode"
+              v-model="demandForm.courseCode"
               placeholder="请输入课程编号, 比如 COMP2331"
             />
           </el-form-item>
@@ -133,58 +115,64 @@
 <script setup lang="ts">
 import { ref, reactive, watch } from 'vue'
 import {
-  primaryCategoryOptions,
-  majorDirectionOptions,
+  businessTypeOptions,
   requestRules,
   primaryCategoryDescriptionMap,
-  primaryCategoryAttachmentTipMap
+  businessTypeAttachmentTipMap
 } from './form.config'
-import type { UploadProps, FormInstance } from 'element-plus'
+import type { UploadProps, FormInstance, UploadFile, UploadUserFile } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import { universityGetAllUniversityList } from '@/api'
+import { universityGetAllUniversityList, universityGetAllCourseCategories, ossGetToken, ossDeleteFiles } from '@/api'
 import { responseUnwrapper } from '@/utils'
-import type { UniversityBasicInfo, Attachment } from '@/model'
-import type { BriefInformationForm } from './model'
+import type { UniversityBasicInfo, CourseCategory } from '@/model'
+import { usePostDemandStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
-const emit = defineEmits(['saveBriefDescription'])
+const postDemandStore = usePostDemandStore()
+const { demandForm } = storeToRefs(postDemandStore)
 
-const uploadedFiles = ref([])
-const requestFormModel = reactive<BriefInformationForm>({
-  primaryCategory: '',
-  majorDirection: [],
-  demandDetail: '',
-  attachments: [],
-  universityId: '',
-  courseCode: ''
-})
+const uploadedFiles = reactive<UploadUserFile[]>([])
 
 const formRef = ref<FormInstance>()
 
-// upload 相关
-const handleUploadChange: UploadProps['onChange'] = (uploadFile, uploadFiles) => {
-  console.log(uploadFile, uploadFiles)
-  uploadedFiles.value = uploadedFiles.value.slice(-3)
-}
-
-const beforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
-  if (rawFile.size / 1024 / 1024 > 100) {
-    ElMessage.error('Single attachment size can not exceed 100MB!')
+const uploadData = reactive({
+  token: '',
+  key: ''
+})
+const beforeUpload: UploadProps['beforeUpload'] = async (rawFile) => {
+  if (rawFile.size / 1024 / 1024 > 200) {
+    ElMessage.error('单个文件最大 200MB 噢～尝试压缩一下再上传吧～')
+    return false
+  }
+  const data = responseUnwrapper(await ossGetToken(rawFile.name))
+  if (data) {
+    uploadData.token = data.token
+    uploadData.key = data.key
+  } else {
+    ElMessage.error('上传失败，请重试')
     return false
   }
   return true
 }
 
-watch(
-  () => uploadedFiles,
-  (newValue) => {
-    requestFormModel.attachments = newValue.value.map((element: string): string => {
-      const fileNameArr = element.split('/')
-      const fileName = fileNameArr[fileNameArr.length - 1]
-      return fileName
-    })
-  },
-  { immediate: true }
-)
+const handleRemove = (uploadFile: UploadFile) => {
+  const fileName = uploadFile.url!.replace(import.meta.env.VITE_APP_OSS_URL, '')
+  if (fileName) {
+    ossDeleteFiles([fileName])
+  }
+}
+
+// watch(
+//   () => uploadedFiles,
+//   (newValue) => {
+//     demandForm.value.fileUrl = newValue.map((element: string): string => {
+//       const fileNameArr = element.split('/')
+//       const fileName = fileNameArr[fileNameArr.length - 1]
+//       return fileName
+//     })
+//   },
+//   { immediate: true }
+// )
 
 // university 相关
 const universityOptions = ref<UniversityBasicInfo[]>([])
@@ -201,19 +189,19 @@ const remoteMethod = (query: string) => {
   }
 }
 
-const requestDescriptionPlaceholder = ref('请详细描述一下您的学业需求')
+const descriptionPlaceholder = ref('请详细描述一下您的学业需求')
 const uploadPlaceholder = ref('别忘记上传相关文档噢～')
 
 watch(
-  () => requestFormModel.primaryCategory,
+  () => demandForm.value.businessType,
   (newValue) => {
     if (newValue) {
       // 文字描述相关 不同的需求类型对应不同的描述
-      requestDescriptionPlaceholder.value =
+      descriptionPlaceholder.value =
         primaryCategoryDescriptionMap[newValue as keyof typeof primaryCategoryDescriptionMap]
       // 不同的需求类型对应不同的 upload 描述
       uploadPlaceholder.value =
-        primaryCategoryAttachmentTipMap[newValue as keyof typeof primaryCategoryDescriptionMap]
+      businessTypeAttachmentTipMap[newValue as keyof typeof primaryCategoryDescriptionMap]
     }
   },
   { immediate: true }
@@ -222,11 +210,32 @@ watch(
 const nextStep = () => {
   if (!formRef.value) return
   formRef.value.validate((valid) => {
-    if (!valid) {
-      return
+    if (valid) {
+      uploadedFiles.forEach(e => {
+        if (e.percentage !== 100) {
+          ElMessage.warning('有文件还在上传中，请等待上传完成后再进行下一步吧～')
+          return
+        }
+      })
+      postDemandStore.demandForm.fileUrl = uploadedFiles.map(e => import.meta.env.VITE_APP_OSS_URL + (e.response! as any).key)
+      postDemandStore.currentStep = 1
     }
-    emit('saveBriefDescription', requestFormModel)
   })
+}
+
+// 专业能力多选框
+const courseCategoryTree = ref<CourseCategory[]>([])
+universityGetAllCourseCategories().then((res) => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    courseCategoryTree.value = data
+  }
+})
+const defaultProps = {
+  label: 'chineseName',
+  children: 'children',
+  multiple: false,
+  value: 'id'
 }
 </script>
 

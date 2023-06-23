@@ -1,24 +1,37 @@
 import { HTTPRequest } from '../request'
-import type { ResponseWrapper, Tutor, Demand } from '@/model'
+import type { ResponseWrapper, Tutor, Demand, PageWrapper } from '@/model'
+import type { DemandDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
 
-export function demandCreateDemand(demand: Demand): Promise<ResponseWrapper<Demand>> {
+/**
+ * 用户发布需求
+ * @param demandDTO 需求对象
+ * @returns 需求的 id
+ */
+export function demandPostDemand(demandDTO: DemandDTO): Promise<ResponseWrapper<string>> {
   return httpRequest.post({
-    url: 'https://console-mock.apipost.cn/mock/031a2f63-35d7-46f5-8e6d-d958295f6d9a/demand/post_demand',
-    data: demand
+    url: '/order/demand',
+    data: demandDTO
   })
 }
 
-export function postInviteTutor(
-  tutorId: string,
-  demandUuid: string
-): Promise<ResponseWrapper<Tutor>> {
-  return httpRequest.post({
-    url: 'https://console-mock.apipost.cn/mock/031a2f63-35d7-46f5-8e6d-d958295f6d9a/demand/post_demand',
-    data: {
-      tutorId,
-      demandUuid
+export function demandGetDemandPage(pageNum: number, pageSize: number, status: number): Promise<ResponseWrapper<PageWrapper<Demand>>> {
+  return httpRequest.get({
+    url: '/order/demand/user-page',
+    params: {
+      pageNum,
+      pageSize,
+      status
+    }
+  })
+}
+
+export function demandGetDemand(demandId: string): Promise<ResponseWrapper<Demand>> {
+  return httpRequest.get({
+    url: '/order/demand',
+    params: {
+      demandId
     }
   })
 }

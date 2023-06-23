@@ -16,3 +16,13 @@ export interface ServiceDTO {
     premium?: SingleServicePricePackage
   }
 }
+
+export interface ServiceQueryDTO {
+  businessType?: number
+  applicationCountry?: string[]
+  courseCategoryId?: string[]
+  budgetFrom?: number
+  budgetTo?: number
+  deliveryTime?: number
+  language?: string
+}

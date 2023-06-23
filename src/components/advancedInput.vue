@@ -108,7 +108,7 @@ import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
 import { useLoginStore, useIMStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { ossGetTokens, ossDeleteFiles, notificationCreateNormalEmail } from '@/api'
+import { ossGetToken, ossDeleteFiles, notificationCreateNormalEmail } from '@/api'
 import * as qiniu from 'qiniu-js'
 import type { CustomOffer } from '@/model'
 
@@ -300,7 +300,7 @@ const handleRemoveFile = (url: string) => {
 const handleUploadFile = (toUploadFileList: File[]) => {
   for (let index = 0; index < toUploadFileList.length; index++) {
     const file = toUploadFileList[index]
-    ossGetTokens(file.name).then((res) => {
+    ossGetToken(file.name).then((res) => {
       const data = responseUnwrapper(res)
       if (data) {
         const observable = qiniu.upload(file, data.key, data.token)
