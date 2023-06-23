@@ -6,7 +6,7 @@
         <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/dashboard')"
           >DashBoard</el-button
         >
-        <el-button text class="subtitle" :underline="false" @click="developingNow"
+        <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/global-demand')"
           >公域订单池</el-button
         >
 

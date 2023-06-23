@@ -2,19 +2,9 @@
   <div class="block-in-main">
     <el-tabs v-model="status" @tab-click="handleTabsChange" type="border-card">
       <el-tab-pane v-for="tab in demandStatusOptions" :key="tab.value" :name="tab.value" :label="tab.label" style="height: 700px">
-        <demandTableVue v-loading="loadingTable" />
+        <demandTableVue :store-object="demandManageStore" v-loading="loadingTable" />
       </el-tab-pane>
     </el-tabs>
-    <div style="display: flex; justify-content: right; margin-top: 1rem">
-      <el-pagination
-        v-model:current-page="currentPage"
-        v-model:page-size="pageSize"
-        small
-        background
-        layout="total, prev, pager, next"
-        :total="total"
-      />
-    </div>
   </div>
 </template>
 
@@ -23,12 +13,12 @@ import { ref, watch } from 'vue';
 import { useDemandManageStore } from '@/store'
 import type { TabsPaneContext } from 'element-plus'
 import { storeToRefs } from 'pinia';
-import demandTableVue from './demandTable.vue';
+import demandTableVue from '@/views/sharedViews/demand/demandTable.vue';
 
 const status = ref(0)
 
 const demandManageStore = useDemandManageStore()
-const { currentPage, pageSize, total } = storeToRefs(demandManageStore)
+const { currentPage, pageSize } = storeToRefs(demandManageStore)
 
 const loadingTable = ref(true)
 const loadData = () => {
@@ -45,6 +35,10 @@ const handleTabsChange = (tab: TabsPaneContext) => {
 }
 
 watch(currentPage, () => {
+  loadData()
+})
+
+watch(pageSize, () => {
   loadData()
 })
 

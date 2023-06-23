@@ -36,17 +36,32 @@
         </template>
       </el-table-column>
     </el-table>
+    <div style="display: flex; justify-content: right; margin-top: 1rem">
+      <el-pagination
+        v-model:current-page="currentPage"
+        v-model:page-size="pageSize"
+        :page-sizes="[15, 30, 50]"
+        small
+        background
+        layout="total, sizes, prev, pager, next"
+        :total="total"
+      />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useDemandManageStore } from '@/store';
 import { storeToRefs } from 'pinia';
 import { currencyStrFormat, tsToStr } from '@/utils';
 
-const demandManageStore = useDemandManageStore()
-const { tableData, currentPage, pageSize } = storeToRefs(demandManageStore)
+const props = defineProps({
+  storeObject: {
+    type: Object,
+    required: true,
+  },
+})
+
+const { tableData, currentPage, pageSize, total } = storeToRefs(props.storeObject)
 
 
 const newWindowTo = (id: string) => {

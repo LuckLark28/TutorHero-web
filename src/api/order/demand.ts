@@ -1,6 +1,6 @@
 import { HTTPRequest } from '../request'
-import type { ResponseWrapper, Tutor, Demand, PageWrapper } from '@/model'
-import type { DemandDTO } from './dto'
+import type { ResponseWrapper, Demand, PageWrapper } from '@/model'
+import type { DemandDTO, DemandQueryDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
 
@@ -32,6 +32,17 @@ export function demandGetDemand(demandId: string): Promise<ResponseWrapper<Deman
     url: '/order/demand',
     params: {
       demandId
+    }
+  })
+}
+
+export function demandGetTutorGlobalDemands(pageNum: number, pageSize: number, query: DemandQueryDTO): Promise<ResponseWrapper<PageWrapper<Demand>>> {
+  return httpRequest.get({
+    url: '/order/demand/tutor-page',
+    params: {
+      pageNum,
+      pageSize,
+      ...query
     }
   })
 }

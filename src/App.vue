@@ -25,7 +25,7 @@ const showTutorHeader = computed(() => {
   else if (loginStore.userInfo.isTutor) {
     const path = router.currentRoute.value.path
     console.log(path);
-    if (path.startsWith('/chatroom') || path.startsWith('/account') || path.startsWith('/demands')) return true
+    if (path.startsWith('/chatroom') || path.startsWith('/account')) return true
   }
   return false
 })

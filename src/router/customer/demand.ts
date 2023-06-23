@@ -12,7 +12,7 @@ const demandRoutes: RouteRecordRaw[] = [
   {
     path: '/demands/:id',
     name: 'demandDetail',
-    component: () => import('@/views/sharedViews/demandDetail/index.vue'),
+    component: () => import('@/views/sharedViews/demand/demandDetail/index.vue'),
     meta: {
       needAuth: true
     }

@@ -25,6 +25,15 @@ export interface DemandDTO {
   budget?: number
 }
 
+export interface DemandQueryDTO {
+  businessType?: string
+  courseCategoryId?: string[]
+  deadlineFrom?: number
+  deadlineTo?: number
+  budgetFrom?: number
+  budgetTo?: number
+}
+
 export declare interface OrderDTO {
   demandId?: string
   offerId?: string

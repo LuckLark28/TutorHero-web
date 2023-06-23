@@ -197,17 +197,14 @@ import {
   tutorRemoveTutorEducation,
   universityGetAllCourseCategories,
   tutorSaveTutorNameAndAbilities,
-  tutorGetAbilities,
+  tutorGetSelfAbilities,
   tutorGetTutorName
 } from '@/api'
 import { responseUnwrapper, tsToStr } from '@/utils'
 import imgUploader from '@/components/imgUploader.vue'
 import type { TutorEducationDTO } from '@/api/user/dto'
-import { useLoginStore } from '@/store'
 
 const emits = defineEmits(['lastStep', 'nextStep'])
-
-const loginStore = useLoginStore()
 
 // 表单信息
 const formRef = ref<FormInstance>()
@@ -267,7 +264,7 @@ tutorGetSelfTutorEducation().then((res) => {
   }
 })
 
-tutorGetAbilities(loginStore.userInfo.id).then((res) => {
+tutorGetSelfAbilities().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     educationBackground.abilities = data.map((item) => {

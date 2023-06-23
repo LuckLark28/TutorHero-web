@@ -39,6 +39,15 @@ const tutorRoutes: RouteRecordRaw[] = [
       needAuth: true,
       isTutor: true
     }
+  }, {
+    path: '/tutor/global-demand',
+    name: 'tutor-global-demand',
+    component: () => import('@/views/tutorViews/publicDemandDomain/index.vue'),
+    meta: {
+      title: '竞价管理',
+      needAuth: true,
+      isTutor: true
+    }
   }
 ]
 

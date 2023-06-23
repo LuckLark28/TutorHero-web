@@ -54,7 +54,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useBidManageStore } from '@/store'
 import { storeToRefs } from 'pinia';
 import { currencyStrFormat, tsToStr } from '@/utils';
