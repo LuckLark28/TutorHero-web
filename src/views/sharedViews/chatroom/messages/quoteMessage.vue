@@ -5,7 +5,7 @@
     <el-card class="message-quote" shadow="never" :class="isOther ? 'other' : 'self'">
       <template #header>
         <div class="quote-header">
-          <span>{{ message.content.serviceGoodsName }}</span>
+          <span>{{ message.content.serviceGoodsBasicInfo.title }}</span>
           <span>{{ currencyStrFormat(message.content.price) }}</span>
         </div>
       </template>
@@ -129,9 +129,9 @@ const openPaymentDialog = (message: IAReceivedMessage) => {
   orderCreateOrderByOffer(customOffer.id!).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
-      showPayment.value = true
       paymentStore.setCustomOffer(customOffer)
       paymentStore.setOrderInfo(data)
+      showPayment.value = true
     }
   })
 }

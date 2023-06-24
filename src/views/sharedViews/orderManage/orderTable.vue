@@ -137,7 +137,7 @@ const handlePayment = (data: Order) => {
   getCustomOffer(data.offerId).then((res) => {
     const customOffer = responseUnwrapper(res)
     if (customOffer) {
-      customOffer.serviceGoodsName = data.serviceGoods!.title
+      customOffer.serviceGoodsBasicInfo = data.serviceGoods
       paymentStore.setCustomOffer(customOffer)
       showPaymentDialog.value = true
     }

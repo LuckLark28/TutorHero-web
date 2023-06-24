@@ -51,12 +51,20 @@
 </template>
 
 <script setup lang="ts">
+import type { PropType } from 'vue'
 import { storeToRefs } from 'pinia';
+import type { Store } from 'pinia'
 import { currencyStrFormat, tsToStr } from '@/utils';
+import type { Demand } from '@/model';
 
 const props = defineProps({
   storeObject: {
-    type: Object,
+    type: Object as PropType<Store<string, {
+      tableData: Demand[]
+      currentPage: number
+      pageSize: number
+      total: number
+    }>>,
     required: true,
   },
 })

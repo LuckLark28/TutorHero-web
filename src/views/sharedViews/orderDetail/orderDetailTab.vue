@@ -117,7 +117,7 @@ if (order.value.offerId) {
     const data = responseUnwrapper(res)
     if (data) {
       customOffer.value = data
-      customOffer.value.serviceGoodsName = order.value.serviceGoods!.title
+      customOffer.value.serviceGoodsBasicInfo = order.value.serviceGoods
     }
   })
 }

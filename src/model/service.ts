@@ -63,6 +63,7 @@ export interface ServiceBasicInfo {
   tutorBasicInfo?: TutorBasicInfo
   title: string
   image: string
+  courseCategoryId: string
   courseCategoryChineseName: string
   rateCount?: number
   averageRate?: number

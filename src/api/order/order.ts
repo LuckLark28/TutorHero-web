@@ -11,7 +11,7 @@ const httpRequest = new HTTPRequest({})
  */
 export function orderCreateOrderByOffer(offerId: string): Promise<ResponseWrapper<Order>> {
   return httpRequest.post({
-    url: `/order/`,
+    url: `/order/by-offer`,
     params: { offerId }
   })
 }

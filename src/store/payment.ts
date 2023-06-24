@@ -13,7 +13,7 @@ export const usePaymentStore = defineStore({
       price: '50.00',
       description: '',
       businessType: '',
-      serviceGoodsName: '',
+      serviceGoodsBasicInfo: {},
       status: ''
     },
     orderInfo: <Order>{}

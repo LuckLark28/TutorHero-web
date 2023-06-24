@@ -10,7 +10,6 @@ export * from './IM'
 export * from './order/order'
 export * from './order/customOffer'
 export * from './order/demand'
-export * from './order/bid'
 export * from './order/rate'
 
 export * from './payment/payment'

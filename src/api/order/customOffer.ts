@@ -24,3 +24,21 @@ export function getCustomOffer(customOfferId: string): Promise<ResponseWrapper<C
     }
   })
 }
+
+export function customOfferGetByDemandId(demandId: string): Promise<ResponseWrapper<CustomOffer[]>> {
+  return httpRequest.get({
+    url: `/order/custom-offer/by-demand`,
+    params: {
+      demandId
+    }
+  })
+}
+
+export function customOfferGetSelfByDemand(demandId: string): Promise<ResponseWrapper<CustomOffer>> {
+  return httpRequest.get({
+    url: `/order/custom-offer/self-by-demand`,
+    params: {
+      demandId
+    }
+  })
+}

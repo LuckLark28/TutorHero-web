@@ -3,46 +3,53 @@
     <el-card shadow="never">
       <el-row :gutter="20">
         <el-col :span="6">
-          <el-image :src="bid.serviceGoodsBasicInfo.image" />
+          <el-image :src="customOffer.serviceGoodsBasicInfo!.image" />
         </el-col>
         <el-col :span="12">
-          <h3>{{ bid.serviceGoodsBasicInfo.title }}</h3>
+          <h3>{{ customOffer.serviceGoodsBasicInfo!.title }}</h3>
           <div style="display: flex; ">
-            <el-avatar :size="30" :src="bid.serviceGoodsBasicInfo.tutorBasicInfo!.avatar" />
+            <el-avatar :size="30" :src="customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.avatar" />
             <div style="height: 30px; line-height: 30px; margin-left: .5rem;">
-              {{ bid.serviceGoodsBasicInfo.tutorBasicInfo!.nickname }}
+              {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.nickname }}
               <el-divider direction="vertical" />
               <span>
-                {{ stringEllipsis(bid.serviceGoodsBasicInfo.tutorBasicInfo!.highestEducation!.universityBasicInfo.chineseName, 8) }} -
-                {{ bid.serviceGoodsBasicInfo.tutorBasicInfo!.highestEducation?.major }} -
-                {{ bid.serviceGoodsBasicInfo.tutorBasicInfo!.highestEducation?.degree }}
-                <el-tag :type="bid.serviceGoodsBasicInfo.tutorBasicInfo?.highestEducation?.verified ? 'warning' : 'info'">
-                  {{ bid.serviceGoodsBasicInfo.tutorBasicInfo?.highestEducation?.verified ? '已认证' : '未认证' }}
+                {{ stringEllipsis(customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation!.universityBasicInfo.chineseName, 8) }} -
+                {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation?.major }} -
+                {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation?.degree }}
+                <el-tag :type="customOffer.serviceGoodsBasicInfo!.tutorBasicInfo?.highestEducation?.verified ? 'warning' : 'info'">
+                  {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo?.highestEducation?.verified ? '已认证' : '未认证' }}
                 </el-tag>
               </span>
               <el-divider direction="vertical" />
               <el-rate
-                :model-value="bid.serviceGoodsBasicInfo.averageRate"
+                :model-value="customOffer.serviceGoodsBasicInfo!.averageRate"
                 disabled
                 text-color="#ff9900"
-                :score-template="`{value} (${bid.serviceGoodsBasicInfo.rateCount})`"
+                :score-template="`{value} (${customOffer.serviceGoodsBasicInfo!.rateCount})`"
                 show-score
-                v-if="Number(bid.serviceGoodsBasicInfo.rateCount) || 0 > 0"
+                v-if="Number(customOffer.serviceGoodsBasicInfo!.rateCount) || 0 > 0"
               />
               <el-tag v-else type="info">暂无评价</el-tag>
             </div>
           </div>
-          <p>{{ bid.biddingNote }}</p>
+          <p>{{ customOffer.description }}</p>
+          <el-tag
+            v-for="(tag, index) in renderExtraFields(customOffer.extraFields!)"
+            :key="index"
+            style="margin: 0 5px"
+          >
+            {{ tag }}
+          </el-tag>
 
         </el-col>
         <el-col :span="6">
-          <h3>竞价金额：{{ currencyStrFormat(bid.biddingPrice) }}</h3>
-          <h3>交付日期：{{ tsToStr(bid.deliveryDate) }}</h3>
-          <el-button size="large" type="primary" v-if="bid.tutorId !== loginStore.userInfo.id" @click="handleAccept">
-            接受竞价
+          <h3>竞价金额：{{ currencyStrFormat(customOffer.price) }}</h3>
+          <h3>交付日期：{{ tsToStr(customOffer.timeToDeliver) }}</h3>
+          <el-button size="large" type="primary" v-if="customOffer.targetUserId === loginStore.userInfo.id" @click="handleAccept">
+            接受报价
           </el-button>
-          <el-button size="large" type="warning" v-else @click="handleModifyBid">
-            修改竞价信息
+          <el-button size="large" type="warning" v-else-if="customOffer.serviceGoodsBasicInfo?.tutorBasicInfo?.id === loginStore.userInfo.id" @click="handleModifyBid">
+            修改报价信息
           </el-button>
         </el-col>
       </el-row>
@@ -51,17 +58,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import type { PropType } from 'vue';
-import type { Bid } from '@/model';
-import { currencyStrFormat, stringEllipsis, tsToStr } from '@/utils';
+import type { CustomOffer } from '@/model';
+import { currencyStrFormat, stringEllipsis, tsToStr, renderPriceExtraFields } from '@/utils';
 import { useLoginStore } from '@/store';
 
 const emits = defineEmits(['acceptBid', 'modifyBid'])
 
-defineProps({
-  bid: {
-    type: Object as PropType<Bid>,
+const props = defineProps({
+  customOffer: {
+    type: Object as PropType<CustomOffer>,
     required: true,
   }
 })
@@ -69,12 +75,14 @@ defineProps({
 const loginStore = useLoginStore();
 
 const handleAccept = () => {
-
+  emits('acceptBid')
 }
 
 const handleModifyBid = () => {
   emits('modifyBid')
 }
+
+const renderExtraFields = renderPriceExtraFields(props.customOffer.businessType)
 
 </script>
 

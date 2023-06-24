@@ -1,6 +1,9 @@
 export declare interface CustomOfferDTO {
   serviceGoodsId: string
   targetUserId: string
+
+  demandId?: string // 如果是竞标需求，需要这个字段
+
   timeToDeliver: number
   price: string
   businessType: string

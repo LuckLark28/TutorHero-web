@@ -4,7 +4,7 @@
       <div class="title">TutorHero Gallery</div>
       <el-row v-if="tutorList.length > 0">
         <el-col :span="6" v-for="(tutor, index) in tutorList" :key="index">
-          <tutorCard :tutor="tutor" />
+          <!-- <tutorCard :tutor="tutor" /> -->
         </el-col>
       </el-row>
       <el-empty e-else></el-empty>
@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Tutor } from '@/model'
-import tutorCard from '@/views/customerViews/components/tutorCard.vue'
+// import tutorCard from '@/views/customerViews/components/tutorCard.vue'
 
 const tutorList = ref<Tutor[]>([])
 </script>

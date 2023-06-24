@@ -1,9 +1,9 @@
 <template>
   <div>
-    <el-scrollbar height="600px">
+    <el-scrollbar height="600px" v-if="serviceOptions.length > 0">
       <el-card
         shadow="hover"
-        v-for="item in serviceGoods"
+        v-for="item in serviceOptions"
         :key="item.id"
         class="service-goods-card"
         @click="chooseServiceGoods(item)"
@@ -21,28 +21,30 @@
         </div>
       </el-card>
     </el-scrollbar>
+    <el-empty description="您没有符合条件的服务商品" v-else-if="customOfferStore.demand.id">
+      <p style="margin: 0;">
+        需要服务类型为 <el-tag>{{ customOfferStore.demand.businessType }}</el-tag> 且专业方向为 <el-tag>{{ customOfferStore.demand.ability.chineseName }}</el-tag> 的商品</p>
+        <el-button size="large" type="primary" style="margin-top: 1rem;" @click="newWindowTo('/tutor/publish-service')">去发布商品</el-button>
+    </el-empty>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { ServiceBasicInfo } from '@/model'
-import { currencyStrFormat, stringEllipsis, responseUnwrapper } from '@/utils'
-import { ref } from 'vue'
-import { serviceGetSelfServiceGoods } from '@/api'
-import { SERVICE_GOODS_STATUS } from '@/constants'
+import { currencyStrFormat, stringEllipsis } from '@/utils'
+import { useCustomOfferStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
-const emits = defineEmits(['nextStep'])
-
-const serviceGoods = ref<ServiceBasicInfo[]>([])
-serviceGetSelfServiceGoods(SERVICE_GOODS_STATUS.ON_SALE).then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    serviceGoods.value = data
-  }
-})
+const customOfferStore = useCustomOfferStore()
+const { serviceOptions } = storeToRefs(customOfferStore)
 
 const chooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
-  emits('nextStep', serviceGoods)
+  customOfferStore.chosenService = serviceGoods
+  customOfferStore.currentStep = 1
+}
+
+const newWindowTo = (url: string) => {
+  window.open(url, '_blank')
 }
 </script>
 

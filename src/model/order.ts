@@ -59,13 +59,15 @@ interface CustomOfferCore {
   price: string
   description: string
   businessType: string
-  serviceGoodsName: string
+  // serviceGoodsName: string
 
   extraFields?: PricePackageExtraFields
   status: string
 }
 
-export type CustomOffer = CustomOfferCore
+export type CustomOffer = CustomOfferCore & {
+  serviceGoodsBasicInfo?: ServiceBasicInfo
+}
 
 export interface DemandBasicInfo {
   userId: string
@@ -97,16 +99,3 @@ export interface Demand {
   budget: string
   status?: string
 }
-
-export interface Bid {
-  timeCreated?: string
-  id: string
-  tutorId: string
-  demand: DemandBasicInfo
-  serviceGoodsBasicInfo: ServiceBasicInfo
-
-  biddingPrice: string
-  biddingNote: string
-  deliveryDate: string
-}
-

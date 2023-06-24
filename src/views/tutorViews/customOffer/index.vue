@@ -1,23 +1,19 @@
 <template>
   <div>
     <el-dialog
-      v-model="dialogVisible"
-      :title="activeStep === 0 ? '选择服务商品' : '提供的服务内容'"
+      :model-value="true"
+      :title="currentStep === 0 ? '选择服务商品' : '提供的服务内容'"
       center
-      width="40%"
+      width="700px"
       height="2vh"
       @close="handleCloseDialog"
     >
-      <selectServiceGoods @next-step="handleChooseServiceGoods" v-if="activeStep === 0" />
+      <selectServiceGoods v-if="currentStep === 0" />
       <!-- <selectPackage :service-goods-id="chosedServiceId" :business-type="chosedBusinessType" v-else-if="activeStep === 1" /> -->
       <OfferDetail
         @last-step="handleBackToChooseService"
         @sendCustomOffer="sendCustomOffer"
-        :business-type="chosedBusinessType"
-        :service-goods-id="chosedServiceId"
-        :service-goods-name="chosedServiceGoodsName"
-        :target-user-id="targetUserId"
-        v-else-if="activeStep === 1"
+        v-else-if="currentStep === 1"
       />
       <!-- <requirements v-else-if="activeStep === 2" /> -->
     </el-dialog>
@@ -25,46 +21,29 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import selectServiceGoods from '../../tutorViews/customOffer/selectServiceGoods.vue'
 import OfferDetail from '../../tutorViews/customOffer/offerDetail.vue'
 import type { BaseMessage } from '@rongcloud/imlib-next'
-import type { CustomOffer, ServiceBasicInfo } from '@/model'
+import type { CustomOffer } from '@/model'
+import { useCustomOfferStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
-defineProps({
-  targetUserId: {
-    type: String,
-    required: true
-  }
-})
+const customOfferStore = useCustomOfferStore()
+const { currentStep } = storeToRefs(customOfferStore)
 
 const emits = defineEmits(['handleCloseDialog', 'sendCustomOffer'])
 
-const dialogVisible = ref(true)
-const activeStep = ref(0)
-
-const chosedBusinessType = ref('')
-const chosedServiceId = ref('')
-const chosedServiceGoodsName = ref('')
-
-const handleChooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
-  chosedBusinessType.value = serviceGoods.businessType
-  chosedServiceId.value = serviceGoods.id
-  chosedServiceGoodsName.value = serviceGoods.title
-  activeStep.value = 1
-}
-
 const handleBackToChooseService = () => {
-  activeStep.value = 0
+  currentStep.value = 0
 }
 
 const handleCloseDialog = () => {
-  emits('handleCloseDialog')
+  customOfferStore.showCustomOfferDialog = false
 }
 
 const sendCustomOffer = (message: BaseMessage<CustomOffer>) => {
   emits('sendCustomOffer', message)
-  emits('handleCloseDialog')
+  customOfferStore.showCustomOfferDialog = false
 }
 </script>
 

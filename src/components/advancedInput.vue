@@ -72,7 +72,7 @@
           </el-button>
           <el-button
             type="warning"
-            @click="showCustomOffer = true"
+            @click="handleOpenCustomOfferDialog"
             v-if="allowCustomerOffer && loginStore.userInfo?.isTutor"
             :disabled="disabled"
           >
@@ -84,12 +84,7 @@
         </div>
       </div>
     </div>
-    <customOffer
-      v-if="showCustomOffer"
-      @handle-close-dialog="showCustomOffer = false"
-      :target-user-id="targetUserId"
-      @sendCustomOffer="handleSendCustomOffer"
-    />
+    <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />
     <filePreviewDialog
       v-if="previewDialogVisible"
       @handle-close-dialog="previewDialogVisible = false"
@@ -106,11 +101,12 @@ import * as pdfjsLib from 'pdfjs-dist'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
-import { useLoginStore, useIMStore } from '@/store'
+import { useLoginStore, useIMStore, useCustomOfferStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
 import { ossGetToken, ossDeleteFiles, notificationCreateNormalEmail } from '@/api'
 import * as qiniu from 'qiniu-js'
 import type { CustomOffer } from '@/model'
+import { storeToRefs } from 'pinia'
 
 const imStore = useIMStore()
 
@@ -141,8 +137,6 @@ const props = defineProps({
 
 const emits = defineEmits(['sendMessage'])
 
-const showCustomOffer = ref(false)
-
 const inputValue = ref('')
 const inputRef = ref()
 
@@ -156,6 +150,14 @@ const startVideoMeeting = () => {
 }
 
 const loginStore = useLoginStore()
+
+const customOfferStore = useCustomOfferStore()
+const { showCustomOfferDialog } = storeToRefs(customOfferStore)
+const handleOpenCustomOfferDialog = () => {
+  customOfferStore.targetUserId = props.targetUserId
+  customOfferStore.fetchServiceOptions()
+  showCustomOfferDialog.value = true
+}
 
 // 发送普通消息
 const sendMessage = () => {

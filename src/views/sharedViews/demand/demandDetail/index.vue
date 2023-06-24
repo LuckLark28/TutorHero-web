@@ -45,18 +45,19 @@
     <el-divider content-position="center"></el-divider>
     <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id" v-loading="bidLoading">
       <h2>
-        我的竞价
+        我的报价
       </h2>
-      <singleBid @modify-bid="handlePostBid" v-if="myBid" :bid="myBid" />
+      <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" />
       <el-empty description="您还没有发起竞价" v-else>
-        <el-button size="large" type="primary" @click="handlePostBid">发起竞价</el-button>
+        <el-button size="large" type="primary" @click="handlePostBid">发起报价</el-button>
       </el-empty>
     </div>
     <div v-else v-loading="bidLoading">
-      <h2>TutorHero 的竞价</h2>
-      <singleBid v-for="bid in allBids" :key="bid.id" :bid="bid" style="margin-bottom: 1rem;" />
+      <h2>TutorHero 的报价</h2>
+      <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
     </div>
-    <postBidView :demand-id="demandId" :bid="myBid" @handle-close-dialog="handleClosePostBidDialog" v-if="showBidDialog" />
+    <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />
+    <paymentIndex @close-payment-dialog="showPayment = false" v-if="showPayment" />
   </div>
 </template>
 
@@ -64,21 +65,41 @@
 import type { Demand } from '@/model';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { demandGetDemand, bidGetTutorBidOnDemand, bidGetAllBidsOfDemand } from '@/api'
+import { demandGetDemand, customOfferGetSelfByDemand, customOfferGetByDemandId, orderCreateOrderByOffer } from '@/api'
 import { currencyStrFormat, responseUnwrapper, tsToStr, getFileType, mapFileTypeToDefaultIcon } from '@/utils';
-import { useLoginStore } from '@/store';
-import postBidView from '@/views/tutorViews/bid/postBid/index.vue'
-import type { Bid } from '@/model';
+import { useLoginStore, usePaymentStore, useCustomOfferStore } from '@/store';
+import type { CustomOffer } from '@/model';
 import singleBid from './singleBid.vue';
+import paymentIndex from '@/views/customerViews/payment/index.vue'
+import customOffer from '@/views/tutorViews/customOffer/index.vue'
+import { storeToRefs } from 'pinia';
 
 const router = useRouter()
 const demandId = router.currentRoute.value.params.id as string
 
 const loginStore = useLoginStore()
 
-const showBidDialog = ref(false)
+const customOfferStore = useCustomOfferStore()
+const { showCustomOfferDialog } = storeToRefs(customOfferStore)
 const handlePostBid = () => {
-  showBidDialog.value = true
+  customOfferStore.targetUserId = demand.value!.userBasicInfo.id
+  customOfferStore.demand = demand.value!
+  customOfferStore.fetchServiceOptions()
+  showCustomOfferDialog.value = true
+}
+
+const paymentStore = usePaymentStore()
+
+const showPayment = ref(false)
+const handleAcceptBid = (offer: CustomOffer) => {
+  orderCreateOrderByOffer(offer.id!).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      paymentStore.setOrderInfo(data)
+      paymentStore.setCustomOffer(offer)
+      showPayment.value = true
+    }
+  })
 }
 
 const demand = ref<Demand>()
@@ -97,9 +118,9 @@ demandGetDemand(demandId).then(res => {
   }
 })
 
-const myBid = ref<Bid>()
+const myBid = ref<CustomOffer>()
 const loadMyBid = () => {
-  bidGetTutorBidOnDemand(demandId).then(res => {
+  customOfferGetSelfByDemand(demandId).then(res => {
     const data = responseUnwrapper(res)
     if (data) {
       myBid.value = data
@@ -108,9 +129,9 @@ const loadMyBid = () => {
   })
 }
 
-const allBids = ref<Bid[]>([])
+const allBids = ref<CustomOffer[]>([])
 const loadAllBids = () => {
-  bidGetAllBidsOfDemand(demandId).then(res => {
+  customOfferGetByDemandId(demandId).then(res => {
     const data = responseUnwrapper(res)
     if (data) {
       allBids.value = data
@@ -119,11 +140,9 @@ const loadAllBids = () => {
   })
 }
 
-const handleClosePostBidDialog = (reload: boolean) => {
-  if (reload) {
-    loadMyBid()
-  }
-  showBidDialog.value = false
+const handleSendCustomOffer = () => {
+  // loadMyBid()
+  showCustomOfferDialog.value = false
 }
 
 const businessTagType = (businessType?: string) => {
