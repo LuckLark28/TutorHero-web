@@ -1,4 +1,4 @@
-import type { CustomOffer, ResponseWrapper } from '@/model'
+import type { CustomOffer, PageWrapper, ResponseWrapper } from '@/model'
 import { HTTPRequest } from '../request'
 import type { CustomOfferDTO } from './dto'
 
@@ -39,6 +39,17 @@ export function customOfferGetSelfByDemand(demandId: string): Promise<ResponseWr
     url: `/order/custom-offer/self-by-demand`,
     params: {
       demandId
+    }
+  })
+}
+
+export function customOfferGetSelf(pageNum: number, pageSize: number, status: number): Promise<ResponseWrapper<PageWrapper<CustomOffer>>> {
+  return httpRequest.get({
+    url: 'order/custom-offer/self',
+    params: {
+      pageNum,
+      pageSize,
+      status
     }
   })
 }

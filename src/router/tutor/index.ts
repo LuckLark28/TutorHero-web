@@ -31,9 +31,9 @@ const tutorRoutes: RouteRecordRaw[] = [
       isTutor: true
     }
   }, {
-    path: '/tutor/bid-manage',
-    name: 'tutor-bid-manage',
-    component: () => import('@/views/tutorViews/bid/bidManage/index.vue'),
+    path: '/tutor/offer-manage',
+    name: 'tutor-offer-manage',
+    component: () => import('@/views/tutorViews/customOfferManage/index.vue'),
     meta: {
       title: '竞价管理',
       needAuth: true,

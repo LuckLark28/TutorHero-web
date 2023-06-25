@@ -1,9 +1,9 @@
 <template>
   <div class="block-in-main">
-    <h2>我的竞价</h2>
+    <h2>我的报价单</h2>
     <el-tabs v-model="status" @tab-click="handleTabsChange" type="border-card">
       <el-tab-pane v-for="tab in demandStatusOptions" :key="tab.value" :name="tab.value" :label="tab.label" style="height: 700px">
-        <bidTable v-loading="loadingTable" />
+        <customOfferTable v-loading="loadingTable" />
       </el-tab-pane>
     </el-tabs>
     <div style="display: flex; justify-content: right; margin-top: 1rem">
@@ -21,19 +21,19 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { useBidManageStore } from '@/store'
+import { useCustomOfferManageStore } from '@/store'
 import type { TabsPaneContext } from 'element-plus'
 import { storeToRefs } from 'pinia';
-import bidTable from './bidTable.vue';
+import customOfferTable from './customOfferTable.vue';
 
 const status = ref(0)
 
-const bidManageStore = useBidManageStore()
-const { currentPage, pageSize, total } = storeToRefs(bidManageStore)
+const customOfferManageStore = useCustomOfferManageStore()
+const { currentPage, pageSize, total } = storeToRefs(customOfferManageStore)
 
 const loadingTable = ref(true)
 const loadData = () => {
-  bidManageStore.loadTableData(status.value).then(() => {
+  customOfferManageStore.loadTableData(status.value).then(() => {
     loadingTable.value = false
   })
 }
@@ -57,6 +57,9 @@ const demandStatusOptions = [{
   value: 1,
 }, {
   label: '竞标失败',
+  value: 3
+}, {
+  label: '超时失效',
   value: 2
 }]
 

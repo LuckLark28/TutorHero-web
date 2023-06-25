@@ -1,6 +1,6 @@
 <template>
   <div class="block-in-main">
-    <h2>公域订单池 <el-button link type="primary">查看历史竞价情况</el-button></h2>
+    <h2>公域订单池 <el-button link type="primary" @click="$router.push('/tutor/offer-manage')">查看历史报价情况</el-button></h2>
     <el-form :model="searchForm" label-width="100px">
       <el-row>
         <el-col v-bind="layoutDisplay">
