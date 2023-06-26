@@ -31,6 +31,7 @@
       <el-table-column label="操作" fixed="right" width="180px">
         <template #default="scope">
           <el-button v-if="scope.row.demandId" type="success" link @click="newWindowTo(`/demands/${scope.row.demandId}`)">查看需求详情</el-button>
+          <el-button v-if="scope.row.status === '已接受'" type="success" link @click="handleOpenOrder(scope.row)">查看订单</el-button>
           <el-button type="primary" link @click="newWindowTo(`/chatroom?with=${scope.row.targetUserId}`)">联系ta</el-button>
         </template>
       </el-table-column>
@@ -41,7 +42,9 @@
 <script setup lang="ts">
 import { useCustomOfferManageStore } from '@/store'
 import { storeToRefs } from 'pinia';
-import { currencyStrFormat, tsToStr } from '@/utils';
+import { currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils';
+import type { CustomOffer } from '@/model';
+import { orderGetOrderByOffer } from '@/api'
 
 const customOfferManageStore = useCustomOfferManageStore()
 const { currentPage, pageSize, tableData } = storeToRefs(customOfferManageStore)
@@ -52,6 +55,15 @@ const tableIndexMethod = (index: number) => {
 
 const newWindowTo = (url: string) => {
   window.open(url, '_blank')
+}
+
+const handleOpenOrder = (customOffer: CustomOffer) => {
+  orderGetOrderByOffer(customOffer.id!).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      window.open(`/orders?id=${data.id}`, '_blank')
+    }
+  })
 }
 </script>
 

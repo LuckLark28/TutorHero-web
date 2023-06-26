@@ -33,13 +33,15 @@
           <canvas style="width: 100%" v-else-if="getFileType(file) === 'pdf'"></canvas>
           <el-image v-else :src="mapFileTypeToDefaultIcon(file)" />
         </div>
-        <el-tag size="large">暂无数据</el-tag>
+        <el-tag size="large" type="info">暂无数据</el-tag>
       </el-descriptions-item>
-      <el-descriptions-item label="预期交付时间">
-        <span>{{ tsToStr(demand?.deadline!) }}</span>
+      <el-descriptions-item label="Deadline">
+        <el-tag v-if="Number(demand?.deadline!) === 0" size="large" type="info">没有明确 Deadline</el-tag>
+        <span v-else>{{ tsToStr(demand?.deadline!) }}</span>
       </el-descriptions-item>
       <el-descriptions-item label="预算">
-        <span>{{ currencyStrFormat(demand?.budget!) }}</span>
+        <el-tag v-if="Number(demand?.budget!) === 0" size="large" type="info">没有预算</el-tag>
+        <span v-else>{{ currencyStrFormat(demand?.budget!) }}</span>
       </el-descriptions-item>
     </el-descriptions>
     <el-divider content-position="center"></el-divider>
@@ -48,13 +50,18 @@
         我的报价
       </h2>
       <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" />
-      <el-empty description="您还没有发起竞价" v-else>
+      <el-empty description="您还没有发起报价" v-else>
         <el-button size="large" type="primary" @click="handlePostBid">发起报价</el-button>
       </el-empty>
     </div>
     <div v-else v-loading="bidLoading">
       <h2>TutorHero 的报价</h2>
-      <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
+      <template v-if="allBids.length > 0">
+        <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
+      </template>
+      <el-empty description="暂时没有 tutor 参与竞价，快去邀请吧～" v-else>
+        <el-button size="large" type="primary">邀请 TutorHero</el-button>
+      </el-empty>
     </div>
     <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />
     <paymentIndex @close-payment-dialog="showPayment = false" v-if="showPayment" />
@@ -73,6 +80,7 @@ import singleBid from './singleBid.vue';
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import { storeToRefs } from 'pinia';
+import { ElMessage } from 'element-plus';
 
 const router = useRouter()
 const demandId = router.currentRoute.value.params.id as string
@@ -122,10 +130,8 @@ const myBid = ref<CustomOffer>()
 const loadMyBid = () => {
   customOfferGetSelfByDemand(demandId).then(res => {
     const data = responseUnwrapper(res)
-    if (data) {
-      myBid.value = data
-      bidLoading.value = false
-    }
+    myBid.value = data
+    bidLoading.value = false
   })
 }
 
@@ -141,7 +147,8 @@ const loadAllBids = () => {
 }
 
 const handleSendCustomOffer = () => {
-  // loadMyBid()
+  ElMessage.success('报价成功！')
+  loadMyBid()
   showCustomOfferDialog.value = false
 }
 

@@ -1,4 +1,5 @@
 export declare interface CustomOfferDTO {
+  id?: string
   serviceGoodsId: string
   targetUserId: string
 

@@ -16,6 +16,13 @@ export function createCustomOffer(data: CustomOfferDTO): Promise<ResponseWrapper
   })
 }
 
+export function customOfferUpdate(data: CustomOfferDTO): Promise<ResponseWrapper<CustomOffer>> {
+  return httpRequest.put({
+    url: '/order/custom-offer',
+    data
+  })
+}
+
 export function getCustomOffer(customOfferId: string): Promise<ResponseWrapper<CustomOffer>> {
   return httpRequest.get({
     url: `/order/custom-offer`,

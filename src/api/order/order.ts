@@ -12,6 +12,15 @@ const httpRequest = new HTTPRequest({})
 export function orderCreateOrderByOffer(offerId: string): Promise<ResponseWrapper<Order>> {
   return httpRequest.post({
     url: `/order/by-offer`,
+    data: {
+      offerId
+     }
+  })
+}
+
+export function orderGetOrderByOffer(offerId: string): Promise<ResponseWrapper<Order>> {
+  return httpRequest.get({
+    url: `/order/by-offer`,
     params: { offerId }
   })
 }

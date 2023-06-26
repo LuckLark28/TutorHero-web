@@ -7,7 +7,7 @@
           >DashBoard</el-button
         >
         <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/global-demand')"
-          >公域订单池</el-button
+          >公域需求池</el-button
         >
 
         <el-dropdown

@@ -61,7 +61,7 @@
 import type { PropType } from 'vue';
 import type { CustomOffer } from '@/model';
 import { currencyStrFormat, stringEllipsis, tsToStr, renderPriceExtraFields } from '@/utils';
-import { useLoginStore } from '@/store';
+import { useCustomOfferStore, useLoginStore } from '@/store';
 
 const emits = defineEmits(['acceptBid', 'modifyBid'])
 
@@ -73,12 +73,29 @@ const props = defineProps({
 })
 
 const loginStore = useLoginStore();
+const customOfferStore = useCustomOfferStore();
 
 const handleAccept = () => {
   emits('acceptBid')
 }
 
 const handleModifyBid = () => {
+  customOfferStore.form = {
+    id: props.customOffer.id,
+    description: props.customOffer.description,
+    price: props.customOffer.price,
+    timeToDeliver: props.customOffer.timeToDeliver + '',
+  }
+  Object.keys(props.customOffer.extraFields!).forEach(e => {
+    const value =  props.customOffer.extraFields![e]
+    if (value === 'true') {
+      customOfferStore.form[e] = true
+    } else if (value === 'false') {
+      customOfferStore.form[e] = false
+    } else {
+      customOfferStore.form[e] = props.customOffer.extraFields![e]
+    }
+  })
   emits('modifyBid')
 }
 

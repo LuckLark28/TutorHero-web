@@ -20,12 +20,14 @@
       <el-table-column label="需求描述" prop="description" show-overflow-tooltip></el-table-column>
       <el-table-column label="期望交付时间" width="180">
         <template #default="scope">
-          <span>{{ tsToStr(scope.row.deadline) }}</span>
+          <el-tag type="info" v-if="Number(scope.row.deadline) === 0">没有期望</el-tag>
+          <span v-else>{{ tsToStr(scope.row.deadline) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="预算" width="150">
         <template #default="scope">
-          <span>{{ currencyStrFormat(scope.row.budget) }}</span>
+          <el-tag type="info" v-if="Number(scope.row.budget) === 0">没有预算</el-tag>
+          <span v-else>{{ currencyStrFormat(scope.row.budget) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" fixed="right">

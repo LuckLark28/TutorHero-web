@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
-import { serviceGetSelfServiceGoods } from '@/api'
+import { serviceGetSelfServiceGoods, customOfferUpdate } from '@/api'
 import { responseUnwrapper } from '@/utils'
-import type { Demand, PricePackageExtraFields, ServiceBasicInfo } from '@/model'
+import type { Demand, PricePackageExtraFields, ResponseWrapper, ServiceBasicInfo } from '@/model'
 import { SERVICE_GOODS_STATUS } from '@/constants'
 import type { CustomOfferDTO } from '@/api/order/dto'
 import { createCustomOffer } from '@/api'
@@ -10,6 +10,7 @@ import type { CustomOffer } from '@/model'
 import type { BaseMessage } from '@rongcloud/imlib-next'
 
 interface FormCoreInstance {
+  id?: string
   description: string
   timeToDeliver: string
   price: string
@@ -77,6 +78,9 @@ export const useCustomOfferStore = defineStore({
       if (this.demand) {
         payload.demandId = this.demand.id
       }
+      if (this.form.id) {
+        payload.id = this.form.id
+      }
       if (this.chosenService.businessType === '留学申请') {
         payload.extraFields = [{
             fieldKey: 'personalStatementCount',
@@ -135,7 +139,12 @@ export const useCustomOfferStore = defineStore({
           }
         ]
       }
-      const res = await createCustomOffer(payload)
+      let res: ResponseWrapper<CustomOffer> | undefined = undefined
+      if (payload.id) {
+        res = await customOfferUpdate(payload)
+      } else {
+        res = await createCustomOffer(payload)
+      }
       const data = responseUnwrapper(res)
       if (data) {
         data.serviceGoodsBasicInfo = this.chosenService
