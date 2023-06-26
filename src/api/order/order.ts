@@ -97,3 +97,9 @@ export function orderGetOrderWithAsTutor(customerId: string): Promise<ResponseWr
     }
   })
 }
+
+export function orderGetProgressPossibleImcome(): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/order/progress-order-income'
+  })
+}

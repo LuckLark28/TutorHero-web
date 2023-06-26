@@ -79,9 +79,9 @@
               <el-image :src="getOssFile('PC%20-%20Tutor%20%E5%AE%A2%E6%9C%8D.png')" />
             </slot>
           </el-popover>
-          <!-- <el-button plain style="margin-left: 0;" class="navi icon-navi" @click="developingNow">
-            <span style="font-size: 18px; font-weight: 400;">{{ currencyFormat(balance) }}</span>
-          </el-button> -->
+          <el-button plain style="margin-left: 0;" class="navi icon-navi" @click="$router.push('/wallet')">
+            <span style="font-size: 18px; font-weight: 400;">{{ currencyStrFormat(walletAccount.balance) }}</span>
+          </el-button>
           <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
               <span class="navi icon-navi">
@@ -158,13 +158,11 @@
 import { ref } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
-import { developingNow, getOssFile } from '@/utils'
+import { currencyStrFormat, developingNow, getOssFile } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import invitationDialog from '@/views/tutorViews/components/invitationDialog/index.vue'
-// import { walletGetBalance } from '@/api'
-// import { useWalletStore } from '@/store'
-// import { storeToRefs } from 'pinia'
-// import currency from 'currency.js'
+import { useWalletStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
 const router = useRouter()
 const loginStore = useLoginStore()
@@ -183,7 +181,7 @@ const handleCommand = (command: string) => {
       router.push('/tutor/service-goods')
       break
     case 'myIncome':
-      developingNow()
+      router.push('/wallet')
       break
     case 'offLineCommunity':
       developingNow()
@@ -200,15 +198,10 @@ const handleCommand = (command: string) => {
   }
 }
 
-// const walletStore = useWalletStore()
-// const { balance } = storeToRefs(walletStore)
-// walletGetBalance().then(res => {
-//   const data = responseUnwrapper(res)
-//   if (data) {
-//     balance.value = currency(data)
-//     walletStore.setBalance(currency(data))
-//   }
-// })
+const walletStore = useWalletStore()
+walletStore.loadBalance()
+const { walletAccount } = storeToRefs(walletStore)
+
 
 const accountManageArrow = ref(false)
 const learnArrow = ref(false)

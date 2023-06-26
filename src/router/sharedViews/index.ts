@@ -3,6 +3,7 @@ import accountRoutes from './account'
 import serviceRoutes from './serviceGoods'
 import orderRoutes from './order'
 import chatRoomRoutes from './chatroom'
+import walletRoutes from './wallet'
 
 /**
  * tutor 和 customer 公用的一些页面，都需要登录鉴权
@@ -20,6 +21,7 @@ const commonRoutes: RouteRecordRaw[] = [
   ...serviceRoutes,
   ...orderRoutes,
   ...chatRoomRoutes,
+  ...walletRoutes,
   {
     path: '/error',
     name: 'error',

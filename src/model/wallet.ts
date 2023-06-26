@@ -1,11 +1,33 @@
-export interface Wallet {
+export interface WalletAccount {
   id: string
-  timeUpdated: number
   balance: string
+  deposite: string
+  coolingOff: string
+}
+
+export interface Bill {
+  id: string
+  timeCreated: string
+  paymentType: string
+  orderId: string
+  totalAmount: string
 }
 
 export interface Card {
   cardNumber: string
   cardHolder: string
   expires: string
+}
+
+// 这是 券 的原型，即券的类型，而不是券的实例
+export interface Coupon {
+  id: string
+  coupon: {
+    id: string
+    name: string
+    description: string
+  }
+  timeExpired: string
+  timeUsed?: string
+  orderId?: string
 }

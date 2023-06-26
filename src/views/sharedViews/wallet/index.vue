@@ -1,0 +1,186 @@
+<template>
+  <div class="block-in-main">
+    <h1>我的钱包</h1>
+    <div style="display: flex;">
+      <div>
+        <h2>当前资产</h2>
+        <el-card class="preview-card">
+          <h3>
+            可支配余额
+            <el-tooltip
+              class="box-item"
+              effect="dark"
+              content="可以提现，也可以购买其他服务"
+              placement="top"
+            >
+              <el-icon><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </h3>
+          <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.balance) }}</h1>
+          <el-button size="large" type="primary">余额提现</el-button>
+        </el-card>
+      </div>
+      <div>
+        <h2>未来收益</h2>
+        <el-card class="preview-card">
+          <h3>
+            等待冷静期的收益
+            <el-tooltip
+              class="box-item"
+              effect="dark"
+              content="订单处于冷静期中的收益，冷静期结束后，会进入可支配余额"
+              placement="top"
+            >
+              <el-icon><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </h3>
+          <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.coolingOff) }}</h1>
+          <el-divider />
+          <h3>
+            订单进行中的收益
+            <el-tooltip
+              class="box-item"
+              effect="dark"
+              content="还在进行中，客户还未确认交付部分的订单产生的收益，订单确认交付后，收益会进入冷静期"
+              placement="top"
+            >
+              <el-icon><QuestionFilled /></el-icon>
+            </el-tooltip>
+          </h3>
+          <h1 class="preview-amount">{{ currencyStrFormat(progressOrderPossibleIncome) }}</h1>
+        </el-card>
+      </div>
+      <div>
+        <h2>其他资产</h2>
+        <el-card class="preview-card">
+          <h3>优惠券数量</h3>
+          <el-button link type="primary" @click="showCouponList">
+            <h1 class="preview-amount">{{ couponList.length }} </h1>
+          </el-button>
+          <span style="margin-left: .5rem">张</span>
+        </el-card>
+      </div>
+    </div>
+    <el-divider />
+    <div>
+      <!-- <h1>账单记录</h1> -->
+      <el-date-picker
+        v-model="billSearchOption.timeCreated"
+        type="daterange"
+        range-separator="至"
+        start-placeholder="开始时间"
+        end-placeholder="毕业时间"
+        :unlink-panels="true"
+        value-format="X"
+        size="large"
+        :shortcuts="datePickershortcuts"
+      />
+      <el-table show-summary :data="billList" v-loading="billListLoading">
+        <el-table-column label="日期"></el-table-column>
+        <el-table-column label="款项类型"></el-table-column>
+        <el-table-column label="订单"></el-table-column>
+        <el-table-column label="金额"></el-table-column>
+      </el-table>
+    </div>
+    <couponDialog v-if="couponListDialogVisible" :coupon-list="couponList" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, watch } from 'vue';
+import { useWalletStore } from '@/store'
+import { currencyStrFormat, responseUnwrapper } from '@/utils'
+import { storeToRefs } from 'pinia'
+import moment from 'moment'
+import { orderGetProgressPossibleImcome, couponGetSelfCoupons } from '@/api'
+import type { Coupon } from '@/model'
+import couponDialog from './couponDialog.vue'
+
+const walletStore = useWalletStore()
+const { walletAccount, billList } = storeToRefs(walletStore)
+
+const billSearchOption = ref({
+  timeCreated: undefined,
+})
+
+const progressOrderPossibleIncome = ref('0')
+// 获取订单进行中的收益
+orderGetProgressPossibleImcome().then((res) => {
+  console.log(res);
+  const data = responseUnwrapper(res)
+  if (data) {
+    progressOrderPossibleIncome.value = data
+  }
+})
+
+// 获取优惠券
+const couponList = ref<Coupon[]>([])
+couponGetSelfCoupons('可使用').then(res => {
+  const data = responseUnwrapper(res)
+  if (data) {
+    couponList.value = data
+  }
+})
+
+const couponListDialogVisible = ref(false)
+const showCouponList = () => {
+  couponListDialogVisible.value = true
+}
+
+// 下面是账单的逻辑
+watch(billSearchOption.value, () => {
+  console.log(billSearchOption.value);
+  if (billSearchOption.value.timeCreated) {
+    walletStore.searchOptions = {
+      timeCreatedFrom: billSearchOption.value.timeCreated[0],
+      timeCreatedTo: billSearchOption.value.timeCreated[1],
+    }
+  } else {
+    walletStore.searchOptions = {}
+  }
+  loadBillList()
+})
+
+const billListLoading = ref(true)
+const loadBillList = () => {
+  billListLoading.value = true
+  walletStore.loadBillList().then(() => {
+    billListLoading.value = false
+  })
+}
+
+loadBillList()
+
+const datePickershortcuts = [
+  {
+    text: '当前月',
+    value: () => {
+      return [moment().startOf('month').valueOf(), Date.now()]
+    }
+  }, {
+    text: '前一月',
+    value: () => {
+      const curremtMonth = moment().month()
+      return [moment().month(curremtMonth - 1).startOf('month').valueOf(), moment().month(curremtMonth - 1).endOf('month').valueOf()]
+    }
+  }, {
+    text: '前三月',
+    value: () => {
+      const curremtMonth = moment().month()
+
+      return [moment().month(curremtMonth - 3).startOf('month').valueOf(), moment().month(curremtMonth - 1).endOf('month').valueOf()]
+    }
+  }
+]
+</script>
+
+<style scoped lang="less">
+.preview-card {
+  width: 400px;
+  margin-right: 2rem;
+  .preview-amount {
+    font-size: 3rem
+  }
+}
+
+</style>

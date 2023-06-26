@@ -1,5 +1,6 @@
 import { HTTPRequest } from '../request'
-import type { ResponseWrapper } from '@/model'
+import type { Bill, PageWrapper, ResponseWrapper } from '@/model'
+import type { PaymentQueryDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
 
@@ -22,6 +23,15 @@ export function wxpayGetPayUrl(orderId: String): Promise<ResponseWrapper<string>
     url: '/payment/wxpay/pay-url',
     params: {
       orderId
+    }
+  })
+}
+
+export function paymentGetBillList(pageNum: number, pageSize: number, pageQueryDTO: PaymentQueryDTO): Promise<ResponseWrapper<PageWrapper<Bill>>> {
+  return httpRequest.get({
+    url: '/payment/bill-list',
+    params: {
+      pageNum, pageSize, ...pageQueryDTO
     }
   })
 }
