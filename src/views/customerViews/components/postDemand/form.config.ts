@@ -61,3 +61,20 @@ export const datePickershortcuts = [
     }
   }
 ]
+
+export const budgetOptions = [{
+  label: '500元以内',
+  value: 499,
+}, {
+  label: '500 - 1000元',
+  value: 999,
+}, {
+  label: '1000 - 2000元',
+  value: 1999,
+}, {
+  value: '2000 - 5000元',
+  label: 4999,
+}, {
+  value: '5000元以上',
+  label: 5001,
+}]

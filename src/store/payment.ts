@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
-import type { CustomOffer, Order } from '@/model'
+import type { Coupon, CustomOffer, Order } from '@/model'
 import currency from 'currency.js'
+import { orderCreateOrderByOffer } from '@/api'
+import { responseUnwrapper } from '@/utils'
 // import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 
 export const usePaymentStore = defineStore({
@@ -9,29 +11,35 @@ export const usePaymentStore = defineStore({
     customOffer: <CustomOffer>{
       serviceGoodsId: '',
       targetUserId: '',
-      timeToDeliver: 1684325984,
-      price: '50.00',
+      timeToDeliver: 0,
+      price: '',
       description: '',
       businessType: '',
       serviceGoodsBasicInfo: {},
       status: ''
     },
-    orderInfo: <Order>{}
+    couponToUse: <Coupon>{},
+    orderInfo: <Order>{},
+    balanceFirst: true
   }),
   getters: {
+    serviceFee(): currency {
+      return currency(this.customOffer.price).multiply(currency(.05))
+    },
     customerViewPrice(): currency {
-      return currency(this.orderInfo.price).add(currency(this.orderInfo.serviceFee!))
+      return currency(this.customOffer.price).add(this.serviceFee)
     },
     tutorViewPrice(): currency {
       return currency(this.customOffer.price)
     }
   },
   actions: {
-    setCustomOffer(orderInfo: CustomOffer) {
-      this.customOffer = orderInfo
-    },
-    setOrderInfo(order: Order) {
-      this.orderInfo = order
+    async createOrder() {
+      const res = await orderCreateOrderByOffer(this.customOffer.id!)
+      const data = responseUnwrapper(res)
+      if (data) {
+        this.orderInfo = data
+      }
     }
   }
 })

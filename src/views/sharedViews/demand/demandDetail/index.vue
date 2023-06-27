@@ -41,7 +41,7 @@
       </el-descriptions-item>
       <el-descriptions-item label="预算">
         <el-tag v-if="Number(demand?.budget!) === 0" size="large" type="info">没有预算</el-tag>
-        <span v-else>{{ currencyStrFormat(demand?.budget!) }}</span>
+        <span v-else>{{ demandBudgetMap(demand?.budget!) }}</span>
       </el-descriptions-item>
     </el-descriptions>
     <el-divider content-position="center"></el-divider>
@@ -60,11 +60,12 @@
         <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
       </template>
       <el-empty description="暂时没有 tutor 参与竞价，快去邀请吧～" v-else>
-        <el-button size="large" type="primary">邀请 TutorHero</el-button>
+        <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button>
       </el-empty>
     </div>
     <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />
     <paymentIndex @close-payment-dialog="showPayment = false" v-if="showPayment" />
+    <inviteDialog v-if="inviteDialogVisible" @close="inviteDialogVisible = false" />
   </div>
 </template>
 
@@ -72,15 +73,16 @@
 import type { Demand } from '@/model';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { demandGetDemand, customOfferGetSelfByDemand, customOfferGetByDemandId, orderCreateOrderByOffer } from '@/api'
-import { currencyStrFormat, responseUnwrapper, tsToStr, getFileType, mapFileTypeToDefaultIcon } from '@/utils';
-import { useLoginStore, usePaymentStore, useCustomOfferStore } from '@/store';
+import { demandGetDemand, customOfferGetSelfByDemand, customOfferGetByDemandId } from '@/api'
+import { responseUnwrapper, tsToStr, getFileType, mapFileTypeToDefaultIcon, demandBudgetMap } from '@/utils';
+import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store';
 import type { CustomOffer } from '@/model';
 import singleBid from './singleBid.vue';
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import { storeToRefs } from 'pinia';
 import { ElMessage } from 'element-plus';
+import inviteDialog from './inviteDialog.vue';
 
 const router = useRouter()
 const demandId = router.currentRoute.value.params.id as string
@@ -100,14 +102,8 @@ const paymentStore = usePaymentStore()
 
 const showPayment = ref(false)
 const handleAcceptBid = (offer: CustomOffer) => {
-  orderCreateOrderByOffer(offer.id!).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      paymentStore.setOrderInfo(data)
-      paymentStore.setCustomOffer(offer)
-      showPayment.value = true
-    }
-  })
+  paymentStore.customOffer = offer
+  showPayment.value = true
 }
 
 const demand = ref<Demand>()
@@ -116,6 +112,8 @@ const bidLoading = ref(true)
 demandGetDemand(demandId).then(res => {
   const data = responseUnwrapper(res)
   if (data) {
+    console.log(data);
+
     demand.value = data
     demandLoading.value = false
     if (loginStore.userInfo.id !== demand.value?.userBasicInfo.id) {
@@ -144,6 +142,14 @@ const loadAllBids = () => {
       bidLoading.value = false
     }
   })
+}
+
+const postDemandStore = usePostDemandStore()
+const inviteDialogVisible = ref(false)
+const handleInviteTutor = () => {
+  postDemandStore.demandForm.businessType = demand.value?.businessType!
+  postDemandStore.demandForm.courseCategoryId = ['0', demand.value?.ability.id!]
+  inviteDialogVisible.value = true
 }
 
 const handleSendCustomOffer = () => {

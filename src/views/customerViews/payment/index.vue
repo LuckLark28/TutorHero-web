@@ -1,82 +1,54 @@
 <template>
   <div>
-    <el-dialog :model-value="true" width="1000px" :show-close="false" @close="handleCloseDialog">
-      <div class="window">
-        <div class="order-info">
-          <div class="order-info-content">
-            <h2>订单详情</h2>
-            <div class="line"></div>
-            <billDetail :custom-offer="customOffer" />
-            <div class="total"></div>
-            <div class="total total-buttom">
-              <span style="float: left">
-                <div class="thin dense" style="display: flex; margin-bottom: 0.3rem">
-                  服务费
-                  <el-popover
-                    placement="top"
-                    title="为什么会有服务费？"
-                    :width="200"
-                    trigger="hover"
-                    content="服务费是针对银行的转账的手续费以及平台的技术服务费"
-                  >
-                    <template #reference>
-                      <el-icon>
-                        <QuestionFilled />
-                      </el-icon>
-                    </template>
-                  </el-popover>
-                </div>
-                合计
-              </span>
-              <span style="float: right; text-align: right">
-                <div class="thin dense" style="margin-bottom: 0.3rem">
-                  {{ currencyFormat(currency(orderInfo.serviceFee!)) }}
-                </div>
-                {{ currencyFormat(paymentStore.customerViewPrice) }}
-              </span>
+    <transition-group>
+      <el-dialog v-if="!orderConfirmed" :model-value="true" width="600px" :show-close="false" @close="handleCloseDialog">
+        <billDetail :custom-offer="customOffer" @order-confirmed="orderConfirmed = true" />
+      </el-dialog>
+      <el-dialog v-else :model-value="true" width="1000px" :show-close="false" @close="handleCloseDialog">
+        <div class="window">
+          <billDetail :custom-offer="customOffer" style="width: 500px;" />
+          <div class="credit-info" v-if="orderConfirmed">
+            <h2>
+              <el-checkbox v-model="balanceFirst" />
+              优先使用钱包余额: {{ currencyFormat(walletStore.balance) }}
+            </h2>
+            <el-radio-group v-model="paymentMethod" size="large">
+              <el-radio-button label="支付宝" />
+              <el-radio-button label="微信" />
+              <el-radio-button label="钱包余额" />
+              <el-radio-button label="其他支付方式" />
+            </el-radio-group>
+            <div style="margin-top: 2rem">
+              <visaPay v-if="paymentMethod === 'Visa'" />
+              <qrCodePay
+                @close-payment-dialog="handleCloseDialog"
+                :type="'alipay'"
+                v-else-if="paymentMethod === '支付宝'"
+              />
+              <qrCodePay
+                @close-payment-dialog="handleCloseDialog"
+                :type="'wechatPay'"
+                v-else-if="paymentMethod === '微信'"
+              />
+              <walletPay v-else-if="paymentMethod === '钱包余额'" />
+              <!-- <otherPayment v-else /> -->
             </div>
           </div>
         </div>
-        <div class="credit-info">
-          <el-radio-group v-model="paymentMethod" size="large">
-            <el-radio-button label="支付宝" />
-            <el-radio-button label="微信" />
-            <!-- <el-radio-button label="钱包余额" v-if="currency(orderBill.totalPrice).add(orderBill.serviceFee!).subtract(walletStore.balance).value < 0" /> -->
-            <el-radio-button label="其他支付方式" />
-            <!-- <el-radio-button label="银联" /> -->
-            <!-- <el-radio-button label="Visa" /> -->
-            <!-- <el-radio-button label="Paypal" /> -->
-          </el-radio-group>
-          <div style="margin-top: 2rem">
-            <visaPay v-if="paymentMethod === 'Visa'" />
-            <qrCodePay
-              @close-payment-dialog="handleCloseDialog"
-              :type="'alipay'"
-              v-else-if="paymentMethod === '支付宝'"
-            />
-            <qrCodePay
-              @close-payment-dialog="handleCloseDialog"
-              :type="'wechatPay'"
-              v-else-if="paymentMethod === '微信'"
-            />
-            <!-- <walletPay v-else-if="paymentMethod === '钱包余额'" /> -->
-            <otherPayment v-else />
-          </div>
-        </div>
-      </div>
-    </el-dialog>
+      </el-dialog>
+    </transition-group>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import visaPay from './visaPay.vue'
 import qrCodePay from './qrCodePay.vue'
 import otherPayment from './otherPayment.vue'
 import billDetail from './billDetail.vue'
 // import walletPay from './walletPay.vue';
 import {
-  // useWalletStore,
+  useWalletStore,
   usePaymentStore
 } from '@/store'
 import currency from 'currency.js'
@@ -86,11 +58,22 @@ import { currencyFormat } from '@/utils'
 
 const emits = defineEmits(['closePaymentDialog'])
 
-// const walletStore = useWalletStore()
-const paymentStore = usePaymentStore()
-const { customOffer, orderInfo } = storeToRefs(paymentStore)
+const walletStore = useWalletStore()
+walletStore.loadBalance()
 
-const paymentMethod = ref('微信')
+const paymentStore = usePaymentStore()
+const { customOffer, orderInfo, balanceFirst } = storeToRefs(paymentStore)
+
+const paymentMethod = ref()
+
+const orderConfirmed = ref(false)
+
+// const handleBalanceFirstChange = () => {
+//   if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
+//     balanceFirst.value = false
+//     ElMessage.warning('余额充足～请前往「钱包余额」进行支付～')
+//   }
+// }
 
 const handleCloseDialog = () => {
   emits('closePaymentDialog')
@@ -98,14 +81,9 @@ const handleCloseDialog = () => {
 </script>
 
 <style scoped lang="less">
-h2 {
-  margin-bottom: 0px;
-  margin-top: 25px;
-  text-align: center;
-  font-weight: 200;
-  font-size: 19px;
-  font-size: 1.2rem;
-}
+// h2 {
+
+// }
 .thin {
   font-weight: 400;
 }
@@ -117,22 +95,7 @@ h2 {
   border-radius: 30px;
   z-index: 10;
 }
-.order-info {
-  height: 100%;
-  width: 50%;
-  padding: 0 25px;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  position: relative;
-}
-.line {
-  height: 1px;
-  width: 100%;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  background: #ddd;
-}
+
 .dense {
   line-height: 1.2em;
   font-size: 16px;
@@ -140,7 +103,7 @@ h2 {
 }
 .credit-info {
   text-align: center;
-  padding: 3rem 1.5rem;
+  padding: 1.5rem;
   background: #4488dd;
   width: 50%;
   color: #eee;
@@ -149,22 +112,6 @@ h2 {
   border-top-right-radius: 30px;
   border-bottom-right-radius: 30px;
   padding-bottom: 1rem;
-}
-.order-info-content {
-  width: 100%;
-}
-.total {
-  margin-top: 25px;
-  font-size: 20px;
-  font-size: 1.3rem;
-  height: 43.11px;
-  margin-bottom: 10px;
-}
-.total-buttom {
-  position: absolute;
-  bottom: 10px;
-  right: 27px;
-  left: 35px;
 }
 
 :deep(.el-dialog) {

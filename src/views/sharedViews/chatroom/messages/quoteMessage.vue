@@ -105,11 +105,10 @@
 import { ref } from 'vue'
 import type { PropType } from 'vue'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
-import { currencyStrFormat, responseUnwrapper, tsToStr, renderPriceExtraFields } from '@/utils'
+import { currencyStrFormat, tsToStr, renderPriceExtraFields } from '@/utils'
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import type { CustomOffer } from '@/model'
 import { usePaymentStore, useLoginStore } from '@/store'
-import { orderCreateOrderByOffer } from '@/api'
 
 const props = defineProps({
   message: {
@@ -126,14 +125,8 @@ const showPayment = ref(false)
 const paymentStore = usePaymentStore()
 const openPaymentDialog = (message: IAReceivedMessage) => {
   const customOffer = message.content as CustomOffer
-  orderCreateOrderByOffer(customOffer.id!).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      paymentStore.setCustomOffer(customOffer)
-      paymentStore.setOrderInfo(data)
-      showPayment.value = true
-    }
-  })
+  paymentStore.customOffer = customOffer
+  showPayment.value = true
 }
 
 const renderExtraFields = renderPriceExtraFields(props.message.content.businessType)

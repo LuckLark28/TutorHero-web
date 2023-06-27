@@ -20,7 +20,7 @@ export declare interface CustomOfferExtraFieldsDTO {
 
 export interface DemandDTO {
   businessType: string
-  courseCategoryId: string
+  courseCategoryId: string | string[]
   description: string
   fileUrl: string[]
   universityId?: string

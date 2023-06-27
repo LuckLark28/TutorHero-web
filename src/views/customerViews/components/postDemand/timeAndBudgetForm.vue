@@ -52,12 +52,9 @@
           { validator: budgetValidator, trigger: 'change' }
         ]"
       >
-        <el-input
-          size="large"
-          placeholder="我的预算是..."
-          v-model="demandForm.budget"
-        >
-        </el-input>
+        <el-select size="large" placeholder="请选择预算" v-model="demandForm.budget">
+          <el-option v-for="option in budgetOptions" :key="option.value" :label="option.label" :value="option.value" />
+        </el-select>
       </el-form-item>
       <div style="display: flex; justify-content: space-between">
         <el-button size="large" style="width: 200px" @click="lastStep"> 上一步 </el-button>
@@ -73,7 +70,7 @@
 import type { FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 import { ref } from 'vue'
-import { datePickershortcuts } from './form.config'
+import { datePickershortcuts, budgetOptions } from './form.config'
 import { usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { demandPostDemand } from '@/api'

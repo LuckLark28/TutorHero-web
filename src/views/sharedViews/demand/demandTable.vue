@@ -26,8 +26,8 @@
       </el-table-column>
       <el-table-column label="预算" width="150">
         <template #default="scope">
-          <el-tag type="info" v-if="Number(scope.row.budget) === 0">没有预算</el-tag>
-          <span v-else>{{ currencyStrFormat(scope.row.budget) }}</span>
+          <el-tag type="info" v-if="parseInt(scope.row.budget) === 0">没有预算</el-tag>
+          <span v-else>{{ demandBudgetMap(scope.row.budget) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" fixed="right">
@@ -56,7 +56,7 @@
 import type { PropType } from 'vue'
 import { storeToRefs } from 'pinia';
 import type { Store } from 'pinia'
-import { currencyStrFormat, tsToStr } from '@/utils';
+import { demandBudgetMap, tsToStr } from '@/utils';
 import type { Demand } from '@/model';
 
 const props = defineProps({
