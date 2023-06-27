@@ -14,7 +14,7 @@
       </el-table-column>
       <el-table-column label="专业方向">
         <template #default="scope">
-          <el-tag>{{ scope.row.ability.chineseName }}</el-tag>
+          <el-tag>{{ scope.row.ability && scope.row.ability.chineseName }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="需求描述" prop="description" show-overflow-tooltip></el-table-column>

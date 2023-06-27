@@ -17,6 +17,7 @@
             </el-tooltip>
           </h3>
           <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.balance) }}</h1>
+          <el-button size="large" type="success" @click="handleWalletTopUp">钱包充值</el-button>
           <el-button size="large" type="primary">余额提现</el-button>
         </el-card>
       </div>
@@ -83,6 +84,7 @@
       </el-table>
     </div>
     <couponDialog v-if="couponListDialogVisible" :coupon-list="couponList" />
+    <popUpDialog v-if="popUpDialogVisible" @close-dialog="popUpDialogVisible = false" />
   </div>
 </template>
 
@@ -95,6 +97,7 @@ import moment from 'moment'
 import { orderGetProgressPossibleImcome, couponGetSelfCoupons } from '@/api'
 import type { Coupon } from '@/model'
 import couponDialog from './couponDialog.vue'
+import popUpDialog from './popUpDialog.vue';
 
 const walletStore = useWalletStore()
 const { walletAccount, billList } = storeToRefs(walletStore)
@@ -103,10 +106,14 @@ const billSearchOption = ref({
   timeCreated: undefined,
 })
 
-const progressOrderPossibleIncome = ref('0')
+const popUpDialogVisible = ref(false)
+const handleWalletTopUp = () => {
+  popUpDialogVisible.value = true
+}
+
 // 获取订单进行中的收益
+const progressOrderPossibleIncome = ref('0')
 orderGetProgressPossibleImcome().then((res) => {
-  console.log(res);
   const data = responseUnwrapper(res)
   if (data) {
     progressOrderPossibleIncome.value = data

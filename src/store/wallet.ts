@@ -3,6 +3,7 @@ import { walletGetBalance, paymentGetBillList } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { WalletAccount, Bill } from '@/model'
 import type { PaymentQueryDTO } from '@/api/payment/dto'
+import currency from 'currency.js'
 
 
 export const useWalletStore = defineStore({
@@ -15,7 +16,11 @@ export const useWalletStore = defineStore({
     total: 0,
     searchOptions: <PaymentQueryDTO>{}
   }),
-  getters: {},
+  getters: {
+    balance(): currency {
+      return currency(this.walletAccount.balance)
+    }
+  },
   actions: {
     async loadBalance() {
       const res = await walletGetBalance()

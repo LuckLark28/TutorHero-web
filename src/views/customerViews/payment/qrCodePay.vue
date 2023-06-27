@@ -1,11 +1,11 @@
 <template>
   <div>
-    <!-- <h3>
+    <h3>
       <el-checkbox v-model="balanceFirst" @change="handleBalanceFirstChange" />
-      优先使用钱包余额: {{ currencyFormat(balance) }}
-    </h3> -->
-    <h1>{{ type === 'alipay' ? '支付宝扫码一键支付' : '微信扫码一键支付' }}</h1>
-    <h2>
+      优先使用钱包余额: {{ currencyFormat(walletStore.balance) }}
+    </h3>
+    <h1 v-if="showTitle">{{ type === 'alipay' ? '支付宝扫码一键支付' : '微信扫码一键支付' }}</h1>
+    <h2 v-if="showTitle">
       本次支付金额:
       <span style="letter-spacing: 2px">{{ currencyFormat(amountToPay) }}</span>
     </h2>
@@ -34,6 +34,10 @@ const props = defineProps({
   type: {
     type: String,
     required: true
+  },
+  showTitle: {
+    type: Boolean,
+    default: true
   }
 })
 
@@ -92,16 +96,16 @@ const amountToPay = computed(() => {
   return paymentStore.customerViewPrice.subtract(balanceFirst.value ? walletStore.balance : 0)
 })
 
-// if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
-//   balanceFirst.value = false
-// }
+if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
+  balanceFirst.value = false
+}
 
-// const handleBalanceFirstChange = () => {
-//   if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
-//     balanceFirst.value = false
-//     ElMessage.warning('余额充足～请前往「钱包余额」进行支付～')
-//   }
-// }
+const handleBalanceFirstChange = () => {
+  if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
+    balanceFirst.value = false
+    ElMessage.warning('余额充足～请前往「钱包余额」进行支付～')
+  }
+}
 </script>
 
 <style scoped lang="less">
