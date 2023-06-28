@@ -59,8 +59,8 @@
       <template v-if="allBids.length > 0">
         <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
       </template>
-      <el-empty description="暂时没有 tutor 参与竞价，快去邀请吧～" v-else>
-        <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button>
+      <el-empty description="暂时没有 tutor 参与竞价" v-else>
+        <!-- <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button> -->
       </el-empty>
     </div>
     <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />

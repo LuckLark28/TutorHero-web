@@ -1,91 +1,111 @@
 <template>
-  <div class="block-in-main">
-    <h1>我的钱包</h1>
-    <div style="display: flex;">
-      <div>
-        <h2>当前资产</h2>
-        <el-card class="preview-card">
-          <h3>
-            可支配余额
-            <el-tooltip
-              class="box-item"
-              effect="dark"
-              content="可以提现，也可以购买其他服务"
-              placement="top"
-            >
-              <el-icon><QuestionFilled /></el-icon>
-            </el-tooltip>
-          </h3>
-          <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.balance) }}</h1>
-          <el-button size="large" type="success" @click="handleWalletTopUp">钱包充值</el-button>
-          <el-button size="large" type="primary">余额提现</el-button>
-        </el-card>
+  <div>
+    <div class="block-in-main">
+      <h1>我的钱包</h1>
+      <div style="display: flex;">
+        <div>
+          <h2>当前资产</h2>
+          <el-card class="preview-card">
+            <h3>
+              可支配余额
+              <el-tooltip
+                class="box-item"
+                effect="dark"
+                content="可以提现，也可以购买其他服务"
+                placement="top"
+              >
+                <el-icon><QuestionFilled /></el-icon>
+              </el-tooltip>
+            </h3>
+            <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.balance) }}</h1>
+            <el-button size="large" type="success" @click="handleWalletTopUp">钱包充值</el-button>
+            <el-button size="large" type="primary">余额提现</el-button>
+          </el-card>
+        </div>
+        <div>
+          <h2>未来收益</h2>
+          <el-card class="preview-card">
+            <h3>
+              等待冷静期的收益
+              <el-tooltip
+                class="box-item"
+                effect="dark"
+                content="订单处于冷静期中的收益，冷静期结束后，会进入可支配余额"
+                placement="top"
+              >
+                <el-icon><QuestionFilled /></el-icon>
+              </el-tooltip>
+            </h3>
+            <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.coolingOff) }}</h1>
+            <el-divider />
+            <h3>
+              订单进行中的收益
+              <el-tooltip
+                class="box-item"
+                effect="dark"
+                content="还在进行中，客户还未确认交付部分的订单产生的收益，订单确认交付后，收益会进入冷静期"
+                placement="top"
+              >
+                <el-icon><QuestionFilled /></el-icon>
+              </el-tooltip>
+            </h3>
+            <h1 class="preview-amount">{{ currencyStrFormat(progressOrderPossibleIncome) }}</h1>
+          </el-card>
+        </div>
+        <div>
+          <h2>其他资产</h2>
+          <el-card class="preview-card">
+            <h3>
+              优惠券数量
+              <el-button link type="primary" @click="handleGetCoupon">优惠券兑换</el-button>
+            </h3>
+            <el-button link type="primary" @click="showCouponList">
+              <h1 class="preview-amount">{{ couponList.length }} </h1>
+            </el-button>
+            <span style="margin-left: .5rem">张</span>
+          </el-card>
+        </div>
       </div>
+      <el-divider />
       <div>
-        <h2>未来收益</h2>
-        <el-card class="preview-card">
-          <h3>
-            等待冷静期的收益
-            <el-tooltip
-              class="box-item"
-              effect="dark"
-              content="订单处于冷静期中的收益，冷静期结束后，会进入可支配余额"
-              placement="top"
-            >
-              <el-icon><QuestionFilled /></el-icon>
-            </el-tooltip>
-          </h3>
-          <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.coolingOff) }}</h1>
-          <el-divider />
-          <h3>
-            订单进行中的收益
-            <el-tooltip
-              class="box-item"
-              effect="dark"
-              content="还在进行中，客户还未确认交付部分的订单产生的收益，订单确认交付后，收益会进入冷静期"
-              placement="top"
-            >
-              <el-icon><QuestionFilled /></el-icon>
-            </el-tooltip>
-          </h3>
-          <h1 class="preview-amount">{{ currencyStrFormat(progressOrderPossibleIncome) }}</h1>
-        </el-card>
-      </div>
-      <div>
-        <h2>其他资产</h2>
-        <el-card class="preview-card">
-          <h3>
-            优惠券数量
-            <el-button link type="primary" @click="handleGetCoupon">优惠券兑换</el-button>
-          </h3>
-          <el-button link type="primary" @click="showCouponList">
-            <h1 class="preview-amount">{{ couponList.length }} </h1>
-          </el-button>
-          <span style="margin-left: .5rem">张</span>
-        </el-card>
+        <h1>账单记录</h1>
+        <el-date-picker
+          v-model="billSearchOption.timeCreated"
+          type="daterange"
+          range-separator="至"
+          start-placeholder="开始时间"
+          end-placeholder="毕业时间"
+          :unlink-panels="true"
+          value-format="X"
+          size="large"
+          :shortcuts="datePickershortcuts"
+        />
+        <el-table show-summary :data="billList" v-loading="billListLoading" :summary-method="billListSummary">
+          <el-table-column type="index"></el-table-column>
+          <el-table-column label="日期">
+            <template #default="scope">
+              <span>{{ tsToStr(scope.row.timeCreated) }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="款项类型">
+            <template #default="scope">
+              <el-tag>{{ scope.row.paymentType }}</el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column label="订单号">
+            <template #default="scope">
+              <span v-if="scope.row.orderId !== '0'">{{ `#${scope.row.orderId}` }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="金额">
+            <template #default="scope">
+              <span>{{ currencyStrFormat(scope.row.totalAmount) }}</span>
+            </template>
+          </el-table-column>
+        </el-table>
       </div>
     </div>
-    <el-divider />
-    <div>
-      <!-- <h1>账单记录</h1> -->
-      <el-date-picker
-        v-model="billSearchOption.timeCreated"
-        type="daterange"
-        range-separator="至"
-        start-placeholder="开始时间"
-        end-placeholder="毕业时间"
-        :unlink-panels="true"
-        value-format="X"
-        size="large"
-        :shortcuts="datePickershortcuts"
-      />
-      <el-table show-summary :data="billList" v-loading="billListLoading">
-        <el-table-column label="日期"></el-table-column>
-        <el-table-column label="款项类型"></el-table-column>
-        <el-table-column label="订单"></el-table-column>
-        <el-table-column label="金额"></el-table-column>
-      </el-table>
-    </div>
+    <globalFooter />
     <couponDialog v-if="couponListDialogVisible" :coupon-list="couponList" @close-dialog="couponListDialogVisible=false" />
     <popUpDialog v-if="popUpDialogVisible" @close-dialog="popUpDialogVisible = false" />
   </div>
@@ -94,14 +114,16 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import { useWalletStore } from '@/store'
-import { currencyStrFormat, responseUnwrapper } from '@/utils'
+import { currencyFormat, currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { storeToRefs } from 'pinia'
 import moment from 'moment'
 import { orderGetProgressPossibleImcome, couponGetSelfCoupons, couponExchangeCouponByCode } from '@/api'
-import type { Coupon } from '@/model'
+import type { Bill, Coupon } from '@/model'
 import couponDialog from './couponDialog.vue'
 import popUpDialog from './popUpDialog.vue';
-import { ElMessageBox, ElMessage } from 'element-plus';
+import { ElMessageBox, ElMessage, type TableColumnCtx } from 'element-plus';
+import currency from 'currency.js';
+import globalFooter from '@/views/customerViews/components/globalFooter.vue';
 
 const walletStore = useWalletStore()
 const { walletAccount, billList } = storeToRefs(walletStore)
@@ -163,6 +185,29 @@ const loadBillList = () => {
   walletStore.loadBillList().then(() => {
     billListLoading.value = false
   })
+}
+
+const billListSummary = (param: {columns: TableColumnCtx<Bill>[], data: Bill[]}) => {
+  const { columns, data } = param
+  const sums: string[] = []
+  columns.forEach((column, index) => {
+    if (index === columns.length - 2) {
+      sums[index] = '合计金额'
+      return
+    }
+    if (index !== columns.length - 1) {
+      sums[index] = ''
+      return
+    }
+    let totalAmount = currency(0)
+    data.forEach((item) => {
+      totalAmount = totalAmount.add(currency(item.totalAmount))
+    })
+    sums[index] = currencyFormat(totalAmount)
+  })
+  console.log(sums);
+
+  return sums
 }
 
 const handleGetCoupon = () => {

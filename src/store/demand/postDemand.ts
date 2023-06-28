@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { orderGetOrderPage, orderGetOrderCount } from '@/api'
+import { demandPostDemand } from '@/api'
 import type { DemandDTO } from '@/api/order/dto'
 import { responseUnwrapper } from '@/utils'
 
@@ -24,5 +24,17 @@ export const usePostDemandStore = defineStore({
   }),
   getters: {},
   actions: {
+    async submit() {
+      demandPostDemand({
+        ...this.demandForm,
+        courseCategoryId: this.demandForm.courseCategoryId[1],
+      }).then(res => {
+        const id = responseUnwrapper(res)
+        if (id) {
+          this.demandForm.id = id
+          this.currentStep = 2
+        }
+      })
+    }
   }
 })

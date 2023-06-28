@@ -73,8 +73,6 @@ import { ref } from 'vue'
 import { datePickershortcuts, budgetOptions } from './form.config'
 import { usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
-import { demandPostDemand } from '@/api'
-import { responseUnwrapper } from '@/utils'
 
 const postDemandStore = usePostDemandStore()
 const { demandForm } = storeToRefs(postDemandStore)
@@ -102,15 +100,10 @@ const nextStep = () => {
       ElMessage.warning('请按要求填写需求噢～')
       return
     }
-    demandPostDemand({
-      ...postDemandStore.demandForm,
-      courseCategoryId: postDemandStore.demandForm.courseCategoryId[1],
-    }).then(res => {
-      const id = responseUnwrapper(res)
-      if (id) {
-        postDemandStore.demandForm.id = id
-        postDemandStore.currentStep = 2
-      }
+    postDemandStore.submit().then(() => {
+      // 目前商品数据少，所以不显示邀请功能
+      ElMessage.success('发布成功！')
+      postDemandStore.showPostDemandDialog = false
     })
   })
 }

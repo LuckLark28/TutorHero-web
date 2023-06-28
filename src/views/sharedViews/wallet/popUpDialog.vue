@@ -6,6 +6,7 @@
       title="钱包充值"
       align="center"
       :close-on-click-modal="false"
+      :show-close="false"
     >
       <el-form :model="amount" size="large" v-if="!showPaymentDialog">
         <el-form-item label="充值金额" label-width="160px" prop="amount" :rules="amountRules" required>
@@ -26,18 +27,16 @@
           <!-- <el-radio-button label="Visa" /> -->
           <!-- <el-radio-button label="Paypal" /> -->
         </el-radio-group>
-        <div style="margin-top: 2rem">
-          <visaPay v-if="paymentMethod === 'Visa'" />
-          <qrCodePay
-            @close-payment-dialog="handleCloseDialog"
-            :type="'alipay'"
-            v-else-if="paymentMethod === '支付宝'"
+        <div style="margin-top: 2rem" v-loading="qrCodeLoading">
+          <!-- <visaPay v-if="paymentMethod === 'Visa'" /> -->
+          <iframe
+            v-if="paymentMethod === '支付宝'"
+            :srcdoc="payUrl"
+            frameborder="0"
+            scrolling="no"
+            class="qr-code"
           />
-          <qrCodePay
-            @close-payment-dialog="handleCloseDialog"
-            :type="'wechatPay'"
-            v-else-if="paymentMethod === '微信'"
-          />
+          <qrcode-vue v-else-if="paymentMethod === '微信'" :value="payUrl" :size="250" class="qr-code" />
           <otherPayment v-else />
         </div>
       </div>
@@ -46,27 +45,25 @@
         <el-button type="primary" @click="handlePopUp" size="large" v-if="!showPaymentDialog">确定</el-button>
       </div>
     </el-dialog>
-    <paymentIndex v-if="showPaymentDialog" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ElMessage } from 'element-plus';
-import { ref } from 'vue';
-import { moneyValidator } from '@/utils';
-import paymentIndex from '@/views/customerViews/payment/index.vue';
-import qrCodePay from '@/views/customerViews/payment/qrCodePay.vue';
-import visaPay from '@/views/customerViews/payment/visaPay.vue';
+import { ref, watch } from 'vue';
+import { moneyValidator, responseUnwrapper } from '@/utils';
 import otherPayment from '@/views/customerViews/payment/otherPayment.vue';
-import { usePaymentStore } from '@/store';
+import { paymentTopUp, paymentAliPayTopUp, paymentWechatPayTopUp, paymentCancelPopUp } from '@/api'
+import QrcodeVue from 'qrcode.vue'
 
 const emits = defineEmits(['closeDialog'])
 
 const handleCloseDialog = () => {
+  if (paymentId.value !== '') {
+    paymentCancelPopUp(paymentId.value)
+  }
   emits('closeDialog')
 }
-
-const paymentStore = usePaymentStore()
 
 const amount = ref({
   amount: '',
@@ -74,6 +71,9 @@ const amount = ref({
 const amountRules = [{ validator: moneyValidator(10, 20000), trigger: 'blur' }]
 
 const showPaymentDialog = ref(false)
+const paymentMethod = ref()
+const payUrl = ref('')
+const paymentId = ref('')
 const handlePopUp = () => {
   // 金额的正则
   const reg = /^[0-9]+([.]{1}[0-9]{1,2})?$/
@@ -87,18 +87,50 @@ const handlePopUp = () => {
     ElMessage.warning('充值金额不能大于20000元')
     return
   }
-  // 新建 order
-  // paymentStore = amount.value.amount
-  showPaymentDialog.value = true
+  // 新建 top up payment
+  paymentTopUp(amount.value.amount).then(res => {
+    const id = responseUnwrapper(res)
+    if (id) {
+      paymentId.value = id
+      showPaymentDialog.value = true
+    }
+  })
 }
 
-const paymentMethod = ref('支付宝')
-
+const qrCodeLoading = ref(false)
+watch(paymentMethod, (val) => {
+  if (val === '支付宝') {
+    qrCodeLoading.value = true
+    paymentAliPayTopUp(paymentId.value).then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        payUrl.value = data
+        setTimeout(() => {
+          qrCodeLoading.value = false
+        }, 300)
+      }
+    })
+  } else if (val === '微信') {
+    qrCodeLoading.value = true
+    paymentWechatPayTopUp(paymentId.value).then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        payUrl.value = data
+        qrCodeLoading.value = false
+      }
+    })
+  }
+})
 
 </script>
 
 <style scoped lang="less">
 :deep(.el-dialog) {
   border-radius: 10px;
+}
+.qr-code {
+  width: 250px;
+  height: 250px;
+  margin: 1rem auto;
 }
 </style>

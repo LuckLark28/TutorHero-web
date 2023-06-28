@@ -31,7 +31,7 @@ export function wxpayGetPayUrl(orderId: String, balanceFirst: boolean): Promise<
 
 export function paymentGetBillList(pageNum: number, pageSize: number, pageQueryDTO: PaymentQueryDTO): Promise<ResponseWrapper<PageWrapper<Bill>>> {
   return httpRequest.get({
-    url: '/payment/bill-list',
+    url: '/payment/wallet/bill-list',
     params: {
       pageNum, pageSize, ...pageQueryDTO
     }
@@ -43,6 +43,42 @@ export function paymentPayByWallet(orderId: string): Promise<ResponseWrapper<str
     url: '/payment/wallet',
     params: {
       orderId
+    }
+  })
+}
+
+export function paymentTopUp(amount: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.post({
+    url: '/payment/wallet/top-up',
+    params: {
+      amount
+    }
+  })
+}
+
+export function paymentAliPayTopUp(paymentId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/payment/alipay/top-up',
+    params: {
+      paymentId
+    }
+  })
+}
+
+export function paymentWechatPayTopUp(paymentId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/payment/wxpay/top-up',
+    params: {
+      paymentId
+    }
+  })
+}
+
+export function paymentCancelPopUp(paymentId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/payment/wallet/cancel-pop-up',
+    params: {
+      paymentId
     }
   })
 }

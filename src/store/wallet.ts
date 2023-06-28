@@ -34,6 +34,8 @@ export const useWalletStore = defineStore({
 
       const res = await paymentGetBillList(this.currentPage, this.pageSize, this.searchOptions)
       const data = responseUnwrapper(res)
+      console.log(res);
+
       if (data) {
           this.billList = data.list
           this.total = parseInt(data.total)
