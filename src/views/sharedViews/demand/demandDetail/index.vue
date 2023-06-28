@@ -45,23 +45,29 @@
       </el-descriptions-item>
     </el-descriptions>
     <el-divider content-position="center"></el-divider>
-    <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id" v-loading="bidLoading">
-      <h2>
-        我的报价
-      </h2>
-      <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" />
-      <el-empty description="您还没有发起报价" v-else>
-        <el-button size="large" type="primary" @click="handlePostBid">发起报价</el-button>
-      </el-empty>
-    </div>
-    <div v-else v-loading="bidLoading">
-      <h2>TutorHero 的报价</h2>
-      <template v-if="allBids.length > 0">
-        <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
-      </template>
-      <el-empty description="暂时没有 tutor 参与竞价" v-else>
-        <!-- <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button> -->
-      </el-empty>
+    <div v-loading="bidLoading">
+      <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id">
+        <h2>
+          我的报价
+        </h2>
+        <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" />
+        <el-empty description="您还没有发起报价" v-else>
+          <el-button size="large" type="primary" @click="handlePostBid">发起报价</el-button>
+        </el-empty>
+      </div>
+      <div v-else-if="demand.status === 'TutorHero 竞价中'">
+        <h2>TutorHero 的报价</h2>
+        <template v-if="allBids.length > 0">
+          <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
+        </template>
+        <el-empty description="暂时没有 tutor 参与竞价" v-else>
+          <!-- <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button> -->
+        </el-empty>
+      </div>
+      <div v-else-if="demand.status === '已成交'">
+        <h2>我接受的报价</h2>
+        <singleBid v-if="accptedBid" :custom-offer="accptedBid" />
+      </div>
     </div>
     <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />
     <paymentIndex @close-payment-dialog="showPayment = false" v-if="showPayment" />
@@ -73,7 +79,7 @@
 import type { Demand } from '@/model';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { demandGetDemand, customOfferGetSelfByDemand, customOfferGetByDemandId } from '@/api'
+import { demandGetDemand, customOfferGetSelfByDemand, customOfferGetByDemandId, customOffergetAccpetedByDemandId } from '@/api'
 import { responseUnwrapper, tsToStr, getFileType, mapFileTypeToDefaultIcon, demandBudgetMap } from '@/utils';
 import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store';
 import type { CustomOffer } from '@/model';
@@ -116,8 +122,10 @@ demandGetDemand(demandId).then(res => {
     demandLoading.value = false
     if (loginStore.userInfo.id !== demand.value?.userBasicInfo.id) {
       loadMyBid()
-    } else {
+    } else if (demand.value?.status === 'TutorHero 竞价中') {
       loadAllBids()
+    } else if (demand.value?.status === '已成交') {
+      loadAcceptedBid()
     }
   }
 })
@@ -137,6 +145,17 @@ const loadAllBids = () => {
     const data = responseUnwrapper(res)
     if (data) {
       allBids.value = data
+      bidLoading.value = false
+    }
+  })
+}
+
+const accptedBid = ref<CustomOffer>()
+const loadAcceptedBid = () => {
+  customOffergetAccpetedByDemandId(demandId).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      accptedBid.value = data
       bidLoading.value = false
     }
   })

@@ -61,7 +61,7 @@ const handleOpenOrder = (customOffer: CustomOffer) => {
   orderGetOrderByOffer(customOffer.id!).then(res => {
     const data = responseUnwrapper(res)
     if (data) {
-      window.open(`/orders?id=${data.id}`, '_blank')
+      window.open(`/tutor/orders?id=${data.id}`, '_blank')
     }
   })
 }

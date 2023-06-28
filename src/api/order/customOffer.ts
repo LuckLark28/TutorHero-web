@@ -41,6 +41,15 @@ export function customOfferGetByDemandId(demandId: string): Promise<ResponseWrap
   })
 }
 
+export function customOffergetAccpetedByDemandId(demandId: string): Promise<ResponseWrapper<CustomOffer>> {
+  return httpRequest.get({
+    url: `/order/custom-offer/accepted-by-demand`,
+    params: {
+      demandId
+    }
+  })
+}
+
 export function customOfferGetSelfByDemand(demandId: string): Promise<ResponseWrapper<CustomOffer>> {
   return httpRequest.get({
     url: `/order/custom-offer/self-by-demand`,
