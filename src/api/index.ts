@@ -13,8 +13,8 @@ export * from './order/demand'
 export * from './order/rate'
 
 export * from './payment/payment'
-export * from './wallet/wallet'
-export * from './wallet/coupon'
+export * from './payment/wallet'
+export * from './payment/coupon'
 
 export * from './ads/banner'
 

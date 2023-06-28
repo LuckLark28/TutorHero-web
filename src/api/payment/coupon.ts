@@ -8,7 +8,7 @@ const httpRequest = new HTTPRequest({})
 
 export function couponGetSelfCoupons(status: string, couponType?: number[]): Promise<ResponseWrapper<Coupon[]>> {
   return httpRequest.get({
-    url: '/wallet/coupon/self',
+    url: '/payment/coupon/self',
     params: {
       status,
       couponType
@@ -18,7 +18,7 @@ export function couponGetSelfCoupons(status: string, couponType?: number[]): Pro
 
 export function couponExchangeCouponByCode(couponCode: string): Promise<ResponseWrapper<string>> {
   return httpRequest.post({
-    url: '/wallet/coupon/coupon-code',
+    url: '/payment/coupon/coupon-code',
     params: {
       couponCode
     }

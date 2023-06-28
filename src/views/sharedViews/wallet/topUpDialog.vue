@@ -50,17 +50,18 @@
 
 <script setup lang="ts">
 import { ElMessage } from 'element-plus';
-import { ref, watch } from 'vue';
+import { ref, watch, onUnmounted } from 'vue';
 import { moneyValidator, responseUnwrapper } from '@/utils';
 import otherPayment from '@/views/customerViews/payment/otherPayment.vue';
-import { paymentTopUp, paymentAliPayTopUp, paymentWechatPayTopUp, paymentCancelPopUp } from '@/api'
+import { paymentTopUp, paymentAliPayTopUp, paymentWechatPayTopUp, paymentCancelTopUp, walletGetTopUpStatus } from '@/api'
 import QrcodeVue from 'qrcode.vue'
+import { useWalletStore } from '@/store';
 
 const emits = defineEmits(['closeDialog'])
 
 const handleCloseDialog = () => {
   if (paymentId.value !== '') {
-    paymentCancelPopUp(paymentId.value)
+    paymentCancelTopUp(paymentId.value)
   }
   emits('closeDialog')
 }
@@ -97,6 +98,7 @@ const handlePopUp = () => {
   })
 }
 
+let queryOrderStatusTimer = 0
 const qrCodeLoading = ref(false)
 watch(paymentMethod, (val) => {
   if (val === '支付宝') {
@@ -108,6 +110,9 @@ watch(paymentMethod, (val) => {
         setTimeout(() => {
           qrCodeLoading.value = false
         }, 300)
+        queryOrderStatusTimer = setInterval(() => {
+          queryOrderStatus()
+        }, 3000)
       }
     })
   } else if (val === '微信') {
@@ -117,10 +122,31 @@ watch(paymentMethod, (val) => {
       if (data) {
         payUrl.value = data
         qrCodeLoading.value = false
+        queryOrderStatusTimer = setInterval(() => {
+          queryOrderStatus()
+        }, 3000)
       }
     })
   }
 })
+
+const walletStore = useWalletStore()
+const queryOrderStatus = () => {
+  walletGetTopUpStatus(paymentId.value).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      clearInterval(queryOrderStatusTimer)
+      ElMessage.success('支付成功～')
+      walletStore.loadBalance()
+      emits('closeDialog')
+    }
+  })
+}
+
+onUnmounted(() => {
+  clearInterval(queryOrderStatusTimer)
+})
+
 
 </script>
 

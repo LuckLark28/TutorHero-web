@@ -30,11 +30,10 @@ export const useWalletStore = defineStore({
       }
     },
     async loadBillList() {
-      console.log(this.searchOptions);
-
       const res = await paymentGetBillList(this.currentPage, this.pageSize, this.searchOptions)
       const data = responseUnwrapper(res)
-      console.log(res);
+      console.log(data);
+
 
       if (data) {
           this.billList = data.list

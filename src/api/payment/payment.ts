@@ -38,15 +38,6 @@ export function paymentGetBillList(pageNum: number, pageSize: number, pageQueryD
   })
 }
 
-export function paymentPayByWallet(orderId: string): Promise<ResponseWrapper<string>> {
-  return httpRequest.post({
-    url: '/payment/wallet',
-    params: {
-      orderId
-    }
-  })
-}
-
 export function paymentTopUp(amount: string): Promise<ResponseWrapper<string>> {
   return httpRequest.post({
     url: '/payment/wallet/top-up',
@@ -74,7 +65,7 @@ export function paymentWechatPayTopUp(paymentId: string): Promise<ResponseWrappe
   })
 }
 
-export function paymentCancelPopUp(paymentId: string): Promise<ResponseWrapper<string>> {
+export function paymentCancelTopUp(paymentId: string): Promise<ResponseWrapper<string>> {
   return httpRequest.put({
     url: '/payment/wallet/cancel-pop-up',
     params: {

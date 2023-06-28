@@ -19,7 +19,7 @@
             </h3>
             <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.balance) }}</h1>
             <el-button size="large" type="success" @click="handleWalletTopUp">钱包充值</el-button>
-            <el-button size="large" type="primary">余额提现</el-button>
+            <el-button size="large" type="primary" @click="handleWalletWithdraw">余额提现</el-button>
           </el-card>
         </div>
         <div>
@@ -99,7 +99,8 @@
           </el-table-column>
           <el-table-column label="金额">
             <template #default="scope">
-              <span>{{ currencyStrFormat(scope.row.totalAmount) }}</span>
+              <span v-if="ifIncome(scope.row.paymentType)" class="income">{{ currencyStrFormat(scope.row.totalAmount) }}</span>
+              <span v-else class="outcome">{{ currencyStrFormat(scope.row.totalAmount) }}</span>
             </template>
           </el-table-column>
         </el-table>
@@ -107,7 +108,8 @@
     </div>
     <globalFooter />
     <couponDialog v-if="couponListDialogVisible" :coupon-list="couponList" @close-dialog="couponListDialogVisible=false" />
-    <popUpDialog v-if="popUpDialogVisible" @close-dialog="popUpDialogVisible = false" />
+    <topUpDialog v-if="popUpDialogVisible" @close-dialog="popUpDialogVisible = false" />
+    <withdrawDialog v-if="withdrawDialogVisible" @close-dialog="withdrawDialogVisible = false" />
   </div>
 </template>
 
@@ -120,13 +122,16 @@ import moment from 'moment'
 import { orderGetProgressPossibleImcome, couponGetSelfCoupons, couponExchangeCouponByCode } from '@/api'
 import type { Bill, Coupon } from '@/model'
 import couponDialog from './couponDialog.vue'
-import popUpDialog from './popUpDialog.vue';
+import topUpDialog from './topUpDialog.vue';
+import withdrawDialog from './withdrawDialog.vue';
 import { ElMessageBox, ElMessage, type TableColumnCtx } from 'element-plus';
 import currency from 'currency.js';
 import globalFooter from '@/views/customerViews/components/globalFooter.vue';
 
 const walletStore = useWalletStore()
 const { walletAccount, billList } = storeToRefs(walletStore)
+
+walletStore.loadBalance()
 
 const billSearchOption = ref({
   timeCreated: undefined,
@@ -135,6 +140,11 @@ const billSearchOption = ref({
 const popUpDialogVisible = ref(false)
 const handleWalletTopUp = () => {
   popUpDialogVisible.value = true
+}
+
+const withdrawDialogVisible = ref(false)
+const handleWalletWithdraw = () => {
+  withdrawDialogVisible.value = true
 }
 
 // 获取订单进行中的收益
@@ -229,6 +239,23 @@ const handleGetCoupon = () => {
 
 loadBillList()
 
+const ifIncome = (paymentType: string) => {
+  switch (paymentType) {
+    case '支付宝':
+    case '微信支付':
+    case 'VISA支付':
+    case '钱包余额支付':
+    case '钱包提现':
+      return false
+    case '订单退款':
+    case '订单收款':
+    case '钱包充值':
+      return true
+    default:
+      return false
+  }
+}
+
 const datePickershortcuts = [
   {
     text: '当前月',
@@ -261,4 +288,10 @@ const datePickershortcuts = [
   }
 }
 
+.income {
+  color: #67C23A;
+}
+.outcome {
+  color: #F56C6C;
+}
 </style>

@@ -12,7 +12,7 @@ import { useWalletStore, usePaymentStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import currency from 'currency.js'
 import { ElMessage } from 'element-plus'
-import { paymentPayByWallet } from '@/api'
+import { walletBalancePay } from '@/api'
 
 const emits = defineEmits(['closePaymentDialog'])
 
@@ -25,7 +25,7 @@ const payByWallet = () => {
     ElMessage.warning('余额不足, 请使用其他支付方式')
     return
   }
-  paymentPayByWallet(paymentStore.orderInfo.id).then(res => {
+  walletBalancePay(paymentStore.orderInfo.id).then(res => {
     const data = responseUnwrapper(res)
     if (data) {
       ElMessage.success('支付成功')
