@@ -30,7 +30,7 @@ export const usePaymentStore = defineStore({
     },
     couponDiscount(): currency {
       if (this.selectedCoupon.id) {
-        return currency(this.customOffer.price).multiply(currency(this.selectedCoupon.coupon.rate - 100)).divide(currency(100))
+        return currency(this.customOffer.price).multiply(currency(this.selectedCoupon.coupon.rate! - 100)).divide(currency(100))
       } else {
         return currency(0)
       }

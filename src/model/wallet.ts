@@ -26,6 +26,9 @@ export interface Coupon {
     id: string
     name: string
     description: string
+    rate?: number
+    maximumAmount?: string
+    exemptType: string
   }
   timeExpired: string
   timeUsed?: string
