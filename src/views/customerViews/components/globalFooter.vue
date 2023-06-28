@@ -50,20 +50,20 @@
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">帮助 & 支持</div>
-            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/ZvOgwVLzbiiQ9pkOQbRcmR1mnNe')">帮助中心</el-link>
-            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/Gy1xwQHwVioR5iklAkfcq0i2nlg')">信任 & 安全</el-link>
-            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/C6L0wR9i9iECzYk1IcycwuB7nSh')">买家指南</el-link>
-            <el-link class="footer-col-item" @click="newWindow('https://tutorhero.feishu.cn/wiki/E3yGwc5mmiyOU6k2H69cyzZPnke')">卖家指南</el-link>
-            <el-link class="footer-col-item">客服中心</el-link>
+            <el-link class="footer-col-item" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/ZvOgwVLzbiiQ9pkOQbRcmR1mnNe')">帮助中心</el-link>
+            <el-link class="footer-col-item" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/Gy1xwQHwVioR5iklAkfcq0i2nlg')">信任 & 安全</el-link>
+            <el-link class="footer-col-item" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/C6L0wR9i9iECzYk1IcycwuB7nSh')">买家指南</el-link>
+            <el-link class="footer-col-item" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/E3yGwc5mmiyOU6k2H69cyzZPnke')">卖家指南</el-link>
+            <el-link class="footer-col-item" @click="customerServiceDialogVisable = true">联系客服</el-link>
           </el-space>
         </el-col>
         <el-col :span="4" class="footer-col">
           <el-space direction="vertical" :size="20">
             <div class="footer-col-title">探索更多</div>
             <el-link class="footer-col-item" href="/become-tutor">成为 tutor</el-link>
-            <el-link class="footer-col-item">加入我们</el-link>
+            <el-link class="footer-col-item" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/KeyTwMt6PiSXrDkSyDhcYFrxnTg')">加入我们</el-link>
             <el-link class="footer-col-item">校园合伙人</el-link>
-            <el-link class="footer-col-item">商务合作</el-link>
+            <el-link class="footer-col-item" @click="newWindowTo('https://tutorhero.feishu.cn/share/base/form/shrcnBdfhLlqGFo8vz3r8NobBXe')">商务合作</el-link>
           </el-space>
         </el-col>
       </el-row>
@@ -83,13 +83,19 @@
       <el-divider direction="vertical" />
       <span> Copyright 2023 © 海学升网络科技（上海）有限公司 </span>
     </div>
+    <customerServiceDialog
+      v-if="customerServiceDialogVisable"
+      @close-dialog="customerServiceDialogVisable = false"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-const newWindow = (url: string) => {
-  window.open(url, '_blank')
-}
+import { ref } from 'vue'
+import { newWindowTo } from '@/utils';
+import customerServiceDialog from './customerServiceDialog/customerServiceDialog.vue'
+
+const customerServiceDialogVisable = ref(false)
 </script>
 
 <style scoped lang="less">

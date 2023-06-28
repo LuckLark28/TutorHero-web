@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import type { ServiceBasicInfo } from '@/model'
-import { currencyStrFormat, stringEllipsis } from '@/utils'
+import { currencyStrFormat, stringEllipsis, newWindowTo } from '@/utils'
 import { useCustomOfferStore } from '@/store'
 import { storeToRefs } from 'pinia'
 
@@ -41,10 +41,6 @@ const { serviceOptions } = storeToRefs(customOfferStore)
 const chooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
   customOfferStore.chosenService = serviceGoods
   customOfferStore.currentStep = 1
-}
-
-const newWindowTo = (url: string) => {
-  window.open(url, '_blank')
 }
 </script>
 

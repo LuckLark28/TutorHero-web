@@ -12,7 +12,7 @@ export const useWalletStore = defineStore({
     walletAccount: <WalletAccount>{},
     billList: <Bill[]>[],
     currentPage: 1,
-    pageSize: 15,
+    pageSize: 100,
     total: 0,
     searchOptions: <PaymentQueryDTO>{}
   }),

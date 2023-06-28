@@ -57,3 +57,7 @@ export function currencyStrFormat(value: string, symbol: string = '¥ ') {
 export function currencyFormat(value: currency, symbol: string = '¥ ') {
   return value.format({ symbol })
 }
+
+export const newWindowTo = (url: string) => {
+  window.open(url, '_blank')
+}

@@ -6,7 +6,7 @@
       <el-divider></el-divider>
       <div class="invitation">
         <el-card>
-          <el-image src="https://oss.tutorhero.top/static/%E7%8E%8B%E6%B0%B8%E9%92%A2.png" />
+          <el-image src="https://oss.tutorhero.top/static/PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png" />
         </el-card>
       </div>
     </el-dialog>

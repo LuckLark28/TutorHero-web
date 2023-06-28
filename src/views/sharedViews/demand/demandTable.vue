@@ -32,7 +32,7 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right">
         <template #default="scope">
-          <el-button link type="success" size="small" @click="newWindowTo(scope.row.id)">
+          <el-button link type="success" size="small" @click="newWindowTo(`/demands/${scope.row.id}`)">
             查看详情
           </el-button>
         </template>
@@ -56,7 +56,7 @@
 import type { PropType } from 'vue'
 import { storeToRefs } from 'pinia';
 import type { Store } from 'pinia'
-import { demandBudgetMap, tsToStr } from '@/utils';
+import { demandBudgetMap, tsToStr, newWindowTo } from '@/utils';
 import type { Demand } from '@/model';
 
 const props = defineProps({
@@ -72,11 +72,6 @@ const props = defineProps({
 })
 
 const { tableData, currentPage, pageSize, total } = storeToRefs(props.storeObject)
-
-
-const newWindowTo = (id: string) => {
-  window.open(`/demands/${id}`, '_blank')
-}
 
 const tableIndexMethod = (index: number) => {
   return (currentPage.value - 1) * pageSize.value + index + 1

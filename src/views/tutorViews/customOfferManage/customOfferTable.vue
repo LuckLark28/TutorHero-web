@@ -42,7 +42,7 @@
 <script setup lang="ts">
 import { useCustomOfferManageStore } from '@/store'
 import { storeToRefs } from 'pinia';
-import { currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils';
+import { currencyStrFormat, responseUnwrapper, tsToStr, newWindowTo } from '@/utils';
 import type { CustomOffer } from '@/model';
 import { orderGetOrderByOffer } from '@/api'
 
@@ -51,10 +51,6 @@ const { currentPage, pageSize, tableData } = storeToRefs(customOfferManageStore)
 
 const tableIndexMethod = (index: number) => {
   return (currentPage.value - 1) * pageSize.value + index + 1
-}
-
-const newWindowTo = (url: string) => {
-  window.open(url, '_blank')
 }
 
 const handleOpenOrder = (customOffer: CustomOffer) => {

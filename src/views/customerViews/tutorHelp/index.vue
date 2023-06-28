@@ -5,7 +5,7 @@
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
         <div class="banner-subtitle">{{ subTitle }}</div>
-        <el-button class="banner-btn" type="primary" @click="developingNow">发布学业需求</el-button>
+        <el-button class="banner-btn" type="primary" @click="postDemandStore.showPostDemandDialog = true">发布学业需求</el-button>
       </div>
       <!-- <h1>您需要什么帮忙？</h1> -->
       <!-- <div style="display: flex; justify-content: space-between">
@@ -162,16 +162,18 @@ import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 import serviceGood from '@/views/customerViews/components/serviceGoods/serviceGood.vue'
 import { courseGetCourseCategoriesByLevel, universityGetAllCourseCategories } from '@/api'
-import { responseUnwrapper, developingNow } from '@/utils'
+import { responseUnwrapper } from '@/utils'
 import { useRouter } from 'vue-router'
 import type { CourseCategory } from '@/model'
 import { ElMessage } from 'element-plus'
 import lodash from 'lodash'
-import { useServiceStore } from '@/store'
+import { useServiceStore, usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
 
 const serviceStore = useServiceStore()
 const { services, total } = storeToRefs(serviceStore)
+
+const postDemandStore = usePostDemandStore()
 
 const router = useRouter()
 const pathParams = router.currentRoute.value

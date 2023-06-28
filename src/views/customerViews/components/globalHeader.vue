@@ -102,7 +102,7 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
-                <el-button size="large" text class="popover-item" @click="developingNow"
+                <el-button size="large" text class="popover-item" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/JGzNwjRfVipRQWkwP9Scis9wnUb')"
                   >帮助中心</el-button
                 >
               </el-row>
@@ -176,17 +176,15 @@
 import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
-import { useLoginStore } from '@/store'
-import { developingNow, responseUnwrapper, stringEllipsis } from '@/utils'
+import { newWindowTo, responseUnwrapper, stringEllipsis } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { useIMStore } from '@/store'
+import { useIMStore, usePostDemandStore, useLoginStore } from '@/store'
 import { userGetPublicInfos } from '@/api'
 import type { UserBaseInfo } from '@/model'
 import { storeToRefs } from 'pinia'
 import invitationDialog from '@/views/customerViews/components/invitationDialog/index.vue'
 import customerServiceDialog from './customerServiceDialog/customerServiceDialog.vue'
-import { usePostDemandStore } from '@/store'
 
 const postDemandStore = usePostDemandStore()
 const { showPostDemandDialog } = storeToRefs(postDemandStore)
@@ -243,7 +241,7 @@ const logout = () => {
 }
 
 const handlePostDemand = () => {
-  developingNow()
+  postDemandStore.showPostDemandDialog = true
 }
 
 const handleCloseQRCodeDialog = (neverShow: boolean) => {

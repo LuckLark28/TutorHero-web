@@ -22,7 +22,7 @@
             <el-button size="large" type="primary" @click="handleWalletWithdraw">余额提现</el-button>
           </el-card>
         </div>
-        <div>
+        <div v-if="loginStore.userInfo.isTutor">
           <h2>未来收益</h2>
           <el-card class="preview-card">
             <h3>
@@ -59,7 +59,7 @@
               优惠券数量
               <el-button link type="primary" @click="handleGetCoupon">优惠券兑换</el-button>
             </h3>
-            <el-button link type="primary" @click="showCouponList">
+            <el-button link type="primary" @click="showCouponList" :disabled="couponList.length === 0">
               <h1 class="preview-amount">{{ couponList.length }} </h1>
             </el-button>
             <span style="margin-left: .5rem">张</span>
@@ -80,7 +80,7 @@
           size="large"
           :shortcuts="datePickershortcuts"
         />
-        <el-table show-summary :data="billList" v-loading="billListLoading" :summary-method="billListSummary">
+        <el-table show-summary :data="billList" v-loading="billListLoading" :summary-method="billListSummary" style="height: 600px;">
           <el-table-column type="index"></el-table-column>
           <el-table-column label="日期">
             <template #default="scope">
@@ -89,7 +89,8 @@
           </el-table-column>
           <el-table-column label="款项类型">
             <template #default="scope">
-              <el-tag>{{ scope.row.paymentType }}</el-tag>
+              <el-tag v-if="scope.row.totalAmount > 0">{{ scope.row.paymentType }}</el-tag>
+              <el-tag type="warning" v-else>{{ scope.row.paymentType }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column label="订单号">
@@ -99,7 +100,7 @@
           </el-table-column>
           <el-table-column label="金额">
             <template #default="scope">
-              <span v-if="ifIncome(scope.row.paymentType)" class="income">{{ currencyStrFormat(scope.row.totalAmount) }}</span>
+              <span v-if="scope.row.totalAmount > 0" class="income">{{ currencyStrFormat(scope.row.totalAmount) }}</span>
               <span v-else class="outcome">{{ currencyStrFormat(scope.row.totalAmount) }}</span>
             </template>
           </el-table-column>
@@ -115,7 +116,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { useWalletStore } from '@/store'
+import { useWalletStore, useLoginStore } from '@/store'
 import { currencyFormat, currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { storeToRefs } from 'pinia'
 import moment from 'moment'
@@ -130,6 +131,8 @@ import globalFooter from '@/views/customerViews/components/globalFooter.vue';
 
 const walletStore = useWalletStore()
 const { walletAccount, billList } = storeToRefs(walletStore)
+
+const loginStore = useLoginStore()
 
 walletStore.loadBalance()
 
@@ -177,7 +180,6 @@ const showCouponList = () => {
 
 // 下面是账单的逻辑
 watch(billSearchOption.value, () => {
-  console.log(billSearchOption.value);
   if (billSearchOption.value.timeCreated) {
     walletStore.searchOptions = {
       timeCreatedFrom: billSearchOption.value.timeCreated[0],
@@ -238,23 +240,6 @@ const handleGetCoupon = () => {
 }
 
 loadBillList()
-
-const ifIncome = (paymentType: string) => {
-  switch (paymentType) {
-    case '支付宝':
-    case '微信支付':
-    case 'VISA支付':
-    case '钱包余额支付':
-    case '钱包提现':
-      return false
-    case '订单退款':
-    case '订单收款':
-    case '钱包充值':
-      return true
-    default:
-      return false
-  }
-}
 
 const datePickershortcuts = [
   {
