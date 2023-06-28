@@ -41,6 +41,14 @@
         <div class="total">
           <div class="summarize">
             <div class="thin dense" style="display: flex; margin-bottom: 0.3rem">
+              订单报价
+            </div>
+            <div class="thin dense" style="margin-bottom: 0.3rem">
+              {{ currencyStrFormat(paymentStore.customOffer.price) }}
+            </div>
+          </div>
+          <div class="summarize">
+            <div class="thin dense" style="display: flex; margin-bottom: 0.3rem">
               服务费
               <el-popover
                 placement="top"
@@ -61,9 +69,11 @@
             </div>
           </div>
           <div class="summarize">
-            <span class="thin dense">优惠券</span>
-            <el-button link size="large" type="primary" :disabled="couponList.length === 0">
-              {{ couponList.length > 0 ? `${couponList.length}张可用` : '暂无可用优惠券' }}
+            <span class="thin dense">{{ selectedCoupon?.coupon?.name ?? '优惠券' }}</span>
+            <el-tag v-if="readyToPay && !selectedCoupon.coupon" type="info">暂无优惠券</el-tag>
+            <span v-else-if="readyToPay">{{ couponButtonText }}</span>
+            <el-button v-else link size="large" type="primary" :disabled="couponList.length === 0" @click="couponListDialogVisible = true">
+              {{ couponButtonText }}
             </el-button>
           </div>
           <div class="summarize">
@@ -71,27 +81,29 @@
             <span class="total-amount">{{ currencyFormat(paymentStore.customerViewPrice) }}</span>
           </div>
         </div>
-        <div style="display: flex; justify-content: center;">
+        <div style="display: flex; justify-content: center;" v-if="!readyToPay">
           <el-button type="primary" size="large" @click="handleConfirmOrder">立即支付</el-button>
         </div>
       </div>
     </div>
+    <couponDialog :coupon-list="couponList" v-if="couponListDialogVisible" @close-dialog="couponListDialogVisible = false" :card-click-callback="handleCouponClick" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { tsToStr, renderPriceExtraFields, currencyFormat, responseUnwrapper } from '@/utils'
+import { computed, ref } from 'vue'
+import { tsToStr, renderPriceExtraFields, currencyFormat, responseUnwrapper, currencyStrFormat } from '@/utils'
 import { usePaymentStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import type { Coupon } from '@/model'
 import { couponGetSelfCoupons } from '@/api'
+import couponDialog from '@/views/sharedViews/wallet/couponDialog.vue'
 
 const emits = defineEmits(['orderConfirmed'])
 
 const paymentStore = usePaymentStore()
 
-const { customOffer } = storeToRefs(paymentStore)
+const { customOffer, selectedCoupon, readyToPay } = storeToRefs(paymentStore)
 
 const renderExtraFields = renderPriceExtraFields(customOffer.value.businessType)
 
@@ -103,10 +115,26 @@ const handleConfirmOrder = () => {
 
 // 获取优惠券
 const couponList = ref<Coupon[]>([])
+const couponListDialogVisible = ref(false)
 couponGetSelfCoupons('可使用', [0, 1]).then(res => {
   const data = responseUnwrapper(res)
   if (data) {
     couponList.value = data
+  }
+})
+
+const handleCouponClick = (coupon: Coupon) => {
+  selectedCoupon.value = coupon
+  couponListDialogVisible.value = false
+}
+
+const couponButtonText = computed(() => {
+  if (selectedCoupon.value.id) {
+    return currencyFormat(paymentStore.couponDiscount)
+  } else if (couponList.value.length > 0) {
+    return `${couponList.value.length} 张可用`
+  } else {
+    return '暂无可用优惠券'
   }
 })
 

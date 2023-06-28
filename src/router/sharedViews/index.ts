@@ -4,11 +4,12 @@ import serviceRoutes from './serviceGoods'
 import orderRoutes from './order'
 import chatRoomRoutes from './chatroom'
 import walletRoutes from './wallet'
+import commonRoutes from './common'
 
 /**
  * tutor 和 customer 公用的一些页面，都需要登录鉴权
  */
-const commonRoutes: RouteRecordRaw[] = [
+const sharedRoutes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'landing',
@@ -22,6 +23,7 @@ const commonRoutes: RouteRecordRaw[] = [
   ...orderRoutes,
   ...chatRoomRoutes,
   ...walletRoutes,
+  ...commonRoutes,
   {
     path: '/error',
     name: 'error',
@@ -40,4 +42,4 @@ const commonRoutes: RouteRecordRaw[] = [
   }
 ]
 
-export default commonRoutes
+export default sharedRoutes

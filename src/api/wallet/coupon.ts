@@ -15,3 +15,12 @@ export function couponGetSelfCoupons(status: string, couponType?: number[]): Pro
     }
   })
 }
+
+export function couponExchangeCouponByCode(couponCode: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.post({
+    url: '/wallet/coupon/coupon-code',
+    params: {
+      couponCode
+    }
+  })
+}

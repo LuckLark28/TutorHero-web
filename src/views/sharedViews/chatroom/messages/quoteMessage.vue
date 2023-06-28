@@ -125,7 +125,7 @@ const showPayment = ref(false)
 const paymentStore = usePaymentStore()
 const openPaymentDialog = (message: IAReceivedMessage) => {
   const customOffer = message.content as CustomOffer
-  paymentStore.customOffer = customOffer
+  paymentStore.setCustomOffer(customOffer)
   showPayment.value = true
 }
 

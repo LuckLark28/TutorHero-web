@@ -1,17 +1,13 @@
 <template>
   <div>
-    <transition-group>
+    <transition>
       <el-dialog v-if="!orderConfirmed" :model-value="true" width="600px" :show-close="false" @close="handleCloseDialog">
         <billDetail :custom-offer="customOffer" @order-confirmed="orderConfirmed = true" />
       </el-dialog>
       <el-dialog v-else :model-value="true" width="1000px" :show-close="false" @close="handleCloseDialog">
         <div class="window">
           <billDetail :custom-offer="customOffer" style="width: 500px;" />
-          <div class="credit-info" v-if="orderConfirmed">
-            <h2>
-              <el-checkbox v-model="balanceFirst" />
-              优先使用钱包余额: {{ currencyFormat(walletStore.balance) }}
-            </h2>
+          <div class="credit-info">
             <el-radio-group v-model="paymentMethod" size="large">
               <el-radio-button label="支付宝" />
               <el-radio-button label="微信" />
@@ -30,13 +26,13 @@
                 :type="'wechatPay'"
                 v-else-if="paymentMethod === '微信'"
               />
-              <walletPay v-else-if="paymentMethod === '钱包余额'" />
+              <walletPay v-else-if="paymentMethod === '钱包余额'" @close-payment-dialog="handleCloseDialog" />
               <!-- <otherPayment v-else /> -->
             </div>
           </div>
         </div>
       </el-dialog>
-    </transition-group>
+    </transition>
   </div>
 </template>
 
@@ -44,17 +40,13 @@
 import { ref, watch } from 'vue'
 import visaPay from './visaPay.vue'
 import qrCodePay from './qrCodePay.vue'
-import otherPayment from './otherPayment.vue'
 import billDetail from './billDetail.vue'
-// import walletPay from './walletPay.vue';
+import walletPay from './walletPay.vue';
 import {
   useWalletStore,
   usePaymentStore
 } from '@/store'
-import currency from 'currency.js'
 import { storeToRefs } from 'pinia'
-// import type { CustomOffer } from '@/model';
-import { currencyFormat } from '@/utils'
 
 const emits = defineEmits(['closePaymentDialog'])
 
@@ -62,18 +54,22 @@ const walletStore = useWalletStore()
 walletStore.loadBalance()
 
 const paymentStore = usePaymentStore()
-const { customOffer, orderInfo, balanceFirst } = storeToRefs(paymentStore)
+const { customOffer, balanceFirst } = storeToRefs(paymentStore)
 
 const paymentMethod = ref()
 
 const orderConfirmed = ref(false)
 
-// const handleBalanceFirstChange = () => {
-//   if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
-//     balanceFirst.value = false
-//     ElMessage.warning('余额充足～请前往「钱包余额」进行支付～')
-//   }
-// }
+watch(orderConfirmed, () => {
+  if (orderConfirmed.value) {
+    if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
+      paymentMethod.value = '钱包余额'
+      balanceFirst.value = false
+    } else {
+      paymentMethod.value = '支付宝'
+    }
+  }
+})
 
 const handleCloseDialog = () => {
   emits('closePaymentDialog')

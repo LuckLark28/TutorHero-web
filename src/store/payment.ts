@@ -20,14 +20,23 @@ export const usePaymentStore = defineStore({
     },
     couponToUse: <Coupon>{},
     orderInfo: <Order>{},
-    balanceFirst: true
+    balanceFirst: true,
+    selectedCoupon: <Coupon>{},
+    readyToPay: false
   }),
   getters: {
     serviceFee(): currency {
       return currency(this.customOffer.price).multiply(currency(.05))
     },
+    couponDiscount(): currency {
+      if (this.selectedCoupon.id) {
+        return currency(this.customOffer.price).multiply(currency(this.selectedCoupon.coupon.rate - 100)).divide(currency(100))
+      } else {
+        return currency(0)
+      }
+    },
     customerViewPrice(): currency {
-      return currency(this.customOffer.price).add(this.serviceFee)
+      return currency(this.customOffer.price).add(this.serviceFee).add(this.couponDiscount)
     },
     tutorViewPrice(): currency {
       return currency(this.customOffer.price)
@@ -35,11 +44,16 @@ export const usePaymentStore = defineStore({
   },
   actions: {
     async createOrder() {
-      const res = await orderCreateOrderByOffer(this.customOffer.id!)
+      const res = await orderCreateOrderByOffer(this.customOffer.id!, this.selectedCoupon.id)
       const data = responseUnwrapper(res)
       if (data) {
         this.orderInfo = data
+        this.readyToPay = true
       }
+    },
+    setCustomOffer(offer: CustomOffer) {
+      this.$reset()
+      this.customOffer = offer
     }
   }
 })

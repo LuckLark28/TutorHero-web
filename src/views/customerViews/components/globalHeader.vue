@@ -91,7 +91,7 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
-                <el-button size="large" text class="popover-item" @click="developingNow"
+                <el-button size="large" text class="popover-item" @click="$router.push('/wallet')"
                   >我的钱包</el-button
                 >
               </el-row>

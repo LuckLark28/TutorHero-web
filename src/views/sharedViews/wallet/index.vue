@@ -54,7 +54,10 @@
       <div>
         <h2>其他资产</h2>
         <el-card class="preview-card">
-          <h3>优惠券数量</h3>
+          <h3>
+            优惠券数量
+            <el-button link type="primary" @click="handleGetCoupon">优惠券兑换</el-button>
+          </h3>
           <el-button link type="primary" @click="showCouponList">
             <h1 class="preview-amount">{{ couponList.length }} </h1>
           </el-button>
@@ -83,7 +86,7 @@
         <el-table-column label="金额"></el-table-column>
       </el-table>
     </div>
-    <couponDialog v-if="couponListDialogVisible" :coupon-list="couponList" />
+    <couponDialog v-if="couponListDialogVisible" :coupon-list="couponList" @close-dialog="couponListDialogVisible=false" />
     <popUpDialog v-if="popUpDialogVisible" @close-dialog="popUpDialogVisible = false" />
   </div>
 </template>
@@ -94,10 +97,11 @@ import { useWalletStore } from '@/store'
 import { currencyStrFormat, responseUnwrapper } from '@/utils'
 import { storeToRefs } from 'pinia'
 import moment from 'moment'
-import { orderGetProgressPossibleImcome, couponGetSelfCoupons } from '@/api'
+import { orderGetProgressPossibleImcome, couponGetSelfCoupons, couponExchangeCouponByCode } from '@/api'
 import type { Coupon } from '@/model'
 import couponDialog from './couponDialog.vue'
 import popUpDialog from './popUpDialog.vue';
+import { ElMessageBox, ElMessage } from 'element-plus';
 
 const walletStore = useWalletStore()
 const { walletAccount, billList } = storeToRefs(walletStore)
@@ -122,12 +126,17 @@ orderGetProgressPossibleImcome().then((res) => {
 
 // 获取优惠券
 const couponList = ref<Coupon[]>([])
-couponGetSelfCoupons('可使用').then(res => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    couponList.value = data
-  }
-})
+const loadCouponList = () => {
+  couponGetSelfCoupons('可使用').then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      console.log(data);
+
+      couponList.value = data
+    }
+  })
+}
+loadCouponList()
 
 const couponListDialogVisible = ref(false)
 const showCouponList = () => {
@@ -153,6 +162,23 @@ const loadBillList = () => {
   billListLoading.value = true
   walletStore.loadBillList().then(() => {
     billListLoading.value = false
+  })
+}
+
+const handleGetCoupon = () => {
+  ElMessageBox.prompt('请输入兑换码', '兑换优惠券', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    inputPattern: /\S/,
+    inputErrorMessage: '优惠码不能为空',
+  }).then(({ value }) => {
+    couponExchangeCouponByCode(value).then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success('兑换成功！')
+        loadCouponList()
+      }
+    })
   })
 }
 

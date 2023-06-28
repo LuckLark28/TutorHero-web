@@ -102,7 +102,7 @@ const paymentStore = usePaymentStore()
 
 const showPayment = ref(false)
 const handleAcceptBid = (offer: CustomOffer) => {
-  paymentStore.customOffer = offer
+  paymentStore.setCustomOffer(offer)
   showPayment.value = true
 }
 
@@ -112,8 +112,6 @@ const bidLoading = ref(true)
 demandGetDemand(demandId).then(res => {
   const data = responseUnwrapper(res)
   if (data) {
-    console.log(data);
-
     demand.value = data
     demandLoading.value = false
     if (loginStore.userInfo.id !== demand.value?.userBasicInfo.id) {

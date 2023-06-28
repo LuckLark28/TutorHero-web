@@ -9,11 +9,12 @@ const httpRequest = new HTTPRequest({})
  * @param offerId 自定义 offer 的 id
  * @returns
  */
-export function orderCreateOrderByOffer(offerId: string): Promise<ResponseWrapper<Order>> {
+export function orderCreateOrderByOffer(offerId: string, couponUserMapId?: string): Promise<ResponseWrapper<Order>> {
   return httpRequest.post({
     url: `/order/by-offer`,
     data: {
-      offerId
+      offerId,
+      couponUserMapId,
      }
   })
 }

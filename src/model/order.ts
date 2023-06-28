@@ -25,7 +25,8 @@ export interface Order {
   timeClosed?: number
 
   price: string
-  serviceFee?: number
+  serviceFee?: string
+  discountAmount?: string
 }
 
 export interface OrderRate {

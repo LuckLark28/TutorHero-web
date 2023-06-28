@@ -1,6 +1,10 @@
 <template>
   <div>
     <h1 v-if="showTitle">{{ type === 'alipay' ? '支付宝扫码一键支付' : '微信扫码一键支付' }}</h1>
+    <h2>
+      <el-checkbox v-model="balanceFirst" @change="handleBalanceFirstChange" />
+      优先使用钱包余额: {{ currencyFormat(walletStore.balance) }}
+    </h2>
     <h2 v-if="showTitle">
       本次支付金额:
       <span style="letter-spacing: 2px">{{ currencyFormat(amountToPay) }}</span>
@@ -25,6 +29,7 @@ import { useWalletStore, usePaymentStore } from '@/store'
 import { alipayTradePagePay, wxpayGetPayUrl, orderGetOrderPaidStatus } from '@/api'
 import { ElMessage } from 'element-plus'
 import QrcodeVue from 'qrcode.vue'
+import { storeToRefs } from 'pinia'
 
 const props = defineProps({
   type: {
@@ -41,15 +46,14 @@ const emits = defineEmits(['closePaymentDialog'])
 
 const walletStore = useWalletStore()
 const paymentStore = usePaymentStore()
-// const { balance } = storeToRefs(walletStore)
-const balanceFirst = ref(true)
+const { balanceFirst } = storeToRefs(paymentStore)
 
 const qrCodeHtml = ref()
 let queryOrderStatusTimer = 0
 
 const loading = ref(true)
 if (props.type === 'wechatPay') {
-  wxpayGetPayUrl(paymentStore.orderInfo.id).then((res) => {
+  wxpayGetPayUrl(paymentStore.orderInfo.id, balanceFirst.value).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       // 这里返回不是 html，而是一个 url
@@ -61,7 +65,7 @@ if (props.type === 'wechatPay') {
     }
   })
 } else {
-  alipayTradePagePay(paymentStore.orderInfo.id).then((res) => {
+  alipayTradePagePay(paymentStore.orderInfo.id, balanceFirst.value).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       qrCodeHtml.value = data
@@ -71,6 +75,13 @@ if (props.type === 'wechatPay') {
       }, 3000)
     }
   })
+}
+
+const handleBalanceFirstChange = () => {
+  if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
+    balanceFirst.value = false
+    ElMessage.warning('余额充足～请前往「钱包余额」进行支付～')
+  }
 }
 
 const queryOrderStatus = () => {
@@ -89,7 +100,11 @@ onUnmounted(() => {
 })
 
 const amountToPay = computed(() => {
-  return paymentStore.customerViewPrice.subtract(balanceFirst.value ? walletStore.balance : 0)
+  if (balanceFirst.value) {
+    return paymentStore.customerViewPrice.subtract(walletStore.balance)
+  } else {
+    return paymentStore.customerViewPrice
+  }
 })
 
 if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
