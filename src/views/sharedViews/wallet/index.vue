@@ -165,8 +165,6 @@ const loadCouponList = () => {
   couponGetSelfCoupons('可使用').then(res => {
     const data = responseUnwrapper(res)
     if (data) {
-      console.log(data);
-
       couponList.value = data
     }
   })
@@ -221,8 +219,6 @@ const billListSummary = (param: {columns: TableColumnCtx<Bill>[], data: Bill[]})
     })
     sums[index] = currencyFormat(totalAmount)
   })
-  console.log(sums);
-
   return sums
 }
 

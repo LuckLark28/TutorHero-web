@@ -306,8 +306,6 @@ const props = defineProps({
   }
 })
 
-console.log(props.serviceGoods)
-
 const tutor = ref<Tutor>()
 const tutorEducation = ref<TutorEducation>()
 // 获取 tutor 的信息

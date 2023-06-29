@@ -78,7 +78,6 @@ watch(searchForm.value, () => {
 
 const loadingTable = ref(true)
 const loadData = () => {
-  console.log(searchForm.value);
   loadingTable.value = true
   const payload: DemandQueryDTO = {}
   if (searchForm.value.businessType !== '') {
@@ -99,7 +98,6 @@ const loadData = () => {
       payload.budgetTo = searchForm.value.budget[1]
     }
   }
-  console.log(payload);
   globalDemandStore.loadTableData(payload).then(() => {
     loadingTable.value = false
   })

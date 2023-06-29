@@ -28,9 +28,9 @@ export function walletWithdraw(amount: string): Promise<ResponseWrapper<string>>
   })
 }
 
-export function walletGetTopUpStatus(paymentId: string): Promise<ResponseWrapper<boolean>> {
+export function walletGetTopUpStatus(topUpOrderId: string): Promise<ResponseWrapper<boolean>> {
   return httpRequest.get({
     url: '/payment/wallet/top-up-status',
-    params: { paymentId }
+    params: { topUpOrderId }
   })
 }

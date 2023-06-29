@@ -83,7 +83,6 @@ const handleSubmit = () => {
   if (formRef.value) {
     formRef.value.validate((valid: boolean) => {
       if (valid) {
-        console.log(form.value.attachments)
         for (let i = 0; i < form.value.attachments.length; i++) {
           const element = form.value.attachments[i]
           if (element.percentage !== 100) {

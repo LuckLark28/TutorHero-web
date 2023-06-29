@@ -70,7 +70,6 @@ serviceGetServiceGoods(serviceGoodsId).then((res) => {
   if (data) {
     serviceGoods.value = data
     loading.value = false
-    console.log(data)
   }
 })
 </script>

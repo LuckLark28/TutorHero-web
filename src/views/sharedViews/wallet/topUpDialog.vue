@@ -60,8 +60,8 @@ import { useWalletStore } from '@/store';
 const emits = defineEmits(['closeDialog'])
 
 const handleCloseDialog = () => {
-  if (paymentId.value !== '') {
-    paymentCancelTopUp(paymentId.value)
+  if (topUpOrderId.value !== '') {
+    paymentCancelTopUp(topUpOrderId.value)
   }
   emits('closeDialog')
 }
@@ -74,7 +74,7 @@ const amountRules = [{ validator: moneyValidator(10, 20000), trigger: 'blur' }]
 const showPaymentDialog = ref(false)
 const paymentMethod = ref()
 const payUrl = ref('')
-const paymentId = ref('')
+const topUpOrderId = ref('')
 const handlePopUp = () => {
   // 金额的正则
   const reg = /^[0-9]+([.]{1}[0-9]{1,2})?$/
@@ -92,7 +92,7 @@ const handlePopUp = () => {
   paymentTopUp(amount.value.amount).then(res => {
     const id = responseUnwrapper(res)
     if (id) {
-      paymentId.value = id
+      topUpOrderId.value = id
       showPaymentDialog.value = true
     }
   })
@@ -103,7 +103,7 @@ const qrCodeLoading = ref(false)
 watch(paymentMethod, (val) => {
   if (val === '支付宝') {
     qrCodeLoading.value = true
-    paymentAliPayTopUp(paymentId.value).then(res => {
+    paymentAliPayTopUp(topUpOrderId.value).then(res => {
       const data = responseUnwrapper(res)
       if (data) {
         payUrl.value = data
@@ -117,7 +117,7 @@ watch(paymentMethod, (val) => {
     })
   } else if (val === '微信') {
     qrCodeLoading.value = true
-    paymentWechatPayTopUp(paymentId.value).then(res => {
+    paymentWechatPayTopUp(topUpOrderId.value).then(res => {
       const data = responseUnwrapper(res)
       if (data) {
         payUrl.value = data
@@ -131,16 +131,22 @@ watch(paymentMethod, (val) => {
 })
 
 const walletStore = useWalletStore()
+let retryCount = 0
 const queryOrderStatus = () => {
-  walletGetTopUpStatus(paymentId.value).then((res) => {
-    const data = responseUnwrapper(res)
-    if (data) {
-      clearInterval(queryOrderStatusTimer)
-      ElMessage.success('支付成功～')
-      walletStore.loadBalance()
-      emits('closeDialog')
-    }
-  })
+  if (retryCount < 200) {
+    walletGetTopUpStatus(topUpOrderId.value).then((res) => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        clearInterval(queryOrderStatusTimer)
+        ElMessage.success('支付成功～')
+        walletStore.loadBalance()
+        emits('closeDialog')
+      }
+    })
+    retryCount++
+  } else {
+    clearInterval(queryOrderStatusTimer)
+  }
 }
 
 onUnmounted(() => {

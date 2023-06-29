@@ -47,29 +47,29 @@ export function paymentTopUp(amount: string): Promise<ResponseWrapper<string>> {
   })
 }
 
-export function paymentAliPayTopUp(paymentId: string): Promise<ResponseWrapper<string>> {
+export function paymentAliPayTopUp(topUpOrderId: string): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
     url: '/payment/alipay/top-up',
     params: {
-      paymentId
+      topUpOrderId
     }
   })
 }
 
-export function paymentWechatPayTopUp(paymentId: string): Promise<ResponseWrapper<string>> {
+export function paymentWechatPayTopUp(topUpOrderId: string): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
     url: '/payment/wxpay/top-up',
     params: {
-      paymentId
+      topUpOrderId
     }
   })
 }
 
-export function paymentCancelTopUp(paymentId: string): Promise<ResponseWrapper<string>> {
+export function paymentCancelTopUp(topUpOrderId: string): Promise<ResponseWrapper<string>> {
   return httpRequest.put({
     url: '/payment/wallet/cancel-pop-up',
     params: {
-      paymentId
+      topUpOrderId
     }
   })
 }

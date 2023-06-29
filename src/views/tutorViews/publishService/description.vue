@@ -88,7 +88,6 @@ const save = () => {
   if (createServiceStore.serviceGoodsId) {
     // 修改
     payload.id = createServiceStore.serviceGoodsId
-    console.log(payload)
     serviceSaveServiceGoods(payload).then((res) => {
       const serviceGoodsId = responseUnwrapper(res)
       if (serviceGoodsId) {
@@ -100,8 +99,6 @@ const save = () => {
       ossDeleteFiles(toRemoveUrls)
     }
   } else {
-    console.log(payload)
-
     // 新增
     serviceSaveServiceGoods(payload).then((res) => {
       const serviceGoodsId = responseUnwrapper(res)
@@ -118,8 +115,6 @@ const handleLastStep = () => {
 }
 
 const dialogVisible = ref(false)
-console.log(createServiceStore.service.businessType)
-console.log(createServiceStore.basicInfo)
 
 let descriptionDemo = computed(() => {
   if (createServiceStore.service.businessType === '留学申请') {

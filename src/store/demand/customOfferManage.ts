@@ -15,7 +15,6 @@ export const useCustomOfferManageStore = defineStore({
   actions: {
     async loadTableData(status: number) {
       const res = await customOfferGetSelf(this.currentPage, this.pageSize, status)
-      console.log(res);
       const data = responseUnwrapper(res)
       if (data) {
         this.tableData = data.list

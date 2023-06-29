@@ -194,7 +194,6 @@ const saveAndNextStep = () => {
           standard: standardRef.value.form,
           premium: premiumRef.value.form
         }
-        console.log(payload)
         createsServiceStore.setPricePackage(payload)
         emits('hasChanged', false)
         emits('handleNextStep', 2)
@@ -206,7 +205,6 @@ const saveAndNextStep = () => {
       .then((valid: boolean) => {
         if (valid) {
           const payload = { basic: basicRef.value.form }
-          console.log(payload)
           createsServiceStore.setPricePackage(payload)
           emits('hasChanged', false)
           emits('handleNextStep', 2)

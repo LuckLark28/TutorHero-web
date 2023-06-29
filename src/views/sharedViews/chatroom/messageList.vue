@@ -254,7 +254,6 @@ onMounted(() => {
   if (style) {
     style.setProperty('--self-background-image', `url('${userInfo.avatar}')`)
     if (currentUser.value.avatar && currentUser.value.avatar !== '') {
-      console.log(currentUser.value.avatar);
       style.setProperty('--other-background-image', `url('${currentUser.value.avatar}')`)
     }
   }

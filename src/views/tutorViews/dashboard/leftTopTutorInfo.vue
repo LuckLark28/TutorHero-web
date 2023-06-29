@@ -68,7 +68,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Tutor, TutorStatisticsInfo } from '@/model'
-import { currencyStrFormat } from '@/utils'
+import { currencyStrFormat, responseUnwrapper } from '@/utils'
 import { useLoginStore } from '@/store'
 import { tutorGetTutorStatistics, tutorGetProfile } from '@/api'
 
@@ -82,8 +82,10 @@ tutorGetProfile(userInfo.id).then((res) => {
 
 const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
 tutorGetTutorStatistics(userInfo.id).then((res) => {
-  console.log(res.data)
-  tutorStatisticsInfo.value = res.data
+  const data = responseUnwrapper(res)
+  if (data) {
+    tutorStatisticsInfo.value = data
+  }
 })
 
 // TODO-API 获取当前 tutor 的当月收益
