@@ -59,7 +59,7 @@
               优惠券数量
               <el-button link type="primary" @click="handleGetCoupon">优惠券兑换</el-button>
             </h3>
-            <el-button link type="primary" @click="showCouponList" :disabled="couponList.length === 0">
+            <el-button link type="primary" @click="showCouponList">
               <h1 class="preview-amount">{{ couponList.length }} </h1>
             </el-button>
             <span style="margin-left: .5rem">张</span>
@@ -175,6 +175,10 @@ loadCouponList()
 
 const couponListDialogVisible = ref(false)
 const showCouponList = () => {
+  if (couponList.value.length === 0) {
+    ElMessage.warning('您暂时没有优惠券，快去兑换吧！')
+    return
+  }
   couponListDialogVisible.value = true
 }
 

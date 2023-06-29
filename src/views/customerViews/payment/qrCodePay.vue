@@ -9,15 +9,16 @@
       本次支付金额:
       <span style="letter-spacing: 2px">{{ currencyFormat(amountToPay) }}</span>
     </h2>
+    <div v-loading="loading">
       <iframe
         v-if="type === 'alipay'"
         :srcdoc="qrCodeHtml"
         frameborder="0"
         scrolling="no"
         class="qr-code"
-        v-loading="loading"
       />
-      <qrcode-vue v-loading="loading" v-else :value="qrCodeHtml" :size="250" class="qr-code" />
+      <qrcode-vue v-else :value="qrCodeHtml" :size="250" class="qr-code" />
+    </div>
 
   </div>
 </template>

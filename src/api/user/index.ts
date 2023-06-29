@@ -178,3 +178,9 @@ export function userGetInvited(invitationCode: string): Promise<ResponseWrapper<
     }
   })
 }
+
+export function userGetInviteCount(): Promise<ResponseWrapper<number>> {
+  return httpRequest.get({
+    url: '/user/invite-count'
+  })
+}
