@@ -14,10 +14,10 @@
           >佣金10%减免券</span
         >
       </h1>
-      <h2 class="subtitle">
+      <!-- <h2 class="subtitle">
         您已成功推荐 1 位朋友成为 TutorHero
         <el-link type="primary" href="/wallet">我的优惠券</el-link>
-      </h2>
+      </h2> -->
       <el-divider></el-divider>
       <div class="invitation">
         <el-card>
@@ -35,10 +35,12 @@
       </div>
       <el-divider></el-divider>
       <h1 class="title">如何才知道邀请成功?</h1>
-      <h3 class="subtitle">邀请成功后，会有系统通知告诉您！</h3>
-      <h3 class="subtitle">
+      <!-- <h3 class="subtitle">邀请成功后，会有系统通知告诉您！</h3> -->
+      <h3 class="subtitle">对方成为 tutor 以后，需添加专属服务客服企微</h3>
+      <h3 class="subtitle">如果您想使用该减免券，请咨询专属客服企微给您返现</h3>
+      <!-- <h3 class="subtitle">
         同时您可以在 <el-link type="primary" href="/wallet">我的优惠券</el-link> 中查看优惠券
-      </h3>
+      </h3> -->
       <h3 class="subtitle">
         被他人邀请？<el-button link type="primary" @click="handleEnterCode"
           >填写他的邀请码</el-button
