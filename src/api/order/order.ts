@@ -1,4 +1,4 @@
-import type { Order, ResponseWrapper, PageWrapper } from '@/model'
+import type { Order, ResponseWrapper, PageWrapper, PageDTO } from '@/model'
 import { HTTPRequest } from '../request'
 import type { OrderQueryDTO } from '@/api/order/dto'
 
@@ -59,16 +59,14 @@ export function orderGetOrderDetail(orderId: string): Promise<ResponseWrapper<Or
  * @returns
  */
 export function orderGetOrderPage(
-  currentPage: number,
-  pageSize: number,
+  pageDTO: PageDTO,
   query: OrderQueryDTO,
   isTutor: boolean
 ): Promise<ResponseWrapper<PageWrapper<Order>>> {
   return httpRequest.get({
     url: `/order/page-by-user`,
     params: {
-      pageNum: currentPage,
-      pageSize,
+      ...pageDTO,
       ...query,
       isTutor
     }

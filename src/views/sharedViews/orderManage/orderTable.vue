@@ -2,6 +2,7 @@
   <div>
     <el-table :data="tableData" :row-class-name="tableRowClassName">
       <el-table-column type="index" :index="tableIndexMethod" />
+      <el-table-column label="创建时间" prop="timeCreated" :formatter="(row) => tsToStr(row.timeCreated)" />
       <el-table-column label="客户" v-if="isTutorView">
         <template #default="scope">
           <el-button type="primary" link @click="handleUserClick(scope.row.customerInfo)">

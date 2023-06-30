@@ -48,3 +48,12 @@ export interface Attachment {
   type: string
   url: string
 }
+
+export interface PageDTO {
+  pageNum: number
+  pageSize: number
+  // 排列字段
+  columns?: string[]
+  // 排列方式
+  orders?: string[]
+}

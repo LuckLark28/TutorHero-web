@@ -146,7 +146,10 @@ const handleFilter = () => {
 }
 
 const renderTable = (query: OrderQueryDTO) => {
-  orderManageStore.loadTableData(currentPage.value, pageSize.value, query, isTutorView).then(() => {
+  orderManageStore.loadTableData({
+    pageNum: currentPage.value,
+    pageSize: pageSize.value,
+  }, query, isTutorView).then(() => {
     loadingTable.value = false
   })
 }
