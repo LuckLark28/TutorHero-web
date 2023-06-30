@@ -22,9 +22,10 @@
                   <el-icon style="margin-right: 0.3rem"><Refresh /></el-icon
                   >{{ item.revisionTimes }} 次修改
                 </span>
-                <!-- <span class="field-with-icon" v-if="item.revisionTimes">
-                  <el-icon style="margin-right: 0.3rem"><RefreshRight /></el-icon>无限次回放
-                </span> -->
+                <span class="field-with-icon" v-if="item.lessonCount">
+                  <el-icon style="margin-right: 0.3rem"><Calendar /></el-icon
+                  >{{ item.lessonCount }} 个课时
+                </span>
               </div>
               <div>
                 <el-collapse v-model="activeCollapse">

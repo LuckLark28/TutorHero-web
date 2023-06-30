@@ -121,7 +121,10 @@ const orderManageStore = useOrderManageStore()
 const { tableData, total } = storeToRefs(orderManageStore)
 
 const renderTable = (current: number, pageSize: number) => {
-  orderManageStore.loadTableData(current, pageSize, { status: [1, 3] }, true)
+  orderManageStore.loadTableData({
+    pageNum: current,
+    pageSize
+  }, { status: [1, 3] }, true)
 }
 renderTable(currentPage.value, pageSize.value)
 

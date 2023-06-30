@@ -126,7 +126,7 @@
       <div v-else-if="businessType === '课程辅导'">
         <el-form-item prop="lessonCount">
           <el-input size="large" class="col-field" v-model="form.lessonCount">
-            <template #suffix> 小时 </template>
+            <template #suffix> 课时 </template>
           </el-input>
         </el-form-item>
         <el-form-item>
