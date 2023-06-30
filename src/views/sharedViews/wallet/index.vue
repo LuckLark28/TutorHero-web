@@ -49,7 +49,7 @@
                 <el-icon><QuestionFilled /></el-icon>
               </el-tooltip>
             </h3>
-            <h1 class="preview-amount">{{ currencyStrFormat(progressOrderPossibleIncome) }}</h1>
+            <h1 class="preview-amount">{{ currencyFormat(progressOrderPossibleIncome) }}</h1>
           </el-card>
         </div>
         <div>
@@ -120,7 +120,7 @@ import { useWalletStore, useLoginStore } from '@/store'
 import { currencyFormat, currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { storeToRefs } from 'pinia'
 import moment from 'moment'
-import { orderGetProgressPossibleImcome, couponGetSelfCoupons, couponExchangeCouponByCode } from '@/api'
+import { couponGetSelfCoupons, couponExchangeCouponByCode } from '@/api'
 import type { Bill, Coupon } from '@/model'
 import couponDialog from './couponDialog.vue'
 import topUpDialog from './topUpDialog.vue';
@@ -130,11 +130,14 @@ import currency from 'currency.js';
 import globalFooter from '@/views/customerViews/components/globalFooter.vue';
 
 const walletStore = useWalletStore()
-const { walletAccount, billList } = storeToRefs(walletStore)
+const { walletAccount, billList, progressOrderPossibleIncome } = storeToRefs(walletStore)
 
 const loginStore = useLoginStore()
 
 walletStore.loadBalance()
+if (loginStore.userInfo.isTutor) {
+  walletStore.loadFutureIncome()
+}
 
 const billSearchOption = ref({
   timeCreated: undefined,
@@ -149,15 +152,6 @@ const withdrawDialogVisible = ref(false)
 const handleWalletWithdraw = () => {
   withdrawDialogVisible.value = true
 }
-
-// 获取订单进行中的收益
-const progressOrderPossibleIncome = ref('0')
-orderGetProgressPossibleImcome().then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    progressOrderPossibleIncome.value = data
-  }
-})
 
 // 获取优惠券
 const couponList = ref<Coupon[]>([])

@@ -282,7 +282,7 @@ const handleDeliver = () => {
 
 const rateDialogVisible = ref(false)
 setTimeout(() => {
-  if (orderStore.rateList.length === 0 && orderStore.order.status === '待评价') {
+  if (orderStore.rateList.length === 0 && orderStore.order.status === '待评价' && orderStore.order.customerInfo!.id === loginStore.userInfo.id) {
     rateDialogVisible.value = true
   }
 }, 500)

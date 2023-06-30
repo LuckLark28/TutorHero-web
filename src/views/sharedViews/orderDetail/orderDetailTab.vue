@@ -60,32 +60,29 @@
         <div style="text-align: right; margin-top: 0.6rem">
           <span class="description-label">总金额</span>
           <div style="font-size: 1.5rem; font-weight: bold; margin-top: 0.4rem">
-            {{
-              currencyFormat(
-                currency(order.price).add(currency(!isTutorView ? order.serviceFee! : 0))
-              )
-            }}
+            {{ currencyFormat(totalPrice) }}
           </div>
         </div>
       </div>
       <el-divider />
       <span class="description-label">订单编号:</span> #{{ order.id }}
       <el-divider />
-      <span>{{ order.offerMessage }}</span>
+      <span>{{ order.customOffer.description }}</span>
       <div class="order-detail">
-        <billDetail v-if="customOffer" :custom-offer="customOffer!" />
+        <offerDetail v-if="customOffer" :custom-offer="customOffer" />
         <div class="stripe-line" v-if="!isTutorView">
           <span> 服务费 </span>
-          <span>¥{{ order.serviceFee }}</span>
+          <span>{{ currencyStrFormat(order.serviceFee!) }}</span>
+        </div>
+        <div class="stripe-line" v-if="!isTutorView">
+          <span> 优惠券 </span>
+          <span v-if="parseInt(order.discountAmount!) > 0">{{ currencyStrFormat(order.discountAmount!) }}</span>
+          <el-tag v-else type="info">未使用优惠券</el-tag>
         </div>
         <div class="stripe-line">
           <span>总价</span>
           <span>
-            {{
-              currencyFormat(
-                currency(order.price).add(currency(!isTutorView ? order.serviceFee! : 0))
-              )
-            }}
+            {{ currencyFormat(totalPrice) }}
           </span>
         </div>
       </div>
@@ -97,10 +94,10 @@
 import { ref } from 'vue'
 // import userPopover from '../userPopover.vue'
 import type { CustomOffer } from '@/model'
-import { currencyFormat, responseUnwrapper, tsToStr, getAssetsFile } from '@/utils'
+import { currencyFormat, responseUnwrapper, tsToStr, getAssetsFile, currencyStrFormat } from '@/utils'
 import { getCustomOffer } from '@/api'
 import currency from 'currency.js'
-import billDetail from '@/views/customerViews/payment/billDetail.vue'
+import offerDetail from '@/views/customerViews/payment/offerDetail.vue'
 import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
 
@@ -111,16 +108,27 @@ const orderStore = useOrderStore()
 
 const { order } = storeToRefs(orderStore)
 
+console.log(order.value);
+
+
 const customOffer = ref<CustomOffer>()
+const totalPrice = ref(currency(0))
 if (order.value.offerId) {
   getCustomOffer(order.value.offerId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
+      console.log(data);
+      data.serviceGoodsBasicInfo = order.value.serviceGoods
       customOffer.value = data
-      customOffer.value.serviceGoodsBasicInfo = order.value.serviceGoods
+      if (isTutorView) {
+        totalPrice.value = currency(data.price)
+      } else {
+        totalPrice.value = currency(data.price).add(currency(order.value.serviceFee!)).subtract(currency(order.value.discountAmount ?? 0))
+      }
     }
   })
 }
+
 </script>
 
 <style scoped lang="less">

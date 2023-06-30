@@ -49,16 +49,15 @@
           <el-tag type="info" v-else>暂无数据</el-tag>
         </el-form-item>
         <el-divider style="margin: 1rem 0" />
-        <!-- <el-form-item label="本月预期收益">
-          <span style="font-size: 1rem; font-style: 800">
-            {{ currencyStrFormat(revenue.futureRevenueThisMonth, '¥') }}
-          </span>
-        </el-form-item> -->
-        <el-form-item label="本月到账收益">
-          <el-tag type="info">暂无数据</el-tag>
-          <!-- <span style="font-size: 1rem; font-style: 800">
-            {{ currencyStrFormat(revenue.receivedRevenueThisMonth, '¥') }}
-          </span> -->
+        <el-form-item label="冷静期收益">
+          <el-button type="primary" link style="font-size: 1rem; font-style: 800" @click="$router.push('/wallet')">
+            {{ currencyStrFormat(walletStore.walletAccount.coolingOff) }}
+          </el-button>
+        </el-form-item>
+        <el-form-item label="进行中订单">
+          <el-button type="primary" link style="font-size: 1rem; font-style: 800" @click="$router.push('/wallet')">
+            {{ currencyFormat(walletStore.progressOrderPossibleIncome) }}
+          </el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -68,12 +67,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Tutor, TutorStatisticsInfo } from '@/model'
-import { currencyStrFormat, responseUnwrapper } from '@/utils'
-import { useLoginStore } from '@/store'
+import { currencyFormat, currencyStrFormat, responseUnwrapper } from '@/utils'
+import { useLoginStore, useWalletStore } from '@/store'
 import { tutorGetTutorStatistics, tutorGetProfile } from '@/api'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
+
+const walletStore = useWalletStore()
+walletStore.loadFutureIncome()
 
 const tutorInfo = ref<Tutor>()
 tutorGetProfile(userInfo.id).then((res) => {
@@ -86,12 +88,6 @@ tutorGetTutorStatistics(userInfo.id).then((res) => {
   if (data) {
     tutorStatisticsInfo.value = data
   }
-})
-
-// TODO-API 获取当前 tutor 的当月收益
-const revenue = ref({
-  futureRevenueThisMonth: '23000',
-  receivedRevenueThisMonth: '12000'
 })
 
 const progressStatus = (percentage: number): string => {

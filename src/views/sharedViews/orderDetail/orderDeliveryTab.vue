@@ -8,18 +8,17 @@
         <span style="font-size: 1.2rem; font-weight: bold"
           >交付 #{{ orderStore.deliveryList.length - index }}</span
         >
-        <span style="font-size: 1rem; color: var(--el-color-info)">{{
-          tsToStr(delivery.timeCreated)
-        }}</span>
+        <span style="font-size: 1rem; color: var(--el-color-info)">
+        {{ tsToStr(delivery.timeCreated) }}</span>
       </div>
       <el-divider />
       <div class="deliver-message">
         <h4>交付信息:</h4>
-        {{ delivery.content }}
+        <p style="font-size: 1rem; color: var(--el-color-info)">{{ delivery.content }}</p>
       </div>
-      <div class="deliver-attachments" v-if="delivery.attachments?.length !== 0">
+      <div class="deliver-attachments">
         <h4>相关附件:</h4>
-        <el-space>
+        <el-space v-if="delivery.attachments?.length !== 0">
           <el-card
             :body-style="{ padding: '0px' }"
             v-for="(attachment, index) in delivery.attachments"
@@ -39,6 +38,7 @@
             </div>
           </el-card>
         </el-space>
+        <el-empty style="padding: 0;" v-else></el-empty>
       </div>
       <div v-if="index === 0 && orderStore.order.status === '交付待确认'">
         <el-divider />
@@ -124,6 +124,6 @@ const handleCloseOrder = () => {
   margin-bottom: 2rem;
 }
 .deliver-message {
-  margin: 2rem 0 4rem 0;
+  margin: 2rem 0 0;
 }
 </style>

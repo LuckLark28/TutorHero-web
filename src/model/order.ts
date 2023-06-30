@@ -11,7 +11,7 @@ export interface Order {
   demandTitle?: string
   // 自定义报价相关
   offerId: string
-  offerMessage: string
+  customOffer: CustomOffer
 
   serviceGoods?: ServiceBasicInfo
 

@@ -33,7 +33,7 @@
       </el-table-column>
       <el-table-column label="报价信息" show-overflow-tooltip>
         <template #default="scope">
-          <span>{{ scope.row.offerMessage || scope.row.demandTitle }}</span>
+          <span>{{ scope.row.customOffer.description }}</span>
         </template>
       </el-table-column>
       <el-table-column prop="timeToDeliver" label="Deadline" width="180px">
@@ -133,7 +133,6 @@ const showOrderDetailDrawer = (data: Order) => {
 const showPaymentDialog = ref(false)
 const paymentStore = usePaymentStore()
 const handlePayment = (data: Order) => {
-  paymentStore.setOrderInfo(data)
   getCustomOffer(data.offerId).then((res) => {
     const customOffer = responseUnwrapper(res)
     if (customOffer) {
