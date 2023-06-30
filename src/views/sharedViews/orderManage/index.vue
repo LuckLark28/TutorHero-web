@@ -35,9 +35,10 @@
       </el-row>
     </el-form>
     <el-divider />
-    <!-- <div style="display: flex; justify-content: right;">
-      <el-button v-if="$router.currentRoute.value.path.startsWith('/tutor')" type="danger">退款审核</el-button>
-    </div> -->
+    <div style="display: flex; justify-content: right; margin-bottom: 10px;">
+      <el-link v-if="!isTutorView && loginStore.userInfo.isTutor" link type="primary" href="/tutor/orders">作为卖家成交的订单?</el-link>
+      <el-link v-else-if="isTutorView" link type="primary" href="/orders">作为买家成交的订单?</el-link>
+    </div>
     <el-tabs v-model="searchForm.status" @tab-click="handleTabsChange" type="border-card">
       <el-tab-pane v-for="tab in orderStatusOptions" :key="tab.value" :name="tab.value">
         <template #label>
@@ -76,12 +77,14 @@ import orderTable from './orderTable.vue'
 import type { OrderQueryDTO } from '@/api/order/dto'
 import { useRouter } from 'vue-router'
 import { OrderStatusEnum } from '@/constants'
-import { useOrderManageStore } from '@/store'
+import { useOrderManageStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import type { TabsPaneContext } from 'element-plus'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
+
+const loginStore = useLoginStore()
 
 const orderManageStore = useOrderManageStore()
 const { tableData, total, orderCount } = storeToRefs(orderManageStore)

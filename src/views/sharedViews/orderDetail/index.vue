@@ -144,7 +144,7 @@
         </el-card>
         <el-card
           style="margin-top: 2rem"
-          v-if="orderStore.order.status === '待评价' || orderStore.order.status === '已完成'"
+          v-if="(orderStore.order.status === '待评价' || orderStore.order.status === '已完成') && isCustomer"
         >
           <div class="right-main-card-title">订单评价</div>
           <div style="display: flex; justify-content: center">
@@ -282,10 +282,14 @@ const handleDeliver = () => {
 
 const rateDialogVisible = ref(false)
 setTimeout(() => {
-  if (orderStore.rateList.length === 0 && orderStore.order.status === '待评价' && orderStore.order.customerInfo!.id === loginStore.userInfo.id) {
+  if (orderStore.rateList.length === 0 && orderStore.order.status === '待评价' && isCustomer.value) {
     rateDialogVisible.value = true
   }
 }, 500)
+
+const isCustomer = computed(() => {
+  return orderStore.order.customerInfo?.id === loginStore.userInfo.id
+})
 // console.log(orderStore.rate);
 
 // const activities = [

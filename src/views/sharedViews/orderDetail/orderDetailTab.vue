@@ -71,7 +71,11 @@
       <div class="order-detail">
         <offerDetail v-if="customOffer" :custom-offer="customOffer" />
         <div class="stripe-line" v-if="!isTutorView">
-          <span> 服务费 </span>
+          <span> 服务价格 </span>
+          <span>{{ currencyStrFormat(order.price) }}</span>
+        </div>
+        <div class="stripe-line" v-if="!isTutorView">
+          <span> 平台服务费 </span>
           <span>{{ currencyStrFormat(order.serviceFee!) }}</span>
         </div>
         <div class="stripe-line" v-if="!isTutorView">

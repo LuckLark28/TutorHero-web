@@ -37,9 +37,9 @@ export function renderPriceExtraFields(businessType: string) {
         return res
       }
     case '课程辅导':
-      return (item: PricePackageExtraFields) => {
+      return (item: PricePackageExtraFields, ignoreFields?: string[]) => {
         const res: string[] = []
-        if (Number(item.lessonCount ?? 0) > 0) {
+        if (ignoreFields?.indexOf('lessonCount') === -1) {
           res.push(`${item.lessonCount!} 小时课程辅导`)
         }
         if (item.includingPlayback) {
@@ -58,9 +58,9 @@ export function renderPriceExtraFields(businessType: string) {
       }
     case '作业辅导':
     default:
-      return (item: PricePackageExtraFields) => {
+      return (item: PricePackageExtraFields, ignoreFields?: string[]) => {
         const res: string[] = []
-        if (Number(item.homeworkCount ?? 0) > 0) {
+        if (ignoreFields?.indexOf('homeworkCount') === -1) {
           res.push(`${item.homeworkCount!} 份作业辅导`)
         }
         if (item.includingOriginal) {
