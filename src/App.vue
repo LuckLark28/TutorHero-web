@@ -14,20 +14,29 @@ import { useLoginStore } from '@/store'
 import customerGlobalHeader from '@/views/customerViews/components/globalHeader.vue'
 import tutorGlobalHeader from './views/tutorViews/components/globalHeader.vue'
 import naviBar from '@/views/customerViews/landing/naviBar.vue'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 const loginStore = useLoginStore()
 const router = useRouter()
 
+const tutorFirstRoutes = ['/chatroom', '/account', '/wallet', '/order-detail']
+
 const showTutorHeader = computed(() => {
   if (loginStore.currentRole === 'tutor') return true
   else if (loginStore.userInfo.isTutor) {
     const path = router.currentRoute.value.path
-    console.log(path);
-    if (path.startsWith('/chatroom') || path.startsWith('/account') || path.startsWith('/wallet')) return true
+    for (const route of tutorFirstRoutes) {
+      if (path.startsWith(route)) return true
+    }
   }
   return false
+})
+
+watch(showTutorHeader, (val) => {
+  if (val) {
+    loginStore.currentRole = 'tutor'
+  }
 })
 </script>
 

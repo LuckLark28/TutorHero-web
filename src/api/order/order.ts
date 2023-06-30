@@ -45,7 +45,8 @@ export function orderGetOrderPaidStatus(orderId: string): Promise<ResponseWrappe
  */
 export function orderGetOrderDetail(orderId: string): Promise<ResponseWrapper<Order>> {
   return httpRequest.get({
-    url: `/order/${orderId}`
+    url: `/order/`,
+    params: { orderId }
   })
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="order" class="block-in-main">
     <el-container>
       <el-aside width="70%">
         <el-tabs v-model="activeName">
@@ -86,7 +86,7 @@
           </div>
           <div class="order-detail-item">
             <div class="order-detail-label" style="height: 2rem; line-height: 2rem">
-              {{ isTutorView ? '客户' : 'Tutor' }}
+              {{ isTutorView ? '买家' : 'Tutor' }}
             </div>
             <el-button
               type="primary"
@@ -114,7 +114,7 @@
             </span>
           </div>
           <div class="order-detail-item">
-            <span class="order-detail-label">总共金额</span>
+            <span class="order-detail-label">总金额</span>
             <span class="order-detail-value">
               {{
                 isTutorView
@@ -219,15 +219,30 @@ import { ElMessage } from 'element-plus'
 import deliveryDialog from './deliveryDialog.vue'
 import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
-import { activityGetActivities } from '@/api'
+import { orderGetOrderDetail } from '@/api'
 import rateFormDialog from '@/views/customerViews/rateForm/rateFormDialog.vue'
 import { RateTypeEnum } from '@/constants'
+import { useRouter } from 'vue-router'
 
 const loginStore = useLoginStore()
 const isTutorView = loginStore.currentRole === 'tutor'
 
 const orderStore = useOrderStore()
 const { order, rateList } = storeToRefs(orderStore)
+
+const router = useRouter()
+const id = router.currentRoute.value.params.id as string
+if (id) {
+  orderGetOrderDetail(id).then(res => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      if (data.customerInfo?.id !== loginStore.userInfo.id && data.tutorInfo?.id !== loginStore.userInfo.id) {
+        router.push('/404')
+      }
+      orderStore.setOrder(data)
+    }
+  })
+}
 
 const lastRate = computed(() => {
   if (rateList.value.length === 0) {
@@ -239,13 +254,6 @@ const lastRate = computed(() => {
 if (order.value.status === '待支付') {
   ElMessage.warning('订单还未支付，tutor 不会开始工作哟～')
 }
-
-activityGetActivities(order.value.id).then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    orderStore.setActivities(data)
-  }
-})
 
 // page 有 detail, delivery
 const activeName = ref('detail')

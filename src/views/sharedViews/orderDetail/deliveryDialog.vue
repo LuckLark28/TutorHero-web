@@ -103,7 +103,7 @@ const handleSubmit = () => {
           const data = responseUnwrapper(res)
           if (data) {
             ElMessage.success('交付成功')
-            orderStore.setActivities([...orderStore.activities, data])
+            orderStore.activities.push(data)
             handleCloseDialog()
           }
         })

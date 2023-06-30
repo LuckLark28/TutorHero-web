@@ -110,12 +110,7 @@ const handleDirectToOrder = () => {
   orderGetOrderByOffer(props.customOffer.id!).then(res => {
     const data = responseUnwrapper(res)
     if (data) {
-      if (props.customOffer.serviceGoodsBasicInfo?.tutorBasicInfo?.id === loginStore.userInfo.id) {
-        window.open(`/tutor/orders?id=${data.id}`)
-      } else {
-        window.open(`/orders?id=${data.id}`)
-
-      }
+      window.open(`/order-detail/${data.id}`)
     }
   })
 }

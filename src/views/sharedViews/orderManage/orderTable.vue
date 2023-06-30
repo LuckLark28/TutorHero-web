@@ -80,7 +80,7 @@
       :with-header="false"
       @closed="orderStore.$reset()"
     >
-      <orderDetail />
+      <orderDetail style="margin: 0; width: 100%;" />
     </el-drawer>
     <paymentDialog @close-payment-dialog="showPaymentDialog = false" v-if="showPaymentDialog" />
   </div>

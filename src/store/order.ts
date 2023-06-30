@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import type { Order, OrderActivity, OrderRate } from '@/model'
 import { ActivityType } from '@/constants/activity'
-import { rateGetRateByOrderId } from '@/api'
+import { rateGetRateByOrderId, activityGetActivities } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 export const useOrderStore = defineStore({
@@ -19,17 +19,24 @@ export const useOrderStore = defineStore({
   actions: {
     setOrder(order: Order) {
       this.order = order
+      this.loadOrderActivities()
     },
-    setActivities(activities: OrderActivity[]) {
-      this.activities = activities
-    },
+    // setActivities(activities: OrderActivity[]) {
+    //   this.activities = activities
+    // },
     async loadOrderRate() {
-      rateGetRateByOrderId(this.order.id).then((res) => {
-        const data = responseUnwrapper(res)
-        if (data) {
-          this.rateList = data
-        }
-      })
+      const res = await rateGetRateByOrderId(this.order.id)
+      const data = responseUnwrapper(res)
+      if (data) {
+        this.rateList = data
+      }
+    },
+    async loadOrderActivities() {
+      const res = await activityGetActivities(this.order.id)
+      const data = responseUnwrapper(res)
+      if (data) {
+        this.activities = data
+      }
     }
   }
 })

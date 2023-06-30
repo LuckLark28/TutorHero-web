@@ -33,7 +33,7 @@
         <div>
           <div style="display: flex; height: 2rem; line-height: 2rem; margin-top: 1rem">
             <span class="description-label" style="margin-right: 1rem">
-              {{ order.customerInfo ? '买家:' : 'Tutor' }}
+              {{ isTutorView ? '买家:' : 'Tutor' }}
             </span>
             <el-button
               type="primary"
@@ -96,7 +96,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-// import userPopover from '../userPopover.vue'
 import type { CustomOffer } from '@/model'
 import { currencyFormat, responseUnwrapper, tsToStr, getAssetsFile, currencyStrFormat } from '@/utils'
 import { getCustomOffer } from '@/api'
@@ -111,9 +110,6 @@ const isTutorView = loginStore.currentRole === 'tutor'
 const orderStore = useOrderStore()
 
 const { order } = storeToRefs(orderStore)
-
-console.log(order.value);
-
 
 const customOffer = ref<CustomOffer>()
 const totalPrice = ref(currency(0))
