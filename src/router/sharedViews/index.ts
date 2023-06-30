@@ -23,20 +23,22 @@ const sharedRoutes: RouteRecordRaw[] = [
   ...chatRoomRoutes,
   ...walletRoutes,
   {
-    path: '/error',
-    name: 'error',
-    component: () => import('@/views/customerViews/landing/index.vue'),
-    meta: {
-      needAuth: false
-    }
-  },
-  {
     path: '/about-us',
     name: 'about-us',
     component: () => import('@/views/customerViews/landing/about-us.vue'),
     meta: {
       needAuth: false
     }
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/404',
+    meta: {
+      needAuth: false
+    },
+  }, {
+    path: '/404',
+    component: () => import('@/views/sharedViews/404.vue'),
   }
 ]
 
