@@ -119,6 +119,10 @@ const nextStep = () => {
         postDemandStore.showPostDemandDialog = false
         postDemandStore.$reset()
       } else {
+        if (res.msg === '服务器出了点小差') {
+          ElMessage.error('服务器出了点小差，请稍后再试')
+          return
+        }
         ElMessageBox.confirm(
           '为了保证每个同学都能收到 TutorHero 的关注，一天只可以免费发布两个需求噢～额外发布需要 20元/次',
           '发布提醒',

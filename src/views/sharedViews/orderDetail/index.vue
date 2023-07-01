@@ -34,7 +34,7 @@
       <el-main style="height: 100%">
         <el-card
           class="count-down-card"
-          v-if="order.status == '进行中' || order.status === '待修改'"
+          v-if="order.status !== '待评价'"
         >
           <div class="right-main-card-title">离交付时间还有:</div>
           <div class="count-down-item">

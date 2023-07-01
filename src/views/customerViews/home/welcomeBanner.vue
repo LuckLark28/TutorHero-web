@@ -25,7 +25,7 @@ import { nextTick, ref } from 'vue'
 import { responseUnwrapper } from '@/utils'
 import type { Banner } from '@/model'
 import { useLoginStore, usePostDemandStore } from '@/store'
-import { bannerGetBanners, login } from '@/api'
+import { bannerGetBanners } from '@/api'
 
 const loginStore = useLoginStore()
 const userInfo = loginStore.userInfo
@@ -111,23 +111,6 @@ const postDemand = () => {
         padding-left: 4rem;
         margin-bottom: 1rem;
         color: black;
-      }
-    }
-  }
-}
-
-@media screen and (max-width: 768px) {
-  .welcome-box {
-    flex-direction: column;
-    flex-direction: column-reverse;
-    gap: 1rem;
-    .welcome-left {
-      flex: 1 0 10rem;
-    }
-    .welcome-right {
-      flex: 1 0 20rem;
-      .banner {
-        background-position: 90% center !important;
       }
     }
   }
