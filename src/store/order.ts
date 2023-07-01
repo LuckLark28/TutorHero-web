@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import type { Order, OrderActivity, OrderRate } from '@/model'
 import { ActivityType } from '@/constants/activity'
-import { rateGetRateByOrderId, activityGetActivities } from '@/api'
+import { rateGetRateByOrderId, activityGetActivities, activityGetDeliveryAutoConfirmTime } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 export const useOrderStore = defineStore({
@@ -9,7 +9,8 @@ export const useOrderStore = defineStore({
   state: () => ({
     order: <Order>{},
     activities: <OrderActivity[]>[],
-    rateList: <OrderRate[]>[]
+    rateList: <OrderRate[]>[],
+    autoConfirmTime: '0',
   }),
   getters: {
     deliveryList(): OrderActivity[] {
@@ -36,6 +37,14 @@ export const useOrderStore = defineStore({
       const data = responseUnwrapper(res)
       if (data) {
         this.activities = data
+        if (data.length > 0) {
+          activityGetDeliveryAutoConfirmTime(data[0].id).then((res) => {
+            const data = responseUnwrapper(res)
+            if (data) {
+              this.autoConfirmTime = data
+            }
+          })
+        }
       }
     }
   }

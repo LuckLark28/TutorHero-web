@@ -2,7 +2,7 @@ import type { ActivityType } from '@/constants/activity'
 
 export interface OrderActivity {
   id: string
-  timeCreated: number
+  timeCreated: string
   title?: string
   content: string
   type: ActivityType

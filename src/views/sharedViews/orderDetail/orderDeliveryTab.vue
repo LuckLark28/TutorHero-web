@@ -41,32 +41,52 @@
         </el-space>
         <el-empty style="padding: 0" v-else></el-empty>
       </div>
-      <div v-if="index === 0 && orderStore.order.status === '交付待确认'">
+      <div v-if="index === 0 && orderStore.order.status === '交付待确认' && delivery.messageSenderId !== loginStore.userInfo.id">
         <el-divider />
-        <!-- <el-alert type="success" show-icon :closable="false">
+        <el-alert type="success" show-icon :closable="false">
           <template #title>
             <span style="font-size: 1rem">您已成功收到 tutor 的交付!</span>
           </template>
           <template #default>
             <span style="font-size: 1rem">
-              您自交付起有 14 天的时间提出疑问或修改意见。<br />
-              如果没有, 订单将于
-              {{ tsToStr(parseInt(delivery.timeCreated) + 86400 * 14) }}
+              您自交付起有 {{ daysBeforeAutoConfirm }} 天的时间提出疑问或修改意见。<br />
+              如果您没有操作, 订单将于
+              {{ tsToStr(orderStore.autoConfirmTime) }}
               自动完成并关闭。
             </span>
           </template>
-        </el-alert> -->
+        </el-alert>
         <div style="display: flex; justify-content: space-around; margin: 1rem 2rem">
           <div></div>
           <div>
             <el-button type="success" size="large" @click="handleCloseOrder"
               >我很满意, 确定完成!</el-button
             >
-            <el-button
+            <el-popover placement="bottom" :width="200" trigger="click">
+              <template #reference>
+                <el-button size="large">我有问题</el-button>
+              </template>
+              <el-row>
+                <el-button
+                  size="large"
+                  class="popover-item"
+                  >提出修改意见</el-button
+                >
+              </el-row>
+              <el-row>
+                <el-button
+                  size="large"
+                  class="popover-item"
+                  @click="handleExtendConfirmTime(delivery)"
+                  >延长确认时间</el-button
+                >
+              </el-row>
+            </el-popover>
+            <!-- <el-button
               size="large"
-              @click="$router.push(`/chatroom?with=${delivery.messageSenderId}`)"
-              >提出修改</el-button
-            >
+              @click="handleOpenRevisionDialog"
+              >我有问题</el-button
+            > -->
           </div>
         </div>
       </div>
@@ -82,13 +102,17 @@ import {
   getFileType,
   stringEllipsis
 } from '@/utils'
-import { orderCloseOrder } from '@/api'
+import { orderCloseOrder, activityExtendConfirmDelivery } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { useOrderStore, useOrderManageStore } from '@/store'
+import { useOrderStore, useOrderManageStore, useLoginStore } from '@/store'
 import { OrderStatusEnum } from '@/constants'
+import type { OrderActivity } from '@/model'
+import { computed } from 'vue'
+
 
 const orderStore = useOrderStore()
 const orderManageStore = useOrderManageStore()
+const loginStore = useLoginStore()
 
 const handleOpenFile = (url: string) => {
   window.open(url)
@@ -118,6 +142,34 @@ const handleCloseOrder = () => {
     })
     .catch(() => {})
 }
+
+const handleOpenRevisionDialog = () => {
+
+}
+
+const handleExtendConfirmTime = (delivery: OrderActivity) => {
+  if (daysBeforeAutoConfirm.value === 7) {
+    ElMessage.error('您已经延长过 4 天啦，不可以再延长了噢～')
+    return
+  }
+  ElMessageBox.confirm('你可以延长 4 天时间以便更好地确认订单交付情况', '提示', {
+    confirmButtonText: '确定延长',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    activityExtendConfirmDelivery(delivery.id).then(res => {
+      const data = responseUnwrapper(res)
+      if (data === 'OK') {
+        ElMessage.success('成功延长确认时间!')
+        orderStore.autoConfirmTime = parseInt(orderStore.autoConfirmTime) + 86400 * 4 + ''
+      }
+    })
+  })
+}
+
+const daysBeforeAutoConfirm = computed(() => {
+  return (parseInt(orderStore.autoConfirmTime) - parseInt(orderStore.deliveryList[0].timeCreated)) / 86400
+})
 </script>
 
 <style scoped lang="less">
@@ -126,5 +178,9 @@ const handleCloseOrder = () => {
 }
 .deliver-message {
   margin: 2rem 0 0;
+}
+.popover-item {
+  width: 100%;
+  letter-spacing: 2px;
 }
 </style>

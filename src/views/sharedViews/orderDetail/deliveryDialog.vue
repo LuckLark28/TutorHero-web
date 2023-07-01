@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :model-value="true" @close="handleCloseDialog" width="600px">
+    <el-dialog :model-value="true" @close="handleCloseDialog" width="600px" :show-close="false">
       <el-form :model="form" :rules="formRules" label-width="100px" ref="formRef">
         <el-form-item label="交付内容" prop="content">
           <el-input type="textarea" v-model="form.content" show-word-limit maxlength="500" />
@@ -163,5 +163,8 @@ const leagalFileTypes = [
   color: #909399;
   margin-top: 5px;
   line-height: 16px;
+}
+:deep(.el-dialog) {
+  border-radius: 15px;
 }
 </style>
