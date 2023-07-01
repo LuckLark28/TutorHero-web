@@ -37,7 +37,10 @@
             class="qr-code"
           />
           <qrcode-vue v-else-if="paymentMethod === '微信'" :value="payUrl" :size="250" class="qr-code" />
-          <otherPayment v-else />
+          <otherPayment v-else-if="paymentMethod === '其他支付方式'" />
+          <div v-else>
+            <h2>请选择支付方式👆</h2>
+          </div>
         </div>
       </div>
       <div style="display: flex; justify-content: center; margin-top: 2rem;">

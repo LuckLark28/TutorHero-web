@@ -27,7 +27,10 @@
                 v-else-if="paymentMethod === '微信'"
               />
               <walletPay v-else-if="paymentMethod === '钱包余额'" @close-payment-dialog="handleCloseDialog" />
-              <!-- <otherPayment v-else /> -->
+              <otherPayment v-else-if="paymentMethod === '其他支付方式'" />
+              <div v-else>
+                <h1>请选择支付方式👆</h1>
+              </div>
             </div>
           </div>
         </div>
@@ -47,6 +50,7 @@ import {
   usePaymentStore
 } from '@/store'
 import { storeToRefs } from 'pinia'
+import otherPayment from './otherPayment.vue';
 
 const emits = defineEmits(['closePaymentDialog'])
 
