@@ -9,7 +9,10 @@ const httpRequest = new HTTPRequest({})
  * @param orderId 订单 id
  * @returns
  */
-export function alipayTradePagePay(orderId: string, balanceFirst: boolean): Promise<ResponseWrapper<string>> {
+export function alipayTradePagePay(
+  orderId: string,
+  balanceFirst: boolean
+): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
     url: '/payment/alipay/tradePagePay',
     params: {
@@ -19,7 +22,10 @@ export function alipayTradePagePay(orderId: string, balanceFirst: boolean): Prom
   })
 }
 
-export function wxpayGetPayUrl(orderId: String, balanceFirst: boolean): Promise<ResponseWrapper<string>> {
+export function wxpayGetPayUrl(
+  orderId: String,
+  balanceFirst: boolean
+): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
     url: '/payment/wxpay/pay-url',
     params: {
@@ -29,11 +35,17 @@ export function wxpayGetPayUrl(orderId: String, balanceFirst: boolean): Promise<
   })
 }
 
-export function paymentGetBillList(pageNum: number, pageSize: number, pageQueryDTO: PaymentQueryDTO): Promise<ResponseWrapper<PageWrapper<Bill>>> {
+export function paymentGetBillList(
+  pageNum: number,
+  pageSize: number,
+  pageQueryDTO: PaymentQueryDTO
+): Promise<ResponseWrapper<PageWrapper<Bill>>> {
   return httpRequest.get({
     url: '/payment/wallet/bill-list',
     params: {
-      pageNum, pageSize, ...pageQueryDTO
+      pageNum,
+      pageSize,
+      ...pageQueryDTO
     }
   })
 }
@@ -78,7 +90,7 @@ export function paymentAliPayDemandPay(demandId: string): Promise<ResponseWrappe
   return httpRequest.get({
     url: '/payment/alipay/add-demand',
     params: {
-      demandId,
+      demandId
     }
   })
 }

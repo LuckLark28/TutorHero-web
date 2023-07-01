@@ -4,14 +4,13 @@ import { responseUnwrapper } from '@/utils'
 import { demandGetTutorGlobalDemands } from '@/api'
 import type { DemandQueryDTO } from '@/api/order/dto'
 
-
 export const useGlobalDemandStore = defineStore({
   id: 'globalDemand',
   state: () => ({
     tableData: <Demand[]>[],
     total: 0,
     currentPage: 1,
-    pageSize: 15,
+    pageSize: 15
   }),
   getters: {},
   actions: {
@@ -22,6 +21,6 @@ export const useGlobalDemandStore = defineStore({
         this.tableData = data.list
         this.total = parseInt(data.total)
       }
-    },
+    }
   }
 })

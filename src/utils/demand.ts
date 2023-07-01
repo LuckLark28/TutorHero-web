@@ -1,5 +1,5 @@
 export const demandBudgetMap = (budget: string): string => {
-  switch(parseInt(budget)) {
+  switch (parseInt(budget)) {
     case 499:
       return '500元以内'
     case 999:

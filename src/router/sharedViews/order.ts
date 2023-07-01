@@ -19,7 +19,8 @@ const orderRoutes: RouteRecordRaw[] = [
       needAuth: true,
       isTutor: true
     }
-  }, {
+  },
+  {
     path: '/order-detail/:id',
     name: 'order::detail',
     component: () => import('@/views/sharedViews/orderDetail/index.vue'),

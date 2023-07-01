@@ -187,7 +187,11 @@ const rules = ref<FormRules>({
   ],
   // 文书申请相关的字段
   country: [
-    { required: chosenService.value.businessType === '留学申请', message: '请选择申请国家', trigger: 'blur' }
+    {
+      required: chosenService.value.businessType === '留学申请',
+      message: '请选择申请国家',
+      trigger: 'blur'
+    }
   ],
   degree: [
     {

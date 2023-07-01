@@ -1,13 +1,13 @@
 <template>
   <div>
-    <el-table :data="tableData" >
+    <el-table :data="tableData">
       <el-table-column type="index" :index="tableIndexMethod" />
       <el-table-column label="创建时间" width="180px">
         <template #default="scope">
           <span>{{ tsToStr(scope.row.timeCreated) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="报价详情" prop="description" show-overflow-tooltip  width="300px" />
+      <el-table-column label="报价详情" prop="description" show-overflow-tooltip width="300px" />
       <el-table-column label="业务类型" width="120px">
         <template #default="scope">
           <el-tag>{{ scope.row.businessType }}</el-tag>
@@ -25,14 +25,33 @@
       </el-table-column>
       <el-table-column label="报价场景">
         <template #default="scope">
-          <el-tag :type="scope.row.demandId ? 'success' : 'primary'">{{ scope.row.demandId ? '需求报价' : '自定义报价' }}</el-tag>
+          <el-tag :type="scope.row.demandId ? 'success' : 'primary'">{{
+            scope.row.demandId ? '需求报价' : '自定义报价'
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="操作" fixed="right" width="180px">
         <template #default="scope">
-          <el-button v-if="scope.row.demandId" type="success" link @click="newWindowTo(`/demands/${scope.row.demandId}`)">查看需求详情</el-button>
-          <el-button v-if="scope.row.status === '已接受'" type="success" link @click="handleOpenOrder(scope.row)">查看订单</el-button>
-          <el-button type="primary" link @click="newWindowTo(`/chatroom?with=${scope.row.targetUserId}`)">联系ta</el-button>
+          <el-button
+            v-if="scope.row.demandId"
+            type="success"
+            link
+            @click="newWindowTo(`/demands/${scope.row.demandId}`)"
+            >查看需求详情</el-button
+          >
+          <el-button
+            v-if="scope.row.status === '已接受'"
+            type="success"
+            link
+            @click="handleOpenOrder(scope.row)"
+            >查看订单</el-button
+          >
+          <el-button
+            type="primary"
+            link
+            @click="newWindowTo(`/chatroom?with=${scope.row.targetUserId}`)"
+            >联系ta</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
@@ -41,9 +60,9 @@
 
 <script setup lang="ts">
 import { useCustomOfferManageStore } from '@/store'
-import { storeToRefs } from 'pinia';
-import { currencyStrFormat, responseUnwrapper, tsToStr, newWindowTo } from '@/utils';
-import type { CustomOffer } from '@/model';
+import { storeToRefs } from 'pinia'
+import { currencyStrFormat, responseUnwrapper, tsToStr, newWindowTo } from '@/utils'
+import type { CustomOffer } from '@/model'
 import { orderGetOrderByOffer } from '@/api'
 
 const customOfferManageStore = useCustomOfferManageStore()
@@ -54,7 +73,7 @@ const tableIndexMethod = (index: number) => {
 }
 
 const handleOpenOrder = (customOffer: CustomOffer) => {
-  orderGetOrderByOffer(customOffer.id!).then(res => {
+  orderGetOrderByOffer(customOffer.id!).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       window.open(`/order-detail/${data.id}`, '_blank')
@@ -63,6 +82,4 @@ const handleOpenOrder = (customOffer: CustomOffer) => {
 }
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

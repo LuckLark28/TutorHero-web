@@ -23,18 +23,25 @@
           {{ customOffer.extraFields.degree }}
         </span>
       </el-descriptions-item>
-      <el-descriptions-item :span="2" label="辅导课时数量" align="center" v-if="customOffer.extraFields?.lessonCount">
-        <span>
-          {{ customOffer.extraFields.lessonCount }} 个课时
-        </span>
+      <el-descriptions-item
+        :span="2"
+        label="辅导课时数量"
+        align="center"
+        v-if="customOffer.extraFields?.lessonCount"
+      >
+        <span> {{ customOffer.extraFields.lessonCount }} 个课时 </span>
       </el-descriptions-item>
-      <el-descriptions-item label="作业辅导数量" align="center" v-if="customOffer.extraFields?.homeworkCount">
+      <el-descriptions-item
+        label="作业辅导数量"
+        align="center"
+        v-if="customOffer.extraFields?.homeworkCount"
+      >
         <span v-if="customOffer.extraFields?.homeworkCount">
           {{ customOffer.extraFields.homeworkCount }} 次作业
         </span>
       </el-descriptions-item>
       <el-descriptions-item label="服务包括" align="center">
-        <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center">
           <el-tag
             v-for="(tag, index) in renderExtraFields(customOffer.extraFields!, ['country', 'degree', 'lessonCount', 'homeworkCount'])"
             :key="index"
@@ -49,22 +56,18 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from 'vue';
-import type { CustomOffer } from '@/model';
-import { tsToStr, renderPriceExtraFields } from '@/utils';
+import type { PropType } from 'vue'
+import type { CustomOffer } from '@/model'
+import { tsToStr, renderPriceExtraFields } from '@/utils'
 
 const props = defineProps({
   customOffer: {
     type: Object as PropType<CustomOffer>,
-    required: true,
-  },
+    required: true
+  }
 })
 
 const renderExtraFields = renderPriceExtraFields(props.customOffer.businessType)
-
-
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

@@ -9,7 +9,8 @@
           >交付 #{{ orderStore.deliveryList.length - index }}</span
         >
         <span style="font-size: 1rem; color: var(--el-color-info)">
-        {{ tsToStr(delivery.timeCreated) }}</span>
+          {{ tsToStr(delivery.timeCreated) }}</span
+        >
       </div>
       <el-divider />
       <div class="deliver-message">
@@ -38,7 +39,7 @@
             </div>
           </el-card>
         </el-space>
-        <el-empty style="padding: 0;" v-else></el-empty>
+        <el-empty style="padding: 0" v-else></el-empty>
       </div>
       <div v-if="index === 0 && orderStore.order.status === '交付待确认'">
         <el-divider />

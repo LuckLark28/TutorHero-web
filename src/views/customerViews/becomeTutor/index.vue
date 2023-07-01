@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div style="min-width: 1080px;">
+    <div style="min-width: 1080px">
       <el-steps :space="200" :active="activeStep" simple finish-status="success">
         <el-step v-for="item in stepTitles" :key="item" :title="item" />
       </el-steps>

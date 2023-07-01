@@ -5,7 +5,6 @@ import type { WalletAccount, Bill } from '@/model'
 import type { PaymentQueryDTO } from '@/api/payment/dto'
 import currency from 'currency.js'
 
-
 export const useWalletStore = defineStore({
   id: 'wallet',
   state: () => ({
@@ -27,7 +26,7 @@ export const useWalletStore = defineStore({
       const res = await walletGetBalance()
       const data = responseUnwrapper(res)
       if (data) {
-          this.walletAccount = data
+        this.walletAccount = data
       }
       return 'success'
     },
@@ -43,8 +42,8 @@ export const useWalletStore = defineStore({
       const data = responseUnwrapper(res)
 
       if (data) {
-          this.billList = data.list
-          this.total = parseInt(data.total)
+        this.billList = data.list
+        this.total = parseInt(data.total)
       }
     }
   }

@@ -7,9 +7,7 @@
         <offerDetail :custom-offer="customOffer" />
         <div class="total">
           <div class="summarize">
-            <div class="thin dense" style="display: flex; margin-bottom: 0.3rem">
-              订单报价
-            </div>
+            <div class="thin dense" style="display: flex; margin-bottom: 0.3rem">订单报价</div>
             <div class="thin dense" style="margin-bottom: 0.3rem">
               {{ currencyStrFormat(paymentStore.customOffer.price) }}
             </div>
@@ -39,7 +37,14 @@
             <span class="thin dense">{{ selectedCoupon?.coupon?.name ?? '优惠券' }}</span>
             <el-tag v-if="readyToPay && !selectedCoupon.coupon" type="info">暂无优惠券</el-tag>
             <span v-else-if="readyToPay">{{ couponButtonText }}</span>
-            <el-button v-else link size="large" type="primary" :disabled="couponList.length === 0" @click="couponListDialogVisible = true">
+            <el-button
+              v-else
+              link
+              size="large"
+              type="primary"
+              :disabled="couponList.length === 0"
+              @click="couponListDialogVisible = true"
+            >
               {{ couponButtonText }}
             </el-button>
           </div>
@@ -48,12 +53,17 @@
             <span class="total-amount">{{ currencyFormat(paymentStore.customerViewPrice) }}</span>
           </div>
         </div>
-        <div style="display: flex; justify-content: center;" v-if="!readyToPay">
+        <div style="display: flex; justify-content: center" v-if="!readyToPay">
           <el-button type="primary" size="large" @click="handleConfirmOrder">立即支付</el-button>
         </div>
       </div>
     </div>
-    <couponDialog :coupon-list="couponList" v-if="couponListDialogVisible" @close-dialog="couponListDialogVisible = false" :card-click-callback="handleCouponClick" />
+    <couponDialog
+      :coupon-list="couponList"
+      v-if="couponListDialogVisible"
+      @close-dialog="couponListDialogVisible = false"
+      :card-click-callback="handleCouponClick"
+    />
   </div>
 </template>
 
@@ -73,7 +83,6 @@ const paymentStore = usePaymentStore()
 
 const { customOffer, selectedCoupon, readyToPay } = storeToRefs(paymentStore)
 
-
 const handleConfirmOrder = () => {
   paymentStore.createOrder().then(() => {
     emits('orderConfirmed')
@@ -83,7 +92,7 @@ const handleConfirmOrder = () => {
 // 获取优惠券
 const couponList = ref<Coupon[]>([])
 const couponListDialogVisible = ref(false)
-couponGetSelfCoupons('可使用', [0, 1]).then(res => {
+couponGetSelfCoupons('可使用', [0, 1]).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     couponList.value = data
@@ -104,7 +113,6 @@ const couponButtonText = computed(() => {
     return '暂无可用优惠券'
   }
 })
-
 </script>
 
 <style scoped lang="less">
@@ -138,8 +146,9 @@ const couponButtonText = computed(() => {
 }
 
 .summarize {
-  display: flex; justify-content: space-between;
-  margin-top: .3rem;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
   .total-amount {
     font-size: 1.3rem;
   }

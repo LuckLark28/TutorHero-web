@@ -6,7 +6,11 @@
         <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/dashboard')"
           >DashBoard</el-button
         >
-        <el-button text class="subtitle" :underline="false" @click="router.push('/tutor/global-demand')"
+        <el-button
+          text
+          class="subtitle"
+          :underline="false"
+          @click="router.push('/tutor/global-demand')"
           >公域需求池</el-button
         >
 
@@ -79,8 +83,15 @@
               <el-image :src="getOssFile('PC%20-%20Tutor%20%E5%AE%A2%E6%9C%8D.png')" />
             </slot>
           </el-popover>
-          <el-button plain style="margin-left: 0;" class="navi icon-navi" @click="$router.push('/wallet')">
-            <span style="font-size: 18px; font-weight: 400;">{{ currencyStrFormat(walletAccount.balance) }}</span>
+          <el-button
+            plain
+            style="margin-left: 0"
+            class="navi icon-navi"
+            @click="$router.push('/wallet')"
+          >
+            <span style="font-size: 18px; font-weight: 400">{{
+              currencyStrFormat(walletAccount.balance)
+            }}</span>
           </el-button>
           <el-popover trigger="click" placement="bottom" width="16rem">
             <template #reference>
@@ -201,7 +212,6 @@ const handleCommand = (command: string) => {
 const walletStore = useWalletStore()
 walletStore.loadBalance()
 const { walletAccount } = storeToRefs(walletStore)
-
 
 const accountManageArrow = ref(false)
 const learnArrow = ref(false)

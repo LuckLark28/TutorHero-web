@@ -9,7 +9,9 @@
       </el-table-column>
       <el-table-column label="业务类型">
         <template #default="scope">
-          <el-tag :type="businessTagType(scope.row.businessType)">{{ scope.row.businessType }}</el-tag>
+          <el-tag :type="businessTagType(scope.row.businessType)">{{
+            scope.row.businessType
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="专业方向">
@@ -32,10 +34,21 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right">
         <template #default="scope">
-          <el-button link type="success" size="small" @click="newWindowTo(`/demands/${scope.row.id}`)">
+          <el-button
+            link
+            type="success"
+            size="small"
+            @click="newWindowTo(`/demands/${scope.row.id}`)"
+          >
             查看详情
           </el-button>
-          <el-button v-if="scope.row.status === '等待支付'" link type="warning" size="small" @click="handlePayment(scope.row)">
+          <el-button
+            v-if="scope.row.status === '等待支付'"
+            link
+            type="warning"
+            size="small"
+            @click="handlePayment(scope.row)"
+          >
             现在发布
           </el-button>
         </template>
@@ -52,31 +65,40 @@
         :total="total"
       />
     </div>
-    <paymentDialog :demand-id="toPayDemand?.id!" v-if="showPaymentDialog" @close-dialog="handleClosePaymentDialog" />
+    <paymentDialog
+      :demand-id="toPayDemand?.id!"
+      v-if="showPaymentDialog"
+      @close-dialog="handleClosePaymentDialog"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { PropType } from 'vue'
-import { storeToRefs } from 'pinia';
+import { storeToRefs } from 'pinia'
 import type { Store } from 'pinia'
-import { demandBudgetMap, tsToStr, newWindowTo, responseUnwrapper } from '@/utils';
-import type { Demand } from '@/model';
-import paymentDialog from '@/views/customerViews/components/postDemand/paymentDialog.vue';
+import { demandBudgetMap, tsToStr, newWindowTo, responseUnwrapper } from '@/utils'
+import type { Demand } from '@/model'
+import paymentDialog from '@/views/customerViews/components/postDemand/paymentDialog.vue'
 import { demandPublishDemand } from '@/api'
-import { ElMessage, ElMessageBox } from 'element-plus';
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const props = defineProps({
   storeObject: {
-    type: Object as PropType<Store<string, {
-      tableData: Demand[]
-      currentPage: number
-      pageSize: number
-      total: number
-    }>>,
-    required: true,
-  },
+    type: Object as PropType<
+      Store<
+        string,
+        {
+          tableData: Demand[]
+          currentPage: number
+          pageSize: number
+          total: number
+        }
+      >
+    >,
+    required: true
+  }
 })
 
 const { tableData, currentPage, pageSize, total } = storeToRefs(props.storeObject)
@@ -115,24 +137,27 @@ const handlePayment = (demand: Demand) => {
       ElMessage.success('发布成功！')
       location.reload()
     } else if (data === false) {
-      ElMessageBox.confirm('为了保证每个同学都能收到 TutorHero 的关注，一天只可以免费发布两个需求噢～额外发布需要 20元/次', '发布提醒', {
+      ElMessageBox.confirm(
+        '为了保证每个同学都能收到 TutorHero 的关注，一天只可以免费发布两个需求噢～额外发布需要 20元/次',
+        '发布提醒',
+        {
           confirmButtonText: '还要发布',
           cancelButtonText: '明天再来',
           type: 'warning',
           appendTo: '#dialog'
-        }).then(() => {
+        }
+      )
+        .then(() => {
           toPayDemand.value = demand
           showPaymentDialog.value = true
-        }).catch(() => { })
+        })
+        .catch(() => {})
     }
   })
-
 }
 const handleClosePaymentDialog = () => {
   showPaymentDialog.value = false
 }
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

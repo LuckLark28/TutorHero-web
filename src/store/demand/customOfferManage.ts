@@ -9,7 +9,7 @@ export const useCustomOfferManageStore = defineStore({
     tableData: <CustomOffer[]>[],
     total: 0,
     currentPage: 1,
-    pageSize: 15,
+    pageSize: 15
   }),
   getters: {},
   actions: {
@@ -20,6 +20,6 @@ export const useCustomOfferManageStore = defineStore({
         this.tableData = data.list
         this.total = parseInt(data.total)
       }
-    },
+    }
   }
 })

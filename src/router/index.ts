@@ -16,7 +16,7 @@ const routes: RouteRecordRaw[] = [
       title: '首页',
       needAuth: false
     }
-  },
+  }
 ]
 
 const router = createRouter({

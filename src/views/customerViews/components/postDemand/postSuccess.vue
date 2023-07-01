@@ -8,14 +8,16 @@
         <div
           v-for="(service, index) in serviceGoodsList"
           :key="index"
-          :body-style="{ padding: '10px'}"
+          :body-style="{ padding: '10px' }"
         >
-          <serviceGoodView
-            :service-good="service"
-            style="margin: 10px"
-          />
-          <div style="display: flex; justify-content: center;">
-            <el-button size="large" type="primary" @click="inviteNow(service)" :disabled="hasInvitedServiceIds.includes(service.id)">
+          <serviceGoodView :service-good="service" style="margin: 10px" />
+          <div style="display: flex; justify-content: center">
+            <el-button
+              size="large"
+              type="primary"
+              @click="inviteNow(service)"
+              :disabled="hasInvitedServiceIds.includes(service.id)"
+            >
               发送邀请
             </el-button>
           </div>
@@ -23,9 +25,7 @@
       </div>
     </el-scrollbar>
     <div style="display: flex; justify-content: center; margin-top: 20px">
-      <el-button  size="large" @click="emitClose">
-        关闭
-      </el-button>
+      <el-button size="large" @click="emitClose"> 关闭 </el-button>
       <el-button type="success" style="width: 200px" size="large">一键全部邀请</el-button>
     </div>
   </div>

@@ -45,7 +45,7 @@ export function tutorGetTutorEducation(
  */
 export function tutorGetSelfTutorEducation(): Promise<ResponseWrapper<TutorEducation[]>> {
   return httpRequest.get({
-    url: '/user/tutor/self-tutor-education',
+    url: '/user/tutor/self-tutor-education'
   })
 }
 
@@ -124,7 +124,7 @@ export function tutorSaveTutorNameAndAbilities(payload: TutorDTO): Promise<Respo
  */
 export function tutorGetSelfAbilities(): Promise<ResponseWrapper<CourseCategory[]>> {
   return httpRequest.get({
-    url: '/user/tutor/tutor-abilities',
+    url: '/user/tutor/tutor-abilities'
   })
 }
 

@@ -22,9 +22,17 @@
       </el-card>
     </el-scrollbar>
     <el-empty description="您没有符合条件的服务商品" v-else-if="customOfferStore.demand.id">
-      <p style="margin: 0;">
-        需要服务类型为 <el-tag>{{ customOfferStore.demand.businessType }}</el-tag> 且专业方向为 <el-tag>{{ customOfferStore.demand.ability.chineseName }}</el-tag> 的商品</p>
-        <el-button size="large" type="primary" style="margin-top: 1rem;" @click="newWindowTo('/tutor/publish-service')">去发布商品</el-button>
+      <p style="margin: 0">
+        需要服务类型为 <el-tag>{{ customOfferStore.demand.businessType }}</el-tag> 且专业方向为
+        <el-tag>{{ customOfferStore.demand.ability.chineseName }}</el-tag> 的商品
+      </p>
+      <el-button
+        size="large"
+        type="primary"
+        style="margin-top: 1rem"
+        @click="newWindowTo('/tutor/publish-service')"
+        >去发布商品</el-button
+      >
     </el-empty>
   </div>
 </template>

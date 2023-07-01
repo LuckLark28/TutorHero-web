@@ -35,10 +35,11 @@ const sharedRoutes: RouteRecordRaw[] = [
     redirect: '/404',
     meta: {
       needAuth: false
-    },
-  }, {
+    }
+  },
+  {
     path: '/404',
-    component: () => import('@/views/sharedViews/404.vue'),
+    component: () => import('@/views/sharedViews/404.vue')
   }
 ]
 

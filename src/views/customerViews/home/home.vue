@@ -93,7 +93,6 @@ if (router.currentRoute.value.query.inv) {
 
 // const applicationServices = ref<ServiceBasicInfo[]>([])
 
-
 const homeServices = ref<
   {
     title: string

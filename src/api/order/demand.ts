@@ -16,7 +16,11 @@ export function demandPostDemand(demandDTO: DemandDTO): Promise<ResponseWrapper<
   })
 }
 
-export function demandGetDemandPage(pageNum: number, pageSize: number, status: number): Promise<ResponseWrapper<PageWrapper<Demand>>> {
+export function demandGetDemandPage(
+  pageNum: number,
+  pageSize: number,
+  status: number
+): Promise<ResponseWrapper<PageWrapper<Demand>>> {
   return httpRequest.get({
     url: '/order/demand/user-page',
     params: {
@@ -36,7 +40,11 @@ export function demandGetDemand(demandId: string): Promise<ResponseWrapper<Deman
   })
 }
 
-export function demandGetTutorGlobalDemands(pageNum: number, pageSize: number, query: DemandQueryDTO): Promise<ResponseWrapper<PageWrapper<Demand>>> {
+export function demandGetTutorGlobalDemands(
+  pageNum: number,
+  pageSize: number,
+  query: DemandQueryDTO
+): Promise<ResponseWrapper<PageWrapper<Demand>>> {
   return httpRequest.get({
     url: '/order/demand/tutor-page',
     params: {

@@ -1,12 +1,12 @@
-import type {
-  ResponseWrapper,
-  Coupon,
-} from '@/model'
+import type { ResponseWrapper, Coupon } from '@/model'
 import { HTTPRequest } from '../request'
 
 const httpRequest = new HTTPRequest({})
 
-export function couponGetSelfCoupons(status: string, couponType?: number[]): Promise<ResponseWrapper<Coupon[]>> {
+export function couponGetSelfCoupons(
+  status: string,
+  couponType?: number[]
+): Promise<ResponseWrapper<Coupon[]>> {
   return httpRequest.get({
     url: '/payment/coupon/self',
     params: {

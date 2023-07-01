@@ -32,7 +32,9 @@ export function getCustomOffer(customOfferId: string): Promise<ResponseWrapper<C
   })
 }
 
-export function customOfferGetByDemandId(demandId: string): Promise<ResponseWrapper<CustomOffer[]>> {
+export function customOfferGetByDemandId(
+  demandId: string
+): Promise<ResponseWrapper<CustomOffer[]>> {
   return httpRequest.get({
     url: `/order/custom-offer/by-demand`,
     params: {
@@ -41,7 +43,9 @@ export function customOfferGetByDemandId(demandId: string): Promise<ResponseWrap
   })
 }
 
-export function customOffergetAccpetedByDemandId(demandId: string): Promise<ResponseWrapper<CustomOffer>> {
+export function customOffergetAccpetedByDemandId(
+  demandId: string
+): Promise<ResponseWrapper<CustomOffer>> {
   return httpRequest.get({
     url: `/order/custom-offer/accepted-by-demand`,
     params: {
@@ -50,7 +54,9 @@ export function customOffergetAccpetedByDemandId(demandId: string): Promise<Resp
   })
 }
 
-export function customOfferGetSelfByDemand(demandId: string): Promise<ResponseWrapper<CustomOffer>> {
+export function customOfferGetSelfByDemand(
+  demandId: string
+): Promise<ResponseWrapper<CustomOffer>> {
   return httpRequest.get({
     url: `/order/custom-offer/self-by-demand`,
     params: {
@@ -59,7 +65,11 @@ export function customOfferGetSelfByDemand(demandId: string): Promise<ResponseWr
   })
 }
 
-export function customOfferGetSelf(pageNum: number, pageSize: number, status: number): Promise<ResponseWrapper<PageWrapper<CustomOffer>>> {
+export function customOfferGetSelf(
+  pageNum: number,
+  pageSize: number,
+  status: number
+): Promise<ResponseWrapper<PageWrapper<CustomOffer>>> {
   return httpRequest.get({
     url: 'order/custom-offer/self',
     params: {

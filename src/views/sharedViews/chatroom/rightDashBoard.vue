@@ -16,9 +16,16 @@
             <template #label>
               <span> 最高学历 </span>
             </template>
-            <el-tooltip :content="`${highestEducation?.degree}-${highestEducation?.universityBasicInfo.chineseName}`">
+            <el-tooltip
+              :content="`${highestEducation?.degree}-${highestEducation?.universityBasicInfo.chineseName}`"
+            >
               <el-tag>
-                {{ stringEllipsis(`${highestEducation?.degree}-${highestEducation?.universityBasicInfo.chineseName}`, 10) }}
+                {{
+                  stringEllipsis(
+                    `${highestEducation?.degree}-${highestEducation?.universityBasicInfo.chineseName}`,
+                    10
+                  )
+                }}
               </el-tag>
             </el-tooltip>
           </el-form-item>

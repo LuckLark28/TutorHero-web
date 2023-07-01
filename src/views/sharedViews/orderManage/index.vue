@@ -35,9 +35,17 @@
       </el-row>
     </el-form>
     <el-divider />
-    <div style="display: flex; justify-content: right; margin-bottom: 10px;">
-      <el-link v-if="!isTutorView && loginStore.userInfo.isTutor" link type="primary" href="/tutor/orders">作为卖家成交的订单?</el-link>
-      <el-link v-else-if="isTutorView" link type="primary" href="/orders">作为买家成交的订单?</el-link>
+    <div style="display: flex; justify-content: right; margin-bottom: 10px">
+      <el-link
+        v-if="!isTutorView && loginStore.userInfo.isTutor"
+        link
+        type="primary"
+        href="/tutor/orders"
+        >作为卖家成交的订单?</el-link
+      >
+      <el-link v-else-if="isTutorView" link type="primary" href="/orders"
+        >作为买家成交的订单?</el-link
+      >
     </div>
     <el-tabs v-model="searchForm.status" @tab-click="handleTabsChange" type="border-card">
       <el-tab-pane v-for="tab in orderStatusOptions" :key="tab.value" :name="tab.value">
@@ -146,12 +154,18 @@ const handleFilter = () => {
 }
 
 const renderTable = (query: OrderQueryDTO) => {
-  orderManageStore.loadTableData({
-    pageNum: currentPage.value,
-    pageSize: pageSize.value,
-  }, query, isTutorView).then(() => {
-    loadingTable.value = false
-  })
+  orderManageStore
+    .loadTableData(
+      {
+        pageNum: currentPage.value,
+        pageSize: pageSize.value
+      },
+      query,
+      isTutorView
+    )
+    .then(() => {
+      loadingTable.value = false
+    })
 }
 
 orderManageStore.loadOrderCount(isTutorView).then(() => {

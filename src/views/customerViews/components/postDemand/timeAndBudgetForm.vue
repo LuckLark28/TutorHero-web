@@ -53,7 +53,12 @@
         ]"
       >
         <el-select size="large" placeholder="请选择预算" v-model="demandForm.budget">
-          <el-option v-for="option in budgetOptions" :key="option.value" :label="option.label" :value="option.value" />
+          <el-option
+            v-for="option in budgetOptions"
+            :key="option.value"
+            :label="option.label"
+            :value="option.value"
+          />
         </el-select>
       </el-form-item>
       <div style="display: flex; justify-content: space-between">
@@ -63,7 +68,11 @@
         </el-button>
       </div>
     </el-form>
-    <paymentDialog :demand-id="demandId" v-if="showPaymentDialog" @close-dialog="handleClosePaymentDialog" />
+    <paymentDialog
+      :demand-id="demandId"
+      v-if="showPaymentDialog"
+      @close-dialog="handleClosePaymentDialog"
+    />
   </div>
 </template>
 
@@ -104,25 +113,31 @@ const nextStep = () => {
       ElMessage.warning('请按要求填写需求噢～')
       return
     }
-    postDemandStore.submit().then(res => {
+    postDemandStore.submit().then((res) => {
       if (res.success) {
         ElMessage.success('发布成功！')
         postDemandStore.showPostDemandDialog = false
         postDemandStore.$reset()
       } else {
-        ElMessageBox.confirm('为了保证每个同学都能收到 TutorHero 的关注，一天只可以免费发布两个需求噢～额外发布需要 20元/次', '发布提醒', {
-          confirmButtonText: '还要发布',
-          cancelButtonText: '明天再来',
-          type: 'warning',
-          appendTo: '#dialog'
-        }).then(() => {
-          demandId.value = res.msg
-          showPaymentDialog.value = true
-        }).catch(() => {
-          ElMessage.warning('该需求可以在「我的需求」-「待支付」中找到噢～')
-          postDemandStore.showPostDemandDialog = false
-          postDemandStore.$reset()
-        })
+        ElMessageBox.confirm(
+          '为了保证每个同学都能收到 TutorHero 的关注，一天只可以免费发布两个需求噢～额外发布需要 20元/次',
+          '发布提醒',
+          {
+            confirmButtonText: '还要发布',
+            cancelButtonText: '明天再来',
+            type: 'warning',
+            appendTo: '#dialog'
+          }
+        )
+          .then(() => {
+            demandId.value = res.msg
+            showPaymentDialog.value = true
+          })
+          .catch(() => {
+            ElMessage.warning('该需求可以在「我的需求」-「待支付」中找到噢～')
+            postDemandStore.showPostDemandDialog = false
+            postDemandStore.$reset()
+          })
       }
     })
   })

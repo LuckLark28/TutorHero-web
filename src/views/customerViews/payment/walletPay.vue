@@ -25,7 +25,7 @@ const payByWallet = () => {
     ElMessage.warning('余额不足, 请使用其他支付方式')
     return
   }
-  walletBalancePay(paymentStore.orderInfo.id).then(res => {
+  walletBalancePay(paymentStore.orderInfo.id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       ElMessage.success('支付成功')
@@ -34,7 +34,6 @@ const payByWallet = () => {
     }
   })
 }
-
 </script>
 
 <style scoped lang="less"></style>

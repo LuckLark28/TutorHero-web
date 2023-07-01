@@ -8,10 +8,7 @@
       :class="{ selected: _isSelected(conversation) }"
     >
       <div style="width: 50px">
-        <el-badge
-          is-dot
-          :type="userIdIsOnlineMap.get(conversation.targetId) ? 'primary' : 'info'"
-        >
+        <el-badge is-dot :type="userIdIsOnlineMap.get(conversation.targetId) ? 'primary' : 'info'">
           <el-avatar :size="45" :src="userIdUserMap.get(conversation.targetId)?.avatar"></el-avatar>
         </el-badge>
       </div>
@@ -27,7 +24,7 @@
           </div>
         </div>
         <div class="conversation-content">
-          <div style="width: calc(100% - 20px);">
+          <div style="width: calc(100% - 20px)">
             <span v-if="conversation.latestMessage?.messageType === 't:ChatMessage'">{{
               stringEllipsis(conversation.latestMessage?.content.text, 20)
             }}</span>
@@ -35,8 +32,12 @@
               >[定制化报价单]</span
             >
           </div>
-          <div style="width: 20px;">
-            <el-badge style="margin-top: 10px;" :value="conversation.unreadMentionedCount" :hidden="conversation.unreadMentionedCount === 0" />
+          <div style="width: 20px">
+            <el-badge
+              style="margin-top: 10px"
+              :value="conversation.unreadMentionedCount"
+              :hidden="conversation.unreadMentionedCount === 0"
+            />
           </div>
         </div>
       </div>

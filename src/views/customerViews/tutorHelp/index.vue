@@ -5,7 +5,12 @@
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
         <div class="banner-subtitle">{{ subTitle }}</div>
-        <el-button class="banner-btn" type="primary" @click="postDemandStore.showPostDemandDialog = true">发布学业需求</el-button>
+        <el-button
+          class="banner-btn"
+          type="primary"
+          @click="postDemandStore.showPostDemandDialog = true"
+          >发布学业需求</el-button
+        >
       </div>
       <!-- <h1>您需要什么帮忙？</h1> -->
       <!-- <div style="display: flex; justify-content: space-between">
@@ -193,7 +198,7 @@ const searchForm = ref({
   deliveryTime: 0
 })
 
-Object.keys(searchForm.value).forEach(e => {
+Object.keys(searchForm.value).forEach((e) => {
   if (pathParams.query[e]) {
     searchForm.value[e].push(pathParams.query[e])
   }
@@ -377,16 +382,7 @@ universityGetAllCourseCategories().then((res) => {
   }
 })
 
-const countryList = [
-  '英国',
-  '美国',
-  '澳大利亚',
-  '加拿大',
-  '新西兰',
-  '香港',
-  '新加坡',
-  '马来西亚'
-]
+const countryList = ['英国', '美国', '澳大利亚', '加拿大', '新西兰', '香港', '新加坡', '马来西亚']
 const countryTimezoneList = [
   '中国/中国香港/新加坡',
   '英国',

@@ -7,7 +7,12 @@
       <div>
         <el-space class="navi-group" :size="40">
           <el-button link class="navi" @click="routerTo('/home')">首页</el-button>
-          <el-button link class="navi" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/J0YpwcWKWiO1dOkgcKXcPN3MnXd')">留学资料库</el-button>
+          <el-button
+            link
+            class="navi"
+            @click="newWindowTo('https://tutorhero.feishu.cn/wiki/J0YpwcWKWiO1dOkgcKXcPN3MnXd')"
+            >留学资料库</el-button
+          >
           <el-button link class="navi" @click="routerTo('/become-tutor')">成为 tutor</el-button>
           <el-button link class="navi" @click="routerTo('/about-us')">关于我们</el-button>
           <el-button class="login-button" type="primary" @click="toggleLoginDialog">

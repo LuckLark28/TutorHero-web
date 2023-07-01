@@ -50,12 +50,22 @@
         </el-form-item>
         <el-divider style="margin: 1rem 0" />
         <el-form-item label="冷静期收益">
-          <el-button type="primary" link style="font-size: 1rem; font-style: 800" @click="$router.push('/wallet')">
+          <el-button
+            type="primary"
+            link
+            style="font-size: 1rem; font-style: 800"
+            @click="$router.push('/wallet')"
+          >
             {{ currencyStrFormat(walletStore.walletAccount.coolingOff) }}
           </el-button>
         </el-form-item>
         <el-form-item label="进行中订单">
-          <el-button type="primary" link style="font-size: 1rem; font-style: 800" @click="$router.push('/wallet')">
+          <el-button
+            type="primary"
+            link
+            style="font-size: 1rem; font-style: 800"
+            @click="$router.push('/wallet')"
+          >
             {{ currencyFormat(walletStore.progressOrderPossibleIncome) }}
           </el-button>
         </el-form-item>

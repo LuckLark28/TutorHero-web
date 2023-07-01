@@ -62,7 +62,7 @@ userGetInviteCode().then((res) => {
 })
 
 const inviteCount = ref(0)
-userGetInviteCount().then(res => {
+userGetInviteCount().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     inviteCount.value = data

@@ -138,9 +138,11 @@ const nickNameValidator = (_: any, value: string, callback) => {
     callback(new Error('请输入昵称'))
   }
   if (!/^[a-zA-Z\u4e00-\u9fa5][a-zA-Z0-9\u4e00-\u9fa5_-]{2,19}$/.test(value)) {
-    callback(new Error(
-      '昵称只能由字母、汉字和数字组成，且字母或汉字开头，只允许有 - 和 _，长度为 3-20 个字符'
-    ))
+    callback(
+      new Error(
+        '昵称只能由字母、汉字和数字组成，且字母或汉字开头，只允许有 - 和 _，长度为 3-20 个字符'
+      )
+    )
   } else if (getGBStringLen(value) > 20) {
     callback(new Error('昵称长度不能超过20个字符, 中文算2个字符哦～'))
   }
@@ -148,7 +150,7 @@ const nickNameValidator = (_: any, value: string, callback) => {
 }
 
 const formRules = reactive<FormRules>({
-  nickname: [{ validator: nickNameValidator, trigger: 'blur'}],
+  nickname: [{ validator: nickNameValidator, trigger: 'blur' }],
   avatar: [{ required: true, message: '请上传头像', trigger: 'blur' }],
   biography: [
     { min: 100, message: '介绍最少要 100 个字噢，越详细越好～', trigger: 'blur' },

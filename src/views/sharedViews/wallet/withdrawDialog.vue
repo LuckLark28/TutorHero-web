@@ -13,15 +13,21 @@
         <el-button link type="primary">全部提现</el-button>
       </h2>
       <el-form :model="withdrawForm" size="large">
-        <el-form-item label="提现金额" label-width="160px" prop="amount" :rules="amountRules" required>
-          <el-input style="width: 200px;" v-model="withdrawForm.amount">
+        <el-form-item
+          label="提现金额"
+          label-width="160px"
+          prop="amount"
+          :rules="amountRules"
+          required
+        >
+          <el-input style="width: 200px" v-model="withdrawForm.amount">
             <template #prefix>
               <span>¥ </span>
             </template>
           </el-input>
         </el-form-item>
       </el-form>
-      <div style="display: flex; justify-content: center; margin-top: 2rem;">
+      <div style="display: flex; justify-content: center; margin-top: 2rem">
         <el-button @click="handleCloseDialog" size="large">取消提现</el-button>
         <el-button type="primary" @click="handleWithdraw" size="large">确定提现</el-button>
       </div>
@@ -30,12 +36,12 @@
 </template>
 
 <script setup lang="ts">
-import { ElMessage } from 'element-plus';
-import { ref } from 'vue';
-import { currencyFormat, moneyValidator, responseUnwrapper } from '@/utils';
+import { ElMessage } from 'element-plus'
+import { ref } from 'vue'
+import { currencyFormat, moneyValidator, responseUnwrapper } from '@/utils'
 import { walletWithdraw } from '@/api'
-import { useWalletStore } from '@/store';
-import { storeToRefs } from 'pinia';
+import { useWalletStore } from '@/store'
+import { storeToRefs } from 'pinia'
 
 const emits = defineEmits(['closeDialog'])
 
@@ -47,7 +53,7 @@ const handleCloseDialog = () => {
 }
 
 const withdrawForm = ref({
-  amount: '',
+  amount: ''
 })
 const amountRules = [{ validator: moneyValidator(100, 10000), trigger: 'blur' }]
 
@@ -65,17 +71,16 @@ const handleWithdraw = () => {
     return
   }
   // 新建 top up payment
-  walletWithdraw(withdrawForm.value.amount).then(res => {
+  walletWithdraw(withdrawForm.value.amount).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       ElMessage({
         message: '提现成功! 提款金额将于 24 小时内到账!',
-        type: 'success',
+        type: 'success'
       })
     }
   })
 }
-
 </script>
 
 <style scoped lang="less">

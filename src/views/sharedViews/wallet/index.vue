@@ -2,7 +2,7 @@
   <div>
     <div class="block-in-main">
       <h1>我的钱包</h1>
-      <div style="display: flex;">
+      <div style="display: flex">
         <div>
           <h2>当前资产</h2>
           <el-card class="preview-card">
@@ -19,7 +19,9 @@
             </h3>
             <h1 class="preview-amount">{{ currencyStrFormat(walletAccount.balance) }}</h1>
             <el-button size="large" type="success" @click="handleWalletTopUp">钱包充值</el-button>
-            <el-button size="large" type="primary" @click="handleWalletWithdraw">余额提现</el-button>
+            <el-button size="large" type="primary" @click="handleWalletWithdraw"
+              >余额提现</el-button
+            >
           </el-card>
         </div>
         <div v-if="loginStore.userInfo.isTutor">
@@ -60,9 +62,9 @@
               <el-button link type="primary" @click="handleGetCoupon">优惠券兑换</el-button>
             </h3>
             <el-button link type="primary" @click="showCouponList">
-              <h1 class="preview-amount">{{ couponList.length }} </h1>
+              <h1 class="preview-amount">{{ couponList.length }}</h1>
             </el-button>
-            <span style="margin-left: .5rem">张</span>
+            <span style="margin-left: 0.5rem">张</span>
           </el-card>
         </div>
       </div>
@@ -80,7 +82,13 @@
           size="large"
           :shortcuts="datePickershortcuts"
         />
-        <el-table show-summary :data="billList" v-loading="billListLoading" :summary-method="billListSummary" style="height: 600px;">
+        <el-table
+          show-summary
+          :data="billList"
+          v-loading="billListLoading"
+          :summary-method="billListSummary"
+          style="height: 600px"
+        >
           <el-table-column type="index"></el-table-column>
           <el-table-column label="日期">
             <template #default="scope">
@@ -100,7 +108,9 @@
           </el-table-column>
           <el-table-column label="金额">
             <template #default="scope">
-              <span v-if="scope.row.totalAmount > 0" class="income">{{ currencyStrFormat(scope.row.totalAmount) }}</span>
+              <span v-if="scope.row.totalAmount > 0" class="income">{{
+                currencyStrFormat(scope.row.totalAmount)
+              }}</span>
               <span v-else class="outcome">{{ currencyStrFormat(scope.row.totalAmount) }}</span>
             </template>
           </el-table-column>
@@ -108,14 +118,18 @@
       </div>
     </div>
     <globalFooter />
-    <couponDialog v-if="couponListDialogVisible" :coupon-list="couponList" @close-dialog="couponListDialogVisible=false" />
+    <couponDialog
+      v-if="couponListDialogVisible"
+      :coupon-list="couponList"
+      @close-dialog="couponListDialogVisible = false"
+    />
     <topUpDialog v-if="popUpDialogVisible" @close-dialog="popUpDialogVisible = false" />
     <withdrawDialog v-if="withdrawDialogVisible" @close-dialog="withdrawDialogVisible = false" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { ref, watch } from 'vue'
 import { useWalletStore, useLoginStore } from '@/store'
 import { currencyFormat, currencyStrFormat, responseUnwrapper, tsToStr } from '@/utils'
 import { storeToRefs } from 'pinia'
@@ -123,11 +137,11 @@ import moment from 'moment'
 import { couponGetSelfCoupons, couponExchangeCouponByCode } from '@/api'
 import type { Bill, Coupon } from '@/model'
 import couponDialog from './couponDialog.vue'
-import topUpDialog from './topUpDialog.vue';
-import withdrawDialog from './withdrawDialog.vue';
-import { ElMessageBox, ElMessage, type TableColumnCtx } from 'element-plus';
-import currency from 'currency.js';
-import globalFooter from '@/views/customerViews/components/globalFooter.vue';
+import topUpDialog from './topUpDialog.vue'
+import withdrawDialog from './withdrawDialog.vue'
+import { ElMessageBox, ElMessage, type TableColumnCtx } from 'element-plus'
+import currency from 'currency.js'
+import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 
 const walletStore = useWalletStore()
 const { walletAccount, billList, progressOrderPossibleIncome } = storeToRefs(walletStore)
@@ -140,7 +154,7 @@ if (loginStore.userInfo.isTutor) {
 }
 
 const billSearchOption = ref({
-  timeCreated: undefined,
+  timeCreated: undefined
 })
 
 const popUpDialogVisible = ref(false)
@@ -156,7 +170,7 @@ const handleWalletWithdraw = () => {
 // 获取优惠券
 const couponList = ref<Coupon[]>([])
 const loadCouponList = () => {
-  couponGetSelfCoupons('可使用').then(res => {
+  couponGetSelfCoupons('可使用').then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       couponList.value = data
@@ -179,7 +193,7 @@ watch(billSearchOption.value, () => {
   if (billSearchOption.value.timeCreated) {
     walletStore.searchOptions = {
       timeCreatedFrom: billSearchOption.value.timeCreated[0],
-      timeCreatedTo: billSearchOption.value.timeCreated[1],
+      timeCreatedTo: billSearchOption.value.timeCreated[1]
     }
   } else {
     walletStore.searchOptions = {}
@@ -195,7 +209,7 @@ const loadBillList = () => {
   })
 }
 
-const billListSummary = (param: {columns: TableColumnCtx<Bill>[], data: Bill[]}) => {
+const billListSummary = (param: { columns: TableColumnCtx<Bill>[]; data: Bill[] }) => {
   const { columns, data } = param
   const sums: string[] = []
   columns.forEach((column, index) => {
@@ -221,9 +235,9 @@ const handleGetCoupon = () => {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     inputPattern: /\S/,
-    inputErrorMessage: '优惠码不能为空',
+    inputErrorMessage: '优惠码不能为空'
   }).then(({ value }) => {
-    couponExchangeCouponByCode(value).then(res => {
+    couponExchangeCouponByCode(value).then((res) => {
       const data = responseUnwrapper(res)
       if (data) {
         ElMessage.success('兑换成功！')
@@ -241,18 +255,38 @@ const datePickershortcuts = [
     value: () => {
       return [moment().startOf('month').valueOf(), Date.now()]
     }
-  }, {
+  },
+  {
     text: '前一月',
     value: () => {
       const curremtMonth = moment().month()
-      return [moment().month(curremtMonth - 1).startOf('month').valueOf(), moment().month(curremtMonth - 1).endOf('month').valueOf()]
+      return [
+        moment()
+          .month(curremtMonth - 1)
+          .startOf('month')
+          .valueOf(),
+        moment()
+          .month(curremtMonth - 1)
+          .endOf('month')
+          .valueOf()
+      ]
     }
-  }, {
+  },
+  {
     text: '前三月',
     value: () => {
       const curremtMonth = moment().month()
 
-      return [moment().month(curremtMonth - 3).startOf('month').valueOf(), moment().month(curremtMonth - 1).endOf('month').valueOf()]
+      return [
+        moment()
+          .month(curremtMonth - 3)
+          .startOf('month')
+          .valueOf(),
+        moment()
+          .month(curremtMonth - 1)
+          .endOf('month')
+          .valueOf()
+      ]
     }
   }
 ]
@@ -263,14 +297,14 @@ const datePickershortcuts = [
   width: 400px;
   margin-right: 2rem;
   .preview-amount {
-    font-size: 3rem
+    font-size: 3rem;
   }
 }
 
 .income {
-  color: #67C23A;
+  color: #67c23a;
 }
 .outcome {
-  color: #F56C6C;
+  color: #f56c6c;
 }
 </style>

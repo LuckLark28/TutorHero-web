@@ -58,8 +58,11 @@ export const useCustomOfferStore = defineStore({
       const data = responseUnwrapper(res)
       if (data) {
         if (this.demand.id) {
-          this.serviceOptions = data.filter(e => {
-            return e.businessType === this.demand.businessType && e.courseCategoryId === this.demand.ability.id
+          this.serviceOptions = data.filter((e) => {
+            return (
+              e.businessType === this.demand.businessType &&
+              e.courseCategoryId === this.demand.ability.id
+            )
           })
         } else {
           this.serviceOptions = data
@@ -82,58 +85,74 @@ export const useCustomOfferStore = defineStore({
         payload.id = this.form.id
       }
       if (this.chosenService.businessType === '留学申请') {
-        payload.extraFields = [{
+        payload.extraFields = [
+          {
             fieldKey: 'personalStatementCount',
             fieldValue: this.form.personalStatementCount + ''
-          }, {
+          },
+          {
             fieldKey: 'resumeCount',
             fieldValue: this.form.resumeCount + ''
-          }, {
+          },
+          {
             fieldKey: 'recommendLetterCount',
             fieldValue: this.form.recommendLetterCount + ''
-          }, {
+          },
+          {
             fieldKey: 'researchProposalCount',
             fieldValue: this.form.researchProposalCount + ''
-          }, {
+          },
+          {
             fieldKey: 'includingDraft',
             fieldValue: this.form.includingDraft + ''
-          }, {
+          },
+          {
             fieldKey: 'revisionTimes',
             fieldValue: this.form.revisionTimes + ''
-          }, {
+          },
+          {
             fieldKey: 'country',
             fieldValue: this.form.country!.join(',')
-          }, {
+          },
+          {
             fieldKey: 'degree',
             fieldValue: this.form.degree! as string
           }
         ]
       } else if (this.chosenService.businessType === '课程辅导') {
-        payload.extraFields = [{
+        payload.extraFields = [
+          {
             fieldKey: 'lessonCount',
             fieldValue: this.form.lessonCount + ''
-          }, {
+          },
+          {
             fieldKey: 'includingPlayback',
             fieldValue: this.form.includingPlayback + ''
-          }, {
+          },
+          {
             fieldKey: 'isFreeAnswer',
             fieldValue: this.form.isFreeAnswer + ''
-          }, {
+          },
+          {
             fieldKey: 'isCustomize',
             fieldValue: this.form.isCustomize + ''
-          }, {
+          },
+          {
             fieldKey: 'isExplainQuestion',
             fieldValue: this.form.isExplainQuestion + ''
           }
         ]
       } else if (this.chosenService.businessType === '作业辅导') {
-        payload.extraFields = [{
+        payload.extraFields = [
+          {
             fieldKey: 'homeworkCount',
             fieldValue: this.form.homeworkCount + ''
-          }, {
+          },
+          {
             fieldKey: 'includingOriginal',
             fieldValue: this.form.includingOriginal + ''
-          }, {
+          },
+          {
             fieldKey: 'includingTutorial',
             fieldValue: this.form.includingTutorial + ''
           }

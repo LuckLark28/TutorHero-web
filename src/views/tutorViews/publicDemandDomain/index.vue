@@ -1,53 +1,78 @@
 <template>
   <div class="block-in-main">
-    <h2>公域订单池 <el-button link type="primary" @click="$router.push('/tutor/offer-manage')">查看历史报价情况</el-button></h2>
+    <h2>
+      公域订单池
+      <el-button link type="primary" @click="$router.push('/tutor/offer-manage')"
+        >查看历史报价情况</el-button
+      >
+    </h2>
     <el-form :model="searchForm" label-width="100px">
       <el-row>
         <el-col v-bind="layoutDisplay">
           <el-form-item label="业务类型">
             <el-select v-model="searchForm.businessType">
-              <el-option v-for="(item, index) in BUSINESS_TYPE" :key="index" :label="item" :value="item" />
+              <el-option
+                v-for="(item, index) in BUSINESS_TYPE"
+                :key="index"
+                :label="item"
+                :value="item"
+              />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col v-bind="layoutDisplay">
           <el-form-item label="专业类别">
             <el-select v-model="searchForm.courseCategoryId">
-              <el-option v-for="option in courseCategoryOptions" :key="option.id" :label="option.chineseName" :value="option.id" />
+              <el-option
+                v-for="option in courseCategoryOptions"
+                :key="option.id"
+                :label="option.chineseName"
+                :value="option.id"
+              />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col v-bind="layoutDisplay">
           <el-form-item label="期望交付时间">
             <el-select v-model="searchForm.expectedDeliveryTime">
-              <el-option v-for="(item, index) in expectedDeliveryTimeOptions" :key="index" :label="item.label" :value="item.value" />
+              <el-option
+                v-for="(item, index) in expectedDeliveryTimeOptions"
+                :key="index"
+                :label="item.label"
+                :value="item.value"
+              />
             </el-select>
           </el-form-item>
         </el-col>
         <el-col v-bind="layoutDisplay">
           <el-form-item label="预算">
             <el-select v-model="searchForm.budget">
-              <el-option v-for="(item, index) in budgetOptions" :key="index" :label="item.label" :value="item.value" />
+              <el-option
+                v-for="(item, index) in budgetOptions"
+                :key="index"
+                :label="item.label"
+                :value="item.value"
+              />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
-    <el-divider style="margin: 10px 0;" />
+    <el-divider style="margin: 10px 0" />
     <demandTableVue :store-object="globalDemandStore" v-loading="loadingTable" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
-import demandTableVue from '@/views/sharedViews/demand/demandTable.vue';
+import { ref, watch } from 'vue'
+import demandTableVue from '@/views/sharedViews/demand/demandTable.vue'
 import { useGlobalDemandStore } from '@/store'
-import { storeToRefs } from 'pinia';
+import { storeToRefs } from 'pinia'
 import { BUSINESS_TYPE } from '@/constants'
 import { tutorGetSelfAbilities } from '@/api'
 import type { CourseCategory } from '@/model'
 import { responseUnwrapper } from '@/utils'
-import type { DemandQueryDTO } from '@/api/order/dto';
+import type { DemandQueryDTO } from '@/api/order/dto'
 
 const globalDemandStore = useGlobalDemandStore()
 const { currentPage, pageSize } = storeToRefs(globalDemandStore)
@@ -84,7 +109,9 @@ const loadData = () => {
     payload.businessType = searchForm.value.businessType
   }
   if (searchForm.value.courseCategoryId === '-1') {
-    payload.courseCategoryId = courseCategoryOptions.value.filter(e => e.id !== '-1').map(e => e.id)
+    payload.courseCategoryId = courseCategoryOptions.value
+      .filter((e) => e.id !== '-1')
+      .map((e) => e.id)
   } else {
     payload.courseCategoryId = [searchForm.value.courseCategoryId]
   }
@@ -104,71 +131,84 @@ const loadData = () => {
 }
 
 // 专业能力多选框
-const courseCategoryOptions = ref<CourseCategory[]>([{
-  id: '-1',
-  chineseName: '全部',
-  englishName: 'all',
-  description: '',
-  level: 0,
-  parentId: '-1',
-  children: [],
-}])
-tutorGetSelfAbilities().then(res => {
+const courseCategoryOptions = ref<CourseCategory[]>([
+  {
+    id: '-1',
+    chineseName: '全部',
+    englishName: 'all',
+    description: '',
+    level: 0,
+    parentId: '-1',
+    children: []
+  }
+])
+tutorGetSelfAbilities().then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
-    data.forEach(e => {
+    data.forEach((e) => {
       courseCategoryOptions.value.push(e)
     })
     loadData()
   }
 })
 
-const expectedDeliveryTimeOptions = [{
-  label: '1天内',
-  value: 1,
-}, {
-  label: '3天内',
-  value: 3
-}, {
-  label: '7天内',
-  value: 7,
-}, {
-  label: '15天内',
-  value: 15
-}, {
-  label: '30天内',
-  value: 30,
-}, {
-  label: '30天以上',
-  value: 31
-}]
+const expectedDeliveryTimeOptions = [
+  {
+    label: '1天内',
+    value: 1
+  },
+  {
+    label: '3天内',
+    value: 3
+  },
+  {
+    label: '7天内',
+    value: 7
+  },
+  {
+    label: '15天内',
+    value: 15
+  },
+  {
+    label: '30天内',
+    value: 30
+  },
+  {
+    label: '30天以上',
+    value: 31
+  }
+]
 
-const budgetOptions = [{
-  label: '500元以内',
-  value: [0, 500],
-}, {
-  label: '500 - 1000元',
-  value: [500, 1000],
-}, {
-  label: '1000 - 2000元',
-  value: [1000, 2000]
-}, {
-  label: '2000 - 5000元',
-  value: [2000, 5000],
-}, {
-  label: '5000元以上',
-  value: [5000]
-}]
+const budgetOptions = [
+  {
+    label: '500元以内',
+    value: [0, 500]
+  },
+  {
+    label: '500 - 1000元',
+    value: [500, 1000]
+  },
+  {
+    label: '1000 - 2000元',
+    value: [1000, 2000]
+  },
+  {
+    label: '2000 - 5000元',
+    value: [2000, 5000]
+  },
+  {
+    label: '5000元以上',
+    value: [5000]
+  }
+]
 
 const layoutDisplay = {
   xs: 24,
   sm: 24,
   md: 12,
   lg: 8,
-  xl: 6,
+  xl: 6
 }
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

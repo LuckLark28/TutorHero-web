@@ -119,7 +119,6 @@ const submitLogin = (formEl: FormInstance | undefined) => {
             if (props.afterLoginRedirect !== '') {
               router.push(props.afterLoginRedirect)
             }
-
           })
           .catch((err) => {
             console.log(err)

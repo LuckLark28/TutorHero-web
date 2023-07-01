@@ -1,22 +1,23 @@
 <template>
   <div class="block-in-main">
     <h2>需求详情</h2>
-    <el-descriptions
-      :column="3"
-      size="large"
-      border
-      v-loading="demandLoading"
-    >
+    <el-descriptions :column="3" size="large" border v-loading="demandLoading">
       <el-descriptions-item label="id">{{ demand?.id }}</el-descriptions-item>
-      <el-descriptions-item label="发布时间">{{ tsToStr(demand?.timeCreated!) }}</el-descriptions-item>
+      <el-descriptions-item label="发布时间">{{
+        tsToStr(demand?.timeCreated!)
+      }}</el-descriptions-item>
       <el-descriptions-item label="发布者">
         <el-button link type="primary">
           <el-avatar :src="demand?.userBasicInfo.avatar" :size="35" />
-          <span style="margin-left: .5rem; font-size: 1rem;">{{ demand?.userBasicInfo.nickname }}</span>
+          <span style="margin-left: 0.5rem; font-size: 1rem">{{
+            demand?.userBasicInfo.nickname
+          }}</span>
         </el-button>
       </el-descriptions-item>
       <el-descriptions-item label="服务类别">
-        <el-tag size="large" :type="businessTagType(demand?.businessType)">{{ demand?.businessType }}</el-tag>
+        <el-tag size="large" :type="businessTagType(demand?.businessType)">{{
+          demand?.businessType
+        }}</el-tag>
       </el-descriptions-item>
       <el-descriptions-item label="专业方向">
         <el-tag size="large">{{ demand?.ability.chineseName }}</el-tag>
@@ -36,7 +37,9 @@
         <el-tag size="large" type="info">暂无数据</el-tag>
       </el-descriptions-item>
       <el-descriptions-item label="Deadline">
-        <el-tag v-if="Number(demand?.deadline!) === 0" size="large" type="info">没有明确 Deadline</el-tag>
+        <el-tag v-if="Number(demand?.deadline!) === 0" size="large" type="info"
+          >没有明确 Deadline</el-tag
+        >
         <span v-else>{{ tsToStr(demand?.deadline!) }}</span>
       </el-descriptions-item>
       <el-descriptions-item label="预算">
@@ -47,9 +50,7 @@
     <el-divider content-position="center"></el-divider>
     <div v-loading="bidLoading">
       <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id">
-        <h2>
-          我的报价
-        </h2>
+        <h2>我的报价</h2>
         <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" />
         <el-empty description="您还没有发起报价" v-else>
           <el-button size="large" type="primary" @click="handlePostBid">发起报价</el-button>
@@ -58,7 +59,13 @@
       <div v-else-if="demand.status === 'TutorHero 竞价中'">
         <h2>TutorHero 的报价</h2>
         <template v-if="allBids.length > 0">
-          <singleBid @accept-bid="handleAcceptBid(bid)" v-for="bid in allBids" :key="bid.id" :custom-offer="bid" style="margin-bottom: 1rem;" />
+          <singleBid
+            @accept-bid="handleAcceptBid(bid)"
+            v-for="bid in allBids"
+            :key="bid.id"
+            :custom-offer="bid"
+            style="margin-bottom: 1rem"
+          />
         </template>
         <el-empty description="暂时没有 tutor 参与竞价" v-else>
           <!-- <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button> -->
@@ -76,19 +83,30 @@
 </template>
 
 <script setup lang="ts">
-import type { Demand } from '@/model';
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { demandGetDemand, customOfferGetSelfByDemand, customOfferGetByDemandId, customOffergetAccpetedByDemandId } from '@/api'
-import { responseUnwrapper, tsToStr, getFileType, mapFileTypeToDefaultIcon, demandBudgetMap } from '@/utils';
-import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store';
-import type { CustomOffer } from '@/model';
-import singleBid from './singleBid.vue';
+import type { Demand } from '@/model'
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import {
+  demandGetDemand,
+  customOfferGetSelfByDemand,
+  customOfferGetByDemandId,
+  customOffergetAccpetedByDemandId
+} from '@/api'
+import {
+  responseUnwrapper,
+  tsToStr,
+  getFileType,
+  mapFileTypeToDefaultIcon,
+  demandBudgetMap
+} from '@/utils'
+import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store'
+import type { CustomOffer } from '@/model'
+import singleBid from './singleBid.vue'
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
-import { storeToRefs } from 'pinia';
-import { ElMessage } from 'element-plus';
-import inviteDialog from './inviteDialog.vue';
+import { storeToRefs } from 'pinia'
+import { ElMessage } from 'element-plus'
+import inviteDialog from './inviteDialog.vue'
 
 const router = useRouter()
 const demandId = router.currentRoute.value.params.id as string
@@ -115,7 +133,7 @@ const handleAcceptBid = (offer: CustomOffer) => {
 const demand = ref<Demand>()
 const demandLoading = ref(true)
 const bidLoading = ref(true)
-demandGetDemand(demandId).then(res => {
+demandGetDemand(demandId).then((res) => {
   const data = responseUnwrapper(res)
   if (data) {
     demand.value = data
@@ -134,7 +152,7 @@ demandGetDemand(demandId).then(res => {
 
 const myBid = ref<CustomOffer>()
 const loadMyBid = () => {
-  customOfferGetSelfByDemand(demandId).then(res => {
+  customOfferGetSelfByDemand(demandId).then((res) => {
     const data = responseUnwrapper(res)
     myBid.value = data
     bidLoading.value = false
@@ -143,7 +161,7 @@ const loadMyBid = () => {
 
 const allBids = ref<CustomOffer[]>([])
 const loadAllBids = () => {
-  customOfferGetByDemandId(demandId).then(res => {
+  customOfferGetByDemandId(demandId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       allBids.value = data
@@ -154,7 +172,7 @@ const loadAllBids = () => {
 
 const accptedBid = ref<CustomOffer>()
 const loadAcceptedBid = () => {
-  customOffergetAccpetedByDemandId(demandId).then(res => {
+  customOffergetAccpetedByDemandId(demandId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       accptedBid.value = data
@@ -202,6 +220,4 @@ const statusTagType = (status?: string) => {
 }
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

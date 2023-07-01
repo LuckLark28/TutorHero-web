@@ -30,7 +30,8 @@ const tutorRoutes: RouteRecordRaw[] = [
       needAuth: true,
       isTutor: true
     }
-  }, {
+  },
+  {
     path: '/tutor/offer-manage',
     name: 'tutor-offer-manage',
     component: () => import('@/views/tutorViews/customOfferManage/index.vue'),
@@ -39,7 +40,8 @@ const tutorRoutes: RouteRecordRaw[] = [
       needAuth: true,
       isTutor: true
     }
-  }, {
+  },
+  {
     path: '/tutor/global-demand',
     name: 'tutor-global-demand',
     component: () => import('@/views/tutorViews/publicDemandDomain/index.vue'),

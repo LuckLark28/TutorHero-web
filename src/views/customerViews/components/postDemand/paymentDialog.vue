@@ -28,11 +28,16 @@
             scrolling="no"
             class="qr-code"
           />
-          <qrcode-vue v-else-if="paymentMethod === '微信'" :value="payUrl" :size="250" class="qr-code" />
+          <qrcode-vue
+            v-else-if="paymentMethod === '微信'"
+            :value="payUrl"
+            :size="250"
+            class="qr-code"
+          />
           <otherPayment v-else />
         </div>
       </div>
-      <div style="display: flex; justify-content: center; margin-top: 2rem;">
+      <div style="display: flex; justify-content: center; margin-top: 2rem">
         <el-button @click="handleCloseDialog" size="large">取消支付</el-button>
       </div>
     </el-dialog>
@@ -40,10 +45,10 @@
 </template>
 
 <script setup lang="ts">
-import { ElMessage } from 'element-plus';
-import { ref, watch, onUnmounted } from 'vue';
-import { responseUnwrapper } from '@/utils';
-import otherPayment from '@/views/customerViews/payment/otherPayment.vue';
+import { ElMessage } from 'element-plus'
+import { ref, watch, onUnmounted } from 'vue'
+import { responseUnwrapper } from '@/utils'
+import otherPayment from '@/views/customerViews/payment/otherPayment.vue'
 import { paymentAliPayDemandPay, paymentWechatPayTopUp, demandGetDemand } from '@/api'
 import QrcodeVue from 'qrcode.vue'
 
@@ -60,7 +65,6 @@ const props = defineProps({
   }
 })
 
-
 const paymentMethod = ref()
 const payUrl = ref('')
 
@@ -69,7 +73,7 @@ const qrCodeLoading = ref(false)
 watch(paymentMethod, (val) => {
   if (val === '支付宝') {
     qrCodeLoading.value = true
-    paymentAliPayDemandPay(props.demandId).then(res => {
+    paymentAliPayDemandPay(props.demandId).then((res) => {
       const data = responseUnwrapper(res)
       if (data) {
         payUrl.value = data
@@ -83,7 +87,7 @@ watch(paymentMethod, (val) => {
     })
   } else if (val === '微信') {
     qrCodeLoading.value = true
-    paymentWechatPayTopUp(props.demandId).then(res => {
+    paymentWechatPayTopUp(props.demandId).then((res) => {
       const data = responseUnwrapper(res)
       if (data) {
         payUrl.value = data
@@ -116,8 +120,6 @@ const queryOrderStatus = () => {
 onUnmounted(() => {
   clearInterval(queryOrderStatusTimer)
 })
-
-
 </script>
 
 <style scoped lang="less">

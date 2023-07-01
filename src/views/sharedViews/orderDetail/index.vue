@@ -144,7 +144,10 @@
         </el-card>
         <el-card
           style="margin-top: 2rem"
-          v-if="(orderStore.order.status === '待评价' || orderStore.order.status === '已完成') && isCustomer"
+          v-if="
+            (orderStore.order.status === '待评价' || orderStore.order.status === '已完成') &&
+            isCustomer
+          "
         >
           <div class="right-main-card-title">订单评价</div>
           <div style="display: flex; justify-content: center">
@@ -233,10 +236,13 @@ const { order, rateList } = storeToRefs(orderStore)
 const router = useRouter()
 const id = router.currentRoute.value.params.id as string
 if (id) {
-  orderGetOrderDetail(id).then(res => {
+  orderGetOrderDetail(id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
-      if (data.customerInfo?.id !== loginStore.userInfo.id && data.tutorInfo?.id !== loginStore.userInfo.id) {
+      if (
+        data.customerInfo?.id !== loginStore.userInfo.id &&
+        data.tutorInfo?.id !== loginStore.userInfo.id
+      ) {
         router.push('/404')
       }
       orderStore.setOrder(data)
@@ -290,7 +296,11 @@ const handleDeliver = () => {
 
 const rateDialogVisible = ref(false)
 setTimeout(() => {
-  if (orderStore.rateList.length === 0 && orderStore.order.status === '待评价' && isCustomer.value) {
+  if (
+    orderStore.rateList.length === 0 &&
+    orderStore.order.status === '待评价' &&
+    isCustomer.value
+  ) {
     rateDialogVisible.value = true
   }
 }, 500)

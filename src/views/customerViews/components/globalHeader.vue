@@ -102,7 +102,13 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
-                <el-button size="large" text class="popover-item" @click="newWindowTo('https://tutorhero.feishu.cn/wiki/JGzNwjRfVipRQWkwP9Scis9wnUb')"
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="
+                    newWindowTo('https://tutorhero.feishu.cn/wiki/JGzNwjRfVipRQWkwP9Scis9wnUb')
+                  "
                   >帮助中心</el-button
                 >
               </el-row>

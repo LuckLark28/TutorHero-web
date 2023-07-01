@@ -2,28 +2,25 @@
   <div>
     <el-card class="block-in-main">
       <div class="chatroom-card__main">
-          <div class="chatroom-card__left_list">
-            <conversationList
-              ref="conversationListRef"
-              @changeConversation="changeConversation"
-            />
+        <div class="chatroom-card__left_list">
+          <conversationList ref="conversationListRef" @changeConversation="changeConversation" />
+        </div>
+        <div class="chatroom-main__content">
+          <div class="message-area">
+            <messageList v-if="loadMessageList" ref="messageListRef" />
           </div>
-          <div class="chatroom-main__content">
-            <div class="message-area">
-              <messageList v-if="loadMessageList" ref="messageListRef" />
-            </div>
-            <advancedInput
-              class="sending-area"
-              :input-rows="4"
-              :target-user-id="currentUser.id"
-              :allow-customer-offer="true"
-              :disabled="!currentUser.id"
-              @sendMessage="onNewMessage"
-            />
-          </div>
-          <div class="chatroom-card-right">
-            <rightDashBoard v-if="currentUser.id" />
-          </div>
+          <advancedInput
+            class="sending-area"
+            :input-rows="4"
+            :target-user-id="currentUser.id"
+            :allow-customer-offer="true"
+            :disabled="!currentUser.id"
+            @sendMessage="onNewMessage"
+          />
+        </div>
+        <div class="chatroom-card-right">
+          <rightDashBoard v-if="currentUser.id" />
+        </div>
       </div>
     </el-card>
   </div>

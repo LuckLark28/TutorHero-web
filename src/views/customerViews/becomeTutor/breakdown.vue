@@ -30,7 +30,9 @@
               <el-divider />
             </div>
           </div>
-          <el-button class="start-btn" type="primary" @click="rulesDialogVisible=true">开始吧！</el-button>
+          <el-button class="start-btn" type="primary" @click="rulesDialogVisible = true"
+            >开始吧！</el-button
+          >
         </el-main>
       </el-container>
     </div>

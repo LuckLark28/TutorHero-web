@@ -13,13 +13,13 @@
 </template>
 
 <script setup lang="ts">
-import postSuccess from '@/views/customerViews/components/postDemand/postSuccess.vue';
+import postSuccess from '@/views/customerViews/components/postDemand/postSuccess.vue'
 
 const emits = defineEmits(['close'])
 
 const handleCloseDialog = () => {
   emits('close')
-};
+}
 </script>
 
 <style scoped lang="less">

@@ -1,6 +1,6 @@
 import type { PricePackageExtraFields, ServiceBasicInfo } from './service'
 import type { UserBaseInfo } from './user'
-import type { CourseCategory, UniversityBasicInfo } from "./university"
+import type { CourseCategory, UniversityBasicInfo } from './university'
 
 export interface Order {
   timeCreated: number

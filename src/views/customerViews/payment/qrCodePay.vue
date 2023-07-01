@@ -19,7 +19,6 @@
       />
       <qrcode-vue v-else :value="qrCodeHtml" :size="250" class="qr-code" />
     </div>
-
   </div>
 </template>
 

@@ -80,7 +80,9 @@
         </div>
         <div class="stripe-line" v-if="!isTutorView">
           <span> 优惠券 </span>
-          <span v-if="parseInt(order.discountAmount!) > 0">{{ currencyStrFormat(order.discountAmount!) }}</span>
+          <span v-if="parseInt(order.discountAmount!) > 0">{{
+            currencyStrFormat(order.discountAmount!)
+          }}</span>
           <el-tag v-else type="info">未使用优惠券</el-tag>
         </div>
         <div class="stripe-line">
@@ -97,7 +99,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { CustomOffer } from '@/model'
-import { currencyFormat, responseUnwrapper, tsToStr, getAssetsFile, currencyStrFormat } from '@/utils'
+import {
+  currencyFormat,
+  responseUnwrapper,
+  tsToStr,
+  getAssetsFile,
+  currencyStrFormat
+} from '@/utils'
 import { getCustomOffer } from '@/api'
 import currency from 'currency.js'
 import offerDetail from '@/views/customerViews/payment/offerDetail.vue'
@@ -117,18 +125,19 @@ if (order.value.offerId) {
   getCustomOffer(order.value.offerId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
-      console.log(data);
+      console.log(data)
       data.serviceGoodsBasicInfo = order.value.serviceGoods
       customOffer.value = data
       if (isTutorView) {
         totalPrice.value = currency(data.price)
       } else {
-        totalPrice.value = currency(data.price).add(currency(order.value.serviceFee!)).subtract(currency(order.value.discountAmount ?? 0))
+        totalPrice.value = currency(data.price)
+          .add(currency(order.value.serviceFee!))
+          .subtract(currency(order.value.discountAmount ?? 0))
       }
     }
   })
 }
-
 </script>
 
 <style scoped lang="less">

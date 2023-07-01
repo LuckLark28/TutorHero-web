@@ -8,21 +8,40 @@
         <el-col :span="12">
           <h3>
             {{ customOffer.serviceGoodsBasicInfo!.title }}
-            <el-tag type="success" v-if="customOffer.status === '已接受'">{{ customOffer.status }}</el-tag>
-            <el-tag size="large" v-else-if="customOffer.status === '待接受'">{{ customOffer.status }}</el-tag>
+            <el-tag type="success" v-if="customOffer.status === '已接受'">{{
+              customOffer.status
+            }}</el-tag>
+            <el-tag size="large" v-else-if="customOffer.status === '待接受'">{{
+              customOffer.status
+            }}</el-tag>
             <el-tag type="info" size="large" v-else>{{ customOffer.status }}</el-tag>
           </h3>
-          <div style="display: flex; ">
-            <el-avatar :size="30" :src="customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.avatar" />
-            <div style="height: 30px; line-height: 30px; margin-left: .5rem;">
+          <div style="display: flex">
+            <el-avatar
+              :size="30"
+              :src="customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.avatar"
+            />
+            <div style="height: 30px; line-height: 30px; margin-left: 0.5rem">
               {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.nickname }}
               <el-divider direction="vertical" />
               <span>
-                {{ stringEllipsis(customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation!.universityBasicInfo.chineseName, 8) }} -
-                {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation?.major }} -
+                {{
+                  stringEllipsis(
+                    customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation!
+                      .universityBasicInfo.chineseName,
+                    8
+                  )
+                }}
+                - {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation?.major }} -
                 {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.highestEducation?.degree }}
-                <el-tag :type="customOffer.serviceGoodsBasicInfo!.tutorBasicInfo?.highestEducation?.verified ? 'warning' : 'info'">
-                  {{ customOffer.serviceGoodsBasicInfo!.tutorBasicInfo?.highestEducation?.verified ? '已认证' : '未认证' }}
+                <el-tag
+                  :type="customOffer.serviceGoodsBasicInfo!.tutorBasicInfo?.highestEducation?.verified ? 'warning' : 'info'"
+                >
+                  {{
+                    customOffer.serviceGoodsBasicInfo!.tutorBasicInfo?.highestEducation?.verified
+                      ? '已认证'
+                      : '未认证'
+                  }}
                 </el-tag>
               </span>
               <el-divider direction="vertical" />
@@ -45,18 +64,38 @@
           >
             {{ tag }}
           </el-tag>
-
         </el-col>
         <el-col :span="6">
           <h3>竞价金额：{{ currencyStrFormat(customOffer.price) }}</h3>
           <h3>交付日期：{{ tsToStr(customOffer.timeToDeliver) }}</h3>
-          <el-button size="large" type="primary" v-if="customOffer.targetUserId === loginStore.userInfo.id && customOffer.status === '待接受'" @click="handleAccept">
+          <el-button
+            size="large"
+            type="primary"
+            v-if="
+              customOffer.targetUserId === loginStore.userInfo.id && customOffer.status === '待接受'
+            "
+            @click="handleAccept"
+          >
             接受报价
           </el-button>
-          <el-button size="large" type="warning" v-else-if="customOffer.serviceGoodsBasicInfo?.tutorBasicInfo?.id === loginStore.userInfo.id && customOffer.status === '待接受'" @click="handleModifyBid">
+          <el-button
+            size="large"
+            type="warning"
+            v-else-if="
+              customOffer.serviceGoodsBasicInfo?.tutorBasicInfo?.id === loginStore.userInfo.id &&
+              customOffer.status === '待接受'
+            "
+            @click="handleModifyBid"
+          >
             修改报价信息
           </el-button>
-          <el-button size="large" type="primary" v-else-if="customOffer.status === '已接受'" @click="handleDirectToOrder">查看订单</el-button>
+          <el-button
+            size="large"
+            type="primary"
+            v-else-if="customOffer.status === '已接受'"
+            @click="handleDirectToOrder"
+            >查看订单</el-button
+          >
         </el-col>
       </el-row>
     </el-card>
@@ -64,10 +103,16 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from 'vue';
-import type { CustomOffer } from '@/model';
-import { currencyStrFormat, stringEllipsis, tsToStr, renderPriceExtraFields, responseUnwrapper } from '@/utils';
-import { useCustomOfferStore, useLoginStore } from '@/store';
+import type { PropType } from 'vue'
+import type { CustomOffer } from '@/model'
+import {
+  currencyStrFormat,
+  stringEllipsis,
+  tsToStr,
+  renderPriceExtraFields,
+  responseUnwrapper
+} from '@/utils'
+import { useCustomOfferStore, useLoginStore } from '@/store'
 import { orderGetOrderByOffer } from '@/api'
 
 const emits = defineEmits(['acceptBid', 'modifyBid'])
@@ -75,12 +120,12 @@ const emits = defineEmits(['acceptBid', 'modifyBid'])
 const props = defineProps({
   customOffer: {
     type: Object as PropType<CustomOffer>,
-    required: true,
+    required: true
   }
 })
 
-const loginStore = useLoginStore();
-const customOfferStore = useCustomOfferStore();
+const loginStore = useLoginStore()
+const customOfferStore = useCustomOfferStore()
 
 const handleAccept = () => {
   emits('acceptBid')
@@ -91,10 +136,10 @@ const handleModifyBid = () => {
     id: props.customOffer.id,
     description: props.customOffer.description,
     price: props.customOffer.price,
-    timeToDeliver: props.customOffer.timeToDeliver + '',
+    timeToDeliver: props.customOffer.timeToDeliver + ''
   }
-  Object.keys(props.customOffer.extraFields!).forEach(e => {
-    const value =  props.customOffer.extraFields![e]
+  Object.keys(props.customOffer.extraFields!).forEach((e) => {
+    const value = props.customOffer.extraFields![e]
     if (value === 'true') {
       customOfferStore.form[e] = true
     } else if (value === 'false') {
@@ -107,7 +152,7 @@ const handleModifyBid = () => {
 }
 
 const handleDirectToOrder = () => {
-  orderGetOrderByOffer(props.customOffer.id!).then(res => {
+  orderGetOrderByOffer(props.customOffer.id!).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       window.open(`/order-detail/${data.id}`)
@@ -116,9 +161,6 @@ const handleDirectToOrder = () => {
 }
 
 const renderExtraFields = renderPriceExtraFields(props.customOffer.businessType)
-
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

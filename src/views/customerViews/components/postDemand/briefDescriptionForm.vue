@@ -32,7 +32,7 @@
               v-model="demandForm.courseCategoryId"
               :props="defaultProps"
               :options="courseCategoryTree"
-              style="width: 100%;"
+              style="width: 100%"
             />
           </el-form-item>
         </el-col>
@@ -122,7 +122,12 @@ import {
 } from './form.config'
 import type { UploadProps, FormInstance, UploadFile, UploadUserFile } from 'element-plus'
 import { ElMessage } from 'element-plus'
-import { universityGetAllUniversityList, universityGetAllCourseCategories, ossGetToken, ossDeleteFiles } from '@/api'
+import {
+  universityGetAllUniversityList,
+  universityGetAllCourseCategories,
+  ossGetToken,
+  ossDeleteFiles
+} from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { UniversityBasicInfo, CourseCategory } from '@/model'
 import { usePostDemandStore } from '@/store'
@@ -201,7 +206,7 @@ watch(
         primaryCategoryDescriptionMap[newValue as keyof typeof primaryCategoryDescriptionMap]
       // 不同的需求类型对应不同的 upload 描述
       uploadPlaceholder.value =
-      businessTypeAttachmentTipMap[newValue as keyof typeof primaryCategoryDescriptionMap]
+        businessTypeAttachmentTipMap[newValue as keyof typeof primaryCategoryDescriptionMap]
     }
   },
   { immediate: true }
@@ -211,13 +216,15 @@ const nextStep = () => {
   if (!formRef.value) return
   formRef.value.validate((valid) => {
     if (valid) {
-      uploadedFiles.forEach(e => {
+      uploadedFiles.forEach((e) => {
         if (e.percentage !== 100) {
           ElMessage.warning('有文件还在上传中，请等待上传完成后再进行下一步吧～')
           return
         }
       })
-      postDemandStore.demandForm.fileUrl = uploadedFiles.map(e => import.meta.env.VITE_APP_OSS_URL + (e.response! as any).key)
+      postDemandStore.demandForm.fileUrl = uploadedFiles.map(
+        (e) => import.meta.env.VITE_APP_OSS_URL + (e.response! as any).key
+      )
       postDemandStore.currentStep = 1
     }
   })
