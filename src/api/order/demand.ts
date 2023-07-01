@@ -46,3 +46,12 @@ export function demandGetTutorGlobalDemands(pageNum: number, pageSize: number, q
     }
   })
 }
+
+export function demandPublishDemand(demandId: string): Promise<ResponseWrapper<boolean>> {
+  return httpRequest.put({
+    url: '/order/demand/publish',
+    params: {
+      demandId
+    }
+  })
+}

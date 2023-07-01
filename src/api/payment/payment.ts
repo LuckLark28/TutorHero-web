@@ -73,3 +73,12 @@ export function paymentCancelTopUp(topUpOrderId: string): Promise<ResponseWrappe
     }
   })
 }
+
+export function paymentAliPayDemandPay(demandId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/payment/alipay/add-demand',
+    params: {
+      demandId,
+    }
+  })
+}

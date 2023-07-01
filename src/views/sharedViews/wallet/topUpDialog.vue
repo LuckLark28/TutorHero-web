@@ -9,7 +9,7 @@
       :show-close="false"
     >
       <el-form :model="amount" size="large" v-if="!showPaymentDialog">
-        <el-form-item label="充值金额" label-width="160px" prop="amount" :rules="amountRules" required>
+        <el-form-item label="支付金额" label-width="160px" prop="amount" :rules="amountRules" required>
           <el-input style="width: 200px;" v-model="amount.amount">
             <template #prefix>
               <span>¥ </span>

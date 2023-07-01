@@ -29,6 +29,7 @@ export const useWalletStore = defineStore({
       if (data) {
           this.walletAccount = data
       }
+      return 'success'
     },
     async loadFutureIncome() {
       const res = await orderGetProgressPossibleImcome()

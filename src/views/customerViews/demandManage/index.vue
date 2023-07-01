@@ -51,6 +51,9 @@ const demandStatusOptions = [{
 }, {
   label: '已超时失效',
   value: 2
+}, {
+  label: '待支付',
+  value: 3
 }]
 
 </script>

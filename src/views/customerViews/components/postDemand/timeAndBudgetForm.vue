@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div id="dialog">
     <el-form label-position="top" :model="demandForm" ref="formRef">
       <el-form-item prop="hasTimeLimit">
         <template #label>
@@ -63,16 +63,18 @@
         </el-button>
       </div>
     </el-form>
+    <paymentDialog :demand-id="demandId" v-if="showPaymentDialog" @close-dialog="handleClosePaymentDialog" />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { FormInstance } from 'element-plus'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { ref } from 'vue'
 import { datePickershortcuts, budgetOptions } from './form.config'
 import { usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
+import paymentDialog from './paymentDialog.vue'
 
 const postDemandStore = usePostDemandStore()
 const { demandForm } = storeToRefs(postDemandStore)
@@ -93,6 +95,8 @@ const lastStep = () => {
   postDemandStore.currentStep = 0
 }
 
+const demandId = ref()
+const showPaymentDialog = ref(false)
 const nextStep = () => {
   if (!formRef.value) return
   formRef.value.validate((valid) => {
@@ -100,14 +104,34 @@ const nextStep = () => {
       ElMessage.warning('请按要求填写需求噢～')
       return
     }
-    postDemandStore.submit().then(() => {
-      // 目前商品数据少，所以不显示邀请功能
-      ElMessage.success('发布成功！')
-      postDemandStore.showPostDemandDialog = false
+    postDemandStore.submit().then(res => {
+      if (res.success) {
+        ElMessage.success('发布成功！')
+        postDemandStore.showPostDemandDialog = false
+        postDemandStore.$reset()
+      } else {
+        ElMessageBox.confirm('为了保证每个同学都能收到 TutorHero 的关注，一天只可以免费发布两个需求噢～额外发布需要 20元/次', '发布提醒', {
+          confirmButtonText: '还要发布',
+          cancelButtonText: '明天再来',
+          type: 'warning',
+          appendTo: '#dialog'
+        }).then(() => {
+          demandId.value = res.msg
+          showPaymentDialog.value = true
+        }).catch(() => {
+          ElMessage.warning('该需求可以在「我的需求」-「待支付」中找到噢～')
+          postDemandStore.showPostDemandDialog = false
+          postDemandStore.$reset()
+        })
+      }
     })
   })
 }
 
+const handleClosePaymentDialog = () => {
+  showPaymentDialog.value = false
+  postDemandStore.showPostDemandDialog = false
+}
 </script>
 
 <style scoped lang="less"></style>

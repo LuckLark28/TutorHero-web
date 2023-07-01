@@ -126,6 +126,8 @@ demandGetDemand(demandId).then(res => {
       loadAllBids()
     } else if (demand.value?.status === '已成交') {
       loadAcceptedBid()
+    } else if (demand.value.status === '等待支付') {
+      bidLoading.value = false
     }
   }
 })
