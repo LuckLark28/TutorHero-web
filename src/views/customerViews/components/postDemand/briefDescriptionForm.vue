@@ -59,7 +59,6 @@
           :limit="5"
           :before-upload="beforeUpload"
           :on-remove="handleRemove"
-          list-type="picture"
         >
           <el-icon class="el-icon--upload"><upload-filled /></el-icon>
           <div class="el-upload__text">把文件拖进这里 或 <em>点击上传</em></div>
@@ -136,7 +135,7 @@ import { storeToRefs } from 'pinia'
 const postDemandStore = usePostDemandStore()
 const { demandForm } = storeToRefs(postDemandStore)
 
-const uploadedFiles = reactive<UploadUserFile[]>([])
+const uploadedFiles = ref<UploadUserFile[]>([])
 
 const formRef = ref<FormInstance>()
 
@@ -166,18 +165,6 @@ const handleRemove = (uploadFile: UploadFile) => {
     ossDeleteFiles([fileName])
   }
 }
-
-// watch(
-//   () => uploadedFiles,
-//   (newValue) => {
-//     demandForm.value.fileUrl = newValue.map((element: string): string => {
-//       const fileNameArr = element.split('/')
-//       const fileName = fileNameArr[fileNameArr.length - 1]
-//       return fileName
-//     })
-//   },
-//   { immediate: true }
-// )
 
 // university 相关
 const universityOptions = ref<UniversityBasicInfo[]>([])
@@ -216,13 +203,13 @@ const nextStep = () => {
   if (!formRef.value) return
   formRef.value.validate((valid) => {
     if (valid) {
-      uploadedFiles.forEach((e) => {
+      uploadedFiles.value.forEach((e) => {
         if (e.percentage !== 100) {
           ElMessage.warning('有文件还在上传中，请等待上传完成后再进行下一步吧～')
           return
         }
       })
-      postDemandStore.demandForm.fileUrl = uploadedFiles.map(
+      postDemandStore.demandForm.fileUrl = uploadedFiles.value.map(
         (e) => import.meta.env.VITE_APP_OSS_URL + (e.response! as any).key
       )
       postDemandStore.currentStep = 1

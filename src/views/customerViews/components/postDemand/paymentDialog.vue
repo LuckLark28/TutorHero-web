@@ -13,7 +13,7 @@
         <el-radio-group v-model="paymentMethod" size="large">
           <el-radio-button label="支付宝" />
           <el-radio-button label="微信" />
-          <!-- <el-radio-button label="钱包余额" v-if="currency(orderBill.totalPrice).add(orderBill.serviceFee!).subtract(walletStore.balance).value < 0" /> -->
+          <el-radio-button label="钱包余额" />
           <el-radio-button label="其他支付方式" />
           <!-- <el-radio-button label="银联" /> -->
           <!-- <el-radio-button label="Visa" /> -->
@@ -34,8 +34,15 @@
             :size="250"
             class="qr-code"
           />
+          <walletPay
+            :order-id="demandId"
+            :payment-amount="currency(20)"
+            :payment-api="walletMoreDemandPay"
+            v-else-if="paymentMethod === '钱包余额'"
+            @close-payment-dialog="handleCloseDialog"
+          />
           <otherPayment v-else-if="paymentMethod === '其他支付方式'" />
-          <div>
+          <div v-else>
             <h2>请选择支付方式👆</h2>
           </div>
         </div>
@@ -52,8 +59,11 @@ import { ElMessage } from 'element-plus'
 import { ref, watch, onUnmounted } from 'vue'
 import { responseUnwrapper } from '@/utils'
 import otherPayment from '@/views/customerViews/payment/otherPayment.vue'
-import { paymentAliPayDemandPay, paymentWechatPayTopUp, demandGetDemand } from '@/api'
+import { paymentAliPayDemandPay, paymentWechatPayTopUp, demandGetDemand, walletMoreDemandPay } from '@/api'
 import QrcodeVue from 'qrcode.vue'
+import walletPay from '@/views/customerViews/payment/walletPay.vue'
+import currency from 'currency.js'
+
 
 const emits = defineEmits(['closeDialog'])
 

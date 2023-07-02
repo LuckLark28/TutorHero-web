@@ -29,12 +29,15 @@
         <span>{{ demand?.description }}</span>
       </el-descriptions-item>
       <el-descriptions-item label="相关附件" :span="3">
-        <div v-for="(file, index) in demand?.fileUrls" :key="index">
-          <el-image :src="file" v-if="getFileType(file) === 'image'" />
-          <canvas style="width: 100%" v-else-if="getFileType(file) === 'pdf'"></canvas>
-          <el-image v-else :src="mapFileTypeToDefaultIcon(file)" />
+        <div style="display: flex;" v-if="(demand?.fileUrls?.length || 0) > 0">
+          <el-card shadow="hover" :body-style="{ padding: '10px'}" v-for="(file, index) in demand?.fileUrls" :key="index" @click="newWindowTo(file)" class="file-card">
+            <el-image :src="file" v-if="getFileType(file) === 'image'" />
+            <canvas style="width: 100%" v-else-if="getFileType(file) === 'pdf'" />
+            <el-image style="width: 100px;" v-else :src="mapFileTypeToDefaultIcon(file)" />
+            <div>{{ fileNameEllipsis(file.split('/')[file.split('/').length - 1], 10) }}</div>
+          </el-card>
         </div>
-        <el-tag size="large" type="info">暂无数据</el-tag>
+        <el-tag v-else size="large" type="info">暂无数据</el-tag>
       </el-descriptions-item>
       <el-descriptions-item label="Deadline">
         <el-tag v-if="Number(demand?.deadline!) === 0" size="large" type="info"
@@ -47,8 +50,7 @@
         <span v-else>{{ demandBudgetMap(demand?.budget!) }}</span>
       </el-descriptions-item>
       <el-descriptions-item label="有效期至">
-        <el-tag v-if="Number(demand?.budget!) === 0" size="large" type="info">没有预算</el-tag>
-        <span v-else>{{ tsToStr(parseInt(demand?.timeCreated!) + 86400 * 7) }}</span>
+        <span>{{ tsToStr(parseInt(demand?.timeCreated!) + 86400 * 7) }}</span>
       </el-descriptions-item>
     </el-descriptions>
     <el-divider content-position="center"></el-divider>
@@ -81,7 +83,7 @@
       </div>
     </div>
     <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />
-    <paymentIndex @close-payment-dialog="showPayment = false" v-if="showPayment" />
+    <paymentIndex v-if="showPayment" @close-payment-dialog="showPayment = false" />
     <inviteDialog v-if="inviteDialogVisible" @close="inviteDialogVisible = false" />
   </div>
 </template>
@@ -101,7 +103,9 @@ import {
   tsToStr,
   getFileType,
   mapFileTypeToDefaultIcon,
-  demandBudgetMap
+  demandBudgetMap,
+  newWindowTo,
+  fileNameEllipsis
 } from '@/utils'
 import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store'
 import type { CustomOffer } from '@/model'
@@ -224,4 +228,8 @@ const statusTagType = (status?: string) => {
 }
 </script>
 
-<style scoped lang="less"></style>
+<style scoped lang="less">
+.file-card {
+  cursor: pointer; margin-right: 10px;
+}
+</style>

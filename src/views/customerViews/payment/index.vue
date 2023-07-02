@@ -39,6 +39,9 @@
                 v-else-if="paymentMethod === '微信'"
               />
               <walletPay
+                :order-id="paymentStore.orderInfo.id"
+                :payment-amount="paymentStore.customerViewPrice"
+                :payment-api="walletBalancePay"
                 v-else-if="paymentMethod === '钱包余额'"
                 @close-payment-dialog="handleCloseDialog"
               />
@@ -63,6 +66,7 @@ import walletPay from './walletPay.vue'
 import { useWalletStore, usePaymentStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import otherPayment from './otherPayment.vue'
+import { walletBalancePay } from '@/api'
 
 const emits = defineEmits(['closePaymentDialog'])
 

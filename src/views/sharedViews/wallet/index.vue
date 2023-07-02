@@ -97,13 +97,12 @@
           </el-table-column>
           <el-table-column label="款项类型">
             <template #default="scope">
-              <el-tag v-if="scope.row.totalAmount > 0">{{ scope.row.paymentType }}</el-tag>
-              <el-tag type="warning" v-else>{{ scope.row.paymentType }}</el-tag>
+              <el-tag :type="mapPaymentTypeTag(scope.row.paymentType)">{{ scope.row.paymentType }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column label="订单号">
             <template #default="scope">
-              <span v-if="scope.row.orderId !== '0'">{{ `#${scope.row.orderId}` }}</span>
+              <span v-if="scope.row.paymentType === '订单支付' || scope.row.paymentType === '订单退款' || scope.row.paymentType === '订单收款'">{{ `#${scope.row.orderId}` }}</span>
             </template>
           </el-table-column>
           <el-table-column label="金额">
@@ -290,6 +289,23 @@ const datePickershortcuts = [
     }
   }
 ]
+
+const mapPaymentTypeTag = (paymentType: string) => {
+  switch (paymentType) {
+    case '订单支付':
+      return ''
+    case '订单退款':
+      return 'error'
+    case '订单收款':
+      return 'success'
+    case '钱包提现':
+      return 'warning'
+    case '钱包充值':
+    case '发布需求':
+    default:
+      return 'info'
+  }
+}
 </script>
 
 <style scoped lang="less">

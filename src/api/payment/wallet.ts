@@ -18,6 +18,15 @@ export function walletBalancePay(orderId: string): Promise<ResponseWrapper<strin
   })
 }
 
+export function walletMoreDemandPay(demandId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.post({
+    url: '/payment/wallet/demand-pay',
+    params: {
+      demandId
+    }
+  })
+}
+
 export function walletWithdraw(amount: string): Promise<ResponseWrapper<string>> {
   return httpRequest.post({
     url: '/payment/wallet/withdraw',
