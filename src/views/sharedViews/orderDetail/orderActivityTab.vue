@@ -1,50 +1,38 @@
-<!-- <template>
+<template>
   <div>
-    <el-alert :type="headerMessage.messageType" :closable="false">
-      <template #title>
-        <span style="font-size: 1rem">{{ headerMessage.messageHeader }}</span>
-      </template>
-      <span style="font-size: 1rem">
-        {{ headerMessage.message }}
-      </span>
-    </el-alert>
-    <el-card style="margin-top: 1rem">
-      <el-timeline style="padding-inline-start: 1rem">
+    <el-card>
+      <el-timeline style="padding-inline-start: 1rem; height: 600px; overflow-y: scroll;">
         <el-timeline-item
           :timestamp="day.date"
           placement="top"
-          v-for="(day, index) in timelineData"
+          v-for="(day, index) in orderStore.timelineActivityList"
           :key="index"
         >
           <div v-for="(activity, index2) in day.activities" :key="index2">
-            <el-collapse :model-value="'1'" v-if="activity.type === ActivityMeta.MESSAGE">
+            <el-collapse :model-value="'1'" v-if="activity.type === ActivityType.NORMAL_MESSAGE">
               <el-collapse-item name="1">
                 <template #title>
                   <div class="icon-wrapper">
-                    <el-image
-                      :src="
-                        targetUser.id === activity.messageSenderUuid
-                          ? targetUser.avatar
-                          : userInfo.avatar
-                      "
+                    <el-avatar
+                      :src="targetUser.id === activity.messageSenderId ? targetUser.avatar : loginStore.userInfo.avatar"
                     />
                   </div>
                   <span
                     style="color: var(--el-color-primary); margin-right: 0.5rem"
-                    v-if="targetUser.id === activity.messageSenderUuid"
+                    v-if="targetUser.id === activity.messageSenderId"
                   >
                     {{ targetUser.nickname }}
                   </span>
                   <span v-else>你</span>
                   发了一条消息
                   <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                    tsToStr(activity.timeCreated)
+                    tsToFamiliarStr(activity.timeCreated)
                   }}</span>
                 </template>
                 <span class="activity-content">{{ activity.content }}</span>
               </el-collapse-item>
             </el-collapse>
-            <el-collapse v-else-if="activity.type === ActivityMeta.VIDEO_CALL" :model-value="'1'">
+            <!-- <el-collapse v-else-if="activity.type === ActivityType.VIDEO_CALL" :model-value="'1'">
               <el-collapse-item name="1">
                 <template #title>
                   <div class="icon-wrapper">
@@ -54,13 +42,13 @@
                   </div>
                   <span
                     style="color: gray; margin-right: 0.5rem"
-                    v-if="targetUser.id === activity.messageSenderUuid"
+                    v-if="targetUser.id === activity.messageSenderId"
                   >
                     你收到一个视频会议邀请
                   </span>
                   <span v-else>你发起了一个视频会议邀请</span>
                   <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                    tsToStr(activity.timeCreated)
+                    tsToFamiliarStr(activity.timeCreated)
                   }}</span>
                 </template>
                 <el-card>
@@ -83,8 +71,8 @@
                   <TextActionButton>报告问题</TextActionButton>
                 </el-card>
               </el-collapse-item>
-            </el-collapse>
-            <el-collapse v-else-if="activity.type === ActivityMeta.DELIVERY">
+            </el-collapse> -->
+            <el-collapse v-else-if="activity.type === ActivityType.DELIVERY">
               <el-collapse-item name="1">
                 <template #title>
                   <div class="icon-wrapper">
@@ -94,40 +82,40 @@
                   </div>
                   <span
                     style="color: gray; margin-right: 0.5rem"
-                    v-if="targetUser.id === activity.messageSenderUuid"
+                    v-if="targetUser.id === activity.messageSenderId"
                   >
                     你收到一次交付
                   </span>
                   <span v-else>你发起了一次交付</span>
                   <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                    tsToStr(activity.timeCreated)
+                    tsToFamiliarStr(activity.timeCreated)
                   }}</span>
                 </template>
-                <orderDelivery :delivery="delivery" />
+                <orderDeliveryCard :delivery="activity" :delivery-index="orderStore.deliveryList.indexOf(activity)" />
               </el-collapse-item>
             </el-collapse>
             <el-collapse
               v-else-if="
-                activity.type === ActivityMeta.ORDER_PLACED ||
-                activity.type === ActivityMeta.ORDER_STARTED
+                activity.type === ActivityType.CREATED ||
+                activity.type === ActivityType.PAID
               "
               class="el-collapse-item__header"
             >
               <div class="icon-wrapper">
                 <el-icon class="activity-icon" color="var(--el-color-primary)">
-                  <Document v-if="activity.type === ActivityMeta.ORDER_PLACED" />
-                  <Flag v-else-if="activity.type === ActivityMeta.ORDER_STARTED" />
+                  <Document v-if="activity.type === ActivityType.CREATED" />
+                  <Flag v-else-if="activity.type === ActivityType.PAID" />
                 </el-icon>
               </div>
               <span
                 style="color: var(--el-color-primary); margin-right: 0.5rem"
-                v-if="activity.type === ActivityMeta.ORDER_PLACED"
+                v-if="activity.type === ActivityType.CREATED"
               >
                 {{ targetUser.nickname }}
               </span>
               <span>{{ activity.type }}</span>
               <span style="color: var(--el-color-info); margin-left: 2rem">{{
-                tsToStr(activity.timeCreated)
+                tsToFamiliarStr(activity.timeCreated)
               }}</span>
             </el-collapse>
           </div>
@@ -137,73 +125,31 @@
       <advancedInput
         v-model="inputValue"
         :target-user-id="targetUser.id"
-        :allow-video-meeting="true"
+        :allow-video-meeting="false"
       />
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import advancedInput from '../../../components/advancedInput.vue'
-import type { UserDetail, Delivery } from '@/model'
-import TextActionButton from '@/components/textActionButton.vue'
-import { tsToStr, getAssetsFile } from '@/utils'
+// import TextActionButton from '@/components/textActionButton.vue'
+import { tsToFamiliarStr } from '@/utils'
+import { useOrderStore, useLoginStore } from '@/store'
+import { ActivityType } from '@/constants/activity'
+import orderDeliveryCard from './orderDeliveryCard.vue'
 
-// TODO-API 根据不同的订单状态，拿到推送不同的信息
-const headerMessage = {
-  messageHeader: '用户第一次来到 TutorHeroes！',
-  message: '交付完美的服务，带来真正的价值，用户下次还会选择你!',
-  messageType: 'success'
-}
+const orderStore = useOrderStore()
+const loginStore = useLoginStore()
 
-// 看 orderDetail.customerUuid 和 orderDetail.tutorId 和 当前 user 哪个吻合
-// TODO-API, 请求 targetUser
-const targetUser: UserDetail = {
-  id: 'abc',
-  nickname: 'wangyg',
-  avatar: getAssetsFile('home/banner.svg'),
-  country: '中国',
-  isTutor: false
-}
-const userInfo: UserDetail = {
-  id: 'tutor',
-  nickname: 'online-tutor',
-  avatar: getAssetsFile('home/banner.svg'),
-  country: '中国',
-  isTutor: false
-}
+const targetUser = computed(() => {
+  return orderStore.order.customerInfo ?? orderStore.order.tutorInfo!
+})
 
-// TODO-API 当前订单的 activity 记录
-const timelineData = ref<OrderTimeLineActivities[]>([
-  {
-    date: '2018-04-12',
-    activities: [
-      {
-        timeCreated: 1682599864,
-        title: '成功下单',
-        type: ActivityMeta.DELIVERY
-      },
-      {
-        timeCreated: 1682599864,
-        title: '成功下单',
-        type: ActivityMeta.ORDER_PLACED
-      },
-      {
-        timeCreated: 1682599864,
-        title: '成功下单',
-        type: ActivityMeta.DELIVERY
-      }
-    ]
-  }
-])
-
-// TODO-API 请求所有的 delivery，然后跟做成 deliveryUuid 为 key 的map
-const delivery = ref<Delivery>()
-
-const watchPlayBack = (playbackUrl: string) => {
-  window.open(playbackUrl)
-}
+// const watchPlayBack = (playbackUrl: string) => {
+//   window.open(playbackUrl)
+// }
 
 const inputValue = ref('')
 </script>
@@ -229,4 +175,7 @@ const inputValue = ref('')
 :deep(.el-collapse-item__header) {
   height: 60px;
 }
-</style> -->
+:deep(.el-timeline-item__timestamp) {
+  font-size: 1rem;
+}
+</style>

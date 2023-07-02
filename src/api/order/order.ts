@@ -106,3 +106,21 @@ export function orderGetProgressPossibleImcome(): Promise<ResponseWrapper<string
     url: '/order/progress-order-income'
   })
 }
+
+export function orderExtendConfirmDelivery(orderId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: `/order/extend-auto-confirm`,
+    params: {
+      orderId
+    }
+  })
+}
+
+export function orderGetAutoConfirmTime(orderId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: `/order/auto-confirm-time`,
+    params: {
+      orderId
+    }
+  })
+}

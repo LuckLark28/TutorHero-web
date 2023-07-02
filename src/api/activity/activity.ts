@@ -28,21 +28,3 @@ export function activityGetActivities(orderId: string): Promise<ResponseWrapper<
     }
   })
 }
-
-export function activityExtendConfirmDelivery(deliveryId: string): Promise<ResponseWrapper<string>> {
-  return httpRequest.put({
-    url: `/activity/extend-confirm`,
-    params: {
-      deliveryId
-    }
-  })
-}
-
-export function activityGetDeliveryAutoConfirmTime(deliveryId: string): Promise<ResponseWrapper<string>> {
-  return httpRequest.get({
-    url: `/activity/auto-confirm-time`,
-    params: {
-      deliveryId
-    }
-  })
-}

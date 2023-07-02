@@ -5,7 +5,7 @@
     <el-card class="message-quote" shadow="never" :class="isOther ? 'other' : 'self'">
       <template #header>
         <div class="quote-header">
-          <span>{{ message.content.serviceGoodsBasicInfo.title }}</span>
+          <span>{{ message.content.serviceGoodsBasicInfo?.title }}</span>
           <span>{{ currencyStrFormat(message.content.price) }}</span>
         </div>
       </template>

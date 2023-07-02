@@ -5,5 +5,6 @@ export enum ActivityType {
   VIDEO_CALL = 4,
   REFUND = 5,
   REVISION = 6,
-  FINISHED = 7
+  FINISHED = 7,
+  NORMAL_MESSAGE = 8,
 }

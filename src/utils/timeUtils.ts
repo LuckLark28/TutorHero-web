@@ -36,13 +36,14 @@ export function tsToStr(ts: number | string) {
   }
 }
 
-export function tsToFamiliarStr(ts: number) {
+export function tsToFamiliarStr(ts: number | string) {
   if (!ts) return ''
   const currentTs = Date.now() / 1000
-  if (ts > 1683089705 * 1000) {
-    ts = ts / 1000
+  const tmp = Number(ts)
+  if (tmp > 1683089705 * 1000) {
+    ts = tmp / 1000
   }
-  const timeDifference = currentTs - ts
+  const timeDifference = currentTs - tmp
   if (timeDifference < 60) {
     return '刚刚'
   } else if (timeDifference < 60 * 60) {
@@ -52,7 +53,7 @@ export function tsToFamiliarStr(ts: number) {
   } else if (timeDifference < 60 * 60 * 24 * 5) {
     return `${Math.floor(timeDifference / (60 * 60 * 24))}天前`
   } else {
-    const date = new Date(ts * 1000)
+    const date = new Date(tmp * 1000)
     if (date.getFullYear() === new Date().getFullYear()) {
       return formatDate(date).substring(5, 10)
     } else {
