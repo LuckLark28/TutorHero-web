@@ -13,7 +13,6 @@
           @click="router.push('/tutor/global-demand')"
           >公域需求池</el-button
         >
-
         <el-dropdown
           trigger="click"
           @command="handleCommand"
@@ -145,7 +144,7 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
-                <el-button size="large" text class="popover-item" @click="developingNow"
+                <el-button size="large" text class="popover-item" @click="$router.push('/wallet')"
                   >账单记录</el-button
                 >
               </el-row>

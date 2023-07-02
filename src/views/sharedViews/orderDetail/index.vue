@@ -246,6 +246,7 @@ if (id) {
         router.push('/404')
       }
       orderStore.setOrder(data)
+      countDown()
     }
   })
 }
