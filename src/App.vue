@@ -20,7 +20,7 @@ import { useRouter } from 'vue-router'
 const loginStore = useLoginStore()
 const router = useRouter()
 
-const tutorFirstRoutes = ['/chatroom', '/account', '/wallet', '/order-detail']
+const tutorFirstRoutes = ['/chatroom', '/account', '/wallet', '/demands', '/order-detail']
 
 const showTutorHeader = computed(() => {
   if (loginStore.currentRole === 'tutor') return true

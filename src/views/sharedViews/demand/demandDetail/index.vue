@@ -46,6 +46,10 @@
         <el-tag v-if="Number(demand?.budget!) === 0" size="large" type="info">没有预算</el-tag>
         <span v-else>{{ demandBudgetMap(demand?.budget!) }}</span>
       </el-descriptions-item>
+      <el-descriptions-item label="有效期至">
+        <el-tag v-if="Number(demand?.budget!) === 0" size="large" type="info">没有预算</el-tag>
+        <span v-else>{{ tsToStr(parseInt(demand?.timeCreated!) + 86400 * 7) }}</span>
+      </el-descriptions-item>
     </el-descriptions>
     <el-divider content-position="center"></el-divider>
     <div v-loading="bidLoading">
