@@ -72,7 +72,7 @@
             <div style="display: flex">
               <el-image class="order-card__image" :src="item.serviceGoods?.image" />
               <div style="font-size: 15px">
-                {{ stringEllipsis(item.offerMessage || item.demandTitle!, 25) }}
+                {{ stringEllipsis(item.customOffer.description, 15) }}
               </div>
             </div>
             <div class="order-card__footer">

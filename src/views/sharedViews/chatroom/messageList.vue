@@ -382,11 +382,19 @@ defineExpose({
   float: right;
   color: black;
   background-color: var(--el-color-info-light-8);
+  :deep(.file-count) {
+    font-size: 0.8rem;
+    color: gray;
+  }
 }
 
 .chat-thread li.other {
   float: left;
   color: white;
   background-color: var(--el-color-primary);
+  :deep(.file-count) {
+    font-size: 0.8rem;
+    color: white;
+  }
 }
 </style>

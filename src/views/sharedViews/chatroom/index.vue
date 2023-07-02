@@ -87,11 +87,11 @@ const onNewMessage = (message: IAReceivedMessage) => {
   display: flex;
   .chatroom-card__left_list {
     border-right: 1px solid #ccc;
-    width: 280px;
+    width: 260px;
     height: 52rem;
   }
   .chatroom-main__content {
-    width: calc(100% - 530px);
+    width: calc(100% - 510px);
     position: relative;
     border-right: 1px solid #ccc;
     height: 52rem;

@@ -19,7 +19,7 @@
                   <QuestionFilled />
                 </el-icon>
               </template>
-              <el-link href="/tutor-rank">什么是 tutor 的等级？</el-link>
+              <el-button type="primary" link @click="newWindowTo('https://tutorhero.feishu.cn/wiki/IE6AwU0JtieiQ7k1OJTcoZx4nVb')">什么是 tutor 的等级？</el-button>
             </el-popover>
           </template>
           <el-tag>{{ tutorInfo?.level }}</el-tag>
@@ -77,7 +77,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Tutor, TutorStatisticsInfo } from '@/model'
-import { currencyFormat, currencyStrFormat, responseUnwrapper } from '@/utils'
+import { currencyFormat, currencyStrFormat, newWindowTo, responseUnwrapper } from '@/utils'
 import { useLoginStore, useWalletStore } from '@/store'
 import { tutorGetTutorStatistics, tutorGetProfile } from '@/api'
 

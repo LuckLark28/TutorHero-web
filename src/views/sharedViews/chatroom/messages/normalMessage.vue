@@ -6,7 +6,7 @@
         v-if="message.content.attachments && message.content.attachments.length > 0"
         style="margin-top: 0.5rem"
       >
-        <div style="font-size: 0.8rem; color: gray">
+        <div class="file-count">
           {{ message.content.attachments.length }} 个文件
         </div>
         <div style="margin-top: 0.2rem; display: flex">
@@ -18,7 +18,7 @@
             <el-image
               v-if="attachment.type?.startsWith('image')"
               :src="attachment.url"
-              @click="handlePreviewImage(attachment.url)"
+              :preview-src-list="message.content.attachments.map(e => e.url)"
             />
             <el-image
               v-else
@@ -43,27 +43,6 @@ defineProps({
     required: true
   }
 })
-
-const handlePreviewImage = (url: string) => {
-  const container = document.createElement('div')
-  container.style.width = '100%'
-  container.style.height = '100%'
-  container.style.position = 'absolute'
-  container.style.top = '0'
-  container.style.left = '0'
-  container.style.backgroundColor = 'rgba(0, 0, 0, .5)'
-  container.onclick = () => {
-    container.remove()
-  }
-  document.getElementById('main')?.appendChild(container)
-
-  const image = document.createElement('img')
-  image.src = url
-  image.style.marginLeft = '25%'
-  image.style.marginTop = '10%'
-  image.style.maxWidth = '50%'
-  container.appendChild(image)
-}
 
 const handleOpenFile = (url: string) => {
   window.open(url, '_blank')

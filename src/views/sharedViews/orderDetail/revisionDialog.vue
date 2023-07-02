@@ -155,6 +155,8 @@ const handleRemove = (file: UploadFile) => {
 }
 
 const handleBeforeUpload = async (rawFile: UploadRawFile) => {
+  console.log(rawFile.type);
+
   const leagalFileType = leagalFileTypes.indexOf(rawFile.type) !== -1
   const isLt500M = rawFile.size / 1024 / 1024 < 500
   if (!leagalFileType) {
@@ -183,6 +185,7 @@ const leagalFileTypes = [
   'application/rar',
   'application/msword',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'application/vnd.ms-excel',
   'application/pdf'
 ]
