@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :model-value="true" width="50%" top="12vh" @close="handleCloseDialog">
+    <el-dialog :model-value="true" width="800px" top="12vh" @close="handleCloseDialog">
       <h1 class="title">
         邀请朋友，两人都可以获得
         <span

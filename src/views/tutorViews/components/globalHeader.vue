@@ -40,7 +40,7 @@
             </el-dropdown-menu>
           </template>
         </el-dropdown>
-        <el-dropdown
+        <!-- <el-dropdown
           trigger="click"
           @command="handleCommand"
           style="height: 100%"
@@ -58,12 +58,11 @@
             <el-dropdown-menu>
               <el-dropdown-item command="offLineCommunity">tutor 线下交流会</el-dropdown-item>
               <el-dropdown-item command="learningCenter">学习中心</el-dropdown-item>
-              <!-- <el-dropdown-item command="invite">申请工作证明</el-dropdown-item> -->
-              <!-- <el-dropdown-item command="invite">学习资料免费看</el-dropdown-item> -->
+              <el-dropdown-item command="invite">学习资料免费看</el-dropdown-item>
               <el-dropdown-item command="tutorLevel" divided>Tutor 等级权益</el-dropdown-item>
             </el-dropdown-menu>
           </template>
-        </el-dropdown>
+        </el-dropdown> -->
       </div>
       <div>
         <div class="navi-group">
@@ -161,6 +160,7 @@
       v-if="invitationDialogVisable"
       @closeDialog="invitationDialogVisable = false"
     />
+    <staticQrCodeDialog v-if="qrCodeDialogVisible" @close-dialog="qrCodeDialogVisible = false" v-bind="qrCodeDialogConfig" />
   </div>
 </template>
 
@@ -168,16 +168,24 @@
 import { ref } from 'vue'
 import { useLoginStore } from '@/store'
 import { useRouter } from 'vue-router'
-import { currencyStrFormat, developingNow, getOssFile } from '@/utils'
+import { currencyStrFormat, developingNow, getOssFile, newWindowTo } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import invitationDialog from '@/views/tutorViews/components/invitationDialog/index.vue'
 import { useWalletStore } from '@/store'
 import { storeToRefs } from 'pinia'
+import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
 
 const router = useRouter()
 const loginStore = useLoginStore()
 
 const userInfo = loginStore.userInfo
+
+const qrCodeDialogVisible = ref(false)
+const qrCodeDialogConfig = ref({
+  title: '',
+  subtitle: '',
+  imagePath: '',
+})
 
 const handleCommand = (command: string) => {
   switch (command) {
@@ -194,13 +202,18 @@ const handleCommand = (command: string) => {
       router.push('/wallet')
       break
     case 'offLineCommunity':
-      developingNow()
+      qrCodeDialogConfig.value = {
+        title: '扫码添加专属客服',
+        subtitle: '朋友圈精彩不断，更有各种活动 + 社群等你来！',
+        imagePath: getOssFile('PC%20-%20Tutor%20%E5%AE%A2%E6%9C%8D.png')
+      }
+      qrCodeDialogVisible.value = true
       break
     case 'learningCenter':
       developingNow()
       break
     case 'tutorLevel':
-      developingNow()
+      newWindowTo('https://tutorhero.feishu.cn/wiki/IE6AwU0JtieiQ7k1OJTcoZx4nVb')
       break
     case 'bids':
       router.push('/tutor/offer-manage')
@@ -213,7 +226,7 @@ walletStore.loadBalance()
 const { walletAccount } = storeToRefs(walletStore)
 
 const accountManageArrow = ref(false)
-const learnArrow = ref(false)
+// const learnArrow = ref(false)
 
 const switchToCustomer = () => {
   loginStore.setCurrentRole('customer')
