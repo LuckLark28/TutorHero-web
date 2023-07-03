@@ -1,6 +1,5 @@
 import { HTTPRequest } from '../request'
-import type { Bill, PageWrapper, ResponseWrapper } from '@/model'
-import type { PaymentQueryDTO } from './dto'
+import type { ResponseWrapper } from '@/model'
 
 const httpRequest = new HTTPRequest({})
 
@@ -35,30 +34,6 @@ export function wxpayGetPayUrl(
   })
 }
 
-export function paymentGetBillList(
-  pageNum: number,
-  pageSize: number,
-  pageQueryDTO: PaymentQueryDTO
-): Promise<ResponseWrapper<PageWrapper<Bill>>> {
-  return httpRequest.get({
-    url: '/payment/wallet/bill-list',
-    params: {
-      pageNum,
-      pageSize,
-      ...pageQueryDTO
-    }
-  })
-}
-
-export function paymentTopUp(amount: string): Promise<ResponseWrapper<string>> {
-  return httpRequest.post({
-    url: '/payment/wallet/top-up',
-    params: {
-      amount
-    }
-  })
-}
-
 export function paymentAliPayTopUp(topUpOrderId: string): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
     url: '/payment/alipay/top-up',
@@ -71,15 +46,6 @@ export function paymentAliPayTopUp(topUpOrderId: string): Promise<ResponseWrappe
 export function paymentWechatPayTopUp(topUpOrderId: string): Promise<ResponseWrapper<string>> {
   return httpRequest.get({
     url: '/payment/wxpay/top-up',
-    params: {
-      topUpOrderId
-    }
-  })
-}
-
-export function paymentCancelTopUp(topUpOrderId: string): Promise<ResponseWrapper<string>> {
-  return httpRequest.put({
-    url: '/payment/wallet/cancel-pop-up',
     params: {
       topUpOrderId
     }

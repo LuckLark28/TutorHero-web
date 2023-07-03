@@ -70,10 +70,10 @@ import { ref, watch, onUnmounted } from 'vue'
 import { moneyValidator, responseUnwrapper } from '@/utils'
 import otherPayment from '@/views/customerViews/payment/otherPayment.vue'
 import {
-  paymentTopUp,
+  walletTopUp,
   paymentAliPayTopUp,
   paymentWechatPayTopUp,
-  paymentCancelTopUp,
+  walletCancelTopUp,
   walletGetTopUpStatus
 } from '@/api'
 import QrcodeVue from 'qrcode.vue'
@@ -83,7 +83,7 @@ const emits = defineEmits(['closeDialog'])
 
 const handleCloseDialog = () => {
   if (topUpOrderId.value !== '') {
-    paymentCancelTopUp(topUpOrderId.value)
+    walletCancelTopUp(topUpOrderId.value)
   }
   emits('closeDialog')
 }
@@ -111,7 +111,7 @@ const handlePopUp = () => {
     return
   }
   // 新建 top up payment
-  paymentTopUp(amount.value.amount).then((res) => {
+  walletTopUp(amount.value.amount).then((res) => {
     const id = responseUnwrapper(res)
     if (id) {
       topUpOrderId.value = id

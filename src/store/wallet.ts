@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { walletGetBalance, paymentGetBillList, orderGetProgressPossibleImcome } from '@/api'
+import { walletGetBalance, walletGetBillList, orderGetProgressPossibleImcome } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { WalletAccount, Bill } from '@/model'
 import type { PaymentQueryDTO } from '@/api/payment/dto'
@@ -38,7 +38,7 @@ export const useWalletStore = defineStore({
       }
     },
     async loadBillList() {
-      const res = await paymentGetBillList(this.currentPage, this.pageSize, this.searchOptions)
+      const res = await walletGetBillList(this.currentPage, this.pageSize, this.searchOptions)
       const data = responseUnwrapper(res)
 
       if (data) {

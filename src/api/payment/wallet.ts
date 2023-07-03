@@ -1,5 +1,6 @@
-import type { ResponseWrapper, WalletAccount } from '@/model'
+import type { Bill, PageWrapper, ResponseWrapper, WalletAccount } from '@/model'
 import { HTTPRequest } from '../request'
+import type { PaymentQueryDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
 
@@ -38,5 +39,38 @@ export function walletGetTopUpStatus(topUpOrderId: string): Promise<ResponseWrap
   return httpRequest.get({
     url: '/payment/wallet/top-up-status',
     params: { topUpOrderId }
+  })
+}
+
+export function walletGetBillList(
+  pageNum: number,
+  pageSize: number,
+  pageQueryDTO: PaymentQueryDTO
+): Promise<ResponseWrapper<PageWrapper<Bill>>> {
+  return httpRequest.get({
+    url: '/payment/wallet/bill-list',
+    params: {
+      pageNum,
+      pageSize,
+      ...pageQueryDTO
+    }
+  })
+}
+
+export function walletTopUp(amount: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.post({
+    url: '/payment/wallet/top-up',
+    params: {
+      amount
+    }
+  })
+}
+
+export function walletCancelTopUp(topUpOrderId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/payment/wallet/cancel-pop-up',
+    params: {
+      topUpOrderId
+    }
   })
 }
