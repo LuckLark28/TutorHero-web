@@ -64,7 +64,7 @@
             >
               现在交付
             </el-button>
-            <el-button style="margin: 0.5rem 0 0 0; width: 100%" link size="large">
+            <el-button style="margin: 0.5rem 0 0 0; width: 100%" link size="large" @click="handleApplyExtend">
               申请延期
             </el-button>
           </div>
@@ -218,7 +218,7 @@ import {
   getAssetsFile
 } from '@/utils'
 import currency from 'currency.js'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import deliveryDialog from './deliveryDialog.vue'
 import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
@@ -309,30 +309,16 @@ setTimeout(() => {
 const isCustomer = computed(() => {
   return orderStore.order.customerInfo?.id === loginStore.userInfo.id
 })
-// console.log(orderStore.rate);
 
-// const activities = [
-//   {
-//     content: '订单成交',
-//     size: 'large',
-//     type: props.orderDetail.status !== '待支付' ? 'success' : 'primary',
-//     icon: Select
-//   },
-//   {
-//     content: '订单进行中',
-//     type: 'primary',
-//     size: 'large',
-//     hollow: true
-//   },
-//   {
-//     content: '订单交付中',
-//     size: 'large'
-//   },
-//   {
-//     content: '订单完成',
-//     size: 'large'
-//   }
-// ]
+const handleApplyExtend = () => {
+  ElMessageBox.confirm('请与客户在聊天室内协商延期时间，客户同意后，订单可正常交付不受影响(不计入延期订单)', '提示', {
+    confirmButtonText: '前往聊天室',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    router.push(`/chatroom?with=${orderStore.order.customerInfo?.id}`)
+  }).catch(() => {})
+}
 </script>
 
 <style scoped lang="less">

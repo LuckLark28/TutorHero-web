@@ -103,7 +103,7 @@ import filePreviewDialog from '@/components/filePreviewDialog.vue'
 import { ChatMessageType } from '@/config/im'
 import { useLoginStore, useIMStore, useCustomOfferStore } from '@/store'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { ossGetToken, ossDeleteFiles, notificationCreateNormalEmail } from '@/api'
+import { ossGetToken, ossDeleteFiles } from '@/api'
 import * as qiniu from 'qiniu-js'
 import type { CustomOffer } from '@/model'
 import { storeToRefs } from 'pinia'
@@ -173,11 +173,6 @@ const sendMessage = () => {
         type: file.type
       }
     }),
-    user: {
-      id: loginStore.userInfo.id,
-      avatar: loginStore.userInfo.avatar,
-      nickname: loginStore.userInfo.nickname
-    }
   })
   RongIMLib.sendMessage(
     {
@@ -195,7 +190,6 @@ const sendMessage = () => {
     imStore.conversationList.find(
       (conversation) => conversation.targetId == props.targetUserId
     )!.latestMessage = message.data!
-    notificationCreateNormalEmail(props.targetUserId, inputValue.value)
     _resetInputValue()
     emits('sendMessage', message.data)
   })
