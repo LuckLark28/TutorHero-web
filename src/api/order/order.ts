@@ -124,3 +124,12 @@ export function orderGetAutoConfirmTime(orderId: string): Promise<ResponseWrappe
     }
   })
 }
+
+export function orderCancelOrder(orderId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: `/order/cancel-order`,
+    params: {
+      orderId
+    }
+  })
+}

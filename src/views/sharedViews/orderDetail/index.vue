@@ -55,18 +55,29 @@
               <div class="count-down-unit">秒</div>
             </div>
           </div>
-          <div v-if="isTutorView">
+          <div v-if="isTutorView && (order.status === '进行中' || order.status === '交付待确认' || order.status === '待修改')">
             <el-button
-              style="width: 100%; margin-top: 1rem"
+              class="button-card"
               type="primary"
               size="large"
               @click="handleDeliver"
             >
               现在交付
             </el-button>
-            <el-button style="margin: 0.5rem 0 0 0; width: 100%" link size="large" @click="handleApplyExtend">
+            <el-button
+              class="button-card"
+              link
+              size="large"
+              @click="handleApplyExtend"
+            >
               申请延期
             </el-button>
+            <el-button class="button-card" type="danger" link size="large" @click="handleCancelOrder">
+              取消订单(退单/退款)
+            </el-button>
+          </div>
+          <div v-else-if="!isTutorView">
+            <el-button class="button-card" type="danger" @click="handleRefund">申请退单/退款</el-button>
           </div>
         </el-card>
         <el-card style="margin-top: 2rem">
@@ -200,6 +211,7 @@
       :order-id="order.id"
     />
     <rateFormDialog v-if="rateDialogVisible" @close-dialog="rateDialogVisible = false" />
+    <staticQrCodeDialog :title="'退款申请'" :subtitle="'我们真诚建议您与 tutor 友好协商, tutor 同意后可以给您直接退单/退款。 如果您遇到一定纠纷，可以添加客服微信人工解决～'" :image-path="'https://oss.tutorhero.top/static/PC-%E8%AE%A2%E5%8D%95%E5%94%AE%E5%90%8E.png'" @close-dialog="refunDialogVisible = false" v-if="refunDialogVisible" />
   </div>
 </template>
 
@@ -222,10 +234,11 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import deliveryDialog from './deliveryDialog.vue'
 import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
-import { orderGetOrderDetail } from '@/api'
+import { orderGetOrderDetail, orderCancelOrder } from '@/api'
 import rateFormDialog from '@/views/customerViews/rateForm/rateFormDialog.vue'
 import { RateTypeEnum } from '@/constants'
 import { useRouter } from 'vue-router'
+import staticQrCodeDialog from '../qrcodeDialog/staticQrCodeDialog.vue'
 
 const loginStore = useLoginStore()
 const isTutorView = loginStore.currentRole === 'tutor'
@@ -319,6 +332,26 @@ const handleApplyExtend = () => {
     router.push(`/chatroom?with=${orderStore.order.customerInfo?.id}`)
   }).catch(() => {})
 }
+
+const handleCancelOrder = () => {
+  ElMessageBox.confirm('您确定要退单/退款吗？此操作不可取消噢～', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    orderCancelOrder(order.value.id).then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        ElMessage.success('退单/退款成功')
+      }
+    })
+  }).catch(() => {})
+}
+
+const refunDialogVisible = ref(false)
+const handleRefund = () => {
+  refunDialogVisible.value = true
+}
 </script>
 
 <style scoped lang="less">
@@ -345,6 +378,9 @@ const handleApplyExtend = () => {
     .count-down-unit {
       margin-top: 0.5rem;
     }
+  }
+  .button-card {
+    margin: 1rem 0 0 0; width: 100%
   }
 }
 
