@@ -1,4 +1,4 @@
-import type { OrderActivity, ResponseWrapper, Delivery } from '@/model'
+import type { OrderActivity, ResponseWrapper } from '@/model'
 import type { ActivityDTO } from './dto'
 import { HTTPRequest } from '../request'
 
@@ -8,15 +8,6 @@ export function activityCreateActivity(data: ActivityDTO): Promise<ResponseWrapp
   return httpRequest.post({
     url: '/activity/',
     data
-  })
-}
-
-export function activityGetDeliveryList(orderId: string): Promise<ResponseWrapper<Delivery[]>> {
-  return httpRequest.get({
-    url: `/activity/deliveryList`,
-    params: {
-      orderId
-    }
   })
 }
 

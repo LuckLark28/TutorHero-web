@@ -19,5 +19,3 @@ export * from './payment/coupon'
 export * from './ads/banner'
 
 export * from './activity/activity'
-
-export * from './notification/emailNotification'

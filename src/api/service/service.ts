@@ -113,25 +113,6 @@ export function serviceGetHomeRecommendedService(
   })
 }
 
-/**
- * 根据课程分类和业务类型拿到推荐的服务商品
- * @param courseCategoryId
- * @param businessType
- * @returns
- */
-export function serviceGetRecommendedServiceByCourseCategoryAndBusinessType(
-  courseCategoryId: string,
-  businessType: string
-): Promise<ResponseWrapper<ServiceBasicInfo[]>> {
-  return httpRequest.get({
-    url: '/service/ua/list-by-course-category-and-business-type',
-    params: {
-      courseCategoryId,
-      businessType
-    }
-  })
-}
-
 export function serviceGetServicesPage(
   pageNum: number,
   pageSize: number,

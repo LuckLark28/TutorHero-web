@@ -59,7 +59,7 @@ import { ElMessage } from 'element-plus'
 import { ref, watch, onUnmounted } from 'vue'
 import { responseUnwrapper } from '@/utils'
 import otherPayment from '@/views/customerViews/payment/otherPayment.vue'
-import { paymentAliPayDemandPay, paymentWechatPayTopUp, demandGetDemand, walletMoreDemandPay } from '@/api'
+import { paymentAliPayDemandPay, wechatPayDemandPay, demandGetDemand, walletMoreDemandPay } from '@/api'
 import QrcodeVue from 'qrcode.vue'
 import walletPay from '@/views/customerViews/payment/walletPay.vue'
 import currency from 'currency.js'
@@ -100,7 +100,7 @@ watch(paymentMethod, (val) => {
     })
   } else if (val === '微信') {
     qrCodeLoading.value = true
-    paymentWechatPayTopUp(props.demandId).then((res) => {
+    wechatPayDemandPay(props.demandId).then((res) => {
       const data = responseUnwrapper(res)
       if (data) {
         payUrl.value = data

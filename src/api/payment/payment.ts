@@ -94,3 +94,12 @@ export function paymentAliPayDemandPay(demandId: string): Promise<ResponseWrappe
     }
   })
 }
+
+export function wechatPayDemandPay(demandId: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.get({
+    url: '/payment/wxpay/add-demand',
+    params: {
+      demandId
+    }
+  })
+}

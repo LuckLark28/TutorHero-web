@@ -11,7 +11,7 @@ const httpRequest = new HTTPRequest({})
  */
 export function imGetIMToken(userId: string, nickname: string): Promise<ResponseWrapper<String>> {
   return httpRequest.get({
-    url: '/business/im/getToken',
+    url: '/business/im/token',
     params: {
       userId,
       name: nickname
@@ -28,7 +28,7 @@ export function imGetOnlineStatus(
   userIds: string[]
 ): Promise<ResponseWrapper<{ [key: string]: boolean }>> {
   return httpRequest.get({
-    url: '/business/im/online_status',
+    url: '/business/im/online-status',
     params: {
       userIds
     }

@@ -15,16 +15,6 @@ const applicationRoutes: RouteRecordRaw[] = [
       needAuth: false
     }
   },
-  {
-    path: '/application/:courseCategoryId',
-    name: 'application-courseCategory',
-    component: () => import('@/views/customerViews/tutorHelp/business.vue'),
-    meta: {
-      title: '留学申请',
-      businessType: 1,
-      needAuth: false
-    }
-  },
   /**
    * 作业辅导页面的路由
    */
@@ -35,16 +25,6 @@ const applicationRoutes: RouteRecordRaw[] = [
     meta: {
       title: '作业辅导',
       subTitle: '最快 30 分钟获得解答过程, 附带思路讲解和答疑。',
-      businessType: 3,
-      needAuth: false
-    }
-  },
-  {
-    path: '/homework/:courseCategoryId',
-    name: 'homework-courseCategory',
-    component: () => import('@/views/customerViews/tutorHelp/business.vue'),
-    meta: {
-      title: '作业辅导',
       businessType: 3,
       needAuth: false
     }
@@ -63,16 +43,6 @@ const applicationRoutes: RouteRecordRaw[] = [
       needAuth: false
     }
   },
-  {
-    path: '/tutorial/:courseCategoryId',
-    name: 'tutorial-courseCategory',
-    component: () => import('@/views/customerViews/tutorHelp/business.vue'),
-    meta: {
-      title: '课程辅导',
-      businessType: 2,
-      needAuth: false
-    }
-  }
 ]
 
 export default applicationRoutes
