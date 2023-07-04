@@ -34,22 +34,24 @@
           :key="index"
           @click="handleUserClick(currentUser.id, $event)"
         >
-          <div v-if="item.messageType === 't:ChatMessage'">
-            <normalMessage :message="item" />
-          </div>
-          <div v-else-if="item.messageType === 't:Quote'">
-            <quoteMessage :message="item" :is-other="_isOther(item)" />
-          </div>
-          <div class="chat-status" :class="_isOther(item) ? 'other' : 'self'">
-            <span v-if="chatTimeLoad">{{ tsToFamiliarStr(item.sentTime) }}</span>
-            <span
-              v-if="!_isOther(item)"
-              style="margin-left: 0.5rem"
-              :style="{
-                color: item.expansion?.readStatus === '1' ? 'var(--el-color-success)' : ''
-              }"
-              >{{ item.expansion?.readStatus === '1' ? '已读' : '未读' }}</span
-            >
+          <div class="message-inside">
+            <div v-if="item.messageType === 't:ChatMessage'">
+              <normalMessage :message="item" />
+            </div>
+            <div v-else-if="item.messageType === 't:Quote'">
+              <quoteMessage :message="item" :is-other="_isOther(item)" />
+            </div>
+            <div class="chat-status" :class="_isOther(item) ? 'other' : 'self'">
+              <span v-if="chatTimeLoad">{{ tsToFamiliarStr(item.sentTime) }}</span>
+              <span
+                v-if="!_isOther(item)"
+                style="margin-left: 0.5rem"
+                :style="{
+                  color: item.expansion?.readStatus === '1' ? 'var(--el-color-success)' : ''
+                }"
+                >{{ item.expansion?.readStatus === '1' ? '已读' : '未读' }}</span
+              >
+            </div>
           </div>
         </li>
       </ul>
@@ -333,13 +335,15 @@ defineExpose({
     position: relative;
     clear: both;
     display: inline-block;
-    padding: 16px 20px 10px 20px;
     font-size: 1rem;
     border-radius: 10px;
     margin: 0 @chat-thread-offset 20px;
     animation: show-chat-even 0.15s 1 ease-in;
     -moz-animation: show-chat-even 0.15s 1 ease-in;
     -webkit-animation: show-chat-even 0.15s 1 ease-in;
+    .message-inside {
+      padding: 16px 20px 10px 20px;
+    }
   }
   .chat-status {
     margin-top: 0.3rem;
@@ -351,7 +355,6 @@ defineExpose({
     color: gray;
   }
   .chat-status.other {
-    // justify-content: right;
     color: var(--el-color-info-light-9);
   }
 }
