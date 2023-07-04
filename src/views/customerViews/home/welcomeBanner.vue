@@ -2,7 +2,7 @@
   <div class="welcome-box block-in-main">
     <el-card class="welcome-left" v-if="showWelcomeLeft">
       <div class="welcome-title">Hi, {{ userInfo.nickname }}</div>
-      <div class="welcome-message">课程跟不上? 快去配对专属你的tutor!</div>
+      <div class="welcome-message">留学申请DIY？留学课程听不懂? 快去配对专属你的tutor!</div>
       <el-button class="welcome-btn" type="primary" size="large" @click="postDemand">
         发布需求
       </el-button>
@@ -84,6 +84,7 @@ const postDemand = () => {
 
     .welcome-message {
       font-size: 1.2rem;
+      line-height: 1.5rem;
       margin: 1.3rem;
     }
 

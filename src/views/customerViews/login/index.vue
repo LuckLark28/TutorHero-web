@@ -87,17 +87,17 @@
                 placement="top"
                 v-if="currentLoginMethod !== 'phone'"
               >
-                <el-button @click="switchLoginMethod('phone')">
+                <!-- <el-button @click="switchLoginMethod('phone')"> -->
+                <el-button @click="developingNow()">
                   <el-icon size="20"><Iphone /></el-icon>
                 </el-button>
               </el-tooltip>
             </div>
             <div class="policy">
               <div>登录即视为同意</div>
-              <el-link @click="developingNow"> 用户服务协议</el-link>、
-              <el-link @click="developingNow">隐私政策</el-link>
+              <el-link @click="newWindowTo('https://tutorhero.feishu.cn/wiki/Q0erwv1MJiU3zbkD5cacH2ucn0d')"> 用户服务协议</el-link>
               <div>和</div>
-              <el-link @click="developingNow"> 授权许可协议</el-link>。
+              <el-link @click="newWindowTo('https://tutorhero.feishu.cn/wiki/Gy1xwQHwVioR5iklAkfcq0i2nlg')">隐私政策</el-link>
             </div>
           </div>
         </el-main>
@@ -111,7 +111,7 @@ import { ref } from 'vue'
 import loginWeixin from './login-weixin.vue'
 import loginPhone from './login-phone.vue'
 import loginEmail from './login-email.vue'
-import { developingNow, getAssetsFile } from '@/utils'
+import { developingNow, getAssetsFile, newWindowTo } from '@/utils'
 
 defineProps({
   afterLoginRedirect: {
