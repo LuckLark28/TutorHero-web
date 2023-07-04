@@ -8,7 +8,7 @@
     <div v-else>
       <div
         class="chat-room"
-        v-for="(chat, index) in conversationList"
+        v-for="(chat, index) in conversationList.slice(0, 5)"
         :key="index"
         @click="naviToChat(chat)"
       >
@@ -20,7 +20,7 @@
         <div style="padding-left: 1rem; width: 80%">
           <div class="title">
             <div class="left-nickname">
-              <span class="chat-nickname">{{ stringEllipsis('TutorHero_小王', 12) }}</span>
+              <span class="chat-nickname">{{ stringEllipsis(userIdUserMap.get(chat.targetId)?.nickname || '', 12) }}</span>
               <el-tag
                 size="small"
                 style="margin-left: 0.3rem"
