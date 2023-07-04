@@ -1,3 +1,5 @@
+import moment from "moment"
+
 export const businessTypeOptions = ['留学申请', '作业辅导', '课程辅导']
 
 export const requestRules = {
@@ -42,22 +44,20 @@ export const businessTypeAttachmentTipMap = {
 export const datePickershortcuts = [
   {
     text: '今天',
-    value: new Date()
+    value: () => {
+      return moment().endOf('day').valueOf()
+    }
   },
   {
     text: '明天',
     value: () => {
-      const date = new Date()
-      date.setTime(date.getTime() + 3600 * 1000 * 24)
-      return date
+      return moment().add(1, 'days').endOf('day').valueOf()
     }
   },
   {
     text: '一周以后',
     value: () => {
-      const date = new Date()
-      date.setTime(date.getTime() + 3600 * 1000 * 24 * 7)
-      return date
+      return moment().add(7, 'days').endOf('day').valueOf()
     }
   }
 ]

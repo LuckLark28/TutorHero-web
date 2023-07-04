@@ -1,58 +1,7 @@
 <template>
   <div class="block-in-main">
     <h2>需求详情</h2>
-    <el-descriptions :column="3" size="large" border v-loading="demandLoading">
-      <el-descriptions-item label="id">{{ demand?.id }}</el-descriptions-item>
-      <el-descriptions-item label="发布时间">{{
-        tsToStr(demand?.timeCreated!)
-      }}</el-descriptions-item>
-      <el-descriptions-item label="发布者">
-        <el-button link type="primary">
-          <el-avatar :src="demand?.userBasicInfo.avatar" :size="35" />
-          <span style="margin-left: 0.5rem; font-size: 1rem">{{
-            demand?.userBasicInfo.nickname
-          }}</span>
-        </el-button>
-      </el-descriptions-item>
-      <el-descriptions-item label="服务类别">
-        <el-tag size="large" :type="businessTagType(demand?.businessType)">{{
-          demand?.businessType
-        }}</el-tag>
-      </el-descriptions-item>
-      <el-descriptions-item label="专业方向">
-        <el-tag size="large">{{ demand?.ability.chineseName }}</el-tag>
-      </el-descriptions-item>
-      <el-descriptions-item label="需求状态">
-        <el-tag size="large" :type="statusTagType(demand?.status)">{{ demand?.status }}</el-tag>
-      </el-descriptions-item>
-      <el-descriptions-item label="需求详情" :span="3">
-        <span>{{ demand?.description }}</span>
-      </el-descriptions-item>
-      <el-descriptions-item label="相关附件" :span="3">
-        <div style="display: flex;" v-if="(demand?.fileUrls?.length || 0) > 0">
-          <el-card shadow="hover" :body-style="{ padding: '10px'}" v-for="(file, index) in demand?.fileUrls" :key="index" @click="newWindowTo(file)" class="file-card">
-            <el-image :src="file" v-if="getFileType(file) === 'image'" />
-            <canvas style="width: 100%" v-else-if="getFileType(file) === 'pdf'" />
-            <el-image style="width: 100px;" v-else :src="mapFileTypeToDefaultIcon(file)" />
-            <div>{{ fileNameEllipsis(file.split('/')[file.split('/').length - 1], 10) }}</div>
-          </el-card>
-        </div>
-        <el-tag v-else size="large" type="info">暂无数据</el-tag>
-      </el-descriptions-item>
-      <el-descriptions-item label="Deadline">
-        <el-tag v-if="Number(demand?.deadline!) === 0" size="large" type="info"
-          >没有明确 Deadline</el-tag
-        >
-        <span v-else>{{ tsToStr(demand?.deadline!) }}</span>
-      </el-descriptions-item>
-      <el-descriptions-item label="预算">
-        <el-tag v-if="Number(demand?.budget!) === 0" size="large" type="info">没有预算</el-tag>
-        <span v-else>{{ demandBudgetMap(demand?.budget!) }}</span>
-      </el-descriptions-item>
-      <el-descriptions-item label="有效期至">
-        <span>{{ tsToStr(parseInt(demand?.timeCreated!) + 86400 * 7) }}</span>
-      </el-descriptions-item>
-    </el-descriptions>
+    <demandInfo :demand="demand" v-if="demand" v-loading="demandLoading" />
     <el-divider content-position="center"></el-divider>
     <div v-loading="bidLoading">
       <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id">
@@ -98,15 +47,7 @@ import {
   customOfferGetByDemandId,
   customOffergetAccpetedByDemandId
 } from '@/api'
-import {
-  responseUnwrapper,
-  tsToStr,
-  getFileType,
-  mapFileTypeToDefaultIcon,
-  demandBudgetMap,
-  newWindowTo,
-  fileNameEllipsis
-} from '@/utils'
+import { responseUnwrapper, } from '@/utils'
 import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store'
 import type { CustomOffer } from '@/model'
 import singleBid from './singleBid.vue'
@@ -115,6 +56,7 @@ import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import { storeToRefs } from 'pinia'
 import { ElMessage } from 'element-plus'
 import inviteDialog from './inviteDialog.vue'
+import demandInfo from './demandInfo.vue'
 
 const router = useRouter()
 const demandId = router.currentRoute.value.params.id as string
@@ -203,33 +145,9 @@ const handleSendCustomOffer = () => {
   showCustomOfferDialog.value = false
 }
 
-const businessTagType = (businessType?: string) => {
-  switch (businessType) {
-    case '留学申请':
-      return 'success'
-    case '作业辅导':
-      return 'warning'
-    case '课程辅导':
-    default:
-      return ''
-  }
-}
 
-const statusTagType = (status?: string) => {
-  switch (status) {
-    case 'TutorHero 竞价中':
-      return 'warning'
-    case '已成交':
-      return 'success'
-    case '已超时失效':
-    default:
-      return 'info'
-  }
-}
 </script>
 
 <style scoped lang="less">
-.file-card {
-  cursor: pointer; margin-right: 10px;
-}
+
 </style>

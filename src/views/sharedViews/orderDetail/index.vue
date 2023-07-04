@@ -2,12 +2,15 @@
   <div v-if="order" class="block-in-main">
     <el-container>
       <el-aside width="70%">
-        <el-tabs v-model="activeName">
+        <el-tabs v-model="activeName" @tab-change="handleTabsChange">
           <!-- <el-tab-pane label="订单日志" name="activity">
             <orderLogTab />
           </el-tab-pane> -->
           <el-tab-pane label="订单详情" name="detail" class="tab-pane">
             <orderDetail />
+          </el-tab-pane>
+          <el-tab-pane label="需求详情" name="demand" class="tab-pane" v-if="order.customOffer.demandId !== ''">
+            <demandInfo :demand="demand" v-if="demand" :column-num="2" :hide-columns="['userInfo', 'status', 'budget', 'timeExpired']" />
           </el-tab-pane>
           <el-tab-pane name="delivery" class="tab-pane">
             <template #label>
@@ -228,18 +231,20 @@ import {
   currencyFormat,
   responseUnwrapper,
   getAssetsFile,
-getOssFile
+  getOssFile
 } from '@/utils'
 import currency from 'currency.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import deliveryDialog from './deliveryDialog.vue'
 import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
-import { orderGetOrderDetail, orderCancelOrder } from '@/api'
+import { orderGetOrderDetail, orderCancelOrder, demandGetDemand } from '@/api'
 import rateFormDialog from '@/views/customerViews/rateForm/rateFormDialog.vue'
 import { RateTypeEnum } from '@/constants'
 import { useRouter } from 'vue-router'
 import staticQrCodeDialog from '../qrcodeDialog/staticQrCodeDialog.vue'
+import demandInfo from '../demand/demandDetail/demandInfo.vue'
+import type { Demand } from '@/model'
 
 const loginStore = useLoginStore()
 const isTutorView = loginStore.currentRole === 'tutor'
@@ -278,6 +283,19 @@ if (order.value.status === '待支付') {
 
 // page 有 detail, delivery
 const activeName = ref('detail')
+const demand = ref<Demand>()
+const handleTabsChange = (tabName: string) => {
+  if (tabName === 'demand') {
+    if (order.value.customOffer.demandId){
+      demandGetDemand(order.value.customOffer.demandId).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          demand.value = data
+        }
+      })
+    }
+  }
+}
 
 const countDownValue = ref({
   day: 0,

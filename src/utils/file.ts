@@ -43,3 +43,21 @@ export function mapFileTypeToDefaultIcon(mimeType: string): string {
   }
   return getAssetsFile('globalStatic/fileType/unknown.svg')
 }
+
+export function mapFileNameToMimeType(fileName: string): string {
+  if (fileName.endsWith('.pdf')) return 'application/pdf'
+  else if (fileName.endsWith('.zip') || fileName.endsWith('.rar')) return 'application/zip'
+  else if (
+    fileName.endsWith('.jpg') ||
+    fileName.endsWith('.jpeg') ||
+    fileName.endsWith('.svg') ||
+    fileName.endsWith('.png') ||
+    fileName.endsWith('.JPG') ||
+    fileName.endsWith('.PNG')
+  )
+    return 'image/jpeg'
+  else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) return 'application/msword'
+  else if (fileName.endsWith('.ppt') || fileName.endsWith('.pptx')) return 'application/vnd.ms-powerpoint'
+  else if (fileName.endsWith('.xls') || fileName.endsWith('.xlsx')) return 'application/vnd.ms-excel'
+  else return 'application/octet-stream'
+}

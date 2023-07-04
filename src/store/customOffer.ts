@@ -38,13 +38,13 @@ export const useCustomOfferStore = defineStore({
       country: [],
       degree: '',
       // 课程辅导相关字段
-      lessonCount: 0,
+      lessonCount: 5,
       includingPlayback: true,
       isFreeAnswer: true,
       isCustomize: true,
       isExplainQuestion: true,
       // 作业辅导相关字段
-      homeworkCount: 0,
+      homeworkCount: 1,
       includingOriginal: true,
       includingTutorial: true
     },

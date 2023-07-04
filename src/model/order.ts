@@ -56,6 +56,8 @@ interface CustomOfferCore {
   serviceGoodsId: string
   targetUserId: string
 
+  demandId?: string
+
   timeToDeliver: number
   price: string
   description: string
