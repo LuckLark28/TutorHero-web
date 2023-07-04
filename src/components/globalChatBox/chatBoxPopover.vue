@@ -28,7 +28,7 @@ const connectedEventListener = () => {
     count: 100
   }).then((res) => {
     if (res.data) {
-      imStore.setIsConnected(true)
+      imStore.conversationListLoaded = true
       const conversationList = res.data.sort(
         (a, b) => (b.latestMessage?.sentTime || 0) - (a.latestMessage?.sentTime || 0)
       )

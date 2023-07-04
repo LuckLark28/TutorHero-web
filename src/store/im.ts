@@ -15,7 +15,7 @@ export const useIMStore = defineStore({
     conversationList: <IAReceivedConversation[]>[],
     userIdUserMap: new Map<string, UserBaseInfo>(),
     userIdIsOnlineMap: new Map<string, boolean>(),
-    isConnected: false
+    conversationListLoaded: false
   }),
   getters: {
     isOnline() {
@@ -51,8 +51,5 @@ export const useIMStore = defineStore({
     setUserIdIsOnlineMap(map: Map<string, boolean>) {
       this.userIdIsOnlineMap = map
     },
-    setIsConnected(isConnected: boolean) {
-      this.isConnected = isConnected
-    }
   }
 })

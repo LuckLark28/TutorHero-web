@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import advancedInput from '@/components/advancedInput.vue'
 import { useRouter } from 'vue-router'
 import conversationList from './conversationList.vue'
@@ -36,7 +36,6 @@ import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 import rightDashBoard from './rightDashBoard.vue'
-import * as RongIMLib from '@rongcloud/imlib-next'
 
 const imStore = useIMStore()
 const { currentUser } = storeToRefs(imStore)
@@ -46,22 +45,20 @@ const router = useRouter()
 const query = router.currentRoute.value.query
 const conversationListRef = ref()
 
-onMounted(() => {
-  if (imStore.isConnected) {
-    if (query.with) {
-      conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
-    }
-  } else {
-    const connectedEventListener = () => {
-      if (query.with) {
-        conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
-        // 定位到聊天对象以后, 取消监听
-        RongIMLib.removeEventListener(RongIMLib.Events.CONNECTED, connectedEventListener)
-      }
-    }
-    RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, connectedEventListener)
+let checkConversationListLoadedTimer = 0
+
+const checkCOnversationListLoaded = () => {
+  if (imStore.conversationListLoaded) {
+    conversationListRef.value.handleChooseConversationByTargetId(query.with as string)
+    clearInterval(checkConversationListLoadedTimer)
   }
-})
+}
+
+if (query.with) {
+  checkConversationListLoadedTimer = setInterval(() => {
+    checkCOnversationListLoaded()
+  }, 500)
+}
 
 const loadMessageList = ref(false)
 const changeConversation = () => {

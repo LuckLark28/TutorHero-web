@@ -91,7 +91,7 @@ const handleChooseConversationByTargetId = (targetId: string) => {
           const onlineData = responseUnwrapper(res)
           if (onlineData) {
             Object.keys(onlineData).forEach((key) => {
-              userIdIsOnlineMap.value.set(key, data[key])
+              userIdIsOnlineMap.value.set(key, onlineData[key])
             })
           }
         })
