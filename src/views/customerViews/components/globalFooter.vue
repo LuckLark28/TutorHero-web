@@ -76,7 +76,7 @@
               @click="newWindowTo('https://tutorhero.feishu.cn/wiki/KeyTwMt6PiSXrDkSyDhcYFrxnTg')"
               >加入我们</el-link
             >
-            <el-link class="footer-col-item">校园合伙人</el-link>
+            <el-link class="footer-col-item" @click="uniPaternerDialogVisible = true">校园合伙人</el-link>
             <el-link
               class="footer-col-item"
               @click="
@@ -110,6 +110,12 @@
         <h2>还有各种留学社群和精彩活动，等你来加入～</h2>
       </template>
     </staticQrCodeDialog>
+    <staticQrCodeDialog @close-dialog="uniPaternerDialogVisible = false" v-if="uniPaternerDialogVisible" :image-path="getOssFile('PC-%E6%A0%A1%E5%9B%AD%E5%90%88%E4%BC%99%E4%BA%BA%E7%94%B3%E8%AF%B7.png')">
+      <template #title>
+        <h1>隐藏在校园里的 TutorHero</h1>
+        <h2>是你嘛！扫码添加客服，进一步了解吧～</h2>
+      </template>
+    </staticQrCodeDialog>
   </div>
 </template>
 
@@ -119,6 +125,7 @@ import { getOssFile, newWindowTo } from '@/utils'
 import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
 
 const customerServiceDialogVisable = ref(false)
+const uniPaternerDialogVisible = ref(false)
 </script>
 
 <style scoped lang="less">
