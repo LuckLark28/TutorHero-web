@@ -37,7 +37,7 @@
                 添加客服，直接领 <span class="discount">9 折</span> 现金优惠券
               </div>
               <img
-                src="https://oss.tutorhero.top/static/%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png"
+                :src="getOssFile('%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png')"
                 style="max-width: 150px; margin-top: 20px"
               />
             </el-card>
@@ -57,6 +57,7 @@ import { useRouter } from 'vue-router'
 import { serviceGetServiceGoods } from '@/api'
 import serviceDetail from './serviceDetail.vue'
 import pricePackage from './pricePackage.vue'
+import { getOssFile } from '@/utils'
 // import navigator from './navigator.vue'
 
 const router = useRouter()

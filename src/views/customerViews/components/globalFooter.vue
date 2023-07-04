@@ -104,17 +104,19 @@
       <el-divider direction="vertical" />
       <span> Copyright 2023 © 海学升网络科技（上海）有限公司 </span>
     </div>
-    <customerServiceDialog
-      v-if="customerServiceDialogVisable"
-      @close-dialog="customerServiceDialogVisable = false"
-    />
+    <staticQrCodeDialog @close-dialog="customerServiceDialogVisable = false" v-if="customerServiceDialogVisable" :image-path="getOssFile('PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png')">
+      <template #title>
+        <h1>添加客服，问题随时问～</h1>
+        <h2>还有各种留学社群和精彩活动，等你来加入～</h2>
+      </template>
+    </staticQrCodeDialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { newWindowTo } from '@/utils'
-import customerServiceDialog from './customerServiceDialog/customerServiceDialog.vue'
+import { getOssFile, newWindowTo } from '@/utils'
+import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
 
 const customerServiceDialogVisable = ref(false)
 </script>

@@ -211,7 +211,7 @@
       :order-id="order.id"
     />
     <rateFormDialog v-if="rateDialogVisible" @close-dialog="rateDialogVisible = false" />
-    <staticQrCodeDialog :title="'退款申请'" :subtitle="'我们真诚建议您与 tutor 友好协商, tutor 同意后可以给您直接退单/退款。 如果您遇到一定纠纷，可以添加客服微信人工解决～'" :image-path="'https://oss.tutorhero.top/static/PC-%E8%AE%A2%E5%8D%95%E5%94%AE%E5%90%8E.png'" @close-dialog="refunDialogVisible = false" v-if="refunDialogVisible" />
+    <staticQrCodeDialog :title="'退款申请'" :subtitle="'我们真诚建议您与 tutor 友好协商, tutor 同意后可以给您直接退单/退款。 如果您遇到一定纠纷，可以添加客服微信人工解决～'" :image-path="getOssFile('PC-%E8%AE%A2%E5%8D%95%E5%94%AE%E5%90%8E.png')" @close-dialog="refunDialogVisible = false" v-if="refunDialogVisible" />
   </div>
 </template>
 
@@ -227,7 +227,8 @@ import {
   currencyStrFormat,
   currencyFormat,
   responseUnwrapper,
-  getAssetsFile
+  getAssetsFile,
+getOssFile
 } from '@/utils'
 import currency from 'currency.js'
 import { ElMessage, ElMessageBox } from 'element-plus'

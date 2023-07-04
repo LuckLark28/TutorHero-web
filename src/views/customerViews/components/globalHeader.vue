@@ -113,7 +113,7 @@
                 >
               </el-row>
               <el-row>
-                <el-button size="large" text class="popover-item" @click="showCustomerServiceDialog"
+                <el-button size="large" text class="popover-item" @click="customerServiceDialogVisable = true"
                   >联系客服</el-button
                 >
               </el-row>
@@ -152,28 +152,30 @@
       v-if="invitationDialogVisable"
       @close-dialog="invitationDialogVisable = false"
     />
-    <customerServiceDialog
-      v-if="customerServiceDialogVisable"
-      @close-dialog="customerServiceDialogVisable = false"
-    />
+    <!-- 联系客服 -->
+    <staticQrCodeDialog @close-dialog="customerServiceDialogVisable = false" v-if="customerServiceDialogVisable" :image-path="getOssFile('PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png')">
+      <template #title>
+        <h1>添加客服，问题随时问～</h1>
+        <h2>还有各种留学社群和精彩活动，等你来加入～</h2>
+      </template>
+    </staticQrCodeDialog>
     <!-- TODO：公测结束删除 -->
-    <el-dialog v-model="showQRCodeDialog" width="500px">
-      <div class="qr-code">
+    <staticQrCodeDialog v-if="showQRCodeDialog" :image-path="getOssFile('%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png')">
+      <template #title>
         <h1>公测用户专享优惠！</h1>
         <h2 class="qr-code-text">
           扫码添加客服微信, 领
           <span class="discount">9折优惠券</span>
         </h2>
-        <img
-          src="https://oss.tutorhero.top/static/%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png"
-          alt=""
-        />
+      </template>
+      <template #footer>
         <div>
           <el-button link @click="handleCloseQRCodeDialog(true)">不再显示</el-button>
           <el-button @click="handleCloseQRCodeDialog(false)" type="primary">关闭</el-button>
         </div>
-      </div>
-    </el-dialog>
+      </template>
+      <template #subtitle></template>
+    </staticQrCodeDialog>
   </div>
   <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
 </template>
@@ -182,7 +184,7 @@
 import { ref } from 'vue'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import { useRouter } from 'vue-router'
-import { newWindowTo, responseUnwrapper, stringEllipsis } from '@/utils'
+import { getOssFile, newWindowTo, responseUnwrapper, stringEllipsis } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import * as RongIMLib from '@rongcloud/imlib-next'
 import { useIMStore, usePostDemandStore, useLoginStore } from '@/store'
@@ -190,7 +192,7 @@ import { userGetPublicInfos } from '@/api'
 import type { UserBaseInfo } from '@/model'
 import { storeToRefs } from 'pinia'
 import invitationDialog from '@/views/customerViews/components/invitationDialog/index.vue'
-import customerServiceDialog from './customerServiceDialog/customerServiceDialog.vue'
+import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
 
 const postDemandStore = usePostDemandStore()
 const { showPostDemandDialog } = storeToRefs(postDemandStore)
@@ -232,9 +234,6 @@ const showInvitationDialog = () => {
   invitationDialogVisable.value = true
 }
 const customerServiceDialogVisable = ref(false)
-const showCustomerServiceDialog = () => {
-  customerServiceDialogVisable.value = true
-}
 
 const switchToTutor = () => {
   loginStore.setCurrentRole('tutor')
@@ -312,14 +311,11 @@ const handleCloseQRCodeDialog = (neverShow: boolean) => {
   }
 }
 
-.qr-code {
-  text-align: center;
-  .discount {
-    font-size: 1.4rem;
-    background-color: var(--el-color-danger);
-    color: white;
-    border-radius: 10px;
-    padding: 2px 6px;
-  }
+.discount {
+  font-size: 1.4rem;
+  background-color: var(--el-color-danger);
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
 }
 </style>

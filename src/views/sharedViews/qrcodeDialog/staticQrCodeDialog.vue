@@ -4,9 +4,12 @@
       :model-value="true" width="500px" top="12vh" @close="handleCloseDialog"
       align="center"
     >
-      <h1>{{ title }}</h1>
-      <h2 v-if="subtitle">{{ subtitle }}</h2>
+      <slot name="title">
+        <h1>{{ title }}</h1>
+        <h2 v-if="subtitle">{{ subtitle }}</h2>
+      </slot>
       <el-image :src="imagePath" />
+      <slot name="footer"></slot>
     </el-dialog>
   </div>
 </template>
@@ -16,7 +19,6 @@
 defineProps({
   title: {
     type: String,
-    required: true
   },
   subtitle: {
     type: String,
