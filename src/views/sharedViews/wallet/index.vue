@@ -102,6 +102,11 @@
               }}</el-tag>
             </template>
           </el-table-column>
+          <el-table-column label="支付方式">
+            <template #default="scope">
+              {{ scope.row.paymentMethod }}
+            </template>
+          </el-table-column>
           <el-table-column label="订单号">
             <template #default="scope">
               <span
@@ -304,7 +309,7 @@ const mapPaymentTypeTag = (paymentType: string) => {
     case '订单支付':
       return ''
     case '订单退款':
-      return 'error'
+      return 'danger'
     case '订单收款':
       return 'success'
     case '钱包提现':
