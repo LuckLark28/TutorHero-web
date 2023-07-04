@@ -1,7 +1,10 @@
 <template>
   <div>
     <el-dialog
-      :model-value="true" width="500px" top="12vh" @close="handleCloseDialog"
+      :model-value="true"
+      width="500px"
+      top="12vh"
+      @close="handleCloseDialog"
       align="center"
     >
       <slot name="title">
@@ -15,13 +18,12 @@
 </template>
 
 <script setup lang="ts">
-
 defineProps({
   title: {
-    type: String,
+    type: String
   },
   subtitle: {
-    type: String,
+    type: String
   },
   imagePath: {
     type: String,
@@ -34,7 +36,6 @@ const emits = defineEmits(['closeDialog'])
 const handleCloseDialog = () => {
   emits('closeDialog')
 }
-
 </script>
 
 <style scoped lang="less">

@@ -19,7 +19,12 @@
                   <QuestionFilled />
                 </el-icon>
               </template>
-              <el-button type="primary" link @click="newWindowTo('https://tutorhero.feishu.cn/wiki/IE6AwU0JtieiQ7k1OJTcoZx4nVb')">什么是 tutor 的等级？</el-button>
+              <el-button
+                type="primary"
+                link
+                @click="newWindowTo('https://tutorhero.feishu.cn/wiki/IE6AwU0JtieiQ7k1OJTcoZx4nVb')"
+                >什么是 tutor 的等级？</el-button
+              >
             </el-popover>
           </template>
           <el-tag>{{ tutorInfo?.level }}</el-tag>

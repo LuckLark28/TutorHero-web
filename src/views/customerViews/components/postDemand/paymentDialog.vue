@@ -59,11 +59,15 @@ import { ElMessage } from 'element-plus'
 import { ref, watch, onUnmounted } from 'vue'
 import { responseUnwrapper } from '@/utils'
 import otherPayment from '@/views/customerViews/payment/otherPayment.vue'
-import { paymentAliPayDemandPay, wechatPayDemandPay, demandGetDemand, walletMoreDemandPay } from '@/api'
+import {
+  paymentAliPayDemandPay,
+  wechatPayDemandPay,
+  demandGetDemand,
+  walletMoreDemandPay
+} from '@/api'
 import QrcodeVue from 'qrcode.vue'
 import walletPay from '@/views/customerViews/payment/walletPay.vue'
 import currency from 'currency.js'
-
 
 const emits = defineEmits(['closeDialog'])
 

@@ -9,8 +9,18 @@
           <el-tab-pane label="订单详情" name="detail" class="tab-pane">
             <orderDetail />
           </el-tab-pane>
-          <el-tab-pane label="需求详情" name="demand" class="tab-pane" v-if="order.customOffer.demandId !== ''">
-            <demandInfo :demand="demand" v-if="demand" :column-num="2" :hide-columns="['userInfo', 'status', 'budget', 'timeExpired']" />
+          <el-tab-pane
+            label="需求详情"
+            name="demand"
+            class="tab-pane"
+            v-if="order.customOffer.demandId !== ''"
+          >
+            <demandInfo
+              :demand="demand"
+              v-if="demand"
+              :column-num="2"
+              :hide-columns="['userInfo', 'status', 'budget', 'timeExpired']"
+            />
           </el-tab-pane>
           <el-tab-pane name="delivery" class="tab-pane">
             <template #label>
@@ -35,10 +45,7 @@
         </el-tabs>
       </el-aside>
       <el-main style="height: 100%">
-        <el-card
-          class="count-down-card"
-          v-if="order.status !== '待评价'"
-        >
+        <el-card class="count-down-card" v-if="order.status !== '待评价'">
           <div class="right-main-card-title">离交付时间还有:</div>
           <div class="count-down-item">
             <div>
@@ -58,29 +65,34 @@
               <div class="count-down-unit">秒</div>
             </div>
           </div>
-          <div v-if="isTutorView && (order.status === '进行中' || order.status === '交付待确认' || order.status === '待修改')">
-            <el-button
-              class="button-card"
-              type="primary"
-              size="large"
-              @click="handleDeliver"
-            >
+          <div
+            v-if="
+              isTutorView &&
+              (order.status === '进行中' ||
+                order.status === '交付待确认' ||
+                order.status === '待修改')
+            "
+          >
+            <el-button class="button-card" type="primary" size="large" @click="handleDeliver">
               现在交付
             </el-button>
-            <el-button
-              class="button-card"
-              link
-              size="large"
-              @click="handleApplyExtend"
-            >
+            <el-button class="button-card" link size="large" @click="handleApplyExtend">
               申请延期
             </el-button>
-            <el-button class="button-card" type="danger" link size="large" @click="handleCancelOrder">
+            <el-button
+              class="button-card"
+              type="danger"
+              link
+              size="large"
+              @click="handleCancelOrder"
+            >
               取消订单(退单/退款)
             </el-button>
           </div>
           <div v-else-if="!isTutorView">
-            <el-button class="button-card" type="danger" @click="handleRefund">申请退单/退款</el-button>
+            <el-button class="button-card" type="danger" @click="handleRefund"
+              >申请退单/退款</el-button
+            >
           </div>
         </el-card>
         <el-card style="margin-top: 2rem">
@@ -214,7 +226,13 @@
       :order-id="order.id"
     />
     <rateFormDialog v-if="rateDialogVisible" @close-dialog="rateDialogVisible = false" />
-    <staticQrCodeDialog :title="'退款申请'" :subtitle="'我们真诚建议您与 tutor 友好协商, tutor 同意后可以给您直接退单/退款。 如果您遇到一定纠纷，可以添加客服微信人工解决～'" :image-path="getOssFile('PC-%E8%AE%A2%E5%8D%95%E5%94%AE%E5%90%8E.png')" @close-dialog="refunDialogVisible = false" v-if="refunDialogVisible" />
+    <staticQrCodeDialog
+      :title="'退款申请'"
+      :subtitle="'我们真诚建议您与 tutor 友好协商, tutor 同意后可以给您直接退单/退款。 如果您遇到一定纠纷，可以添加客服微信人工解决～'"
+      :image-path="getOssFile('PC-%E8%AE%A2%E5%8D%95%E5%94%AE%E5%90%8E.png')"
+      @close-dialog="refunDialogVisible = false"
+      v-if="refunDialogVisible"
+    />
   </div>
 </template>
 
@@ -286,7 +304,7 @@ const activeName = ref('detail')
 const demand = ref<Demand>()
 const handleTabsChange = (tabName: string) => {
   if (tabName === 'demand') {
-    if (order.value.customOffer.demandId){
+    if (order.value.customOffer.demandId) {
       demandGetDemand(order.value.customOffer.demandId).then((res) => {
         const data = responseUnwrapper(res)
         if (data) {
@@ -343,13 +361,19 @@ const isCustomer = computed(() => {
 })
 
 const handleApplyExtend = () => {
-  ElMessageBox.confirm('请与客户在聊天室内协商延期时间，客户同意后，订单可正常交付不受影响(不计入延期订单)', '提示', {
-    confirmButtonText: '前往聊天室',
-    cancelButtonText: '取消',
-    type: 'warning'
-  }).then(() => {
-    router.push(`/chatroom?with=${orderStore.order.customerInfo?.id}`)
-  }).catch(() => {})
+  ElMessageBox.confirm(
+    '请与客户在聊天室内协商延期时间，客户同意后，订单可正常交付不受影响(不计入延期订单)',
+    '提示',
+    {
+      confirmButtonText: '前往聊天室',
+      cancelButtonText: '取消',
+      type: 'warning'
+    }
+  )
+    .then(() => {
+      router.push(`/chatroom?with=${orderStore.order.customerInfo?.id}`)
+    })
+    .catch(() => {})
 }
 
 const handleCancelOrder = () => {
@@ -357,14 +381,16 @@ const handleCancelOrder = () => {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning'
-  }).then(() => {
-    orderCancelOrder(order.value.id).then(res => {
-      const data = responseUnwrapper(res)
-      if (data) {
-        ElMessage.success('退单/退款成功')
-      }
+  })
+    .then(() => {
+      orderCancelOrder(order.value.id).then((res) => {
+        const data = responseUnwrapper(res)
+        if (data) {
+          ElMessage.success('退单/退款成功')
+        }
+      })
     })
-  }).catch(() => {})
+    .catch(() => {})
 }
 
 const refunDialogVisible = ref(false)
@@ -399,7 +425,8 @@ const handleRefund = () => {
     }
   }
   .button-card {
-    margin: 1rem 0 0 0; width: 100%
+    margin: 1rem 0 0 0;
+    width: 100%;
   }
 }
 

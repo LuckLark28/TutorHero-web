@@ -27,7 +27,9 @@
         </el-row>
       </div>
       <ul class="chat-thread" ref="chatThreadRef" id="chat-thread">
-        <div v-if="!hasMore && messages.length > 0" style="text-align: center">-- 聊天记录到头啦～ --</div>
+        <div v-if="!hasMore && messages.length > 0" style="text-align: center">
+          -- 聊天记录到头啦～ --
+        </div>
         <li
           :class="_isOther(item) ? 'other' : 'self'"
           v-for="(item, index) in messages"

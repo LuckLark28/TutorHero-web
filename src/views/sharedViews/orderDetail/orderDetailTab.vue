@@ -80,14 +80,14 @@
         </div>
         <div class="stripe-line" v-if="!isTutorView">
           <span> 优惠券 </span>
-          <span v-if="parseInt(order.discountAmount!) > 0" style="color: red;">-{{
-            currencyStrFormat(order.discountAmount!)
-          }}</span>
+          <span v-if="parseInt(order.discountAmount!) > 0" style="color: red"
+            >-{{ currencyStrFormat(order.discountAmount!) }}</span
+          >
           <el-tag v-else type="info">未使用优惠券</el-tag>
         </div>
         <div class="stripe-line">
-          <span style="font-weight: bold;">总价</span>
-          <span style="font-weight: bold;">
+          <span style="font-weight: bold">总价</span>
+          <span style="font-weight: bold">
             {{ currencyFormat(totalPrice) }}
           </span>
         </div>

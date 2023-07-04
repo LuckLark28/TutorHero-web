@@ -20,7 +20,9 @@
         <div style="padding-left: 1rem; width: 80%">
           <div class="title">
             <div class="left-nickname">
-              <span class="chat-nickname">{{ stringEllipsis(userIdUserMap.get(chat.targetId)?.nickname || '', 12) }}</span>
+              <span class="chat-nickname">{{
+                stringEllipsis(userIdUserMap.get(chat.targetId)?.nickname || '', 12)
+              }}</span>
               <el-tag
                 size="small"
                 style="margin-left: 0.3rem"

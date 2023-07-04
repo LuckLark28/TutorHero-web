@@ -1,7 +1,7 @@
 <template>
   <div style="min-width: 1080px; border-top: 1px solid black">
     <div class="block-in-main">
-      <div style="display: flex; justify-content: space-around;">
+      <div style="display: flex; justify-content: space-around">
         <el-space direction="vertical" :size="20">
           <div class="footer-col-title">留学申请</div>
           <el-link class="footer-col-item" href="/application?applicationCountry=英国"
@@ -69,24 +69,24 @@
           >
         </el-space>
         <el-space direction="vertical" :size="20">
-            <div class="footer-col-title">探索更多</div>
-            <el-link class="footer-col-item" href="/become-tutor">成为 tutor</el-link>
-            <el-link
-              class="footer-col-item"
-              @click="newWindowTo('https://tutorhero.feishu.cn/wiki/KeyTwMt6PiSXrDkSyDhcYFrxnTg')"
-              >加入我们</el-link
-            >
-            <el-link class="footer-col-item" @click="uniPaternerDialogVisible = true">校园合伙人</el-link>
-            <el-link
-              class="footer-col-item"
-              @click="
-                newWindowTo(
-                  'https://tutorhero.feishu.cn/share/base/form/shrcnBdfhLlqGFo8vz3r8NobBXe'
-                )
-              "
-              >商务合作</el-link
-            >
-          </el-space>
+          <div class="footer-col-title">探索更多</div>
+          <el-link class="footer-col-item" href="/become-tutor">成为 tutor</el-link>
+          <el-link
+            class="footer-col-item"
+            @click="newWindowTo('https://tutorhero.feishu.cn/wiki/KeyTwMt6PiSXrDkSyDhcYFrxnTg')"
+            >加入我们</el-link
+          >
+          <el-link class="footer-col-item" @click="uniPaternerDialogVisible = true"
+            >校园合伙人</el-link
+          >
+          <el-link
+            class="footer-col-item"
+            @click="
+              newWindowTo('https://tutorhero.feishu.cn/share/base/form/shrcnBdfhLlqGFo8vz3r8NobBXe')
+            "
+            >商务合作</el-link
+          >
+        </el-space>
       </div>
     </div>
     <el-divider></el-divider>
@@ -104,13 +104,23 @@
       <el-divider direction="vertical" />
       <span> Copyright 2023 © 海学升网络科技（上海）有限公司 </span>
     </div>
-    <staticQrCodeDialog @close-dialog="customerServiceDialogVisable = false" v-if="customerServiceDialogVisable" :image-path="getOssFile('PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png')">
+    <staticQrCodeDialog
+      @close-dialog="customerServiceDialogVisable = false"
+      v-if="customerServiceDialogVisable"
+      :image-path="getOssFile('PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png')"
+    >
       <template #title>
         <h1>添加客服，问题随时问～</h1>
         <h2>还有各种留学社群和精彩活动，等你来加入～</h2>
       </template>
     </staticQrCodeDialog>
-    <staticQrCodeDialog @close-dialog="uniPaternerDialogVisible = false" v-if="uniPaternerDialogVisible" :image-path="getOssFile('PC-%E6%A0%A1%E5%9B%AD%E5%90%88%E4%BC%99%E4%BA%BA%E7%94%B3%E8%AF%B7.png')">
+    <staticQrCodeDialog
+      @close-dialog="uniPaternerDialogVisible = false"
+      v-if="uniPaternerDialogVisible"
+      :image-path="
+        getOssFile('PC-%E6%A0%A1%E5%9B%AD%E5%90%88%E4%BC%99%E4%BA%BA%E7%94%B3%E8%AF%B7.png')
+      "
+    >
       <template #title>
         <h1>隐藏在校园里的 TutorHero</h1>
         <h2>是你嘛！扫码添加客服，进一步了解吧～</h2>

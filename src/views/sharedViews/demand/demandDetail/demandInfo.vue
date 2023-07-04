@@ -28,9 +28,19 @@
         <span>{{ demand?.description }}</span>
       </el-descriptions-item>
       <el-descriptions-item label="相关附件" :span="3">
-        <div style="display: flex; max-width: 680px; overflow-x: scroll;" v-if="(demand?.fileUrls?.length || 0) > 0">
-          <el-card shadow="hover" :body-style="{ padding: '10px'}" v-for="(file, index) in demand?.fileUrls" :key="index" @click="newWindowTo(file)" class="file-card">
-            <div style="width: 120px; height: 120px; margin-bottom: 10px;">
+        <div
+          style="display: flex; max-width: 680px; overflow-x: scroll"
+          v-if="(demand?.fileUrls?.length || 0) > 0"
+        >
+          <el-card
+            shadow="hover"
+            :body-style="{ padding: '10px' }"
+            v-for="(file, index) in demand?.fileUrls"
+            :key="index"
+            @click="newWindowTo(file)"
+            class="file-card"
+          >
+            <div style="width: 120px; height: 120px; margin-bottom: 10px">
               <el-image :src="file" v-if="getFileType(file) === 'image'" />
               <canvas style="width: 100%" v-else-if="getFileType(file) === 'pdf'" />
               <el-image v-else :src="mapFileTypeToDefaultIcon(mapFileNameToMimeType(file))" />
@@ -58,8 +68,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Demand } from '@/model';
-import type { PropType } from 'vue';
+import type { Demand } from '@/model'
+import type { PropType } from 'vue'
 import {
   tsToStr,
   getFileType,
@@ -116,8 +126,9 @@ const statusTagType = (status?: string) => {
 
 <style scoped lang="less">
 .file-card {
-  cursor: pointer; margin-right: 10px;
+  cursor: pointer;
+  margin-right: 10px;
   max-width: 150px;
-  min-width: 150px
+  min-width: 150px;
 }
 </style>

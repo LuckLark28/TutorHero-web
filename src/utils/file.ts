@@ -30,7 +30,7 @@ export function mapFileTypeToDefaultIcon(mimeType: string): string {
       return getAssetsFile('globalStatic/fileType/pdf.svg')
     case 'application/zip':
     case 'application/x-zip-compressed':
-      case 'application/rar':
+    case 'application/rar':
       return getAssetsFile('globalStatic/fileType/zip.svg')
     case 'application/msword':
     case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
@@ -57,7 +57,9 @@ export function mapFileNameToMimeType(fileName: string): string {
   )
     return 'image/jpeg'
   else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) return 'application/msword'
-  else if (fileName.endsWith('.ppt') || fileName.endsWith('.pptx')) return 'application/vnd.ms-powerpoint'
-  else if (fileName.endsWith('.xls') || fileName.endsWith('.xlsx')) return 'application/vnd.ms-excel'
+  else if (fileName.endsWith('.ppt') || fileName.endsWith('.pptx'))
+    return 'application/vnd.ms-powerpoint'
+  else if (fileName.endsWith('.xls') || fileName.endsWith('.xlsx'))
+    return 'application/vnd.ms-excel'
   else return 'application/octet-stream'
 }

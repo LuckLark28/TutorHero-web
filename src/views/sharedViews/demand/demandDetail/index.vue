@@ -47,7 +47,7 @@ import {
   customOfferGetByDemandId,
   customOffergetAccpetedByDemandId
 } from '@/api'
-import { responseUnwrapper, } from '@/utils'
+import { responseUnwrapper } from '@/utils'
 import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store'
 import type { CustomOffer } from '@/model'
 import singleBid from './singleBid.vue'
@@ -144,10 +144,6 @@ const handleSendCustomOffer = () => {
   loadMyBid()
   showCustomOfferDialog.value = false
 }
-
-
 </script>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

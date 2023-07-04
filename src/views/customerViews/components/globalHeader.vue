@@ -113,7 +113,11 @@
                 >
               </el-row>
               <el-row>
-                <el-button size="large" text class="popover-item" @click="customerServiceDialogVisable = true"
+                <el-button
+                  size="large"
+                  text
+                  class="popover-item"
+                  @click="customerServiceDialogVisable = true"
                   >联系客服</el-button
                 >
               </el-row>
@@ -131,14 +135,23 @@
       @close-dialog="invitationDialogVisable = false"
     />
     <!-- 联系客服 -->
-    <staticQrCodeDialog @close-dialog="customerServiceDialogVisable = false" v-if="customerServiceDialogVisable" :image-path="getOssFile('PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png')">
+    <staticQrCodeDialog
+      @close-dialog="customerServiceDialogVisable = false"
+      v-if="customerServiceDialogVisable"
+      :image-path="getOssFile('PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png')"
+    >
       <template #title>
         <h1>添加客服，问题随时问～</h1>
         <h2>还有各种留学社群和精彩活动，等你来加入～</h2>
       </template>
     </staticQrCodeDialog>
     <!-- TODO：公测结束删除 -->
-    <staticQrCodeDialog v-if="showQRCodeDialog" :image-path="getOssFile('%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png')">
+    <staticQrCodeDialog
+      v-if="showQRCodeDialog"
+      :image-path="
+        getOssFile('%E6%96%B0%E7%94%A8%E6%88%B7%E6%B3%A8%E5%86%8C%E5%90%8E%E9%A2%86%E5%88%B8.png')
+      "
+    >
       <template #title>
         <h1>公测用户专享优惠！</h1>
         <h2 class="qr-code-text">

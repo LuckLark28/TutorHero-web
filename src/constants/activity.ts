@@ -6,5 +6,5 @@ export enum ActivityType {
   REFUND = 5,
   REVISION = 6,
   FINISHED = 7,
-  NORMAL_MESSAGE = 8,
+  NORMAL_MESSAGE = 8
 }

@@ -119,7 +119,8 @@ const handleRemove = (file: UploadFile) => {
 }
 
 const handleBeforeUpload = (rawFile: UploadRawFile) => {
-  const leagalFileType = leagalFileTypes.indexOf(rawFile.type) !== -1 || rawFile.type.startsWith('image/')
+  const leagalFileType =
+    leagalFileTypes.indexOf(rawFile.type) !== -1 || rawFile.type.startsWith('image/')
   if (!leagalFileType) return false
   const isLt500M = rawFile.size / 1024 / 1024 < 500
   if (!leagalFileType) {
@@ -151,7 +152,7 @@ const leagalFileTypes = [
   'application/msword',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   'application/vnd.ms-excel',
-  'application/pdf',
+  'application/pdf'
 ]
 </script>
 

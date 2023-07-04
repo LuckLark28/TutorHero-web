@@ -160,7 +160,11 @@
       v-if="invitationDialogVisable"
       @closeDialog="invitationDialogVisable = false"
     />
-    <staticQrCodeDialog v-if="qrCodeDialogVisible" @close-dialog="qrCodeDialogVisible = false" v-bind="qrCodeDialogConfig" />
+    <staticQrCodeDialog
+      v-if="qrCodeDialogVisible"
+      @close-dialog="qrCodeDialogVisible = false"
+      v-bind="qrCodeDialogConfig"
+    />
   </div>
 </template>
 
@@ -184,7 +188,7 @@ const qrCodeDialogVisible = ref(false)
 const qrCodeDialogConfig = ref({
   title: '',
   subtitle: '',
-  imagePath: '',
+  imagePath: ''
 })
 
 const handleCommand = (command: string) => {

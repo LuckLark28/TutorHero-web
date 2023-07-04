@@ -11,37 +11,37 @@ export const useOrderStore = defineStore({
     order: <Order>{},
     activities: <OrderActivity[]>[],
     rateList: <OrderRate[]>[],
-    autoConfirmTime: '0',
+    autoConfirmTime: '0'
   }),
   getters: {
     deliveryList(): OrderActivity[] {
       return this.activities.filter((activity) => activity.type === ActivityType.DELIVERY)
     },
     timelineActivityList(): {
-      date: string,
-      activities: OrderActivity[],
+      date: string
+      activities: OrderActivity[]
     }[] {
       const hashMap = new Map()
-        this.activities.forEach(e => {
-          const date = moment(parseInt(e.timeCreated) * 1000).format('YYYY-MM-DD')
-          // console.log(new Date(e.timeCreated).toLocaleDateString())
-          const list = hashMap.get(date) ?? []
-          list.push(e)
-          hashMap.set(date, list)
-        })
-        const res: {
-          date: string,
-          activities: OrderActivity[],
-        }[] = []
-        hashMap.forEach((value, key) => {
-          console.log(value);
+      this.activities.forEach((e) => {
+        const date = moment(parseInt(e.timeCreated) * 1000).format('YYYY-MM-DD')
+        // console.log(new Date(e.timeCreated).toLocaleDateString())
+        const list = hashMap.get(date) ?? []
+        list.push(e)
+        hashMap.set(date, list)
+      })
+      const res: {
+        date: string
+        activities: OrderActivity[]
+      }[] = []
+      hashMap.forEach((value, key) => {
+        console.log(value)
 
-          res.push({
-            date: key,
-            activities: value
-          })
+        res.push({
+          date: key,
+          activities: value
         })
-        return res
+      })
+      return res
     }
   },
   actions: {
@@ -51,7 +51,6 @@ export const useOrderStore = defineStore({
       if (order.status === '交付待确认') {
         this.loadOrderRate()
       }
-
     },
     // setActivities(activities: OrderActivity[]) {
     //   this.activities = activities

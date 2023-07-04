@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-card>
-      <el-timeline style="padding-inline-start: 1rem; height: 600px; overflow-y: scroll;">
+      <el-timeline style="padding-inline-start: 1rem; height: 600px; overflow-y: scroll">
         <el-timeline-item
           :timestamp="day.date"
           placement="top"
@@ -14,7 +14,11 @@
                 <template #title>
                   <div class="icon-wrapper">
                     <el-avatar
-                      :src="targetUser.id === activity.messageSenderId ? targetUser.avatar : loginStore.userInfo.avatar"
+                      :src="
+                        targetUser.id === activity.messageSenderId
+                          ? targetUser.avatar
+                          : loginStore.userInfo.avatar
+                      "
                     />
                   </div>
                   <span
@@ -91,13 +95,15 @@
                     tsToFamiliarStr(activity.timeCreated)
                   }}</span>
                 </template>
-                <orderDeliveryCard :delivery="activity" :delivery-index="orderStore.deliveryList.indexOf(activity)" />
+                <orderDeliveryCard
+                  :delivery="activity"
+                  :delivery-index="orderStore.deliveryList.indexOf(activity)"
+                />
               </el-collapse-item>
             </el-collapse>
             <el-collapse
               v-else-if="
-                activity.type === ActivityType.CREATED ||
-                activity.type === ActivityType.PAID
+                activity.type === ActivityType.CREATED || activity.type === ActivityType.PAID
               "
               class="el-collapse-item__header"
             >

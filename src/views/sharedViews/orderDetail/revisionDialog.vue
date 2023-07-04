@@ -1,6 +1,13 @@
 <template>
   <div>
-    <el-dialog :model-value="true" @close="handleCloseDialog" width="600px" :show-close="false" title="提出修改意见" center>
+    <el-dialog
+      :model-value="true"
+      @close="handleCloseDialog"
+      width="600px"
+      :show-close="false"
+      title="提出修改意见"
+      center
+    >
       <el-form :model="form" :rules="formRules" label-width="100px" ref="formRef">
         <el-form-item label="修改意见" prop="content">
           <el-input type="textarea" v-model="form.content" show-word-limit maxlength="500" />
@@ -93,7 +100,7 @@ const handleSubmit = () => {
             return
           }
         }
-        console.log(form.value.attachments);
+        console.log(form.value.attachments)
 
         const payload = {
           orderId: props.orderId,
@@ -115,7 +122,7 @@ const handleSubmit = () => {
                   url: import.meta.env.VITE_APP_OSS_URL + (file.response! as { key: string }).key,
                   type: file.raw?.type!
                 }
-              }),
+              })
             })
             RongIMLib.sendMessage(
               {
@@ -135,12 +142,14 @@ const handleSubmit = () => {
               confirmButtonText: '立即前往',
               cancelButtonText: '取消',
               type: 'warning'
-            }).then(() => {
-              router.push(`/chatroom?with=${orderStore.order.tutorInfo!.id}`)
-            }).finally(() => {
-              orderStore.activities.splice(0, 0, data)
-              handleCloseDialog()
             })
+              .then(() => {
+                router.push(`/chatroom?with=${orderStore.order.tutorInfo!.id}`)
+              })
+              .finally(() => {
+                orderStore.activities.splice(0, 0, data)
+                handleCloseDialog()
+              })
           }
         })
       }
@@ -155,7 +164,7 @@ const handleRemove = (file: UploadFile) => {
 }
 
 const handleBeforeUpload = async (rawFile: UploadRawFile) => {
-  console.log(rawFile.type);
+  console.log(rawFile.type)
 
   const leagalFileType = leagalFileTypes.indexOf(rawFile.type) !== -1
   const isLt500M = rawFile.size / 1024 / 1024 < 500

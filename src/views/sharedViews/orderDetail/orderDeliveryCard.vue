@@ -40,7 +40,13 @@
         </el-space>
         <el-empty style="padding: 0" v-else></el-empty>
       </div>
-      <div v-if="deliveryIndex === 0 && orderStore.order.status === '交付待确认' && delivery.messageSenderId !== loginStore.userInfo.id">
+      <div
+        v-if="
+          deliveryIndex === 0 &&
+          orderStore.order.status === '交付待确认' &&
+          delivery.messageSenderId !== loginStore.userInfo.id
+        "
+      >
         <el-divider />
         <el-alert type="success" show-icon :closable="false">
           <template #title>
@@ -66,18 +72,12 @@
                 <el-button size="large">我有问题</el-button>
               </template>
               <el-row>
-                <el-button
-                  size="large"
-                  class="popover-item"
-                  @click="handleOpenRevisionDialog"
+                <el-button size="large" class="popover-item" @click="handleOpenRevisionDialog"
                   >不满意，要修改</el-button
                 >
               </el-row>
               <el-row>
-                <el-button
-                  size="large"
-                  class="popover-item"
-                  @click="handleExtendConfirmTime"
+                <el-button size="large" class="popover-item" @click="handleExtendConfirmTime"
                   >延长确认时间</el-button
                 >
               </el-row>
@@ -86,14 +86,18 @@
         </div>
       </div>
     </el-card>
-    <revisionDialog :order-id="orderStore.order.id" v-if="revisionDialogVisible" @close-dialog="revisionDialogVisible = false" />
+    <revisionDialog
+      :order-id="orderStore.order.id"
+      v-if="revisionDialogVisible"
+      @close-dialog="revisionDialogVisible = false"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import type { PropType } from 'vue';
-import type { OrderActivity } from '@/model';
+import type { PropType } from 'vue'
+import type { OrderActivity } from '@/model'
 import {
   responseUnwrapper,
   tsToStr,
@@ -102,11 +106,11 @@ import {
   stringEllipsis,
   tsToFamiliarStr
 } from '@/utils'
-import { useOrderStore, useLoginStore, useOrderManageStore } from '@/store';
-import { ElMessage, ElMessageBox } from 'element-plus';
+import { useOrderStore, useLoginStore, useOrderManageStore } from '@/store'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { orderExtendConfirmDelivery, orderCloseOrder } from '@/api'
-import { OrderStatusEnum } from '@/constants';
-import revisionDialog from './revisionDialog.vue';
+import { OrderStatusEnum } from '@/constants'
+import revisionDialog from './revisionDialog.vue'
 
 const orderStore = useOrderStore()
 const loginStore = useLoginStore()
@@ -167,7 +171,7 @@ const handleExtendConfirmTime = () => {
     cancelButtonText: '取消',
     type: 'warning'
   }).then(() => {
-    orderExtendConfirmDelivery(orderStore.order.id).then(res => {
+    orderExtendConfirmDelivery(orderStore.order.id).then((res) => {
       const data = responseUnwrapper(res)
       if (data === 'OK') {
         ElMessage.success('成功延长确认时间!')
@@ -178,9 +182,11 @@ const handleExtendConfirmTime = () => {
 }
 
 const daysBeforeAutoConfirm = computed(() => {
-  return (parseInt(orderStore.autoConfirmTime) - parseInt(orderStore.deliveryList[0].timeCreated)) / 86400
+  return (
+    (parseInt(orderStore.autoConfirmTime) - parseInt(orderStore.deliveryList[0].timeCreated)) /
+    86400
+  )
 })
-
 </script>
 
 <style scoped lang="less">

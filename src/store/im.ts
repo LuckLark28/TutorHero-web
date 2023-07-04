@@ -50,6 +50,6 @@ export const useIMStore = defineStore({
     },
     setUserIdIsOnlineMap(map: Map<string, boolean>) {
       this.userIdIsOnlineMap = map
-    },
+    }
   }
 })

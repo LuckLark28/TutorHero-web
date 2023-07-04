@@ -172,7 +172,7 @@ const sendMessage = () => {
         url: file.url!,
         type: file.type
       }
-    }),
+    })
   })
   RongIMLib.sendMessage(
     {

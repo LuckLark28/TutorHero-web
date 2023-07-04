@@ -42,7 +42,7 @@ const applicationRoutes: RouteRecordRaw[] = [
       businessType: 2,
       needAuth: false
     }
-  },
+  }
 ]
 
 export default applicationRoutes

@@ -97,12 +97,21 @@
           </el-table-column>
           <el-table-column label="款项类型">
             <template #default="scope">
-              <el-tag :type="mapPaymentTypeTag(scope.row.paymentType)">{{ scope.row.paymentType }}</el-tag>
+              <el-tag :type="mapPaymentTypeTag(scope.row.paymentType)">{{
+                scope.row.paymentType
+              }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column label="订单号">
             <template #default="scope">
-              <span v-if="scope.row.paymentType === '订单支付' || scope.row.paymentType === '订单退款' || scope.row.paymentType === '订单收款'">{{ `#${scope.row.orderId}` }}</span>
+              <span
+                v-if="
+                  scope.row.paymentType === '订单支付' ||
+                  scope.row.paymentType === '订单退款' ||
+                  scope.row.paymentType === '订单收款'
+                "
+                >{{ `#${scope.row.orderId}` }}</span
+              >
             </template>
           </el-table-column>
           <el-table-column label="金额">

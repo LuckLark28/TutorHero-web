@@ -6,9 +6,7 @@
         v-if="message.content.attachments && message.content.attachments.length > 0"
         style="margin-top: 0.5rem"
       >
-        <div class="file-count">
-          {{ message.content.attachments.length }} 个文件
-        </div>
+        <div class="file-count">{{ message.content.attachments.length }} 个文件</div>
         <div style="margin-top: 0.2rem; display: flex">
           <div
             v-for="(attachment, index) in message.content.attachments"
@@ -18,7 +16,7 @@
             <el-image
               v-if="attachment.type?.startsWith('image')"
               :src="attachment.url"
-              :preview-src-list="message.content.attachments.map(e => e.url)"
+              :preview-src-list="message.content.attachments.map((e) => e.url)"
             />
             <el-image
               v-else
