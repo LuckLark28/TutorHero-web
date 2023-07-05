@@ -87,7 +87,7 @@
           :data="billList"
           v-loading="billListLoading"
           :summary-method="billListSummary"
-          style="max-height: 600px"
+          style="max-height: 600px; overflow: scroll;"
         >
           <el-table-column type="index"></el-table-column>
           <el-table-column label="日期">
@@ -148,7 +148,7 @@ import { currencyFormat, currencyStrFormat, responseUnwrapper, tsToStr } from '@
 import { storeToRefs } from 'pinia'
 import moment from 'moment'
 import { couponGetSelfCoupons, couponExchangeCouponByCode } from '@/api'
-import type { Bill, Coupon } from '@/model'
+import type { Bill, CouponUserMap } from '@/model'
 import couponDialog from './couponDialog.vue'
 import topUpDialog from './topUpDialog.vue'
 import withdrawDialog from './withdrawDialog.vue'
@@ -181,7 +181,7 @@ const handleWalletWithdraw = () => {
 }
 
 // 获取优惠券
-const couponList = ref<Coupon[]>([])
+const couponList = ref<CouponUserMap[]>([])
 const loadCouponList = () => {
   couponGetSelfCoupons('可使用').then((res) => {
     const data = responseUnwrapper(res)

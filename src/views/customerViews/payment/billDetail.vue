@@ -72,7 +72,7 @@ import { computed, ref } from 'vue'
 import { currencyFormat, responseUnwrapper, currencyStrFormat } from '@/utils'
 import { usePaymentStore } from '@/store'
 import { storeToRefs } from 'pinia'
-import type { Coupon } from '@/model'
+import type { CouponUserMap } from '@/model'
 import { couponGetSelfCoupons } from '@/api'
 import couponDialog from '@/views/sharedViews/wallet/couponDialog.vue'
 import offerDetail from './offerDetail.vue'
@@ -90,7 +90,7 @@ const handleConfirmOrder = () => {
 }
 
 // 获取优惠券
-const couponList = ref<Coupon[]>([])
+const couponList = ref<CouponUserMap[]>([])
 const couponListDialogVisible = ref(false)
 couponGetSelfCoupons('可使用', [0, 1]).then((res) => {
   const data = responseUnwrapper(res)
@@ -99,7 +99,7 @@ couponGetSelfCoupons('可使用', [0, 1]).then((res) => {
   }
 })
 
-const handleCouponClick = (coupon: Coupon) => {
+const handleCouponClick = (coupon: CouponUserMap) => {
   selectedCoupon.value = coupon
   couponListDialogVisible.value = false
 }

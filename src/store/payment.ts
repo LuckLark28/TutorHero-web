@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { Coupon, CustomOffer, Order } from '@/model'
+import type { CouponUserMap, CustomOffer, Order } from '@/model'
 import currency from 'currency.js'
 import { orderCreateOrderByOffer } from '@/api'
 import { responseUnwrapper } from '@/utils'
@@ -18,10 +18,10 @@ export const usePaymentStore = defineStore({
       serviceGoodsBasicInfo: {},
       status: ''
     },
-    couponToUse: <Coupon>{},
+    couponToUse: <CouponUserMap>{},
     orderInfo: <Order>{},
     balanceFirst: true,
-    selectedCoupon: <Coupon>{},
+    selectedCoupon: <CouponUserMap>{},
     readyToPay: false
   }),
   getters: {

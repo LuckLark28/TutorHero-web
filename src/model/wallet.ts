@@ -1,3 +1,5 @@
+import type { CouponTypeNameEnum } from "@/constants/wallet"
+
 export interface WalletAccount {
   id: string
   balance: string
@@ -20,7 +22,7 @@ export interface Card {
 }
 
 // 这是 券 的原型，即券的类型，而不是券的实例
-export interface Coupon {
+export interface CouponUserMap {
   id: string
   coupon: {
     id: string
@@ -33,4 +35,5 @@ export interface Coupon {
   timeExpired: string
   timeUsed?: string
   orderId?: string
+  couponType: CouponTypeNameEnum
 }
