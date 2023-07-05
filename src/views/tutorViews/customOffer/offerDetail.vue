@@ -240,10 +240,10 @@ const handleSent = () => {
       if (valid) {
         if (chosenService.value.businessType === '留学申请') {
           if (
-            form.value.personalStatementCount! +
-              form.value.resumeCount! +
-              form.value.recommendLetterCount! +
-              form.value.researchProposalCount! ===
+            (form.value.personalStatementCount! as number) +
+              (form.value.resumeCount! as number) +
+              (form.value.recommendLetterCount! as number) +
+              (form.value.researchProposalCount! as number) ===
             0
           ) {
             ElMessage.error('请至少需要有一项文书类型数量不为0')
