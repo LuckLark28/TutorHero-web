@@ -11,7 +11,7 @@
           <el-button size="large" type="primary" @click="handlePostBid">发起报价</el-button>
         </el-empty>
       </div>
-      <div v-else-if="demand.status === 'TutorHero 竞价中'">
+      <div v-else-if="demand.status === DemandStatusNameEnum.WAIT_BIDDING">
         <h2>TutorHero 的报价</h2>
         <template v-if="allBids.length > 0">
           <singleBid
@@ -26,7 +26,7 @@
           <!-- <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button> -->
         </el-empty>
       </div>
-      <div v-else-if="demand.status === '已成交'">
+      <div v-else-if="demand.status === DemandStatusNameEnum.BID_ACCEPTED">
         <h2>我接受的报价</h2>
         <singleBid v-if="accptedBid" :custom-offer="accptedBid" />
       </div>
@@ -57,6 +57,7 @@ import { storeToRefs } from 'pinia'
 import { ElMessage } from 'element-plus'
 import inviteDialog from './inviteDialog.vue'
 import demandInfo from './demandInfo.vue'
+import { DemandStatusNameEnum } from '@/constants'
 
 const router = useRouter()
 const demandId = router.currentRoute.value.params.id as string
@@ -90,11 +91,11 @@ demandGetDemand(demandId).then((res) => {
     demandLoading.value = false
     if (loginStore.userInfo.id !== demand.value?.userBasicInfo.id) {
       loadMyBid()
-    } else if (demand.value?.status === 'TutorHero 竞价中') {
+    } else if (demand.value?.status === DemandStatusNameEnum.WAIT_BIDDING) {
       loadAllBids()
-    } else if (demand.value?.status === '已成交') {
+    } else if (demand.value?.status === DemandStatusNameEnum.BID_ACCEPTED) {
       loadAcceptedBid()
-    } else if (demand.value.status === '等待支付') {
+    } else if (demand.value.status === DemandStatusNameEnum.WAIT_PAY) {
       bidLoading.value = false
     }
   }

@@ -110,11 +110,11 @@ import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
 
 const loginStore = useLoginStore()
-const isTutorView = ref(true)
 
 const orderStore = useOrderStore()
 
 const { order } = storeToRefs(orderStore)
+const isTutorView = order.value.tutorInfo === null && order.value.customerInfo?.id !== loginStore.userInfo.id
 
 const customOffer = ref<CustomOffer>()
 const totalPrice = ref(currency(0))
@@ -125,12 +125,10 @@ if (order.value.offerId) {
       data.serviceGoodsBasicInfo = order.value.serviceGoods
       customOffer.value = data
       if (data.targetUserId === loginStore.userInfo.id) {
-        isTutorView.value = false
         totalPrice.value = currency(data.price)
           .add(currency(order.value.serviceFee!))
           .subtract(currency(order.value.discountAmount ?? 0))
       } else {
-        isTutorView.value = true
         totalPrice.value = currency(data.price)
       }
     }

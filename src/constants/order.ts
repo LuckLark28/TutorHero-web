@@ -34,3 +34,10 @@ export enum OrderStatusNameEnum {
   TIMEOUT = '超时失败',
   FINISHED = '已完成'
 }
+
+export const enum DemandStatusNameEnum {
+  WAIT_BIDDING = 'TutorHero 竞价中',
+  BID_ACCEPTED = '已成交',
+  TIME_OUT = '已超时失效',
+  WAIT_PAY = '等待支付'
+}

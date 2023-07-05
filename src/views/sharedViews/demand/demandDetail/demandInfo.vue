@@ -29,7 +29,7 @@
       </el-descriptions-item>
       <el-descriptions-item label="相关附件" :span="3">
         <div
-          style="display: flex; max-width: 680px; overflow-x: scroll"
+          style="display: flex;"
           v-if="(demand?.fileUrls?.length || 0) > 0"
         >
           <el-card

@@ -34,7 +34,7 @@
       </el-form>
       <el-empty v-else />
     </el-card>
-    <div style="display: flex; justify-content: center">
+    <div style="display: flex; justify-content: center" v-if="orderStore.order.tutorInfo?.id !== loginStore.userInfo.id">
       <el-button
         type="primary"
         size="large"
@@ -49,13 +49,15 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useOrderStore } from '@/store'
+import { useLoginStore, useOrderStore } from '@/store'
 import { tsToStr } from '@/utils'
 import { storeToRefs } from 'pinia'
 import rateFormDialog from '@/views/customerViews/rateForm/rateFormDialog.vue'
 import { RateTypeEnum } from '@/constants'
 
 const rateDialogVisible = ref(false)
+
+const loginStore = useLoginStore()
 
 const orderStore = useOrderStore()
 orderStore.loadOrderRate()
