@@ -29,11 +29,13 @@
             <div style="margin-top: 2rem">
               <visaPay v-if="paymentMethod === 'Visa'" />
               <qrCodePay
+                ref="aliPayRef"
                 @close-payment-dialog="handleCloseDialog"
                 :type="'alipay'"
                 v-else-if="paymentMethod === '支付宝'"
               />
               <qrCodePay
+                ref="wxPayRef"
                 @close-payment-dialog="handleCloseDialog"
                 :type="'wechatPay'"
                 v-else-if="paymentMethod === '微信'"
@@ -91,7 +93,14 @@ watch(orderConfirmed, () => {
   }
 })
 
+const aliPayRef = ref()
+const wxPayRef = ref()
 const handleCloseDialog = () => {
+  if (aliPayRef.value) {
+    aliPayRef.value.clearQueryOrderStatusTimer()
+  } else if (wxPayRef.value) {
+    wxPayRef.value.clearQueryOrderStatusTimer()
+  }
   emits('closePaymentDialog')
 }
 </script>

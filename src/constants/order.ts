@@ -15,3 +15,10 @@ export enum RateTypeEnum {
   FIRST = 1,
   SECOND = 2
 }
+
+export const enum CustomOfferStatus {
+  WAITING_ACCEPT = '0',
+  ACCEPTED = '1',
+  TIME_OUT = '2',
+  DECLINED = '3'
+}

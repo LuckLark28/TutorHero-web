@@ -78,6 +78,7 @@ import type { IAReceivedMessage, IExpansionListenerData } from '@rongcloud/imlib
 import { imGetLastLogin, getCustomOffer } from '@/api'
 import normalMessage from './messages/normalMessage.vue'
 import quoteMessage from './messages/quoteMessage.vue'
+import { CustomOfferStatus } from '@/constants'
 
 const imStore = useIMStore()
 const { currentUser } = storeToRefs(imStore)
@@ -143,20 +144,21 @@ const getHistoryMessages = () => {
             RongIMLib.updateMessageExpansion(
               {
                 ...ele.expansion,
-                orderStatus: '2'
+                orderStatus: CustomOfferStatus.TIME_OUT
               },
               ele
             )
-          } else if (ele.expansion?.orderStatus === '0') {
+          } else if (ele.expansion?.orderStatus === CustomOfferStatus.WAITING_ACCEPT) {
             const customOfferId = ele.content.id
 
             getCustomOffer(customOfferId).then((res) => {
               const data = responseUnwrapper(res)
-              if (data && data.status === '被接受') {
+              console.log(data);
+              if (data && data.status === '已接受') {
                 RongIMLib.updateMessageExpansion(
                   {
                     ...ele.expansion,
-                    orderStatus: '1'
+                    orderStatus: CustomOfferStatus.ACCEPTED
                   },
                   ele
                 )

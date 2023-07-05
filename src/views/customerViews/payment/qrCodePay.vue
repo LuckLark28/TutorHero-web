@@ -88,7 +88,7 @@ const queryOrderStatus = () => {
   orderGetOrderPaidStatus(paymentStore.orderInfo.id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
-      clearInterval(queryOrderStatusTimer)
+      clearQueryOrderStatusTimer()
       ElMessage.success('支付成功～')
       emits('closePaymentDialog')
     }
@@ -96,8 +96,12 @@ const queryOrderStatus = () => {
 }
 
 onUnmounted(() => {
-  clearInterval(queryOrderStatusTimer)
+  clearQueryOrderStatusTimer()
 })
+
+const clearQueryOrderStatusTimer = () => {
+  clearInterval(queryOrderStatusTimer)
+}
 
 const amountToPay = computed(() => {
   if (balanceFirst.value) {
@@ -110,6 +114,11 @@ const amountToPay = computed(() => {
 if (paymentStore.customerViewPrice.subtract(walletStore.balance).value < 0) {
   balanceFirst.value = false
 }
+
+defineExpose({
+  clearQueryOrderStatusTimer
+})
+
 </script>
 
 <style scoped lang="less">
