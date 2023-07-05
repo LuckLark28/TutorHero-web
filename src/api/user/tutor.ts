@@ -163,3 +163,9 @@ export function tutorGetInvited(invitationCode: string): Promise<ResponseWrapper
     params: { invitationCode }
   })
 }
+
+export function tutorGetInviteCount(): Promise<ResponseWrapper<number>> {
+  return httpRequest.get({
+    url: '/user/tutor/invite-count'
+  })
+}
