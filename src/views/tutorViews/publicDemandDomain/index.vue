@@ -14,8 +14,8 @@
               <el-option
                 v-for="(item, index) in BUSINESS_TYPE"
                 :key="index"
-                :label="item"
-                :value="item"
+                :label="item.label"
+                :value="item.value"
               />
             </el-select>
           </el-form-item>
@@ -83,7 +83,7 @@ const searchForm = ref<{
   expectedDeliveryTime?: number
   budget?: number[]
 }>({
-  businessType: '',
+  businessType: '-1',
   courseCategoryId: '-1',
   expectedDeliveryTime: undefined,
   budget: undefined
@@ -105,7 +105,9 @@ const loadingTable = ref(true)
 const loadData = () => {
   loadingTable.value = true
   const payload: DemandQueryDTO = {}
-  if (searchForm.value.businessType !== '') {
+  if (searchForm.value.businessType === '-1') {
+    payload.businessType = undefined
+  } else {
     payload.businessType = searchForm.value.businessType
   }
   if (searchForm.value.courseCategoryId === '-1') {

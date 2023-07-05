@@ -84,4 +84,16 @@ export const SERVICE_TYPE_NUMBER_MAP = {
   作业辅导: 3
 }
 
-export const BUSINESS_TYPE = ['留学申请', '课程辅导', '作业辅导']
+export const BUSINESS_TYPE = [{
+  label: '全部',
+  value: '-1'
+}, {
+  label: '留学申请',
+  value: 1
+}, {
+  label: '课程辅导',
+  value: 2
+}, {
+  label: '作业辅导',
+  value: 3
+}]
