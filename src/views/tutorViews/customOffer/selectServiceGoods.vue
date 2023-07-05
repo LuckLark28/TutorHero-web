@@ -55,7 +55,7 @@ const chooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
 <style scoped lang="less">
 .service-goods-card {
   cursor: pointer;
-  width: 95%;
+  width: 98%;
   margin-top: 0.7rem;
   .card-inner {
     display: flex;
@@ -65,7 +65,8 @@ const chooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
       height: 100px;
     }
     .service-info {
-      margin: 0 1rem 0 1rem;
+      margin: 0 1rem;
+      width: 300px;
       .service-info-title {
         margin-bottom: 0.8rem;
         font-size: 1.2rem;
