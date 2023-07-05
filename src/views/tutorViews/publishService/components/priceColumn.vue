@@ -297,10 +297,10 @@ const validateForm = () => {
   if (!formRef.value) return
   if (
     props.businessType === '留学申请' &&
-    form.value.personalStatementCount! +
-      form.value.resumeCount! +
-      form.value.recommendLetterCount! +
-      form.value.researchProposalCount! ===
+    (form.value.personalStatementCount! as number) +
+      (form.value.resumeCount! as number) +
+      (form.value.recommendLetterCount! as number) +
+      (form.value.researchProposalCount! as number) ===
       0
   ) {
     ElMessage.error('「' + props.title + '」中, PS、CV/Resume、RL、RP 至少需有一项不为0！')
