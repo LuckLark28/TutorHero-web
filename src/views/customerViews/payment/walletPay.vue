@@ -1,6 +1,6 @@
 <template>
   <div style="margin-top: 5rem" v-loading="loadBalance">
-    <h1>钱包余额: {{ currency(balance).format({ symbol: '¥' }) }}</h1>
+    <h1>钱包余额: {{ currencyFormat(balance) }}</h1>
     <h2>本次支付金额: {{ currencyFormat(paymentAmount) }}</h2>
     <el-button size="large" type="warning" @click="payByWallet">立刻支付</el-button>
   </div>
