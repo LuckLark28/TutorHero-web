@@ -11,7 +11,7 @@
       </template>
       <el-table :data="tableData" :row-class-name="tableRowClassName">
         <el-table-column type="index" :index="tableIndexMethod" />
-        <el-table-column label="客户昵称">
+        <el-table-column label="客户昵称" width="200px">
           <template #default="scope">
             <div style="display: flex" @click="handleUserClick(scope.row.customerInfo)">
               <el-avatar
@@ -27,14 +27,9 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="商品" show-overflow-tooltip>
+        <el-table-column label="报价信息" show-overflow-tooltip width="200px">
           <template #default="scope">
-            <span>{{ scope.row.serviceGoods.title }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="报价信息" show-overflow-tooltip>
-          <template #default="scope">
-            <span>{{ scope.row.offerMessage || scope.row.demandTitle }}</span>
+            <span>{{ scope.row.customOffer.description }}</span>
           </template>
         </el-table-column>
         <el-table-column prop="timeToDeliver" label="交付日期" width="180px">
@@ -42,17 +37,12 @@
             <span>{{ tsToStr(scope.row.timeToDeliver) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="成交金额">
+        <el-table-column label="成交金额" width="120">
           <template #default="scope">
             <el-tag type="warning">{{ currencyStrFormat(scope.row.price) }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="订单状态">
-          <template #default="scope">
-            <el-tag>{{ scope.row.status }}</el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="紧急程度">
+        <el-table-column label="紧急程度" width="100">
           <template #header>
             <span>紧急程度</span>
             <el-tooltip
@@ -70,9 +60,19 @@
             </el-tag>
           </template>
         </el-table-column>
+        <el-table-column label="商品" show-overflow-tooltip width="150">
+          <template #default="scope">
+            <span>{{ scope.row.serviceGoods.title }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="订单状态">
+          <template #default="scope">
+            <el-tag>{{ scope.row.status }}</el-tag>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" fixed="right">
           <template #default="scope">
-            <el-button type="primary" size="small" @click="showOrderDetailDrawer(scope.row)">
+            <el-button link type="primary" size="small" @click="showOrderDetailDrawer(scope.row)">
               查看详情
             </el-button>
           </template>

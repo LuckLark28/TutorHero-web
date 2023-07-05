@@ -66,7 +66,7 @@
       </div>
       <div>
         <div class="navi-group">
-          <el-button link class="navi" @click="invitationDialogVisable = true">
+          <el-button link class="navi" @click="invitationDialogVisable = true" type="primary">
             邀请领奖励
           </el-button>
           <chatBoxPopover />
@@ -129,7 +129,7 @@
                   text
                   class="popover-item"
                   @click="invitationDialogVisable = true"
-                  >邀请小伙伴</el-button
+                  >邀请领奖励</el-button
                 >
               </el-row>
               <el-row>
@@ -143,8 +143,18 @@
               </el-row>
               <el-divider style="margin: 0" />
               <el-row>
+                <el-button size="large" text class="popover-item" @click="$router.push('/tutor/orders')"
+                  >我的订单</el-button
+                >
+              </el-row>
+              <el-row>
+                <el-button size="large" text class="popover-item" @click="$router.push('/tutor/offer-manage')"
+                  >我的报价</el-button
+                >
+              </el-row>
+              <el-row>
                 <el-button size="large" text class="popover-item" @click="$router.push('/wallet')"
-                  >我的钱包</el-button
+                  >我的收入</el-button
                 >
               </el-row>
               <el-divider style="margin: 0" />

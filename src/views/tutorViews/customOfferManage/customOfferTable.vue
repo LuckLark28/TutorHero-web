@@ -33,11 +33,11 @@
       <el-table-column label="操作" fixed="right" width="180px">
         <template #default="scope">
           <el-button
-            v-if="scope.row.demandId"
+            v-if="scope.row.demandId !== '0'"
             type="success"
             link
             @click="newWindowTo(`/demands/${scope.row.demandId}`)"
-            >查看需求详情</el-button
+            >查看需求</el-button
           >
           <el-button
             v-if="scope.row.status === '已接受'"
