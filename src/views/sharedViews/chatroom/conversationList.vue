@@ -16,8 +16,6 @@
         <div class="conversation-title">
           <div class="conversation-name">
             {{ stringEllipsis(userIdUserMap.get(conversation.targetId)?.nickname!, 12) }}
-            <!-- <el-tag v-if="userIdIsOnlineMap.get(conversation.targetId)">在线</el-tag> -->
-            <!-- <el-tag v-else type="info">离线</el-tag> -->
           </div>
           <div v-if="chatTimeLoad" class="conversation-time">
             {{ tsToFamiliarStr(conversation.latestMessage?.sentTime!) }}

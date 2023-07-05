@@ -97,7 +97,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useIMStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import {
@@ -119,7 +119,8 @@ const loginStore = useLoginStore()
 const highestEducation = ref<TutorEducation>()
 const tutorStatisticsInfo = ref<TutorStatisticsInfo>()
 const tutorInfo = ref<Tutor>()
-if (currentConversationUserInfo.value.isTutor) {
+
+const reloadTutorInfo = () => {
   tutorGetTutorStatistics(currentConversationUserInfo.value.id).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
@@ -138,15 +139,35 @@ if (currentConversationUserInfo.value.isTutor) {
   })
 }
 
-const historyOrders = ref<Order[]>([])
-if (loginStore.currentRole === 'tutor') {
+const reloadHistoryOrders = () => {
   orderGetOrderWithAsTutor(currentConversationUserInfo.value.id).then((res) => {
-    console.log(res)
     const data = responseUnwrapper(res)
     if (data) {
       historyOrders.value = data
     }
   })
+}
+
+if (currentConversationUserInfo.value.isTutor) {
+  reloadTutorInfo()
+}
+
+watch(currentConversationUserInfo, () => {
+  if (currentConversationUserInfo.value.isTutor) {
+    reloadTutorInfo()
+  } else {
+    highestEducation.value = undefined
+    tutorStatisticsInfo.value = undefined
+    tutorInfo.value = undefined
+  }
+  if (loginStore.currentRole === 'tutor') {
+    reloadHistoryOrders()
+  }
+})
+
+const historyOrders = ref<Order[]>([])
+if (loginStore.currentRole === 'tutor') {
+  reloadHistoryOrders()
 }
 
 const handleUserClick = (userId: string) => {
