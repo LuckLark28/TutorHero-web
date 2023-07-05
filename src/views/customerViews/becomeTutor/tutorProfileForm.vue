@@ -35,7 +35,7 @@
             :handle-delete="handleDeleteAvatar"
           />
         </el-form-item>
-        <el-form-item class="form-item" prop="nickname">
+        <el-form-item class="form-item" prop="gender">
           <template #label>
             <el-col>
               <div class="form-item-label required">性别</div>
@@ -150,8 +150,9 @@ const nickNameValidator = (_: any, value: string, callback) => {
 }
 
 const formRules = reactive<FormRules>({
-  nickname: [{ validator: nickNameValidator, trigger: 'blur' }],
+  nickname: [{ required: true, validator: nickNameValidator, trigger: 'blur' }],
   avatar: [{ required: true, message: '请上传头像', trigger: 'blur' }],
+  gender: [{ required: true, message: '请选择性别', trigger: 'blur'}],
   biography: [
     { min: 100, message: '介绍最少要 100 个字噢，越详细越好～', trigger: 'blur' },
     { required: true, message: '请输入介绍', trigger: 'blur' }
