@@ -13,7 +13,7 @@
             label="需求详情"
             name="demand"
             class="tab-pane"
-            v-if="order.customOffer.demandId !== ''"
+            v-if="order.customOffer.demandId !== '0'"
           >
             <demandInfo
               :demand="demand"
@@ -37,7 +37,7 @@
           <el-tab-pane
             label="订单评价"
             name="rate"
-            v-if="orderStore.order.status === '已完成'"
+            v-if="orderStore.order.status === OrderStatusNameEnum.FINISHED"
             class="tab-pane"
           >
             <orderRateTab />
@@ -45,7 +45,7 @@
         </el-tabs>
       </el-aside>
       <el-main style="height: 100%">
-        <el-card class="count-down-card" v-if="order.status !== '待评价'">
+        <el-card class="count-down-card" v-if="[OrderStatusNameEnum.PENDING_PAYMENT, OrderStatusNameEnum.IN_PROGRESS, OrderStatusNameEnum.DELIVERED, OrderStatusNameEnum.REVISION].includes(order.status)">
           <div class="right-main-card-title">离交付时间还有:</div>
           <div class="count-down-item">
             <div>
@@ -68,9 +68,9 @@
           <div
             v-if="
               isTutorView &&
-              (order.status === '进行中' ||
-                order.status === '交付待确认' ||
-                order.status === '待修改')
+              (order.status === OrderStatusNameEnum.IN_PROGRESS ||
+                order.status === OrderStatusNameEnum.DELIVERED ||
+                order.status === OrderStatusNameEnum.REVISION)
             "
           >
             <el-button class="button-card" type="primary" size="large" @click="handleDeliver">
@@ -97,7 +97,7 @@
         </el-card>
         <el-card style="margin-top: 2rem">
           <div class="right-main-card-title">订单一览</div>
-          <div class="order-info" @click="openServiceWindow">
+          <div class="order-info" @click="newWindowTo(`/service/${order.serviceGoods!.id}`)">
             <el-image class="order-image" :src="order.serviceGoods!.image" />
             <div style="padding-left: 1rem">
               <div class="order-title">
@@ -117,11 +117,7 @@
             <el-button
               type="primary"
               link
-              @click="
-                $router.push(
-                  `/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`
-                )
-              "
+              @click="newWindowTo(`/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`)"
             >
               <el-avatar
                 :size="25"
@@ -171,8 +167,7 @@
         <el-card
           style="margin-top: 2rem"
           v-if="
-            (orderStore.order.status === '待评价' || orderStore.order.status === '已完成') &&
-            isCustomer
+            ([OrderStatusNameEnum.WAIT_RATE, OrderStatusNameEnum.FINISHED].includes(order.status)) && !isTutorView
           "
         >
           <div class="right-main-card-title">订单评价</div>
@@ -249,7 +244,8 @@ import {
   currencyFormat,
   responseUnwrapper,
   getAssetsFile,
-  getOssFile
+  getOssFile,
+newWindowTo
 } from '@/utils'
 import currency from 'currency.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -258,19 +254,19 @@ import { useOrderStore, useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { orderGetOrderDetail, orderCancelOrder, demandGetDemand } from '@/api'
 import rateFormDialog from '@/views/customerViews/rateForm/rateFormDialog.vue'
-import { RateTypeEnum } from '@/constants'
+import { RateTypeEnum, OrderStatusNameEnum } from '@/constants'
 import { useRouter } from 'vue-router'
 import staticQrCodeDialog from '../qrcodeDialog/staticQrCodeDialog.vue'
 import demandInfo from '../demand/demandDetail/demandInfo.vue'
 import type { Demand } from '@/model'
 
 const loginStore = useLoginStore()
-const isTutorView = loginStore.currentRole === 'tutor'
 
 const orderStore = useOrderStore()
 const { order, rateList } = storeToRefs(orderStore)
 
 const router = useRouter()
+const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
 const id = router.currentRoute.value.params.id as string
 if (id) {
   orderGetOrderDetail(id).then((res) => {
@@ -295,7 +291,7 @@ const lastRate = computed(() => {
   return rateList.value[rateList.value.length - 1]
 })
 
-if (order.value.status === '待支付') {
+if (order.value.status === OrderStatusNameEnum.PENDING_PAYMENT) {
   ElMessage.warning('订单还未支付，tutor 不会开始工作哟～')
 }
 
@@ -336,10 +332,6 @@ const countDown = () => {
 }
 countDown()
 
-const openServiceWindow = () => {
-  window.open(`/service/${order.value.serviceGoods!.id}`)
-}
-
 const deliveryFormDialogVisible = ref(false)
 const handleDeliver = () => {
   deliveryFormDialogVisible.value = true
@@ -347,22 +339,21 @@ const handleDeliver = () => {
 
 const rateDialogVisible = ref(false)
 setTimeout(() => {
+
+
+
   if (
     orderStore.rateList.length === 0 &&
-    orderStore.order.status === '待评价' &&
-    isCustomer.value
+    orderStore.order.status === OrderStatusNameEnum.WAIT_RATE &&
+    !isTutorView
   ) {
     rateDialogVisible.value = true
   }
 }, 500)
 
-const isCustomer = computed(() => {
-  return orderStore.order.customerInfo?.id === loginStore.userInfo.id
-})
-
 const handleApplyExtend = () => {
   ElMessageBox.confirm(
-    '请与客户在聊天室内协商延期时间，客户同意后，订单可正常交付不受影响(不计入延期订单)',
+    '请与客户在聊天室内协商延期时间，客户同意后，订单即使延期也可正常交付，不受影响(不计入延期订单)',
     '提示',
     {
       confirmButtonText: '前往聊天室',

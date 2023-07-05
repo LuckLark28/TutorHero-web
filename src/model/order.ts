@@ -1,6 +1,7 @@
 import type { PricePackageExtraFields, ServiceBasicInfo } from './service'
 import type { UserBaseInfo } from './user'
 import type { CourseCategory, UniversityBasicInfo } from './university'
+import type { OrderStatusNameEnum } from '@/constants'
 
 export interface Order {
   timeCreated: number
@@ -20,7 +21,7 @@ export interface Order {
 
   timeToDeliver: number
 
-  status: string
+  status: OrderStatusNameEnum
 
   timeClosed?: number
 

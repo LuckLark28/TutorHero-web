@@ -6,8 +6,9 @@
         label="创建时间"
         prop="timeCreated"
         :formatter="(row) => tsToStr(row.timeCreated)"
+        width="170"
       />
-      <el-table-column label="客户" v-if="isTutorView">
+      <el-table-column label="客户" v-if="isTutorView" width="200">
         <template #default="scope">
           <el-button type="primary" link @click="handleUserClick(scope.row.customerInfo)">
             <el-avatar
@@ -20,7 +21,7 @@
           </el-button>
         </template>
       </el-table-column>
-      <el-table-column label="Tutor" v-else>
+      <el-table-column label="Tutor" v-else width="200">
         <template #default="scope">
           <el-button type="primary" link @click="handleUserClick(scope.row.tutorInfo)">
             <el-avatar
@@ -31,12 +32,12 @@
           </el-button>
         </template>
       </el-table-column>
-      <el-table-column label="商品" show-overflow-tooltip>
+      <el-table-column label="商品" show-overflow-tooltip width="200">
         <template #default="scope">
           <span>{{ scope.row.serviceGoods.title }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="报价信息" show-overflow-tooltip>
+      <el-table-column label="报价信息" show-overflow-tooltip width="200">
         <template #default="scope">
           <span>{{ scope.row.customOffer.description }}</span>
         </template>
@@ -46,7 +47,7 @@
           <span>{{ tsToStr(scope.row.timeToDeliver) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="成交金额">
+      <el-table-column label="成交金额" width="120">
         <template #default="scope">
           <el-tag type="warning">{{
             isTutorView
@@ -70,7 +71,7 @@
             type="primary"
             size="small"
             @click="handlePayment(scope.row)"
-            v-if="!isTutorView && scope.row.status === '待支付'"
+            v-if="!isTutorView && scope.row.status === OrderStatusNameEnum.PENDING_PAYMENT"
           >
             立即支付
           </el-button>
@@ -108,6 +109,7 @@ import { useRouter } from 'vue-router'
 import { usePaymentStore } from '@/store/payment'
 import currency from 'currency.js'
 import { useOrderStore } from '@/store'
+import { OrderStatusNameEnum } from '@/constants'
 
 const router = useRouter()
 const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
@@ -131,6 +133,8 @@ const props = defineProps({
 
 const drawerVisble = ref(false)
 const showOrderDetailDrawer = (data: Order) => {
+  console.log(data);
+
   orderStore.setOrder(data)
   drawerVisble.value = true
 }

@@ -38,17 +38,13 @@
             <el-button
               type="primary"
               link
-              @click="
-                $router.push(
-                  `/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`
-                )
-              "
+              @click="newWindowTo(`/chatroom?with=${isTutorView ? order.customerInfo!.id : order.tutorInfo!.id}`)"
             >
               <el-avatar
                 :size="25"
                 :src="(isTutorView ? order.customerInfo!.avatar : order.tutorInfo!.avatar) || getAssetsFile('globalStatic/default-avatar.png')"
               />
-              <span style="margin-left: 0.2rem; font-size: 20px">{{
+              <span style="margin-left: 0.2rem; font-size: 18px">{{
                 isTutorView ? order.customerInfo!.nickname : order.tutorInfo!.nickname
               }}</span>
             </el-button>
@@ -104,7 +100,8 @@ import {
   responseUnwrapper,
   tsToStr,
   getAssetsFile,
-  currencyStrFormat
+  currencyStrFormat,
+  newWindowTo
 } from '@/utils'
 import { getCustomOffer } from '@/api'
 import currency from 'currency.js'

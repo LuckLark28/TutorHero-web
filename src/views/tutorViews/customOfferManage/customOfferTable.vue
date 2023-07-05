@@ -25,8 +25,8 @@
       </el-table-column>
       <el-table-column label="报价场景">
         <template #default="scope">
-          <el-tag :type="scope.row.demandId ? 'success' : 'primary'">{{
-            scope.row.demandId ? '需求报价' : '自定义报价'
+          <el-tag :type="scope.row.demandId !== '0' ? 'warning' : 'primary'">{{
+            scope.row.demandId !== '0' ? '需求报价' : '自定义报价'
           }}</el-tag>
         </template>
       </el-table-column>
@@ -41,13 +41,13 @@
           >
           <el-button
             v-if="scope.row.status === '已接受'"
-            type="success"
+            type="primary"
             link
             @click="handleOpenOrder(scope.row)"
             >查看订单</el-button
           >
           <el-button
-            type="primary"
+            type="warning"
             link
             @click="newWindowTo(`/chatroom?with=${scope.row.targetUserId}`)"
             >联系ta</el-button

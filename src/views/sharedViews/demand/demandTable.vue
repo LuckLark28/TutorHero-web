@@ -19,7 +19,7 @@
           <el-tag>{{ scope.row.ability && scope.row.ability.chineseName }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="需求描述" prop="description" show-overflow-tooltip></el-table-column>
+      <el-table-column label="需求描述" prop="description" show-overflow-tooltip />
       <el-table-column label="期望交付时间" width="180">
         <template #default="scope">
           <el-tag type="info" v-if="Number(scope.row.deadline) === 0">没有期望</el-tag>

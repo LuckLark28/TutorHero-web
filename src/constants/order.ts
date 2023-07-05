@@ -22,3 +22,15 @@ export const enum CustomOfferStatus {
   TIME_OUT = '2',
   DECLINED = '3'
 }
+
+export enum OrderStatusNameEnum {
+  PENDING_PAYMENT = '待支付',
+  IN_PROGRESS = '进行中',
+  DELIVERED = '交付待确认',
+  REVISION = '待修改',
+  WAIT_RATE = '待评价',
+  PENDING_REFUND = '订单发起退款',
+  REFUNDED = '订单退款成功',
+  TIMEOUT = '超时失败',
+  FINISHED = '已完成'
+}

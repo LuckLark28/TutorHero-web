@@ -43,7 +43,7 @@
       <div
         v-if="
           deliveryIndex === 0 &&
-          orderStore.order.status === '交付待确认' &&
+          orderStore.order.status === OrderStatusNameEnum.DELIVERED &&
           delivery.messageSenderId !== loginStore.userInfo.id
         "
       >
@@ -109,7 +109,7 @@ import {
 import { useOrderStore, useLoginStore, useOrderManageStore } from '@/store'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { orderExtendConfirmDelivery, orderCloseOrder } from '@/api'
-import { OrderStatusEnum } from '@/constants'
+import { OrderStatusEnum, OrderStatusNameEnum } from '@/constants'
 import revisionDialog from './revisionDialog.vue'
 
 const orderStore = useOrderStore()
@@ -142,7 +142,7 @@ const handleCloseOrder = () => {
         const data = responseUnwrapper(res)
         if (data) {
           ElMessage.success('订单已完成!')
-          orderStore.order.status = '待评价'
+          orderStore.order.status = OrderStatusNameEnum.WAIT_RATE
           orderManageStore.orderCount[OrderStatusEnum.DELIVERED] =
             parseInt(orderManageStore.orderCount[OrderStatusEnum.DELIVERED]) - 1 + ''
           orderManageStore.orderCount[OrderStatusEnum.WAIT_RATE] =

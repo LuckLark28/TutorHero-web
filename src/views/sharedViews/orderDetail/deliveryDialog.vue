@@ -22,7 +22,7 @@
             <div class="el-upload__text">把文件拖拽到这里 或 <em>点击上传</em></div>
             <template #tip>
               <div class="el-upload__tip">
-                仅支持上传 zip/rar, pdf, excel, word 格式文件，单个文件大小不超过 500M
+                仅支持上传 图片, zip/rar, pdf, excel, word 格式文件，单个文件大小不超过 500M
               </div>
               <div class="el-upload__tip">最多上传 3 个文件, 多个文件建议上传 压缩包 噢～</div>
             </template>
@@ -127,7 +127,7 @@ const handleBeforeUpload = (rawFile: UploadRawFile) => {
     ElMessage.error(`非法上传文件格式, 请上传 zip/rar、pdf、Word、Excel`)
   }
   if (!isLt500M) {
-    ElMessage.error('上传图片大小不能超过 500 MB!')
+    ElMessage.error('上传文件大小不能超过 500 MB!')
   }
   ossGetToken(rawFile.name).then((res) => {
     const data = responseUnwrapper(res)

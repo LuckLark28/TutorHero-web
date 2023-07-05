@@ -84,6 +84,7 @@ import { datePickershortcuts, budgetOptions } from './form.config'
 import { usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import paymentDialog from './paymentDialog.vue'
+import { OrderStatusNameEnum } from '@/constants'
 
 const postDemandStore = usePostDemandStore()
 const { demandForm } = storeToRefs(postDemandStore)

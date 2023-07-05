@@ -6,7 +6,7 @@
         tsToStr(demand?.timeCreated!)
       }}</el-descriptions-item>
       <el-descriptions-item label="发布者" v-if="!hideColumns.includes('userInfo')">
-        <el-button link type="primary">
+        <el-button link type="primary" @click="newWindowTo(`/chatroom?with=${demand.userBasicInfo.id}`)">
           <el-avatar :src="demand?.userBasicInfo.avatar" :size="35" />
           <span style="margin-left: 0.5rem; font-size: 1rem">{{
             demand?.userBasicInfo.nickname

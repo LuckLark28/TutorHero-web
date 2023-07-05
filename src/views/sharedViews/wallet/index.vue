@@ -76,7 +76,7 @@
           type="daterange"
           range-separator="至"
           start-placeholder="开始时间"
-          end-placeholder="毕业时间"
+          end-placeholder="结束时间"
           :unlink-panels="true"
           value-format="X"
           size="large"
@@ -87,7 +87,7 @@
           :data="billList"
           v-loading="billListLoading"
           :summary-method="billListSummary"
-          style="height: 600px"
+          style="max-height: 600px"
         >
           <el-table-column type="index"></el-table-column>
           <el-table-column label="日期">

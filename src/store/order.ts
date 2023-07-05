@@ -4,6 +4,7 @@ import { ActivityType } from '@/constants/activity'
 import { rateGetRateByOrderId, activityGetActivities, orderGetAutoConfirmTime } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import moment from 'moment'
+import { OrderStatusNameEnum } from '@/constants'
 
 export const useOrderStore = defineStore({
   id: 'order',
@@ -48,13 +49,10 @@ export const useOrderStore = defineStore({
     setOrder(order: Order) {
       this.order = order
       this.loadOrderActivities()
-      if (order.status === '交付待确认') {
-        this.loadOrderRate()
+      if (order.status === OrderStatusNameEnum.DELIVERED) {
+        this.loadAutoConfirmTime()
       }
     },
-    // setActivities(activities: OrderActivity[]) {
-    //   this.activities = activities
-    // },
     async loadOrderRate() {
       const res = await rateGetRateByOrderId(this.order.id)
       const data = responseUnwrapper(res)

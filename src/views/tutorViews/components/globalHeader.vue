@@ -144,7 +144,7 @@
               <el-divider style="margin: 0" />
               <el-row>
                 <el-button size="large" text class="popover-item" @click="$router.push('/wallet')"
-                  >账单记录</el-button
+                  >我的钱包</el-button
                 >
               </el-row>
               <el-divider style="margin: 0" />
@@ -295,11 +295,8 @@ const logout = () => {
 .tutor-info {
   display: flex;
   justify-content: center;
-  // padding: .7rem 1.4rem;
   .tutor-nickname {
-    // line-height: 3rem;
     text-align: center;
-    padding-left: 1rem;
     font-size: 1rem;
     font-weight: bold;
   }

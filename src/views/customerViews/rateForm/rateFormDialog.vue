@@ -91,7 +91,7 @@ import currency from 'currency.js'
 import type { OrderRateDTO } from '@/api/order/dto'
 import { rateCreateNewRate } from '@/api'
 import { ElMessage } from 'element-plus'
-import { OrderStatusEnum } from '@/constants'
+import { OrderStatusEnum, OrderStatusNameEnum } from '@/constants'
 
 const emits = defineEmits(['closeDialog', 'update:modelValue'])
 const { order, rateList } = storeToRefs(useOrderStore())
@@ -146,8 +146,8 @@ const handleClick = () => {
         if (data) {
           ElMessage.success('感谢您的宝贵评价～')
           // 这个判断是考虑 追评 的情况
-          if (order.value.status !== '已完成') {
-            order.value.status = '已完成'
+          if (order.value.status !== OrderStatusNameEnum.FINISHED) {
+            order.value.status = OrderStatusNameEnum.FINISHED
             orderCount.value[OrderStatusEnum.WAIT_RATE] =
               parseInt(orderCount.value[OrderStatusEnum.WAIT_RATE]) - 1 + ''
             tableData.value = tableData.value.filter((item) => item.id !== order.value.id)
