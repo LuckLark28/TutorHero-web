@@ -19,7 +19,7 @@ export function renderPriceExtraFields(businessType: string) {
             res.push('可申请学位: ' + item.degree)
           }
         }
-        if (item.includingDraft) {
+        if (item.includingDraft === 'true') {
           res.push('提供初稿')
         }
         if (Number(item.personalStatementCount ?? 0) > 0) {
@@ -42,16 +42,16 @@ export function renderPriceExtraFields(businessType: string) {
         if (ignoreFields?.indexOf('lessonCount') === -1) {
           res.push(`${item.lessonCount!} 小时课程辅导`)
         }
-        if (item.includingPlayback) {
+        if (item.includingPlayback === 'true') {
           res.push('提供课程回放')
         }
-        if (item.isFreeAnswer) {
+        if (item.isFreeAnswer === 'true') {
           res.push(`免费答疑`)
         }
-        if (item.isCustomize) {
+        if (item.isCustomize === 'true') {
           res.push('定制化备课')
         }
-        if (item.isExplainQuestion) {
+        if (item.isExplainQuestion === 'true') {
           res.push('可以讲解习题')
         }
         return res
@@ -63,10 +63,10 @@ export function renderPriceExtraFields(businessType: string) {
         if (ignoreFields?.indexOf('homeworkCount') === -1) {
           res.push(`${item.homeworkCount!} 份作业辅导`)
         }
-        if (item.includingOriginal) {
+        if (item.includingOriginal === 'true') {
           res.push('提供原稿')
         }
-        if (item.includingTutorial) {
+        if (item.includingTutorial === 'true') {
           res.push('提供讲解')
         }
         return res

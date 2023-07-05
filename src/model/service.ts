@@ -16,24 +16,24 @@ export interface SingleServicePricePackage {
 
 export interface PricePackageExtraFields {
   // 课程辅导相关的字段
-  lessonCount?: number
-  includingPlayback?: boolean
-  isFreeAnswer?: boolean
-  isCustomize?: boolean
-  isExplainQuestion?: boolean
+  lessonCount?: number | string
+  includingPlayback?: boolean | string
+  isFreeAnswer?: boolean | string
+  isCustomize?: boolean | string
+  isExplainQuestion?: boolean | string
   // 文书申请相关的字段
-  personalStatementCount?: number // ps
-  resumeCount?: number // cv
-  recommendLetterCount?: number // rl
-  researchProposalCount?: number // RP
-  includingDraft?: boolean // 是否提供初稿
-  revisionTimes?: number // 提供修改次数
+  personalStatementCount?: number |string  // ps
+  resumeCount?: number |string // cv
+  recommendLetterCount?: number |string // rl
+  researchProposalCount?: number |string // RP
+  includingDraft?: boolean |string // 是否提供初稿
+  revisionTimes?: number |string // 提供修改次数
   country?: string[]
   degree?: string | string[]
   // 作业辅导相关的字段
-  homeworkCount?: number
-  includingOriginal?: boolean // 是否提供原稿
-  includingTutorial?: boolean // 是否提供讲解
+  homeworkCount?: number |string
+  includingOriginal?: boolean |string // 是否提供原稿
+  includingTutorial?: boolean |string // 是否提供讲解
   // revisionTimes?: number // 提供修改次数, 这个 作业辅导也有
 }
 
