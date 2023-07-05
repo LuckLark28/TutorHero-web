@@ -266,7 +266,7 @@ const orderStore = useOrderStore()
 const { order, rateList } = storeToRefs(orderStore)
 
 const router = useRouter()
-const isTutorView = router.currentRoute.value.path.startsWith('/tutor')
+const isTutorView = ref(true)
 const id = router.currentRoute.value.params.id as string
 if (id) {
   orderGetOrderDetail(id).then((res) => {
@@ -278,10 +278,13 @@ if (id) {
       ) {
         router.push('/404')
       }
+      isTutorView.value = order.value.tutorInfo?.id === loginStore.userInfo.id
       orderStore.setOrder(data)
       countDown()
     }
   })
+} else {
+  isTutorView.value = order.value.tutorInfo?.id === loginStore.userInfo.id
 }
 
 const lastRate = computed(() => {
@@ -339,13 +342,10 @@ const handleDeliver = () => {
 
 const rateDialogVisible = ref(false)
 setTimeout(() => {
-
-
-
   if (
     orderStore.rateList.length === 0 &&
     orderStore.order.status === OrderStatusNameEnum.WAIT_RATE &&
-    !isTutorView
+    !isTutorView.value
   ) {
     rateDialogVisible.value = true
   }
