@@ -9,8 +9,13 @@
           class="banner-btn"
           type="primary"
           @click="postDemandStore.showPostDemandDialog = true"
-          >发布学业需求</el-button
+          >发布留学需求</el-button
         >
+        <el-button
+          class="banner-btn"
+          type="warning"
+          @click="officialApplicationVisible = true"
+          >我需要申请全包服务</el-button>
       </div>
       <!-- <h1>您需要什么帮忙？</h1> -->
       <!-- <div style="display: flex; justify-content: space-between">
@@ -155,6 +160,12 @@
     <globalFullBanner />
     <globalFooter />
     <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
+    <staticQrCodeDialog v-if="officialApplicationVisible" @close-dialog="officialApplicationVisible = false" :image-path="getOssFile('TutorHero-申请全包服务.png')">
+      <template #title>
+        <h1>担心自己 DIY 把握不住？</h1>
+        <h2>添加官方留学顾问，免费咨询全包服务吧～</h2>
+      </template>
+    </staticQrCodeDialog>
   </div>
 </template>
 
@@ -167,13 +178,14 @@ import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import globalFullBanner from '@/views/customerViews/components/globalFullBanner.vue'
 import serviceGood from '@/views/customerViews/components/serviceGoods/serviceGood.vue'
 import { courseGetCourseCategoriesByLevel, universityGetAllCourseCategories } from '@/api'
-import { responseUnwrapper } from '@/utils'
+import { getOssFile, responseUnwrapper } from '@/utils'
 import { useRouter } from 'vue-router'
 import type { CourseCategory } from '@/model'
 import { ElMessage } from 'element-plus'
 import lodash from 'lodash'
 import { useServiceStore, usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
+import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
 
 const serviceStore = useServiceStore()
 const { services, total } = storeToRefs(serviceStore)
@@ -218,6 +230,7 @@ const loadData = (query?: object) => {
 }
 
 const showPostDemandDialog = ref(false)
+const officialApplicationVisible = ref(false)
 
 interface TagType {
   tagName: string
@@ -429,7 +442,7 @@ const langeageOptions = [
   }
 
   .banner-btn {
-    width: 10rem;
+    width: 12rem;
     height: 3rem;
     margin-top: 2rem;
   }

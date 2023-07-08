@@ -290,7 +290,7 @@ import type {
 import { SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
 // import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
-import { getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
+import { getAssetsFile, getOssFile, responseUnwrapper, tsToStr } from '@/utils'
 import {
   tutorGetProfile,
   tutorGetTutorHighestEducation,
