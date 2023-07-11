@@ -62,7 +62,7 @@
     </div>
     <div class="service-description" id="service-description">
       <h2>关于这个学术服务</h2>
-      <el-card shadow="never">
+      <el-card shadow="never" style="line-height: 1.4rem;">
         <div v-html="serviceGoods.description"></div>
       </el-card>
     </div>
@@ -290,7 +290,7 @@ import type {
 import { SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
 // import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
-import { getAssetsFile, getOssFile, responseUnwrapper, tsToStr } from '@/utils'
+import { getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
 import {
   tutorGetProfile,
   tutorGetTutorHighestEducation,

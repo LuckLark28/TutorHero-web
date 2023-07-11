@@ -61,3 +61,18 @@ export function currencyFormat(value: currency, symbol: string = '¥ ') {
 export const newWindowTo = (url: string) => {
   window.open(url, '_blank')
 }
+
+export function getRandomArrayElements<E>(arr: E[], count: number) {
+  const shuffled = JSON.parse(JSON.stringify(arr)).slice(0)
+  let i = arr.length
+  const min = i - count
+  let temp: E
+  let index: number
+  while (i-- > min) {
+      index = Math.floor((i + 1) * Math.random());
+      temp = shuffled[index];
+      shuffled[index] = shuffled[i];
+      shuffled[i] = temp;
+  }
+  return shuffled.slice(min);
+}

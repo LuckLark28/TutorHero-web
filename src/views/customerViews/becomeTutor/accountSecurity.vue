@@ -55,22 +55,23 @@
       </el-form>
     </div>
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="30%">
-      <login-email
+      <loginEmail
         :after-login-redirect="'#'"
         :button-text="'立即绑定'"
         v-if="openDialogType === 'email'"
         @handleCloseDialog="handleDialogClosed"
       />
-      <login-weixin
+      <loginWeixin
         v-else-if="openDialogType === 'wechat'"
         @handleCloseDialog="handleDialogClosed"
       />
-      <login-phone
+      <loginPhone
         :button-text="'立即绑定'"
         v-else-if="openDialogType === 'phone'"
         @handleCloseDialog="handleDialogClosed"
       />
     </el-dialog>
+    <batchPublishDialog v-if="batchPublishDialogVisible" @close-dialog="handleCloseBatchPublishDialog" />
   </div>
 </template>
 
@@ -80,11 +81,12 @@ import loginEmail from '@/views/customerViews/login/login-email.vue'
 import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
 import loginPhone from '@/views/customerViews/login/login-phone.vue'
 import { ElMessage } from 'element-plus'
-import { useRouter } from 'vue-router'
 import { tutorFinishRegister, userGetAccountSecuritySetting } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import type { UserAccountSecuritySetting } from '@/model'
 import { useLoginStore } from '@/store'
+import batchPublishDialog from '@/views/tutorViews/serviceGoods/batchPublishDialog/batchPublishDialog.vue'
+import router from '@/router'
 
 // TODO-API 这里应该用请求拿到用户的邮箱手机号等信息
 const userInfo = ref<UserAccountSecuritySetting>({
@@ -99,8 +101,6 @@ userGetAccountSecuritySetting().then((res) => {
     userInfo.value = data
   }
 })
-
-const router = useRouter()
 
 const openDialogType = ref('')
 const dialogVisible = ref(false)
@@ -124,6 +124,7 @@ const lastStep = () => {
 }
 
 const loginStore = useLoginStore()
+const batchPublishDialogVisible = ref(false)
 const submit = () => {
   let cnt = 0
   if (userInfo.value.email) cnt++
@@ -138,12 +139,15 @@ const submit = () => {
         ElMessage.success('认证成功！')
         loginStore.userInfo.isTutor = true
         loginStore.reloadUserInfo()
-        setTimeout(() => {
-          router.push('/tutor/publish-service')
-        }, 500)
+        batchPublishDialogVisible.value = true
       }
     })
   }
+}
+
+const handleCloseBatchPublishDialog = () => {
+  batchPublishDialogVisible.value = false
+  router.push('/tutor/service-goods')
 }
 
 const handleDialogClosed = (type: string) => {

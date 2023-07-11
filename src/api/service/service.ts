@@ -146,3 +146,14 @@ export function serviceGetServiceRateStatistics(
     params: { serviceGoodsId }
   })
 }
+
+export function serviceAutoGenerateServices(data: {
+  imagePath: string
+  businessType: number
+  courseCategoryId: number
+}[]): Promise<ResponseWrapper<string>> {
+  return httpRequest.post({
+    url: '/service/auto-generate',
+    data: data
+  })
+}

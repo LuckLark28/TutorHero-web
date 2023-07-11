@@ -42,16 +42,16 @@ export function renderPriceExtraFields(businessType: string) {
         if (ignoreFields?.indexOf('lessonCount') === -1) {
           res.push(`${item.lessonCount!} 小时课程辅导`)
         }
-        if (item.includingPlayback === 'true') {
+        if (item.includingPlayback === 'true' || item.includingPlayback === true) {
           res.push('提供课程回放')
         }
-        if (item.isFreeAnswer === 'true') {
+        if (item.isFreeAnswer === 'true' || item.isFreeAnswer === true) {
           res.push(`免费答疑`)
         }
-        if (item.isCustomize === 'true') {
+        if (item.isCustomize === 'true' || item.isCustomize === true) {
           res.push('定制化备课')
         }
-        if (item.isExplainQuestion === 'true') {
+        if (item.isExplainQuestion === 'true' || item.isExplainQuestion === true) {
           res.push('可以讲解习题')
         }
         return res
@@ -63,10 +63,10 @@ export function renderPriceExtraFields(businessType: string) {
         if (ignoreFields?.indexOf('homeworkCount') === -1) {
           res.push(`${item.homeworkCount!} 份作业辅导`)
         }
-        if (item.includingOriginal === 'true') {
+        if (item.includingOriginal === 'true' || item.includingOriginal === true) {
           res.push('提供原稿')
         }
-        if (item.includingTutorial === 'true') {
+        if (item.includingTutorial === 'true' || item.includingTutorial === true) {
           res.push('提供讲解')
         }
         return res
