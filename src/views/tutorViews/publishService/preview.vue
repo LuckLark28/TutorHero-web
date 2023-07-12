@@ -26,7 +26,9 @@ const publishService = () => {
     const data = responseUnwrapper(res)
     if (data) {
       ElMessage.success('启动上架成功, 等待审核！')
-      router.push('/tutor/service-goods')
+      setTimeout(() => {
+        router.push('/tutor/service-goods')
+      }, 800)
     }
   })
 }
