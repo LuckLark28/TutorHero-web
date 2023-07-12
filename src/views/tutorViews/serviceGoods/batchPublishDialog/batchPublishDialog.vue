@@ -111,6 +111,7 @@ const serviceGoodsImages = computed(() => {
 })
 
 const createLoading = ref(false)
+let serviceGoodsCreated = false
 const handleAutoCreate = () => {
   createLoading.value = true
   const toUpload: {
@@ -164,6 +165,7 @@ const handleAutoCreate = () => {
                     if (data) {
                       createLoading.value = false
                       ElMessage.success('生成成功！')
+                      serviceGoodsCreated = true
                       resetAutoGenerate()
                     }
                   })
@@ -182,7 +184,7 @@ const resetAutoGenerate = () => {
     courseCategoryIds: [],
     businessTypes: []
   }
-  emits('closeDialog')
+  emits('closeDialog', serviceGoodsCreated)
 }
 </script>
 

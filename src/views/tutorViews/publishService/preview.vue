@@ -16,14 +16,17 @@ import { useCreateServiceStore } from '@/store'
 import { servicePublishGoods } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
 
 const createServiceStore = useCreateServiceStore()
+const router = useRouter()
 
 const publishService = () => {
   servicePublishGoods(createServiceStore.serviceGoodsId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
       ElMessage.success('启动上架成功, 等待审核！')
+      router.push('/tutor/service-goods')
     }
   })
 }

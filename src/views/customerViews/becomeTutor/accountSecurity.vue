@@ -26,7 +26,7 @@
               <p class="form-item-tip">通过手机短信给您发送消息通知，有订单不怕错过！</p>
             </el-col>
           </template>
-          <el-button size="large" type="primary" @click="openDialog('phone')" v-if="!userInfo.phone"
+          <el-button size="large" type="primary" @click="developingNow" v-if="!userInfo.phone"
             >立刻绑定</el-button
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
@@ -82,7 +82,7 @@ import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
 import loginPhone from '@/views/customerViews/login/login-phone.vue'
 import { ElMessage } from 'element-plus'
 import { tutorFinishRegister, userGetAccountSecuritySetting } from '@/api'
-import { responseUnwrapper } from '@/utils'
+import { developingNow, responseUnwrapper } from '@/utils'
 import type { UserAccountSecuritySetting } from '@/model'
 import { useLoginStore } from '@/store'
 import batchPublishDialog from '@/views/tutorViews/serviceGoods/batchPublishDialog/batchPublishDialog.vue'
@@ -145,9 +145,11 @@ const submit = () => {
   }
 }
 
-const handleCloseBatchPublishDialog = () => {
+const handleCloseBatchPublishDialog = (serviceGoodsCreated: boolean) => {
   batchPublishDialogVisible.value = false
-  router.push('/tutor/service-goods')
+  if (serviceGoodsCreated) {
+    router.push('/tutor/service-goods')
+  }
 }
 
 const handleDialogClosed = (type: string) => {
