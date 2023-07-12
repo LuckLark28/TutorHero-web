@@ -130,12 +130,11 @@ const submitLogin = (formEl: FormInstance | undefined) => {
           verificationCode: account.verificationCode,
           sysType: SystemTypeEnum.WEB
         }).then((res) => {
-          if (res.success) {
+          const data = responseUnwrapper(res)
+          if (data) {
             ElMessage.success('邮箱绑定成功')
             loginStore.email = account.email
             emit('handleCloseDialog', 'email')
-          } else {
-            ElMessage.error('邮箱绑定失败')
           }
         })
       }

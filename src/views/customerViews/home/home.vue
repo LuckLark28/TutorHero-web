@@ -9,6 +9,7 @@
         v-if="index % 2 === 0"
         class="block-in-main"
         :services="homeService.services"
+        v-loading="serviceLoading[index]"
       >
         <template #header>
           <div style="display: flex; justify-content: space-between">
@@ -121,14 +122,23 @@ const homeServices = ref<
   }
 ])
 
-homeServices.value.forEach((e) => {
-  serviceGetHomeRecommendedService(e.businessType).then((res) => {
+const serviceLoading = ref([true, true, true])
+for (let index = 0; index < homeServices.value.length; index++) {
+  serviceLoading.value[index] = true
+  const businessType = homeServices.value[index].businessType
+  serviceGetHomeRecommendedService(businessType).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
-      e.services = data
+      homeServices.value[index].services = data
+      serviceLoading.value[index] = false
     }
   })
-})
+
+}
+// homeServices.value.forEach((e) => {
+//   serviceLoading.value[0] = true
+
+// })
 </script>
 
 <style scoped lang="less"></style>

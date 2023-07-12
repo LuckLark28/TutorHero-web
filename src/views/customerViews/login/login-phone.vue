@@ -131,11 +131,10 @@ const submitLogin = (formEl: FormInstance | undefined) => {
           verificationCode: account.verificationCode,
           sysType: SystemTypeEnum.WEB
         }).then((res) => {
-          if (res.success) {
+          const data = responseUnwrapper(res)
+          if (data) {
             ElMessage.success('手机绑定成功！')
             emit('handleCloseDialog', 'phone')
-          } else {
-            ElMessage.error('手机绑定失败')
           }
         })
       }
