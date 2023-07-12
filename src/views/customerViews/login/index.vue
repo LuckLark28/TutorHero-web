@@ -87,8 +87,7 @@
                 placement="top"
                 v-if="currentLoginMethod !== 'phone'"
               >
-                <!-- <el-button @click="switchLoginMethod('phone')"> -->
-                <el-button @click="developingNow()">
+                <el-button @click="switchLoginMethod('phone')">
                   <el-icon size="20"><Iphone /></el-icon>
                 </el-button>
               </el-tooltip>

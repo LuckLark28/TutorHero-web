@@ -26,7 +26,7 @@
               <p class="form-item-tip">通过手机短信给您发送消息通知，有订单不怕错过！</p>
             </el-col>
           </template>
-          <el-button size="large" type="primary" @click="developingNow" v-if="!userInfo.phone"
+          <el-button size="large" type="primary" @click="openDialog('phone')" v-if="!userInfo.phone"
             >立刻绑定</el-button
           >
           <el-button v-else type="success" disabled size="large">已认证</el-button>
@@ -82,7 +82,7 @@ import loginWeixin from '@/views/customerViews/login/login-weixin.vue'
 import loginPhone from '@/views/customerViews/login/login-phone.vue'
 import { ElMessage } from 'element-plus'
 import { tutorFinishRegister, userGetAccountSecuritySetting } from '@/api'
-import { developingNow, responseUnwrapper } from '@/utils'
+import { responseUnwrapper } from '@/utils'
 import type { UserAccountSecuritySetting } from '@/model'
 import { useLoginStore } from '@/store'
 import batchPublishDialog from '@/views/tutorViews/serviceGoods/batchPublishDialog/batchPublishDialog.vue'
@@ -130,8 +130,8 @@ const submit = () => {
   if (userInfo.value.email) cnt++
   if (userInfo.value.phone) cnt++
   if (userInfo.value.wechat) cnt++
-  if (cnt < 1) {
-    ElMessage.error('至少需要完成一种认证方式噢～')
+  if (cnt < 2) {
+    ElMessage.error('至少需要完成两种认证方式噢～')
   } else {
     tutorFinishRegister().then((res) => {
       const data = responseUnwrapper(res)
@@ -160,6 +160,7 @@ const handleDialogClosed = (type: string) => {
   } else if (type === 'wechat') {
     userInfo.value.wechat = true
   }
+  openDialogType.value = ''
 }
 </script>
 
