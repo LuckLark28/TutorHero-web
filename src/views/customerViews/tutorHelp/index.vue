@@ -1,6 +1,7 @@
 <template>
   <div>
     <subheader />
+    <guarenteeAltet />
     <div class="block-in-main" style="width: 80%">
       <div class="banner">
         <div class="banner-title">{{ title }}</div>
@@ -15,7 +16,7 @@
           class="banner-btn"
           type="warning"
           @click="officialApplicationVisible = true"
-          >我需要申请全包服务</el-button>
+          >留学申请直通车</el-button>
       </div>
       <!-- <h1>您需要什么帮忙？</h1> -->
       <!-- <div style="display: flex; justify-content: space-between">
@@ -186,6 +187,7 @@ import lodash from 'lodash'
 import { useServiceStore, usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
+import guarenteeAltet from '../components/guarenteeAltet.vue'
 
 const serviceStore = useServiceStore()
 const { services, total } = storeToRefs(serviceStore)

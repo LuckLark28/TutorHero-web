@@ -1,6 +1,7 @@
 <template>
   <div>
     <subheader />
+    <guarenteeAltet />
 
     <welcomeBanner />
 
@@ -86,6 +87,7 @@ import type { ServiceBasicInfo } from '@/model'
 import { responseUnwrapper } from '@/utils'
 import textActionButton from '@/components/textActionButton.vue'
 import { useRouter } from 'vue-router'
+import guarenteeAltet from '../components/guarenteeAltet.vue'
 
 const router = useRouter()
 if (router.currentRoute.value.query.inv) {
