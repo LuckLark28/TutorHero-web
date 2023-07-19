@@ -37,7 +37,7 @@
                 >
                   <el-icon size="20"><Search /></el-icon>
                 </el-button>
-                <el-button link style="color: white" @click="handleRemoveFile(file.url!)">
+                <el-button link style="color: white" @click="handleRemoveFile(file)">
                   <el-icon size="20"><Delete /></el-icon>
                 </el-button>
               </div>
@@ -164,6 +164,13 @@ const sendMessage = () => {
   if (inputValue.value.trim().length == 0 && fileList.value.length == 0) {
     return
   }
+  for (let index = 0; index < fileList.value.length; index++) {
+    const element = fileList.value[index];
+    if (element.percentage !== 100) {
+      ElMessage.error('还有文件在上传中，请等待上传完成～')
+      return
+    }
+  }
   const message = new ChatMessageType({
     text: inputValue.value,
     attachments: fileList.value.map((file) => {
@@ -285,11 +292,18 @@ const beforeUploadFile = (files: FileList) => {
 
 const fileList = ref<(UploadUserFile & File)[]>([])
 const fileProgressList = ref<number[]>([])
+const subscriptionList: any[] = [null, null, null, null, null]
 
 // 处理文件删除的逻辑
-const handleRemoveFile = (url: string) => {
-  ossDeleteFiles([url.replace(import.meta.env.VITE_APP_OSS_URL, '')])
-  fileList.value = fileList.value.filter((file) => file.url !== url)
+const handleRemoveFile = (file: UploadUserFile & File) => {
+  const index = fileList.value.indexOf(file)
+  if (file.url) {
+    ossDeleteFiles([file.url.replace(import.meta.env.VITE_APP_OSS_URL, '')])
+  } else {
+    subscriptionList[index]?.unsubscribe()
+  }
+  fileList.value.splice(index, 1)
+  fileProgressList.value.splice(index, 1)
 }
 
 // 处理文件上传的逻辑
@@ -301,7 +315,7 @@ const handleUploadFile = (toUploadFileList: File[]) => {
       if (data) {
         const observable = qiniu.upload(file, data.key, data.token)
         const progressIndex = fileList.value.indexOf(file)
-        observable.subscribe({
+        subscriptionList[progressIndex] = observable.subscribe({
           next: (res) => {
             if (res.total.percent !== 100) {
               fileProgressList.value[progressIndex] = Math.floor(res.total.percent * 100) / 100
