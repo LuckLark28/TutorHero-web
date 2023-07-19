@@ -187,7 +187,7 @@ import lodash from 'lodash'
 import { useServiceStore, usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
-import guarenteeAltet from '../components/guarenteeAltet.vue'
+import guarenteeAltet from '../components/guarenteeAltert.vue'
 
 const serviceStore = useServiceStore()
 const { services, total } = storeToRefs(serviceStore)

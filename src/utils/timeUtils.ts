@@ -39,9 +39,9 @@ export function tsToStr(ts: number | string) {
 export function tsToFamiliarStr(ts: number | string) {
   if (!ts) return ''
   const currentTs = Date.now() / 1000
-  const tmp = Number(ts)
+  let tmp = Number(ts)
   if (tmp > 1683089705 * 1000) {
-    ts = tmp / 1000
+    tmp = tmp / 1000
   }
   const timeDifference = currentTs - tmp
   if (timeDifference < 60) {
