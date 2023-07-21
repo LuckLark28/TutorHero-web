@@ -50,6 +50,16 @@ const tutorRoutes: RouteRecordRaw[] = [
       needAuth: true,
       isTutor: true
     }
+  },
+  {
+    path: '/tutor/cases',
+    name: 'tutor-cases',
+    component: () => import('@/views/tutorViews/cases/index.vue'),
+    meta: {
+      title: '案例库',
+      needAuth: true,
+      isTutor: true
+    }
   }
 ]
 

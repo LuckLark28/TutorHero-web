@@ -31,3 +31,20 @@ export interface CourseCategory {
   children: CourseCategory[]
   parent?: CourseCategory
 }
+
+export interface Case {
+  id?: string
+
+  orderId: string
+  description: string
+  tutorId: string
+  businessType: number
+
+  universityBasicInfo: UniversityBasicInfo
+  courseCategory: CourseCategory
+
+  lot: string
+  status: string
+
+  files: string[]
+}
