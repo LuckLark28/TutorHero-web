@@ -183,7 +183,9 @@ tutorGetProfile(loginStore.userInfo.id).then((res) => {
 
 const toRemoveAvatar: string[] = []
 const handleDeleteAvatar = (uploadFile: UploadFile) => {
-  if (uploadFile.url) toRemoveAvatar.push(uploadFile.url)
+  if (uploadFile.url) {
+    toRemoveAvatar.push(uploadFile.url)
+  }
 }
 
 // 保存表单
@@ -199,8 +201,7 @@ const save = (formEl: FormInstance | undefined) => {
         const data = responseUnwrapper(res)
         if (data) {
           ElMessage.success('保存成功')
-          loginStore.userInfo.nickname = tutorProfileForm.value.nickname
-          loginStore.userInfo.avatar = tutorProfileForm.value.avatar
+          loginStore.reloadUserInfo()
           emits('nextStep')
         }
       })
