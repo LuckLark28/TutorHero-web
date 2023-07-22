@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
-import type { Case, PageDTO } from '@/model'
+import type { Case } from '@/model'
 import type { OrderCaseQueryDTO } from '@/api/university/dto'
-import { caseGetSelfPage, orderGetOrderCount } from '@/api'
+import { caseGetSelfPage } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 export const useCaseManageStore = defineStore({
@@ -10,12 +10,6 @@ export const useCaseManageStore = defineStore({
     tableData: <Case[]>[],
     total: 0,
     currentPage: 1,
-    orderCount: <{ [key: number]: string }>{
-      1: '0',
-      2: '0',
-      3: '0',
-      4: '0'
-    }
   }),
   getters: {},
   actions: {
