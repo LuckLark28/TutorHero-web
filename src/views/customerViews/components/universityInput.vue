@@ -9,7 +9,7 @@
       reserve-keyword
       :remote-method="remoteMethod"
       :loading="universityLoading"
-      placeholder="请输入您的学校"
+      :placeholder="placeholder"
     >
       <el-option
         v-for="(item, index) in universityOptions"
@@ -33,6 +33,10 @@ const props = defineProps({
   modelValue: {
     type: String,
     required: true
+  },
+  placeholder: {
+    type: String,
+    default: '请输入您的学校'
   }
 })
 
@@ -56,6 +60,11 @@ const remoteMethod = (query: string) => {
     universityOptions.value = []
   }
 }
+
+universityGetAllUniversityList('').then((res) => {
+  universityOptions.value = responseUnwrapper(res) ?? []
+  universityLoading.value = false
+})
 
 </script>
 

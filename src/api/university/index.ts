@@ -2,6 +2,7 @@ import { HTTPRequest } from '../request'
 import type { ResponseWrapper, UniversityBasicInfo } from '@/model'
 
 export * from './courseCategory'
+export * from './case'
 
 const httpRequest = new HTTPRequest({})
 

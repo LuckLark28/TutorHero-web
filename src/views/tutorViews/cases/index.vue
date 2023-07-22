@@ -6,58 +6,55 @@
         新建案例
       </el-button>
     </div>
-    <el-tabs v-model="status" @tab-click="handleTabsChange" type="border-card">
+    <el-tabs v-model="businessType" @tab-click="handleTabsChange" type="border-card">
       <el-tab-pane
-        v-for="tab in demandStatusOptions"
+        v-for="tab in BUSINESS_TYPE.slice(1)"
         :key="tab.value"
         :name="tab.value"
         :label="tab.label"
-        style="height: 700px"
+        style="overflow-y: scroll; height: 700px"
       >
-        <div style="display: flex; flex-wrap: wrap;">
-          <el-card class="case-card" v-for="(item, index) in tableData" :key="index">
-            <!-- <h2>标题</h2> -->
-            <p>{{ item }}</p>
-            <el-image :src="image" v-for="image in item.files" :key="image" />
-            <el-tag>{{ item.universityBasicInfo.chineseName }}</el-tag>
-            <el-tag>{{ item.courseCategory.chineseName }}</el-tag>
-            <el-tag v-if="item.lot">{{ item.lot }}</el-tag>
-          </el-card>
-        </div>
-        <!-- <caseTable v-loading="loadingTable" /> -->
+        <el-row>
+          <el-col v-bind="rowConfig" v-for="(item, index) in tableData" :key="index">
+            <caseCardVue :item="item" :show-button="true" />
+          </el-col>
+        </el-row>
       </el-tab-pane>
     </el-tabs>
     <div style="display: flex; justify-content: right; margin-top: 1rem">
       <el-pagination
         v-model:current-page="currentPage"
-        :page-size="15"
+        :page-size="8"
         small
         background
         layout="total, prev, pager, next"
         :total="total"
       />
     </div>
-    <caseDialog v-if="createNewCaseDialogVisible" @close-dialog="createNewCaseDialogVisible = false" />
+    <caseDialog v-if="caseDialogVisible" @close-dialog="caseDialogVisible = false" :mode="caseDialogMode" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { useCaseManageStore } from '@/store'
-import type { TabsPaneContext } from 'element-plus'
 import { storeToRefs } from 'pinia'
 import { CirclePlus } from '@element-plus/icons-vue'
 import caseDialog from './caseDialog.vue'
-import caseTable from './caseTable.vue'
-
-const status = ref(0)
+import caseCardVue from '@/views/sharedViews/serviceDetail/caseCard.vue'
+import { SERVICE_TYPE_NUMBER_MAP, BUSINESS_TYPE } from '@/constants'
+import type { TabsPaneContext } from 'element-plus'
 
 const customOfferManageStore = useCaseManageStore()
 const { tableData, currentPage, total } = storeToRefs(customOfferManageStore)
 
+const businessType = ref(SERVICE_TYPE_NUMBER_MAP['留学申请'])
+
 const loadingTable = ref(true)
 const loadData = () => {
-  customOfferManageStore.loadTableData({}).then(() => {
+  customOfferManageStore.loadTableData({
+    businessType: businessType.value
+  }).then(() => {
     loadingTable.value = false
   })
 }
@@ -65,7 +62,7 @@ const loadData = () => {
 loadData()
 
 const handleTabsChange = (tab: TabsPaneContext) => {
-  status.value = tab.props.name! as number
+  businessType.value = tab.props.name! as number
   loadData()
 }
 
@@ -73,31 +70,22 @@ watch(currentPage, () => {
   loadData()
 })
 
-const createNewCaseDialogVisible = ref(false)
+const caseDialogVisible = ref(false)
+const caseDialogMode = ref('add')
 const handleCreateNew = () => {
-  createNewCaseDialogVisible.value = true
+  caseDialogMode.value = 'add'
+  caseDialogVisible.value = true
 }
 
-const demandStatusOptions = [
-  {
-    label: '客户可见',
-    value: 0
-  },
-  {
-    label: '待审核',
-    value: 1
-  },
-  {
-    label: '用户不可见',
-    value: 2
-  },
-]
+const rowConfig = {
+  xs: 12,
+  sm: 8,
+  md: 8,
+  lg: 6,
+  xl: 6,
+}
 
 </script>
 
 <style scoped lang="less">
-.case-card {
-  width: 20rem;
-  height: 20rem;
-}
 </style>

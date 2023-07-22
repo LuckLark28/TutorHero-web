@@ -114,6 +114,14 @@
         <p style="white-space: pre-wrap; line-height: 24px">{{ tutor?.biography }}</p>
       </el-card>
     </div>
+    <div class="case-gallery" v-if="caseManageStore.tableData.length > 0">
+      <h2>案例 Sample</h2>
+      <el-card>
+        <div style="display: flex;">
+          <caseCard v-for="item in caseManageStore.tableData" :key="item.id" :item="item" />
+        </div>
+      </el-card>
+    </div>
     <div class="service-reviews" v-if="serviceRateStatistics">
       <h2>{{ serviceRateStatistics.totalRateCount }} 条评论</h2>
       <el-row v-if="serviceRateStatistics.totalRateCount > 0">
@@ -287,7 +295,7 @@ import type {
   ServiceRateStatistics,
   TutorStatisticsInfo
 } from '@/model'
-import { SERVICE_TYPE_URL_MAP, RateTypeEnum } from '@/constants'
+import { SERVICE_TYPE_URL_MAP, RateTypeEnum, SERVICE_TYPE_NUMBER_MAP } from '@/constants'
 // import { ArrowRight } from '@element-plus/icons-vue'
 import { lowerCase } from 'lodash'
 import { getAssetsFile, responseUnwrapper, tsToStr } from '@/utils'
@@ -298,6 +306,8 @@ import {
   rateGetRatePage,
   tutorGetTutorStatistics
 } from '@/api'
+import caseCard from './caseCard.vue'
+import { useCaseManageStore } from '@/store'
 
 const props = defineProps({
   serviceGoods: {
@@ -363,6 +373,13 @@ tutorGetTutorStatistics(props.serviceGoods.tutorId).then((res) => {
   }
 })
 
+// 案例相关
+const caseManageStore = useCaseManageStore()
+caseManageStore.loadTableData({
+  businessType: SERVICE_TYPE_NUMBER_MAP[props.serviceGoods.businessType],
+})
+
+// 评论相关
 const generalRateBreakDownMap = ['tutor 沟通很顺畅', '服务与描述一致', '会推荐给朋友']
 
 const serviceRateStatistics = ref<ServiceRateStatistics>()

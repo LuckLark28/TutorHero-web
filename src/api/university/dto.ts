@@ -1,7 +1,8 @@
 export interface OrderCaseQueryDTO {
   tutorId?: string
   universityId?: string
-  businessType?: string
+  businessType?: number
+  status?: number
 }
 
 export interface OrderCaseDTO {
@@ -9,7 +10,7 @@ export interface OrderCaseDTO {
   description: string
   businessType: number
   universityId: string
-  coursecategoryId: string
+  courseCategoryId: string
   lot: string
   files: string[]
 }

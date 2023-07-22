@@ -20,7 +20,7 @@ const emits = defineEmits(['update:modelValue']);
 
 const props = defineProps({
   modelValue: {
-    type: String,
+    type: Array<String>,
     required: true
   }
 })

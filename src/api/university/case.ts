@@ -1,6 +1,6 @@
 import { HTTPRequest } from '../request'
-import type { CourseCategory, ResponseWrapper } from '@/model'
-import type { OrderCaseDTO } from './dto'
+import type { Case, CourseCategory, PageWrapper, ResponseWrapper } from '@/model'
+import type { OrderCaseDTO, OrderCaseQueryDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
 
@@ -8,5 +8,32 @@ export function caseCreateNew(orderCase: OrderCaseDTO): Promise<ResponseWrapper<
   return httpRequest.post({
     url: '/university/order-case',
     data: orderCase
+  })
+}
+
+export function caseGetSelfPage(current: number, pageSize: number, query: OrderCaseQueryDTO): Promise<ResponseWrapper<PageWrapper<Case>>> {
+  return httpRequest.get({
+    url: '/university/order-case/self',
+    params: {
+      pageNum: current,
+      pageSize,
+      ...query
+    }
+  })
+}
+
+export function caseUpdate(orderCase: OrderCaseDTO): Promise<ResponseWrapper<string>> {
+  return httpRequest.put({
+    url: '/university/order-case',
+    data: orderCase
+  })
+}
+
+export function caseDelete(id: string): Promise<ResponseWrapper<string>> {
+  return httpRequest.delete({
+    url: '/university/order-case',
+    params: {
+      id
+    }
   })
 }

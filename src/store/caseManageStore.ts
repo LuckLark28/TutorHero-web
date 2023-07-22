@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import type { Case, PageDTO } from '@/model'
 import type { OrderCaseQueryDTO } from '@/api/university/dto'
-import { orderGetOrderPage, orderGetOrderCount } from '@/api'
+import { caseGetSelfPage, orderGetOrderCount } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
 export const useCaseManageStore = defineStore({
@@ -20,12 +20,12 @@ export const useCaseManageStore = defineStore({
   getters: {},
   actions: {
     async loadTableData(query: OrderCaseQueryDTO) {
-      // const res = await orderGetOrderPage(pageDTO, query, isTutorView)
-      // const data = responseUnwrapper(res)
-      // if (data) {
-      //   this.tableData = data.list
-      //   this.total = parseInt(data.total)
-      // }
+      const res = await caseGetSelfPage(this.currentPage, 8, query)
+      const data = responseUnwrapper(res)
+      if (data) {
+        this.tableData = data.list
+        this.total = parseInt(data.total)
+      }
     },
   }
 })
