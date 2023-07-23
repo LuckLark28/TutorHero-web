@@ -22,6 +22,17 @@ export function caseGetSelfPage(current: number, pageSize: number, query: OrderC
   })
 }
 
+export function caseGetPageByTutorId(current: number, pageSize: number, query: OrderCaseQueryDTO): Promise<ResponseWrapper<PageWrapper<Case>>> {
+  return httpRequest.get({
+    url: '/university/order-case/ua/by-tutorId',
+    params: {
+      pageNum: current,
+      pageSize,
+      ...query
+    }
+  })
+}
+
 export function caseUpdate(orderCase: OrderCaseDTO): Promise<ResponseWrapper<string>> {
   return httpRequest.put({
     url: '/university/order-case',
