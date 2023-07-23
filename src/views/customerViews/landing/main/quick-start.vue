@@ -23,7 +23,7 @@
             <el-space wrap :size="20">
               <el-card class="quick-start-card">
                 <div>3</div>
-                直接沟通
+                免费沟通
               </el-card>
               <el-card class="quick-start-card">
                 <div>4</div>

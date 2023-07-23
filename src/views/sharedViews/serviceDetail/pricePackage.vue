@@ -54,7 +54,7 @@
           style="width: 200px"
           @click="handleContact"
         >
-          {{ isMyService ? '修改商品' : '立即联系' }}
+          {{ isMyService ? '修改商品' : '免费咨询' }}
         </el-button>
       </div>
     </el-card>
