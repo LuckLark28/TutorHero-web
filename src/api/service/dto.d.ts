@@ -25,4 +25,5 @@ export interface ServiceQueryDTO {
   budgetTo?: number
   deliveryTime?: number
   language?: string
+  tutorNickname?: string
 }

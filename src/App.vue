@@ -3,7 +3,7 @@
   <customerGlobalHeader v-else-if="loginStore.userInfo.id !== ''" />
   <naviBar v-else />
   <el-config-provider :locale="zhCn">
-    <RouterView />
+    <RouterView :key="$route.path + $route.query.t" />
   </el-config-provider>
 </template>
 

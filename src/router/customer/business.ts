@@ -42,6 +42,15 @@ const applicationRoutes: RouteRecordRaw[] = [
       businessType: 2,
       needAuth: false
     }
+  },
+  {
+    path: '/search',
+    name: 'search',
+    component: () => import('@/views/customerViews/tutorHelp/searchResult.vue'),
+    meta: {
+      title: '搜索',
+      needAuth: false
+    }
   }
 ]
 

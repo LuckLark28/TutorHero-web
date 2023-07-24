@@ -5,6 +5,18 @@
         <el-link class="title" :underline="false" href="/">TutorHero</el-link>
       </div>
       <div>
+        <el-input size="large" style="min-width: 500px; width: auto;" v-model="query" @keydown.enter="handleGlobalSearch">
+          <template #prepend>
+            <el-select size="large" v-model="key" placeholder="Select" style="width: 120px" disabled>
+              <el-option label="Tutor 昵称" value="tutorNickname" />
+            </el-select>
+          </template>
+          <template #append>
+            <el-button :icon="Search" @click="handleGlobalSearch" />
+          </template>
+        </el-input>
+      </div>
+      <div>
         <div class="navi-group">
           <el-button
             type="primary"
@@ -178,12 +190,13 @@ import { useRouter } from 'vue-router'
 import { getOssFile, newWindowTo, responseUnwrapper, stringEllipsis } from '@/utils'
 import chatBoxPopover from '@/components/globalChatBox/chatBoxPopover.vue'
 import * as RongIMLib from '@rongcloud/imlib-next'
-import { useIMStore, usePostDemandStore, useLoginStore } from '@/store'
+import { useIMStore, usePostDemandStore, useLoginStore, useGlobalSearchStore } from '@/store'
 import { userGetPublicInfos } from '@/api'
 import type { UserBaseInfo } from '@/model'
 import { storeToRefs } from 'pinia'
 import invitationDialog from '@/views/customerViews/components/invitationDialog/index.vue'
 import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
+import { Search } from '@element-plus/icons-vue'
 
 const postDemandStore = usePostDemandStore()
 const { showPostDemandDialog } = storeToRefs(postDemandStore)
@@ -246,6 +259,23 @@ const handleCloseQRCodeDialog = (neverShow: boolean) => {
   }
   showQRCodeDialog.value = false
 }
+
+// 全局搜索
+const gloablSearchStore = useGlobalSearchStore()
+const { key, query } = storeToRefs(gloablSearchStore)
+const handleGlobalSearch = () => {
+  if (query.value.trim() !== '') {
+    router.push({
+      path: `/search`,
+      query: {
+        key: key.value,
+        query: query.value,
+        t: Date.now(),
+      }
+    })
+  }
+}
+
 </script>
 
 <style scoped lang="less">

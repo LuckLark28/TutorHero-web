@@ -5,6 +5,18 @@
         >TutorHero</el-button
       >
       <div>
+        <el-input size="large" style="min-width: 500px; width: auto;" v-model="query" @keydown.enter="handleGlobalSearch">
+          <template #prepend>
+            <el-select size="large" v-model="key" placeholder="Select" style="width: 120px" disabled>
+              <el-option label="Tutor 昵称" value="tutorNickname" />
+            </el-select>
+          </template>
+          <!-- <template #append>
+            <el-button :icon="Search" @click="handleGlobalSearch" />
+          </template> -->
+        </el-input>
+      </div>
+      <div>
         <el-space class="navi-group" :size="40">
           <el-button link class="navi" @click="routerTo('/home')">首页</el-button>
           <el-button
@@ -31,6 +43,7 @@ import { useRouter } from 'vue-router'
 import { useLoginStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { newWindowTo } from '@/utils'
+import { useGlobalSearchStore } from '@/store'
 
 const loginStore = useLoginStore()
 const { showLoginDialog } = storeToRefs(loginStore)
@@ -45,6 +58,22 @@ const toggleLoginDialog = () => {
 }
 const handleLoginDialogClosed = () => {
   loginStore.setShowLoginDialog(false)
+}
+
+// 全局搜索
+const gloablSearchStore = useGlobalSearchStore()
+const { key, query } = storeToRefs(gloablSearchStore)
+const handleGlobalSearch = () => {
+  if (query.value.trim() !== '') {
+    router.push({
+      path: `/search`,
+      query: {
+        key: key.value,
+        query: query.value,
+        t: Date.now(),
+      },
+    })
+  }
 }
 </script>
 
