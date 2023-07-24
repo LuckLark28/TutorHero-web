@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="block-in-main guarentee-alert">
+    <div class="guarentee-alert">
       <el-alert title="TutorHero 平台担保，订单交付不满意，全额退款！" type="success" center :closable="false" />
     </div>
   </div>

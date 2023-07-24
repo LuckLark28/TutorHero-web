@@ -16,6 +16,7 @@
           class="banner-btn"
           type="warning"
           @click="officialApplicationVisible = true"
+          v-if="pathParams.name === 'application'"
           >留学申请直通车</el-button>
       </div>
       <!-- <h1>您需要什么帮忙？</h1> -->
@@ -36,36 +37,24 @@
           艺术作品集
         </el-card>
       </div> -->
+      <el-divider />
       <div class="search-bar">
         <el-space :size="40">
           <filterInputPopover
-            :button-title="'申请方向'"
+            :button-title="'国家方向'"
             :width="'400px'"
             v-if="pathParams.name === 'application'"
           >
             <template #popover-content>
-              <h3 class="popover-subtitle">申请国家</h3>
+              <!-- <h3 class="popover-subtitle">申请国家</h3> -->
               <el-checkbox-group v-model="searchForm.applicationCountry">
                 <el-checkbox v-for="item in countryList" :key="item" :label="item" />
               </el-checkbox-group>
-              <el-divider style="margin: 10px 0" />
-              <h3 class="popover-subtitle">专业方向</h3>
-              <el-cascader-panel
-                multiple
-                v-model="searchForm.courseCategoryId"
-                :props="defaultProps"
-                :options="treeData"
-              />
-              <!-- @change="handleChangeAbilities" -->
-              <!-- <el-checkbox-group v-model="searchForm.courseCategoryId">
-                <el-checkbox v-for="item in courseCategoryOptions" :key="item.id" :label="item">{{ item.chineseName }}</el-checkbox>
-              </el-checkbox-group> -->
             </template>
           </filterInputPopover>
           <filterInputPopover
             :button-title="'专业方向'"
             :width="'400px'"
-            v-if="pathParams.name !== 'application'"
           >
             <template #popover-content>
               <el-cascader-panel
@@ -201,7 +190,16 @@ const businessType = pathParams.meta.businessType as number
 const title = ref<string>(pathParams.meta.title as string)
 const subTitle = ref<string>(pathParams.meta.subTitle as string)
 
-const searchForm = ref({
+const searchForm = ref<{
+  applicationCountry: string[]
+  courseCategoryId: string[][]
+  tutorLevel: string[]
+  languages: string[]
+  tutorCountry: string[]
+  budgetFrom: string
+  budgetTo: string
+  deliveryTime: number
+}>({
   applicationCountry: [],
   courseCategoryId: [],
   tutorLevel: [],
@@ -270,9 +268,9 @@ const reloadTags = (newVal: typeof searchForm.value) => {
       value: e
     })
   })
-  newVal.languages.forEach((e) => {
-    searchTags.value.push(e)
-  })
+  // newVal.languages.forEach((e) => {
+  //   searchTags.value.push(e)
+  // })
   newVal.tutorCountry.forEach((e) => {
     const tagName = '时区: ' + e
     searchTags.value.push({
@@ -325,7 +323,7 @@ const reloadTags = (newVal: typeof searchForm.value) => {
   const payload = {
     businessType,
     ...searchForm.value,
-    courseCategoryId: searchForm.value.courseCategoryId.map((e: string[]) => e[1])
+    courseCategoryId: searchForm.value.courseCategoryId.map(e => e[1])
   }
   loadData(payload)
 }
@@ -425,15 +423,17 @@ const langeageOptions = [
 //   margin: 2rem auto;
 // }
 .banner {
-  height: 20rem;
   min-width: 80%;
   border: solid 1px black;
   border-radius: 15px;
   text-align: center;
-  // background: url(src/assets/home/banner.svg);
+  height: 0;
+  padding-bottom: 25%;
+  // background-image: url(src/assets/globalStatic/banner.jpg);
+  // background-size: 100% 100%;
 
   .banner-title {
-    margin-top: 5rem;
+    margin-top: 5%;
     font-size: 2rem;
     font-weight: bold;
   }
@@ -448,6 +448,9 @@ const langeageOptions = [
     height: 3rem;
     margin-top: 2rem;
   }
+  .banner-btn + .banner-btn {
+    margin-left: 2rem;
+  }
 }
 .search-bar {
   margin: 1rem 0;
@@ -458,5 +461,8 @@ const langeageOptions = [
 .service-goods {
   display: flex;
   flex-wrap: wrap;
+}
+:deep(.el-button + .el-button) {
+  margin-left: 0;
 }
 </style>
