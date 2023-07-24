@@ -136,7 +136,7 @@
         />
       </div>
       <el-empty v-else description="暂无数据，换个搜索条件看看吧～" />
-      <div style="display: flex; justify-content: center; margin-top: 1rem;">
+      <div style="display: flex; justify-content: center; margin: 3rem 0;">
         <el-pagination
           background
           layout="total, prev, pager, next, jumper"
