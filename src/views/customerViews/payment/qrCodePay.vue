@@ -30,6 +30,7 @@ import { alipayTradePagePay, wxpayGetPayUrl, orderGetOrderPaidStatus } from '@/a
 import { ElMessage } from 'element-plus'
 import QrcodeVue from 'qrcode.vue'
 import { storeToRefs } from 'pinia'
+import { CustomOfferStatus } from '@/constants'
 
 const props = defineProps({
   type: {
@@ -90,6 +91,7 @@ const queryOrderStatus = () => {
     if (data) {
       clearQueryOrderStatusTimer()
       ElMessage.success('支付成功～')
+      paymentStore.customOffer.status = CustomOfferStatus.ACCEPTED
       emits('closePaymentDialog')
     }
   })

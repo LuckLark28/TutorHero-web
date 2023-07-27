@@ -114,7 +114,8 @@ const loginStore = useLoginStore()
 const orderStore = useOrderStore()
 
 const { order } = storeToRefs(orderStore)
-const isTutorView = order.value.tutorInfo === null && order.value.customerInfo?.id !== loginStore.userInfo.id
+
+const isTutorView = order.value.customerInfo?.id !== loginStore.userInfo.id
 
 const customOffer = ref<CustomOffer>()
 const totalPrice = ref(currency(0))

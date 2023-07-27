@@ -278,13 +278,14 @@ if (id) {
       ) {
         router.push('/404')
       }
-      isTutorView.value = order.value.tutorInfo?.id === loginStore.userInfo.id
+
+      isTutorView.value = data.tutorInfo?.id === loginStore.userInfo.id
       orderStore.setOrder(data)
       countDown()
     }
   })
 } else {
-  isTutorView.value = order.value.tutorInfo === null && order.value.customerInfo?.id !== loginStore.userInfo.id
+  isTutorView.value = order.value.customerInfo?.id !== loginStore.userInfo.id
 }
 
 const lastRate = computed(() => {

@@ -183,8 +183,8 @@ const handleExtendConfirmTime = () => {
 
 const daysBeforeAutoConfirm = computed(() => {
   return (
-    (parseInt(orderStore.autoConfirmTime) - parseInt(orderStore.deliveryList[0].timeCreated)) /
-    86400
+    Math.floor((parseInt(orderStore.autoConfirmTime) - parseInt(orderStore.deliveryList[0].timeCreated)) /
+    86400)
   )
 })
 </script>

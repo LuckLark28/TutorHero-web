@@ -13,11 +13,11 @@
           }}</el-tag>
         </div>
         <el-row style="margin-top: 0.5rem">
-          <el-tag
+          <!-- <el-tag
             style="font-size: 0.8rem"
             v-if="!imStore.isOnline && chatTimeLoad && userStatistics"
             >上次登陆: {{ tsToFamiliarStr(userStatistics.lastLogin) }}</el-tag
-          >
+          > -->
           <el-tag style="font-size: 0.8rem; margin-left: 0.4rem" type="warning"
             >当地时间: {{ userStatistics?.localTime }}</el-tag
           >
