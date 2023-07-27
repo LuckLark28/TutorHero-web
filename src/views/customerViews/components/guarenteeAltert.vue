@@ -12,6 +12,7 @@
 
 <style scoped lang="less">
 .guarentee-alert {
+  min-width: 1080px;
   margin: 0 auto;
 }
 :deep(.el-alert__title) {
