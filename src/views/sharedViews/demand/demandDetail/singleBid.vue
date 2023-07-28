@@ -68,16 +68,16 @@
         <el-col :span="6">
           <h3>竞价金额：{{ currencyStrFormat(customOffer.price) }}</h3>
           <h3>交付日期：{{ tsToStr(customOffer.timeToDeliver) }}</h3>
-          <el-button
-            size="large"
-            type="primary"
-            v-if="
-              customOffer.targetUserId === loginStore.userInfo.id && customOffer.status === '待接受'
-            "
-            @click="handleAccept"
-          >
-            接受报价
-          </el-button>
+          <div v-if="customOffer.targetUserId === loginStore.userInfo.id && customOffer.status === '待接受'">
+            <el-button
+              size="large"
+              type="success"
+              @click="handleAccept"
+            >
+              接受报价
+            </el-button>
+            <el-button size="large" type="primary" @click="newWindowTo(`/chatroom?with=${customOffer.serviceGoodsBasicInfo!.tutorBasicInfo!.id}`)">与ta沟通</el-button>
+          </div>
           <el-button
             size="large"
             type="warning"
@@ -110,7 +110,8 @@ import {
   stringEllipsis,
   tsToStr,
   renderPriceExtraFields,
-  responseUnwrapper
+  responseUnwrapper,
+  newWindowTo
 } from '@/utils'
 import { useCustomOfferStore, useLoginStore } from '@/store'
 import { orderGetOrderByOffer } from '@/api'

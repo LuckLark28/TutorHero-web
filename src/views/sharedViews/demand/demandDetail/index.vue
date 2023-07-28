@@ -7,8 +7,9 @@
       <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id">
         <h2>我的报价</h2>
         <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" />
-        <el-empty description="您还没有发起报价" v-else>
-          <el-button size="large" type="primary" @click="handlePostBid">发起报价</el-button>
+        <el-empty description="您还没有发起报价，建议先跟客户沟通，更容易成交噢～" v-else>
+          <el-button size="large" type="warning" @click="handlePostBid">发起报价</el-button>
+          <el-button v-if="demand" size="large" type="primary" @click="newWindowTo(`/chatroom?with=${demand!.userBasicInfo.id}`)">与客户沟通</el-button>
         </el-empty>
       </div>
       <div v-else-if="demand.status === DemandStatusNameEnum.WAIT_BIDDING">
@@ -47,7 +48,7 @@ import {
   customOfferGetByDemandId,
   customOffergetAccpetedByDemandId
 } from '@/api'
-import { responseUnwrapper } from '@/utils'
+import { responseUnwrapper, newWindowTo } from '@/utils'
 import { useLoginStore, usePaymentStore, useCustomOfferStore, usePostDemandStore } from '@/store'
 import type { CustomOffer } from '@/model'
 import singleBid from './singleBid.vue'

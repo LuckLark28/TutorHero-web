@@ -76,11 +76,11 @@ export const budgetOptions = [
     value: 1999
   },
   {
-    value: '2000 - 5000元',
-    label: 4999
+    label: '2000 - 5000元',
+    value: 4999
   },
   {
-    value: '5000元以上',
-    label: 5001
+    label: '5000元以上',
+    value: 5001
   }
 ]
