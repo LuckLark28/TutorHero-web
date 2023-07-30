@@ -8,13 +8,14 @@
           </div>
         </div>
       </template>
-      <el-space v-if="services.length > 0" wrap :size="40">
-        <serviceGoodView
-          v-for="(serviceGood, index) in services"
-          :key="index"
-          :serviceGood="serviceGood"
-        />
-      </el-space>
+      <el-row v-if="services.length > 0">
+        <el-col :span="6" v-for="(serviceGood, index) in services" :key="index">
+          <serviceGoodView
+            :serviceGood="serviceGood"
+            style="margin: 10px;"
+          />
+        </el-col>
+      </el-row>
       <el-empty v-else description="暂无数据" />
     </el-card>
   </div>

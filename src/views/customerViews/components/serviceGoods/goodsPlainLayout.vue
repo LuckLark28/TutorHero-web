@@ -5,13 +5,16 @@
         <slot name="header"></slot>
       </div>
     </div>
-    <el-space v-if="services.length > 0" wrap :size="50">
-      <serviceGoodView
-        :serviceGood="serviceGood"
-        v-for="(serviceGood, index) in services"
-        :key="index"
-      />
-    </el-space>
+    <el-row v-if="services.length > 0">
+      <el-col :span="6" v-for="(serviceGood, index) in services" :key="index">
+        <serviceGoodView
+          :serviceGood="serviceGood"
+          style="margin: 10px;"
+        />
+      </el-col>
+    </el-row>
+    <!-- <el-space v-if="services.length > 0" wrap :size="50">
+    </el-space> -->
     <el-empty v-else description="暂无数据" />
   </div>
 </template>
