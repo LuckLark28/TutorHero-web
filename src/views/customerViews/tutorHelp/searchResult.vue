@@ -6,14 +6,17 @@
       <span style="font-weight: 400; color: var(--el-text-color-regular);">的搜索结果:</span>
     </h1>
     <div class="service-goods" v-loading="dataLoading">
-      <template v-if="services.length > 0">
-        <serviceGood
-          v-for="(item, index) in services"
-          :key="index"
-          :serviceGood="item"
-          style="margin: 2rem 2rem 0 0"
-        />
-      </template>
+      <el-row v-if="services.length > 0">
+        <el-col :span="6" v-for="(item, index) in services" :key="index">
+          <serviceGood
+            :serviceGood="item"
+            style="margin: 2rem 2rem 0 0"
+          />
+        </el-col>
+      </el-row>
+      <div v-else style="width: 100%; display: flex; justify-content: center;">
+        <el-empty description="暂无数据，换个搜索关键词看看吧～" />
+      </div>
     </div>
     <div style="display: flex; justify-content: center; margin: 2rem 0;">
       <el-pagination
