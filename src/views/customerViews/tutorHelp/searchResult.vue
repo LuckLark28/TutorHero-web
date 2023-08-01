@@ -54,8 +54,6 @@ gloablSearchStore.loadQuery(pathParams.key as string, pathParams.query as string
 
 <style scoped lang="less">
 .service-goods {
-  display: flex;
-  flex-wrap: wrap;
   min-height: 400px;
 }
 </style>
