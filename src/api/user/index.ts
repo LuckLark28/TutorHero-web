@@ -3,10 +3,11 @@ import type {
   ResponseWrapper,
   UserBaseInfo,
   UserDetail,
-  UserAccountSecuritySetting
+  UserAccountSecuritySetting,
+  PageWrapper
 } from '@/model'
 import { HTTPRequest } from '../request'
-import type { AuthDTO } from './dto'
+import type { AuthDTO, UserActionDTO } from './dto'
 
 export * from './auth'
 export * from './tutor'
@@ -182,5 +183,12 @@ export function userGetInvited(invitationCode: string): Promise<ResponseWrapper<
 export function userGetInviteCount(): Promise<ResponseWrapper<number>> {
   return httpRequest.get({
     url: '/user/invite-count'
+  })
+}
+
+export function userAddUserAction(userActionDTO: UserActionDTO): Promise<ResponseWrapper<PageWrapper<String>>> {
+  return httpRequest.post({
+    url: '/user/action',
+    data: userActionDTO
   })
 }

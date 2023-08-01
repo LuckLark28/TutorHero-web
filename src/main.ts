@@ -15,6 +15,7 @@ import 'element-plus/theme-chalk/el-notification.css'
 import { GlobalWorkerOptions, version } from 'pdfjs-dist'
 import ElementPlus from 'element-plus'
 import '@/config/im'
+import { userAddUserAction } from '@/api'
 
 GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${version}/pdf.worker.min.js`
 
@@ -32,10 +33,13 @@ app.use(ElementPlus)
 
 import { useLoginStore } from './store'
 const loginStore = useLoginStore()
-
 router.beforeEach(async (to, _, next) => {
   loginStore.loadUserInfoFromCache()
   const userInfo = loginStore.userInfo
+  userAddUserAction({
+    path: to.path,
+    userId: userInfo.id
+  })
   if (!to.meta.needAuth) {
     if (loginStore.currentRole === 'tutor') {
       loginStore.currentRole = 'customer'

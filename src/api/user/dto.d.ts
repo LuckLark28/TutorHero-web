@@ -25,3 +25,8 @@ export interface TutorDTO {
   abilities?: string[]
   languages?: string[]
 }
+
+export interface UserActionDTO {
+  userId?: string
+  path: string
+}
