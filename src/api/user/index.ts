@@ -188,7 +188,7 @@ export function userGetInviteCount(): Promise<ResponseWrapper<number>> {
 
 export function userAddUserAction(userActionDTO: UserActionDTO): Promise<ResponseWrapper<PageWrapper<String>>> {
   return httpRequest.post({
-    url: '/user/action',
+    url: '/user/ua/action',
     data: userActionDTO
   })
 }
