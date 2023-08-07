@@ -165,8 +165,8 @@ const sendMessage = () => {
     return
   }
   for (let index = 0; index < fileList.value.length; index++) {
-    const element = fileList.value[index];
-    if (element.percentage !== 100) {
+    const element = fileProgressList.value[index];
+    if (element !== 100) {
       ElMessage.error('还有文件在上传中，请等待上传完成～')
       return
     }
