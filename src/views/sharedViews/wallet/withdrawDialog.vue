@@ -64,10 +64,10 @@ const handleWithdraw = () => {
     ElMessage.warning('请输入正确的金额')
     return
   } else if (Number(withdrawForm.value.amount) < 10) {
-    ElMessage.warning('充值金额不能小于10元')
+    ElMessage.warning('提现金额不能小于10元')
     return
   } else if (Number(withdrawForm.value.amount) > 20000) {
-    ElMessage.warning('充值金额不能大于20000元')
+    ElMessage.warning('提现金额不能大于20000元')
     return
   }
   // 新建 top up payment
