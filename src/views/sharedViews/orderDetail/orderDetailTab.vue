@@ -123,7 +123,7 @@ if (order.value.offerId) {
   getCustomOffer(order.value.offerId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {
-      data.serviceGoodsBasicInfo = order.value.serviceGoods
+      // data.serviceGoodsBasicInfo = order.value.serviceGoods
       customOffer.value = data
       if (data.targetUserId === loginStore.userInfo.id) {
         totalPrice.value = currency(data.price)

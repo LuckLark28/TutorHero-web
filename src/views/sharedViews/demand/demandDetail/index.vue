@@ -6,7 +6,7 @@
     <div v-loading="bidLoading">
       <div v-if="loginStore.userInfo.id !== demand?.userBasicInfo.id">
         <h2>我的报价</h2>
-        <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" />
+        <singleBid @modify-bid="handlePostBid" v-if="myBid" :custom-offer="myBid" :demand="demand!" />
         <el-empty description="您还没有发起报价，建议先跟客户沟通，更容易成交噢～" v-else>
           <el-button size="large" type="warning" @click="handlePostBid">发起报价</el-button>
           <el-button v-if="demand" size="large" type="primary" @click="newWindowTo(`/chatroom?with=${demand!.userBasicInfo.id}`)">与客户沟通</el-button>
@@ -14,22 +14,23 @@
       </div>
       <div v-else-if="demand.status === DemandStatusNameEnum.WAIT_BIDDING">
         <h2>TutorHero 的报价</h2>
-        <template v-if="allBids.length > 0">
+        <div v-if="allBids.length > 0" style="display: flex; flex-wrap: wrap;">
           <singleBid
             @accept-bid="handleAcceptBid(bid)"
             v-for="bid in allBids"
             :key="bid.id"
             :custom-offer="bid"
-            style="margin-bottom: 1rem"
+            :demand="demand"
+            style="margin: 0 1rem 1rem 0"
           />
-        </template>
+        </div>
         <el-empty description="暂时没有 tutor 参与竞价" v-else>
           <!-- <el-button size="large" type="primary" @click="handleInviteTutor">邀请 TutorHero</el-button> -->
         </el-empty>
       </div>
       <div v-else-if="demand.status === DemandStatusNameEnum.BID_ACCEPTED">
         <h2>我接受的报价</h2>
-        <singleBid v-if="accptedBid" :custom-offer="accptedBid" />
+        <singleBid v-if="accptedBid" :custom-offer="accptedBid" :demand="demand" />
       </div>
     </div>
     <customOffer v-if="showCustomOfferDialog" @sendCustomOffer="handleSendCustomOffer" />
@@ -55,7 +56,7 @@ import singleBid from './singleBid.vue'
 import paymentIndex from '@/views/customerViews/payment/index.vue'
 import customOffer from '@/views/tutorViews/customOffer/index.vue'
 import { storeToRefs } from 'pinia'
-import { ElMessage } from 'element-plus'
+import { ElMessage, type UploadUserFile } from 'element-plus'
 import inviteDialog from './inviteDialog.vue'
 import demandInfo from './demandInfo.vue'
 import { DemandStatusNameEnum } from '@/constants'
@@ -90,6 +91,8 @@ demandGetDemand(demandId).then((res) => {
   if (data) {
     demand.value = data
     demandLoading.value = false
+    console.log(demand.value?.status);
+
     if (loginStore.userInfo.id !== demand.value?.userBasicInfo.id) {
       loadMyBid()
     } else if (demand.value?.status === DemandStatusNameEnum.WAIT_BIDDING) {
@@ -113,6 +116,8 @@ const loadMyBid = () => {
 
 const allBids = ref<CustomOffer[]>([])
 const loadAllBids = () => {
+  console.log('=====');
+
   customOfferGetByDemandId(demandId).then((res) => {
     const data = responseUnwrapper(res)
     if (data) {

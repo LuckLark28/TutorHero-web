@@ -1,6 +1,8 @@
 import type { ResponseWrapper } from '@/model'
 import currency from 'currency.js'
-import { ElMessage } from 'element-plus'
+import { ElMessage, type UploadUserFile } from 'element-plus'
+import * as pdfjsLib from 'pdfjs-dist'
+
 
 export function responseUnwrapper<T>(response: ResponseWrapper<T>): T | undefined {
   if (!response.success && response.code === 'A00004') {
@@ -75,4 +77,21 @@ export function getRandomArrayElements<E>(arr: E[], count: number) {
       shuffled[i] = temp;
   }
   return shuffled.slice(min);
+}
+
+export function renderPdf(url: string) {
+  pdfjsLib.getDocument(url).promise.then((pdf) => {
+    pdf.getPage(1).then((page) => {
+      const pdfFirstPage = page
+      const viewport = pdfFirstPage.getViewport({ scale: 0.5 })
+      const canvas = document.getElementById(url)?.childNodes[0] as HTMLCanvasElement
+      canvas.width = viewport.width
+      canvas.height = viewport.height
+      const context = canvas.getContext('2d') as CanvasRenderingContext2D
+      page.render({
+        canvasContext: context,
+        viewport
+      }).promise
+    })
+  })
 }

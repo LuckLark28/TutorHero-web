@@ -28,7 +28,7 @@
         <el-input v-model="form.description" type="textarea" show-word-limit maxlength="200" />
       </el-form-item>
       <!-- 文书申请的 extra  fields -->
-      <div v-if="chosenService.businessType === '留学申请'">
+      <div v-if="demand.businessType === '留学申请'">
         <el-row>
           <el-col :span="12">
             <el-form-item prop="personalStatementCount" label="PS 数量" required>
@@ -105,7 +105,7 @@
         </el-row>
       </div>
       <!-- 课程辅导的 extra fields -->
-      <div v-else-if="chosenService.businessType === '课程辅导'">
+      <div v-else-if="demand.businessType === '课程辅导'">
         <el-form-item prop="lessonCount" label="辅导课时" required>
           <el-input-number v-model="form.lessonCount" class="input-number" /> 小时
         </el-form-item>
@@ -134,7 +134,7 @@
           </el-col>
         </el-row>
       </div>
-      <div v-else-if="chosenService.businessType === '作业辅导'">
+      <div v-else-if="demand.businessType === '作业辅导'">
         <el-form-item prop="homeworkCount" label="作业数量" required>
           <el-input-number :min="1" v-model="form.homeworkCount" class="input-number" /> 个
         </el-form-item>
@@ -168,7 +168,7 @@ import { useCustomOfferStore } from '@/store'
 import { storeToRefs } from 'pinia'
 
 const customOfferStore = useCustomOfferStore()
-const { chosenService, form } = storeToRefs(customOfferStore)
+const { demand, form } = storeToRefs(customOfferStore)
 
 const emits = defineEmits(['lastStep', 'sendCustomOffer'])
 
@@ -188,14 +188,14 @@ const rules = ref<FormRules>({
   // 文书申请相关的字段
   country: [
     {
-      required: chosenService.value.businessType === '留学申请',
+      required: demand.value.businessType === '留学申请',
       message: '请选择申请国家',
       trigger: 'blur'
     }
   ],
   degree: [
     {
-      required: chosenService.value.businessType === '留学申请',
+      required: demand.value.businessType === '留学申请',
       message: '请选择辅导申请的学位',
       trigger: 'blur'
     }
@@ -238,7 +238,7 @@ const handleSent = () => {
   if (formRef.value) {
     formRef.value.validate((valid: boolean) => {
       if (valid) {
-        if (chosenService.value.businessType === '留学申请') {
+        if (demand.value.businessType === '留学申请') {
           if (
             (form.value.personalStatementCount! as number) +
               (form.value.resumeCount! as number) +

@@ -8,20 +8,20 @@
       height="2vh"
       @close="handleCloseDialog"
     >
-      <selectServiceGoods v-if="currentStep === 0" />
+      <!-- <selectServiceGoods v-if="currentStep === 0" /> -->
       <!-- <selectPackage :service-goods-id="chosedServiceId" :business-type="chosedBusinessType" v-else-if="activeStep === 1" /> -->
       <OfferDetail
         @last-step="handleBackToChooseService"
         @sendCustomOffer="sendCustomOffer"
-        v-else-if="currentStep === 1"
       />
+        <!-- v-else-if="currentStep === 1" -->
       <!-- <requirements v-else-if="activeStep === 2" /> -->
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import selectServiceGoods from '../../tutorViews/customOffer/selectServiceGoods.vue'
+// import selectServiceGoods from '../../tutorViews/customOffer/selectServiceGoods.vue'
 import OfferDetail from '../../tutorViews/customOffer/offerDetail.vue'
 import type { BaseMessage } from '@rongcloud/imlib-next'
 import type { CustomOffer } from '@/model'

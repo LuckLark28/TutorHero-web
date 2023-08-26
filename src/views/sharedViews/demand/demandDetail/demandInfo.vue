@@ -40,12 +40,12 @@
             @click="newWindowTo(file)"
             class="file-card"
           >
-            <div style="width: 120px; height: 120px; margin-bottom: 10px">
+            <div style="width: 120px; height: 120px; margin-bottom: 10px; overflow: hidden;" :id="file" >
               <el-image :src="file" v-if="getFileType(file) === 'image'" />
               <canvas style="width: 100%" v-else-if="getFileType(file) === 'pdf'" />
               <el-image v-else :src="mapFileTypeToDefaultIcon(mapFileNameToMimeType(file))" />
             </div>
-            <div>{{ fileNameEllipsis(file.split('/')[file.split('/').length - 1], 8) }}</div>
+            <div style="text-align: center;">{{ fileNameEllipsis(file.split('/')[file.split('/').length - 1], 8) }}</div>
           </el-card>
         </div>
         <el-tag v-else size="large" type="info">暂无数据</el-tag>
@@ -69,7 +69,7 @@
 
 <script setup lang="ts">
 import type { Demand } from '@/model'
-import type { PropType } from 'vue'
+import { onMounted, type PropType } from 'vue'
 import {
   tsToStr,
   getFileType,
@@ -77,10 +77,11 @@ import {
   demandBudgetMap,
   newWindowTo,
   fileNameEllipsis,
-  mapFileNameToMimeType
+  mapFileNameToMimeType,
+  renderPdf
 } from '@/utils'
 
-defineProps({
+const props = defineProps({
   demand: {
     type: Object as PropType<Demand>,
     required: true
@@ -122,6 +123,14 @@ const statusTagType = (status?: string) => {
       return 'info'
   }
 }
+
+onMounted(() => {
+  props.demand.fileUrls.forEach(e => {
+    if (getFileType(e) === 'pdf') {
+      renderPdf(e)
+    }
+  })
+})
 </script>
 
 <style scoped lang="less">

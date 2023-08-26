@@ -3,19 +3,16 @@ import type { CouponUserMap, CustomOffer, Order } from '@/model'
 import currency from 'currency.js'
 import { orderCreateOrderByOffer } from '@/api'
 import { responseUnwrapper } from '@/utils'
-// import type { IAReceivedMessage } from '@rongcloud/imlib-next'
 
 export const usePaymentStore = defineStore({
   id: 'payment',
   state: () => ({
     customOffer: <CustomOffer>{
-      serviceGoodsId: '',
       targetUserId: '',
       timeToDeliver: 0,
       price: '',
       description: '',
       businessType: '',
-      serviceGoodsBasicInfo: {},
       status: ''
     },
     couponToUse: <CouponUserMap>{},

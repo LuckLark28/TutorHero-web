@@ -18,17 +18,17 @@ export default defineConfig({
         {
           name: 'vue',
           var: 'Vue',
-          path:'https://unpkg.com/vue@3.2.47/dist/vue.global.prod.js'
+          path:'https://oss.tutorhero.top/static/vue.global.prod.js'
         },
         {
           name: 'vue-demi',
           var: 'VueDemi',
-          path: 'https://unpkg.com/vue-demi@0.13.7'
+          path: 'https://oss.tutorhero.top/static/vue-demi%400.13.7.js'
         },
         {
           name:'vue-router',
           var:'VueRouter',
-          path:'https://cdnjs.cloudflare.com/ajax/libs/vue-router/4.1.6/vue-router.global.prod.min.js'
+          path:'https://oss.tutorhero.top/static/vue-router.global.prod.min.js'
         },
         // {
         //   name: 'qiniu-js',
@@ -38,8 +38,8 @@ export default defineConfig({
         {
           name: 'element-plus',
           var: 'ElementPlus',
-          path: 'https://unpkg.com/element-plus@2.2.32',
-          css: 'https://unpkg.com/element-plus@2.2.32/dist/index.css',
+          path: 'https://oss.tutorhero.top/static/element-plus@2.2.32.js',
+          css: 'http://oss-test.tutorhero.top/static/element-plus.css',
         },
       ]
     })

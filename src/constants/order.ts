@@ -36,7 +36,7 @@ export enum OrderStatusNameEnum {
 }
 
 export const enum DemandStatusNameEnum {
-  WAIT_BIDDING = 'TutorHero 竞价中',
+  WAIT_BIDDING = 'Tutor 竞价中',
   BID_ACCEPTED = '已成交',
   TIME_OUT = '已超时失效',
   WAIT_PAY = '等待支付'

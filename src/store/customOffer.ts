@@ -21,7 +21,7 @@ export const useCustomOfferStore = defineStore({
   state: () => ({
     showCustomOfferDialog: false,
     serviceOptions: <ServiceBasicInfo[]>[],
-    chosenService: <ServiceBasicInfo>{},
+    // chosenService: <ServiceBasicInfo>{},
     targetUserId: '',
     demand: <Demand>{},
     form: <FormCoreInstance & PricePackageExtraFields>{
@@ -71,11 +71,11 @@ export const useCustomOfferStore = defineStore({
     },
     async submit() {
       const payload: CustomOfferDTO = {
-        serviceGoodsId: this.chosenService.id,
+        // serviceGoodsId: this.chosenService.id,
         targetUserId: this.targetUserId,
         timeToDeliver: parseInt(this.form.timeToDeliver),
         price: this.form.price,
-        businessType: this.chosenService.businessType,
+        businessType: this.demand.businessType,
         description: this.form.description
       }
       if (this.demand) {
@@ -84,7 +84,7 @@ export const useCustomOfferStore = defineStore({
       if (this.form.id) {
         payload.id = this.form.id
       }
-      if (this.chosenService.businessType === '留学申请') {
+      if (this.demand.businessType === '留学申请') {
         payload.extraFields = [
           {
             fieldKey: 'personalStatementCount',
@@ -119,7 +119,7 @@ export const useCustomOfferStore = defineStore({
             fieldValue: this.form.degree! as string
           }
         ]
-      } else if (this.chosenService.businessType === '课程辅导') {
+      } else if (this.demand.businessType === '课程辅导') {
         payload.extraFields = [
           {
             fieldKey: 'lessonCount',
@@ -142,7 +142,7 @@ export const useCustomOfferStore = defineStore({
             fieldValue: this.form.isExplainQuestion + ''
           }
         ]
-      } else if (this.chosenService.businessType === '作业辅导') {
+      } else if (this.demand.businessType === '作业辅导') {
         payload.extraFields = [
           {
             fieldKey: 'homeworkCount',
@@ -166,7 +166,7 @@ export const useCustomOfferStore = defineStore({
       }
       const data = responseUnwrapper(res)
       if (data) {
-        data.serviceGoodsBasicInfo = this.chosenService
+        // data.serviceGoodsBasicInfo = this.chosenService
         this.customOfferMessage = new QuoteMessageType(data)
       }
     }

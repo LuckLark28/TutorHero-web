@@ -2,6 +2,7 @@ import type { PricePackageExtraFields, ServiceBasicInfo } from './service'
 import type { UserBaseInfo } from './user'
 import type { CourseCategory, UniversityBasicInfo } from './university'
 import type { OrderStatusNameEnum } from '@/constants'
+import type { TutorBasicInfo } from './tutor'
 
 export interface Order {
   timeCreated: number
@@ -54,7 +55,7 @@ interface CustomOfferCore {
   timeCreated?: number
 
   id?: string
-  serviceGoodsId: string
+  tutorBasicInfo: TutorBasicInfo
   targetUserId: string
 
   demandId?: string
@@ -70,7 +71,7 @@ interface CustomOfferCore {
 }
 
 export type CustomOffer = CustomOfferCore & {
-  serviceGoodsBasicInfo?: ServiceBasicInfo
+  // serviceGoodsBasicInfo?: ServiceBasicInfo
 }
 
 export interface DemandBasicInfo {

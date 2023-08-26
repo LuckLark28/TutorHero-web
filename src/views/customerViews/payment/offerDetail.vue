@@ -2,7 +2,7 @@
   <div>
     <el-descriptions direction="vertical" :column="2" size="large" border>
       <el-descriptions-item label="商品" width="60%" :span="2" align="center">
-        {{ customOffer.serviceGoodsBasicInfo?.title }}
+        <!-- {{ customOffer.serviceGoodsBasicInfo?.title }} -->
       </el-descriptions-item>
       <el-descriptions-item label="交付日期" align="center">
         <span>{{ tsToStr(customOffer.timeToDeliver) }}</span>
