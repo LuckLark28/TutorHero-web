@@ -97,19 +97,6 @@
         </el-card>
         <el-card style="margin-top: 2rem">
           <div class="right-main-card-title">订单一览</div>
-          <div class="order-info" @click="newWindowTo(`/service/${order.serviceGoods!.id}`)">
-            <el-image class="order-image" :src="order.serviceGoods!.image" />
-            <div style="padding-left: 1rem">
-              <div class="order-title">
-                <span>
-                  {{ stringEllipsis(order.serviceGoods!.title, 25) }}
-                </span>
-              </div>
-              <el-tag class="order-status">
-                {{ order.status }}
-              </el-tag>
-            </div>
-          </div>
           <div class="order-detail-item">
             <div class="order-detail-label" style="height: 2rem; line-height: 2rem">
               {{ isTutorView ? '买家' : 'Tutor' }}
@@ -148,6 +135,12 @@
           <div class="order-detail-item">
             <span class="order-detail-label">订单号</span>
             <span class="order-detail-value">#{{ order.id }}</span>
+          </div>
+          <div class="order-detail-item">
+            <span class="order-detail-label">订单状态</span>
+            <el-tag class="order-status">
+              {{ order.status }}
+            </el-tag>
           </div>
           <!-- <el-divider /> -->
           <!-- <el-timeline style="padding: 0">
@@ -239,7 +232,6 @@ import orderDetail from './orderDetailTab.vue'
 import orderDelivery from './orderDeliveryTab.vue'
 import orderRateTab from './orderRateTab.vue'
 import {
-  stringEllipsis,
   currencyStrFormat,
   currencyFormat,
   responseUnwrapper,

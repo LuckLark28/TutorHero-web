@@ -81,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import type { TutorStatisticsInfo, UserBaseInfo } from '@/model'
+import type { Tutor, TutorBasicInfo, TutorEducation, TutorStatisticsInfo, UserBaseInfo } from '@/model'
 import { ref } from 'vue'
 import { tsToStr, responseUnwrapper, tsToFamiliarStr, getGBStringLen } from '@/utils'
 import type { PropType } from 'vue'
@@ -92,7 +92,8 @@ import {
   tutorGetTutorStatistics,
   imGetLastLogin,
   ossDeleteFiles,
-  userUpdateSelfBasicInfo
+  userUpdateSelfBasicInfo,
+tutorGetTutorEducation
 } from '@/api'
 import { ElMessage, type UploadFile } from 'element-plus'
 import { storeToRefs } from 'pinia'

@@ -32,11 +32,6 @@
           </el-button>
         </template>
       </el-table-column>
-      <el-table-column label="商品" show-overflow-tooltip width="200">
-        <template #default="scope">
-          <span>{{ scope.row.serviceGoods.title }}</span>
-        </template>
-      </el-table-column>
       <el-table-column label="报价信息" show-overflow-tooltip width="200">
         <template #default="scope">
           <span>{{ scope.row.customOffer.description }}</span>
@@ -145,7 +140,6 @@ const handlePayment = (data: Order) => {
   getCustomOffer(data.offerId).then((res) => {
     const customOffer = responseUnwrapper(res)
     if (customOffer) {
-      customOffer.serviceGoodsBasicInfo = data.serviceGoods
       paymentStore.setCustomOffer(customOffer)
       showPaymentDialog.value = true
     }

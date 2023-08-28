@@ -70,14 +70,14 @@
             <el-icon style="margin-right: 3px"><VideoCamera /></el-icon>
             发起视频会议
           </el-button>
-          <el-button
+          <!-- <el-button
             type="warning"
             @click="handleOpenCustomOfferDialog"
             v-if="allowCustomerOffer && loginStore.userInfo?.isTutor"
             :disabled="disabled"
           >
             发起报价
-          </el-button>
+          </el-button> -->
           <el-button type="primary" style="width: 5rem" @click="sendMessage" :disabled="disabled"
             >发送</el-button
           >

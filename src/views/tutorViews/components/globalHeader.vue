@@ -34,7 +34,7 @@
             <el-dropdown-menu>
               <el-dropdown-item command="profile">个人主页</el-dropdown-item>
               <el-dropdown-item command="case">案例库</el-dropdown-item>
-              <el-dropdown-item command="serviceGoods">我的商品</el-dropdown-item>
+              <!-- <el-dropdown-item command="serviceGoods">我的商品</el-dropdown-item> -->
               <el-dropdown-item command="myOrders">我的订单</el-dropdown-item>
               <el-dropdown-item command="bids">我的报价</el-dropdown-item>
               <el-dropdown-item command="myIncome" divided>我的收入</el-dropdown-item>

@@ -39,7 +39,7 @@ export default defineConfig({
           name: 'element-plus',
           var: 'ElementPlus',
           path: 'https://oss.tutorhero.top/static/element-plus@2.2.32.js',
-          css: 'http://oss-test.tutorhero.top/static/element-plus.css',
+          css: 'https://oss.tutorhero.top/static/element-plus.css',
         },
       ]
     })

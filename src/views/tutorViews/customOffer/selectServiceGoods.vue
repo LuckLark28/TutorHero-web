@@ -47,7 +47,7 @@ const customOfferStore = useCustomOfferStore()
 const { serviceOptions } = storeToRefs(customOfferStore)
 
 const chooseServiceGoods = (serviceGoods: ServiceBasicInfo) => {
-  customOfferStore.chosenService = serviceGoods
+  // customOfferStore.chosenService = serviceGoods
   customOfferStore.currentStep = 1
 }
 </script>
