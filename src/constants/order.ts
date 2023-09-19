@@ -41,3 +41,26 @@ export const enum DemandStatusNameEnum {
   TIME_OUT = '已超时失效',
   WAIT_PAY = '等待支付'
 }
+
+export const demandStatus = [{
+  label: '竞价中',
+  value: 'bidding'
+}, {
+  label: '进行中',
+  value: 'in-progress'
+}, {
+  label: '待确认完成',
+  value: 'wait-to-confirm'
+}, {
+  label: '待评价',
+  value: 'wait-to-rate'
+}, {
+  label: '退款/售后',
+  value: 'refund'
+}, {
+  label: '超时失败',
+  value: 'timeout'
+}, {
+  label: '已完成',
+  value: 'finished'
+}]

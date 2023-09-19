@@ -58,7 +58,7 @@
       <el-pagination
         v-model:current-page="currentPage"
         v-model:page-size="pageSize"
-        :page-sizes="[15, 30, 50]"
+        :page-sizes="[20, 30, 50]"
         small
         background
         layout="total, sizes, prev, pager, next"

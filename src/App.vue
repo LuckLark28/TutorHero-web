@@ -1,9 +1,10 @@
 <template>
   <tutorGlobalHeader v-if="showTutorHeader" />
-  <customerGlobalHeader v-else-if="loginStore.userInfo.id !== ''" />
-  <naviBar v-else />
+  <customerGlobalHeader v-else-if="loginStore.userInfo.id && !loginStore.isV2" />
+  <!-- <naviBar v-else /> -->
   <el-config-provider :locale="zhCn">
-    <RouterView :key="$route.path + $route.query.t" />
+    <layoutView v-if="loginStore.isV2" />
+    <RouterView v-else :key="$route.path + $route.query.t" />
   </el-config-provider>
 </template>
 
@@ -16,6 +17,7 @@ import tutorGlobalHeader from './views/tutorViews/components/globalHeader.vue'
 import naviBar from '@/views/customerViews/landing/naviBar.vue'
 import { computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import layoutView from '@/views/customerViews/layout/index.vue'
 
 const loginStore = useLoginStore()
 const router = useRouter()

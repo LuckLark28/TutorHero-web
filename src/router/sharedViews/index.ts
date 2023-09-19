@@ -12,7 +12,16 @@ const sharedRoutes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'landing',
-    redirect: '/home',
+    redirect: () => {
+      const userInfoCache = localStorage.getItem('userInfo')
+      if (userInfoCache) {
+        const userInfo = JSON.parse(userInfoCache)
+        if (userInfo.isTutor) {
+          return '/tutor/dashboard'
+        }
+      }
+      return '/v2/dashboard'
+    },
     meta: {
       needAuth: false
     }

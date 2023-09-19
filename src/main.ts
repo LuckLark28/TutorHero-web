@@ -40,6 +40,13 @@ router.beforeEach(async (to, _, next) => {
     path: to.path,
     userId: userInfo.id
   })
+
+  if (to.path.includes('/v2/')) {
+    loginStore.isV2 = true
+  } else {
+    loginStore.isV2 = false
+  }
+
   if (!to.meta.needAuth) {
     if (loginStore.currentRole === 'tutor') {
       loginStore.currentRole = 'customer'

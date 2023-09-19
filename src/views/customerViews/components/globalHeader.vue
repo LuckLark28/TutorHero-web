@@ -5,7 +5,7 @@
         <el-link class="title" :underline="false" href="/">TutorHero</el-link>
       </div>
       <div>
-        <el-input size="large" style="min-width: 500px; width: auto;" v-model="query" @keydown.enter="handleGlobalSearch">
+        <!-- <el-input size="large" style="min-width: 500px; width: auto;" v-model="query" @keydown.enter="handleGlobalSearch">
           <template #prepend>
             <el-select size="large" v-model="key" placeholder="Select" style="width: 120px" disabled>
               <el-option label="Tutor 昵称" value="tutorNickname" />
@@ -14,7 +14,7 @@
           <template #append>
             <el-button :icon="Search" @click="handleGlobalSearch" />
           </template>
-        </el-input>
+        </el-input> -->
       </div>
       <div>
         <div class="navi-group">
@@ -38,9 +38,9 @@
             开发中，暂无内容
           </el-popover> -->
           <chatBoxPopover />
-          <el-button link class="navi" :underline="false" @click="$router.push('/orders')"
+          <!-- <el-button link class="navi" :underline="false" @click="$router.push('/orders')"
             >我的订单</el-button
-          >
+          > -->
           <el-button
             link
             class="navi modile-hidden"

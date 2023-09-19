@@ -11,7 +11,8 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/home',
     name: 'home',
-    component: () => import('@/views/customerViews/home/home.vue'),
+    // component: () => import('@/views/customerViews/home/home.vue'),
+    redirect: '/v2/dashboard',
     meta: {
       title: '首页',
       needAuth: false

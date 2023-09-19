@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-card class="account-info-card" v-loading="loading">
-      <template #header>
+      <!-- <template #header>
         <div class="card-header">
           <span></span>
           <div>
@@ -14,7 +14,7 @@
             >
           </div>
         </div>
-      </template>
+      </template> -->
       <div>
         <el-row class="info-row">
           <el-col :span="6">

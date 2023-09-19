@@ -38,7 +38,8 @@ export const useLoginStore = defineStore('login', {
     IMToken: '',
     showLoginDialog: false,
     showQRCodeDialog: false,
-    currentRole: <'customer' | 'tutor' | null>null
+    currentRole: <'customer' | 'tutor' | null>null,
+    isV2: true,
   }),
   getters: {},
   actions: {

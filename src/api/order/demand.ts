@@ -1,5 +1,5 @@
 import { HTTPRequest } from '../request'
-import type { ResponseWrapper, Demand, PageWrapper } from '@/model'
+import type { ResponseWrapper, Demand, PageWrapper, PageDTO } from '@/model'
 import type { DemandDTO, DemandQueryDTO } from './dto'
 
 const httpRequest = new HTTPRequest({})
@@ -24,16 +24,14 @@ export function demandPostDemand(demandDTO: DemandDTO): Promise<ResponseWrapper<
  * @returns
  */
 export function demandGetDemandPage(
-  pageNum: number,
-  pageSize: number,
-  status: number
+  pageDTO: PageDTO,
+  key: string,
 ): Promise<ResponseWrapper<PageWrapper<Demand>>> {
   return httpRequest.get({
-    url: '/order/demand/user-page',
+    url: `/order/app/demand/page`,
     params: {
-      pageNum,
-      pageSize,
-      status
+      ...pageDTO,
+      key
     }
   })
 }
@@ -80,5 +78,23 @@ export function demandPublishDemand(demandId: string): Promise<ResponseWrapper<b
     params: {
       demandId
     }
+  })
+}
+
+export function demandGetDemandCount(): Promise<ResponseWrapper<string[]>> {
+  return httpRequest.get({
+    url: `/order/app/demand/count`
+  })
+}
+
+/**
+ * 首页，需求活动的滚动列表
+ */
+export function demandGetDemandLog(): Promise<ResponseWrapper<{
+  content: string,
+  type: 0 | 1 | 2
+}[]>> {
+  return httpRequest.get({
+    url: '/order/demand/ua/app-demand-log-list'
   })
 }

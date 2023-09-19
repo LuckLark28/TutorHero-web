@@ -1,0 +1,337 @@
+<template>
+  <div class="block-in-main">
+    <el-container>
+      <el-aside width="250px">
+        <el-menu
+          :default-active="defaultActive"
+          class="el-menu-vertical"
+          @select="onMenuSelect"
+        >
+          <div style="height: 30px"></div>
+          <div class="user-section" v-if="userInfo.id" @click="handleUserInfoClicked">
+            <el-image
+              class="user-avatar"
+              :src="userInfo.avatar"
+              fit="cover"
+            />
+            <div class="user-nickname__wrapper">
+              <div class="user-nickname">{{ userInfo.nickname }}</div>
+              <div class="user-number">第 {{ userCount }} 位用户</div>
+            </div>
+          </div>
+          <div class="platform-band" v-else>
+            <el-image
+              class="user-avatar"
+              :src="getAssetsFile('globalStatic/title-icon.jpg')"
+              fit="cover"
+              style="border-radius: 10px;"
+            />
+            <div class="user-nickname__wrapper">
+              <div class="user-nickname">TutorHero</div>
+              <div class="user-number">为你的留学保驾护航</div>
+            </div>
+            <!-- <span class="platform-title">TutorHero</span> -->
+          </div>
+          <el-divider />
+          <template v-for="(item, index) in menuConfig" :key="index">
+            <el-menu-item :index="item.path">
+              <el-icon>
+                <Menu  v-if="item.icon === 'menu'" />
+                <Message v-else-if="item.icon === 'message'" />
+                <Tickets v-else-if="item.icon === 'tickets'" />
+                <Wallet v-else-if="item.icon === 'wallet'" />
+                <Setting v-else-if="item.icon === 'setting'" />
+                <Coin v-else-if="item.icon === 'coin'" />
+              </el-icon>
+              <span v-if="item.path === 'become-tutor'">{{ isTutor ? '切换到 tutor' : '成为 tutor' }}</span>
+              <span v-else>{{ item.title }}</span>
+              <div style="flex-grow: 1;" />
+              <template v-if="item.needAuth && !userInfo.id">
+                <el-icon><Lock /></el-icon>
+              </template>
+              <div class="badge" v-if="imStore.unreadMessageCount > 0 && item.path === 'chatroom'">{{ imStore.unreadMessageCount }}</div>
+            </el-menu-item>
+          </template>
+          <el-image class="mini-program" :src="getAssetsFile('home/mini-program.png')" :preview-src-list="[getAssetsFile('home/mini-program.png')]" hide-on-click-modal />
+          <el-button class="justify-center new-demand" type="primary" @click="handleOpenDemandDialog">
+            <div>
+              <div style="text-align: center; font-size: 30px;">
+                <el-icon><CirclePlus /></el-icon>
+              </div>
+              <div style="font-size: 18px; margin-top: 10px;">发布新需求</div>
+            </div>
+          </el-button>
+        </el-menu>
+      </el-aside>
+      <el-main>
+        <RouterView v-slot="{ Component }">
+          <transition name="fade" mode="out-in">
+            <component :is="Component" />
+          </transition>
+        </RouterView>
+      </el-main>
+    </el-container>
+    <postDemand v-if="showPostDemandDialog" @closePostDemandDialog="showPostDemandDialog = false" />
+    <el-dialog v-model="userEditDialogVisible" center width="30%" style="border-radius: 10px;" :show-close="false">
+      <div style="display: flex; justify-content: center;">
+        <div class="user-section" v-if="userInfo.id">
+          <el-image
+            class="user-avatar"
+            :src="getAssetsFile('globalStatic/title-icon.jpg')"
+            fit="cover"
+          />
+          <div class="user-nickname__wrapper">
+            <div class="user-nickname">{{ userInfo.nickname }}</div>
+            <div class="user-number">第 {{ userCount }} 位用户</div>
+          </div>
+        </div>
+      </div>
+      <el-divider>使用小程序，修改头像和昵称</el-divider>
+      <div class="justify-center">
+        <el-image :src="getAssetsFile('home/mini-program-code.jpg')" />
+      </div>
+      <el-divider></el-divider>
+      <div class="justify-center">
+        <el-button type="danger" size="large" @click="handleLogout">退出登录</el-button>
+      </div>
+    </el-dialog>
+    <login @handleCloseDialog="loginStore.setShowLoginDialog(false)" v-if="loginStore.showLoginDialog" />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { getAssetsFile, newWindowTo, responseUnwrapper } from '@/utils';
+import { useLoginStore, useIMStore, usePostDemandStore } from '@/store'
+import { storeToRefs } from 'pinia'
+import { useRouter, RouterView } from 'vue-router'
+import * as RongIMLib from '@rongcloud/imlib-next'
+import type { UserBaseInfo } from '@/model'
+import { userGetPublicInfos, userGetUserNumber, userGetUserCount } from '@/api'
+import postDemand from '@/views/customerViews/components/postDemand/index.vue'
+import login from '@/views/customerViews/login/index.vue'
+
+const loginStore = useLoginStore()
+const { userInfo } = storeToRefs(loginStore)
+
+const router = useRouter()
+const defaultActive = ref('dashboard')
+
+const urlSplit = location.href.split('/')
+
+if (urlSplit[urlSplit.length - 1] && urlSplit[urlSplit.length - 1] !== 'dashboard') {
+  defaultActive.value = urlSplit[urlSplit.length - 1].split('?')[0]
+}
+
+const imStore = useIMStore()
+RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
+  RongIMLib.getConversationList({
+    count: 100
+  }).then((res) => {
+    if (res.data) {
+      const conversationList = res.data.sort(
+        (a, b) => (b.latestMessage?.sentTime || 0) - (a.latestMessage?.sentTime || 0)
+      )
+      imStore.setConversationList(conversationList)
+      const userIds = conversationList.slice(0, 20).map((item) => item.targetId)
+      const conversationUserIdMap: Map<string, UserBaseInfo> = new Map()
+      if (userIds && userIds.length > 0) {
+        // 第一步，获取会话列表对应的用户信息
+        userGetPublicInfos(userIds).then((res) => {
+          const data = responseUnwrapper(res)
+          if (data) {
+            data.forEach((e) => {
+              conversationUserIdMap.set(e.id, e)
+            })
+            imStore.setUserIdUserMap(conversationUserIdMap)
+          }
+        })
+      }
+    }
+  })
+})
+
+const handleLogout = () => {
+  loginStore.setShowLoginDialog(false)
+  loginStore.clearAll()
+  router.push('/v2/dashboard')
+}
+
+const menuConfig = [{
+  title: 'Dashboard',
+  icon: 'menu',
+  path: 'dashboard',
+  needAuth: false,
+}, {
+  title: '我的需求',
+  icon: 'tickets',
+  path: 'demands',
+  needAuth: true,
+}, {
+  title: '聊天信息',
+  icon: 'message',
+  path: 'chatroom',
+  needAuth: true,
+}, {
+  title: '我的钱包',
+  icon: 'wallet',
+  path: `wallet`,
+  needAuth: true,
+}, {
+  title: '成为 Tutor',
+  icon: 'coin',
+  path: 'become-tutor'
+}, {
+  title: '账号设置',
+  icon: 'setting',
+  path: `account`,
+  needAuth: true,
+}]
+
+const userEditDialogVisible = ref(false)
+const handleUserInfoClicked = () => {
+  userEditDialogVisible.value = true
+}
+
+const postDemandStore = usePostDemandStore()
+const { showPostDemandDialog } = storeToRefs(postDemandStore)
+const handleOpenDemandDialog = () => {
+  if (loginStore.userInfo.id) {
+    postDemandStore.showPostDemandDialog = true
+  } else {
+    loginStore.showLoginDialog = true
+  }
+}
+
+const userCount = ref(0)
+setTimeout(() => {
+  if (loginStore.userInfo.id) {
+    userGetUserNumber().then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        userCount.value = data
+      }
+    })
+  } else {
+    userGetUserCount().then(res => {
+      const data = responseUnwrapper(res)
+      if (data) {
+        userCount.value = data
+      }
+    })
+  }
+}, 100)
+
+const isTutor = computed(() => {
+  return loginStore.userInfo.id && loginStore.userInfo.isTutor
+})
+
+const onMenuSelect = (key: string) => {
+  if (key !== 'dashboard' && key !== 'become-tutor' && !userInfo.value.id) {
+    loginStore.showLoginDialog = true
+    return
+  }
+  console.log(key);
+
+  switch(key) {
+    case 'dashboard':
+      router.push('/v2/dashboard')
+      break
+    case 'demands':
+      router.push('/v2/demands')
+      break
+    case 'chatroom':
+      router.push('/v2/chatroom')
+      break
+    case 'wallet':
+      router.push('/v2/wallet')
+      break
+    case 'become-tutor':
+      newWindowTo(isTutor.value ? '/tutor/dashboard' : '/become-tutor')
+      break
+    case 'account':
+      router.push('/v2/account')
+      break
+  }
+}
+
+</script>
+
+<style scoped lang="less">
+.el-menu-vertical {
+  height: calc(100vh - 4rem);
+}
+.user-section {
+  display: flex;
+  cursor: pointer;
+  .user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 25px;
+  }
+  .user-nickname__wrapper {
+    margin-left: 10px;
+    .user-nickname {
+      // line-height: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+    .user-number {
+      margin-top: 5px;
+      font-size: 14px;
+      color: var(--el-color-info);
+    }
+  }
+}
+
+.mini-program {
+  position: absolute;
+  width: 95%;
+  bottom: 140px;
+}
+
+.new-demand {
+  position: absolute;
+  bottom: 30px;
+  width: 95%;
+  height: 100px;
+  border-radius: 10px;
+}
+.badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  text-align: center;
+  background-color: red;
+  line-height: 20px;
+  color: white;
+  font-size: 14px;
+}
+
+:deep(.el-menu-item) {
+  padding-left: 0 !important;
+  font-size: 18px;
+  .el-icon {
+    font-size: 20px;
+  }
+}
+
+:deep(.el-sub-menu) {
+  .el-sub-menu__title {
+    padding: 0 !important;
+    font-size: 18px;
+    .el-icon {
+      font-size: 20px;
+    }
+  }
+  .el-menu-item {
+    padding-left: calc(var(--el-menu-base-level-padding) + var(--el-menu-level) * var(--el-menu-level-padding)) !important;
+  }
+}
+
+:deep(.el-main) {
+  padding: 0 var(--el-main-padding);
+}
+
+</style>
