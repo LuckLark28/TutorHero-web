@@ -28,7 +28,7 @@ const { currentPage, pageSize } = storeToRefs(demandManageStore)
 
 const loadingTable = ref(true)
 const loadData = () => {
-  demandManageStore.loadTableData(status.value).then(() => {
+  demandManageStore.loadTableData(status.value + '').then(() => {
     loadingTable.value = false
   })
 }

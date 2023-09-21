@@ -5,6 +5,7 @@
         <el-avatar
           :size="150"
           :src="userInfo.id != currentProfileUser.id ? currentProfileUser.avatar : userInfo.avatar"
+          fit="cover"
         />
         <h2>
           {{
@@ -93,7 +94,6 @@ import {
   imGetLastLogin,
   ossDeleteFiles,
   userUpdateSelfBasicInfo,
-tutorGetTutorEducation
 } from '@/api'
 import { ElMessage, type UploadFile } from 'element-plus'
 import { storeToRefs } from 'pinia'

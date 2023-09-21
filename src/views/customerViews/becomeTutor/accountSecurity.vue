@@ -50,7 +50,7 @@
         <el-divider></el-divider>
         <div style="display: flex; justify-content: center">
           <el-button size="large" @click="lastStep"> 上一步</el-button>
-          <el-button size="large" type="primary" @click="submit">搞定！去发布商品！</el-button>
+          <el-button size="large" type="primary" @click="submit">搞定！</el-button>
         </div>
       </el-form>
     </div>
@@ -139,7 +139,7 @@ const submit = () => {
         ElMessage.success('认证成功！')
         loginStore.userInfo.isTutor = true
         loginStore.reloadUserInfo()
-        batchPublishDialogVisible.value = true
+        router.push('/tutor/dashboard')
       }
     })
   }

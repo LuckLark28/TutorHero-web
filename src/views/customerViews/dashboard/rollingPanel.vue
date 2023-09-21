@@ -10,6 +10,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { onBeforeUnmount, onUnmounted } from 'vue'
 
 defineProps({
   listData: {
@@ -23,7 +24,6 @@ defineProps({
 })
 
 // ============== 滚动的消息板块 ===========================
-import { onBeforeUnmount, onUnmounted } from 'vue'
 //定时器初始化
 let timer: any = ref(null)
 //ref绑定初始化

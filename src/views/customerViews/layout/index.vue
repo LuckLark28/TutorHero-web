@@ -16,10 +16,10 @@
             />
             <div class="user-nickname__wrapper">
               <div class="user-nickname">{{ userInfo.nickname }}</div>
-              <div class="user-number">第 {{ userCount }} 位用户</div>
+              <div class="user-number">第 {{ loginStore.userCount }} 位用户</div>
             </div>
           </div>
-          <div class="platform-band" v-else>
+          <div class="user-section" v-else>
             <el-image
               class="user-avatar"
               :src="getAssetsFile('globalStatic/title-icon.jpg')"
@@ -52,7 +52,7 @@
               <div class="badge" v-if="imStore.unreadMessageCount > 0 && item.path === 'chatroom'">{{ imStore.unreadMessageCount }}</div>
             </el-menu-item>
           </template>
-          <el-image class="mini-program" :src="getAssetsFile('home/mini-program.png')" :preview-src-list="[getAssetsFile('home/mini-program.png')]" hide-on-click-modal />
+          <el-image class="mini-program" src="https://oss.tutorhero.top/static/%E6%89%AB%E7%A0%81_%E6%90%9C%E7%B4%A2%E8%81%94%E5%90%88%E4%BC%A0%E6%92%AD%E6%A0%B7%E5%BC%8F-%E5%BE%AE%E4%BF%A1%E6%A0%87%E5%87%86%E7%BB%BF%E7%89%88.png" :preview-src-list="['https://oss.tutorhero.top/static/%E6%89%AB%E7%A0%81_%E6%90%9C%E7%B4%A2%E8%81%94%E5%90%88%E4%BC%A0%E6%92%AD%E6%A0%B7%E5%BC%8F-%E5%BE%AE%E4%BF%A1%E6%A0%87%E5%87%86%E7%BB%BF%E7%89%88.png']" hide-on-click-modal />
           <el-button class="justify-center new-demand" type="primary" @click="handleOpenDemandDialog">
             <div>
               <div style="text-align: center; font-size: 30px;">
@@ -82,13 +82,13 @@
           />
           <div class="user-nickname__wrapper">
             <div class="user-nickname">{{ userInfo.nickname }}</div>
-            <div class="user-number">第 {{ userCount }} 位用户</div>
+            <div class="user-number">第 {{ loginStore.userCount }} 位用户</div>
           </div>
         </div>
       </div>
       <el-divider>使用小程序，修改头像和昵称</el-divider>
       <div class="justify-center">
-        <el-image :src="getAssetsFile('home/mini-program-code.jpg')" />
+        <el-image src="https://oss.tutorhero.top/static/mini-program-code.jpg" />
       </div>
       <el-divider></el-divider>
       <div class="justify-center">
@@ -101,13 +101,13 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { getAssetsFile, newWindowTo, responseUnwrapper } from '@/utils';
+import { getAssetsFile, responseUnwrapper } from '@/utils';
 import { useLoginStore, useIMStore, usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { useRouter, RouterView } from 'vue-router'
 import * as RongIMLib from '@rongcloud/imlib-next'
 import type { UserBaseInfo } from '@/model'
-import { userGetPublicInfos, userGetUserNumber, userGetUserCount } from '@/api'
+import { userGetPublicInfos, userGetUserCount } from '@/api'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import login from '@/views/customerViews/login/index.vue'
 
@@ -152,7 +152,7 @@ RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
 })
 
 const handleLogout = () => {
-  loginStore.setShowLoginDialog(false)
+  userEditDialogVisible.value = false
   loginStore.clearAll()
   router.push('/v2/dashboard')
 }
@@ -203,20 +203,12 @@ const handleOpenDemandDialog = () => {
   }
 }
 
-const userCount = ref(0)
 setTimeout(() => {
-  if (loginStore.userInfo.id) {
-    userGetUserNumber().then(res => {
-      const data = responseUnwrapper(res)
-      if (data) {
-        userCount.value = data
-      }
-    })
-  } else {
+  if (!loginStore.userInfo.id) {
     userGetUserCount().then(res => {
       const data = responseUnwrapper(res)
       if (data) {
-        userCount.value = data
+        loginStore.userCount = data
       }
     })
   }
@@ -247,7 +239,7 @@ const onMenuSelect = (key: string) => {
       router.push('/v2/wallet')
       break
     case 'become-tutor':
-      newWindowTo(isTutor.value ? '/tutor/dashboard' : '/become-tutor')
+      router.push(isTutor.value ? '/tutor/dashboard' : '/become-tutor')
       break
     case 'account':
       router.push('/v2/account')
@@ -307,6 +299,24 @@ const onMenuSelect = (key: string) => {
   line-height: 20px;
   color: white;
   font-size: 14px;
+}
+
+
+// 元素开始进入的状态 | 元素离开结束的状态
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+// 元素进入结束的状态 ｜ 元素开始离开的状态。     这里不写也可以！！！！！！
+.fade-enter-to,
+.fade-leave-from {
+  opacity: 1;
+}
+// 元素进入 ｜ 结束时，过渡的效果
+.fade-enter-active,
+.fade-leave-active {
+  // 过渡动画的使用
+  transition: opacity .1s linear .1s;
 }
 
 :deep(.el-menu-item) {

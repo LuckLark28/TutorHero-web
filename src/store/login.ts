@@ -5,7 +5,8 @@ import {
   userGetNotificationSetting,
   imGetIMToken,
   userGetSelfEmail,
-  imUpdateLastLogin
+  imUpdateLastLogin,
+  userGetUserNumber
 } from '@/api'
 import { responseUnwrapper } from '@/utils'
 
@@ -40,6 +41,7 @@ export const useLoginStore = defineStore('login', {
     showQRCodeDialog: false,
     currentRole: <'customer' | 'tutor' | null>null,
     isV2: true,
+    userCount: 0,
   }),
   getters: {},
   actions: {
@@ -80,6 +82,14 @@ export const useLoginStore = defineStore('login', {
             localStorage.setItem('email', email)
             this.email = email
           }
+          // 获取用户是第几个注册的用户
+          userGetUserNumber().then(res => {
+            const data = responseUnwrapper(res)
+            if (data) {
+              this.userCount = data
+              localStorage.setItem('userNumber', data.toString())
+            }
+          })
         }
       }
     },
@@ -111,6 +121,7 @@ export const useLoginStore = defineStore('login', {
             }
           })
         }
+        this.userCount = parseInt(localStorage.getItem('userNumber')!)
       }
     },
     async reloadUserInfo() {

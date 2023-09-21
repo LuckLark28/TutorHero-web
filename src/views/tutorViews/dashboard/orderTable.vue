@@ -60,11 +60,11 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="商品" show-overflow-tooltip width="150">
+        <!-- <el-table-column label="商品" show-overflow-tooltip width="150">
           <template #default="scope">
             <span>{{ scope.row.serviceGoods.title }}</span>
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column label="订单状态">
           <template #default="scope">
             <el-tag>{{ scope.row.status }}</el-tag>

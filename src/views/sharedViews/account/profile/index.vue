@@ -12,11 +12,12 @@
             style="margin-top: 2rem"
           />
         </el-aside>
-        <el-main style="margin-left: 2rem">
-          <serviceGoods
+        <el-main style="margin-left: 2rem; padding-top: 0;">
+          <!-- <serviceGoods
             :current-profile-user-id="currentProfileUser.id"
             :service-goods-list="serviceGoodsList || []"
-          />
+          /> -->
+          <caseGallery :tutor-id="currentProfileUserId" />
         </el-main>
       </el-container>
     </div>
@@ -28,9 +29,9 @@
 import { ref } from 'vue'
 import subheader from '@/views/customerViews/components/subheader.vue'
 import basicProfile from './basicProfile.vue'
-// import caseGallery from './caseGallery.vue'
+import caseGallery from './caseGallery.vue'
 import globalFooter from '@/views/customerViews/components/globalFooter.vue'
-import serviceGoods from './serviceGoods.vue'
+// import serviceGoods from './serviceGoods.vue'
 import biography from './biography.vue'
 import { useRouter } from 'vue-router'
 import type { Tutor, UserBaseInfo, ServiceBasicInfo } from '@/model'

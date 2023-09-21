@@ -52,7 +52,7 @@
         <template #label>
           <span>{{ tab.label }}</span>
           <el-badge
-            :value="orderCount[tab.value]"
+            :value="parseInt(orderCount[tab.value]) + (tab.value === OrderStatusEnum.PAID ? parseInt(orderCount[OrderStatusEnum.REVISION]) : 0)"
             :hidden="orderCount[tab.value] === '0'"
             v-if="orderCount[tab.value]"
           />

@@ -3,6 +3,7 @@ import type { Order, PageDTO } from '@/model'
 import type { OrderQueryDTO } from '@/api/order/dto'
 import { orderGetOrderPage, orderGetOrderCount } from '@/api'
 import { responseUnwrapper } from '@/utils'
+import { OrderStatusEnum } from '@/constants'
 
 export const useOrderManageStore = defineStore({
   id: 'orderManage',
@@ -10,10 +11,10 @@ export const useOrderManageStore = defineStore({
     tableData: <Order[]>[],
     total: 0,
     orderCount: <{ [key: number]: string }>{
-      1: '0',
-      2: '0',
-      3: '0',
-      4: '0'
+      1: '0', // 进行中
+      2: '0', // 交付待确认
+      3: '0', // 待修改
+      4: '0' // 待评价
     }
   }),
   getters: {},

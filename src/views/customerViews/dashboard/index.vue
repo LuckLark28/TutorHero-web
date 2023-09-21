@@ -31,7 +31,10 @@
       </div>
     </el-card>
     <el-card style="width: 100%; margin-top: 30px;">
-      <h2 style="text-align: center;">TutorHero 为你的留学保驾护航</h2>
+      <h2 style="text-align: center;">
+        <span v-if="loginStore.userInfo.id">你是第 {{ loginStore.userCount }} 个被 TutorHero 守护的人</span>
+        <span v-else>已有 {{ loginStore.userCount }} 人被 TutorHero 守护</span>
+      </h2>
       <div style="height: 320px; display: flex; justify-content: space-around;">
         <rollingPanel :list-data="listData.slice(0, 50)" v-if="listData.length > 0" />
         <rollingPanel :list-data="listData.slice(50, 100)" v-if="listData.length > 0" />

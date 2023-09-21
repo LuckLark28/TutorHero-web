@@ -9,7 +9,7 @@
     >
       <div style="width: 50px">
         <el-badge is-dot :type="userIdIsOnlineMap.get(conversation.targetId) ? 'primary' : 'info'">
-          <el-avatar :size="45" :src="userIdUserMap.get(conversation.targetId)?.avatar"></el-avatar>
+          <el-avatar :size="45" :src="userIdUserMap.get(conversation.targetId)?.avatar" fit="cover" />
         </el-badge>
       </div>
       <div style="margin-left: 0.5rem; width: 100%">
