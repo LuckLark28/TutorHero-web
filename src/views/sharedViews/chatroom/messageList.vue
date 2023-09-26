@@ -92,18 +92,20 @@ const userStatistics = ref<{
   // country: string
 }>()
 
-imGetLastLogin(currentUser.value.id).then((res) => {
-  const data = responseUnwrapper(res)
-  if (data) {
-    const currentTs = Date.now()
-    const localTimezoneOffset = new Date().getTimezoneOffset()
-    const UTCTs = currentTs + localTimezoneOffset * 60 * 1000 - data.timezoneOffset * 60 * 1000
-    userStatistics.value = {
-      lastLogin: parseInt(data.lastLoginTime),
-      localTime: tsToStr(UTCTs).substring(11, 16)
+setTimeout(() => {
+  imGetLastLogin(currentUser.value.id).then((res) => {
+    const data = responseUnwrapper(res)
+    if (data) {
+      const currentTs = Date.now()
+      const localTimezoneOffset = new Date().getTimezoneOffset()
+      const UTCTs = currentTs + localTimezoneOffset * 60 * 1000 - data.timezoneOffset * 60 * 1000
+      userStatistics.value = {
+        lastLogin: parseInt(data.lastLoginTime),
+        localTime: tsToStr(UTCTs).substring(11, 16)
+      }
     }
-  }
-})
+  })
+}, 1000)
 
 const getCurrentConversation = () => {
   return {
