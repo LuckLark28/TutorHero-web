@@ -16,7 +16,7 @@
         :disabled="disabled"
       />
       <div class="file-upload-tip">
-        <span>*文件可以拖拽或复制粘贴到输入框进行上传噢～</span>
+        <span>* Ctrl+Enter 快速发送，文件可以拖拽或复制粘贴到输入框进行上传噢～</span>
       </div>
       <div class="file-list">
         <el-space>
@@ -226,16 +226,15 @@ const handleSendCustomOffer = (message: RongIMLib.BaseMessage<CustomOffer>) => {
 }
 
 // 回车键按下的逻辑
+const isReturnTested = ref(false)
 const handleInputKeydownEnter = (event: KeyboardEvent) => {
   // 英文下｜中文下： 13 Enter Enter
   // 中文下有文字没进入输入框情况是：299 Enter Enter
+  console.log(event);
   if (event.key == 'Enter' && event.code == 'Enter') {
-    if (!event.metaKey) {
+    if (event.metaKey) {
       // e.metaKey == true证明是 ctrl+enter
       sendMessage()
-      return false
-    } else {
-      inputValue.value = inputValue.value + '\n'
     }
   }
 }
