@@ -64,7 +64,7 @@ const changeConversation = () => {
   loadMessageList.value = false
   setTimeout(() => {
     loadMessageList.value = true
-  }, 100)
+  }, 500)
 }
 
 // 编辑框发送新消息，添加到 messageList

@@ -34,8 +34,8 @@ import globalFooter from '@/views/customerViews/components/globalFooter.vue'
 // import serviceGoods from './serviceGoods.vue'
 import biography from './biography.vue'
 import { useRouter } from 'vue-router'
-import type { Tutor, UserBaseInfo, ServiceBasicInfo } from '@/model'
-import { tutorGetProfile, userGetUserBasicInfo, serviceGetServiceGoodsByTutor } from '@/api'
+import type { Tutor, UserBaseInfo } from '@/model'
+import { tutorGetProfile, userGetUserBasicInfo } from '@/api'
 import { responseUnwrapper } from '@/utils'
 import { useLoginStore } from '@/store'
 
@@ -47,7 +47,6 @@ const currentProfileUserId = router.currentRoute.value.params.id as string
 
 const currentProfileUser = ref<UserBaseInfo>()
 const currentProfiletutor = ref<Tutor>()
-const serviceGoodsList = ref<ServiceBasicInfo[]>()
 
 userGetUserBasicInfo(currentProfileUserId).then((res) => {
   const data = responseUnwrapper(res)
@@ -58,12 +57,6 @@ userGetUserBasicInfo(currentProfileUserId).then((res) => {
         const tutorData = responseUnwrapper(tutorRes)
         if (tutorData) {
           currentProfiletutor.value = tutorData
-        }
-      })
-      serviceGetServiceGoodsByTutor(currentProfileUserId).then((res) => {
-        const data = responseUnwrapper(res)
-        if (data) {
-          serviceGoodsList.value = data
         }
       })
     }

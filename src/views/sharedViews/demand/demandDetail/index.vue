@@ -71,7 +71,7 @@ const { showCustomOfferDialog } = storeToRefs(customOfferStore)
 const handlePostBid = () => {
   customOfferStore.targetUserId = demand.value!.userBasicInfo.id
   customOfferStore.demand = demand.value!
-  customOfferStore.fetchServiceOptions()
+  // customOfferStore.fetchServiceOptions()
   showCustomOfferDialog.value = true
 }
 
