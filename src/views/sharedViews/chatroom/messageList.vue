@@ -221,6 +221,12 @@ const messageListener = (event: RongIMLib.IMessagesEvent) => {
       RongIMLib.clearMessagesUnreadStatus(toUpdateConversation)
       chatThreadRef.value.scrollTo({ top: chatThreadRef.value.scrollHeight, behavior: 'smooth' })
     })
+  } else if (event.messages[0].targetId === currentUser.value.id) {
+    // 这里表示自己发出去的消息，监听是为了多端同步
+    messages.value.push(event.messages[0])
+    nextTick(() => {
+      chatThreadRef.value.scrollTo({ top: chatThreadRef.value.scrollHeight, behavior: 'smooth' })
+    })
   }
 }
 

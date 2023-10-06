@@ -1,4 +1,4 @@
-import type { ChatMessage, CustomOffer } from '@/model'
+import type { ChatMessage, CustomOffer, UserBaseInfo } from '@/model'
 import { stringEllipsis, getAssetsFile } from '@/utils'
 import { registerMessageType } from '@rongcloud/imlib-next'
 
@@ -18,19 +18,25 @@ export const ChatMessageType = registerMessageType<ChatMessage>(
 
 export const QuoteMessageType = registerMessageType<CustomOffer>('t:Quote', true, true, [], false)
 
+const videoSound = new Audio(getAssetsFile('globalStatic/notification.mp3'))
+
 // 全局消息事件监听
 RongIMLib.addEventListener(RongIMLib.Events.MESSAGES, (evt) => {
   const message = evt.messages[0]
   const user = message.content.user
-  new Audio(getAssetsFile('globalStatic/notification.mp3')).play()
-  if (!window.location.href.includes('/chatroom')) {
-    ElNotification({
-      title: `${user.nickname} 发来一条消息～`,
-      message: `${stringEllipsis(message.content.text, 30)}`,
-      duration: 3000,
-      onClick: () => {
-        window.open(`/chatroom?with=${message.senderUserId}`)
-      }
-    })
+  localStorage.getItem('user')
+  const userInfo: UserBaseInfo = JSON.parse(localStorage.getItem('userInfo')!)
+  if (userInfo.id === message.content.targetUserId) {
+    videoSound.play()
+    if (!window.location.href.includes('/chatroom')) {
+      ElNotification({
+        title: `${user.nickname} 发来一条消息～`,
+        message: `${stringEllipsis(message.content.text, 30)}`,
+        duration: 3000,
+        onClick: () => {
+          window.open(`/chatroom?with=${message.senderUserId}`)
+        }
+      })
+    }
   }
 })

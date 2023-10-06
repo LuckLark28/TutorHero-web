@@ -53,12 +53,20 @@ const connectedEventListener = () => {
   })
 }
 const messageListener = (event: RongIMLib.IMessagesEvent) => {
-  const targetId = event.messages[0].senderUserId
-  const needUpdateConversation = imStore.conversationList.find((item) => item.targetId === targetId)
+  const targetId = event.messages[0].targetId
+  const senderId = event.messages[0].senderUserId
+  // 一个是当前用户作为收消息的主体，监听别人发来的消息
+  const needUpdateSenderConversation = imStore.conversationList.find((item) => item.targetId === targetId)
+  // 一个是当前用户作为发消息的主体，监听自己发出去的消息。要这么做的原因是多端需要同步
+  const needUpdateConversation = imStore.conversationList.find((item) => item.targetId === senderId)
+
   if (needUpdateConversation) {
     // 如果是已有会话，则修改
     needUpdateConversation.latestMessage = event.messages[0]
     needUpdateConversation.unreadMessageCount = (needUpdateConversation.unreadMessageCount || 0) + 1
+  } else if (needUpdateSenderConversation) {
+    // 是已有会话，但是因为多端同步的原因，新消息的发送者是当前用户自己
+    needUpdateSenderConversation.latestMessage = event.messages[0]
   } else {
     // 如果是新增会话，则新增
     const newConversation: RongIMLib.IAReceivedConversation = {
