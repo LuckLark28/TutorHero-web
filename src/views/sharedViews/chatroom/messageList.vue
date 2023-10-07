@@ -344,7 +344,7 @@ defineExpose({
 }
 
 .chat-thread {
-  height: calc(100% - 91px);
+  height: calc(100% - 91px - 36.9px);
   margin: 0 auto;
   padding: 10px 0 0 0;
   list-style: none;
