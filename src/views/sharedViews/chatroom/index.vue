@@ -78,6 +78,9 @@ const onNewMessage = (message: IAReceivedMessage) => {
 </script>
 
 <style scoped lang="less">
+.block-in-main {
+  margin-top: 10px;
+}
 .chatroom-card__main {
   width: 100%;
   border: 1px solid #ccc;

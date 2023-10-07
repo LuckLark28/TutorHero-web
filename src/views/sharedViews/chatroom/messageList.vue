@@ -26,6 +26,18 @@
           > -->
         </el-row>
       </div>
+      <el-alert
+        title="TutorHero 提醒您，请勿私加对方的联系方式，以防上当受骗。TutorHero 平台全程担保您的交易安全，异常订单全额赔付！"
+        type="error"
+        :closable="false"
+        v-if="!userInfo.isTutor"
+      />
+      <el-alert
+        title="TutorHero 提醒您，请勿私加同学的联系方式，一经发现，账号将会被限制接单或被永久封禁！"
+        type="error"
+        :closable="false"
+        v-else
+      />
       <ul class="chat-thread" ref="chatThreadRef" id="chat-thread">
         <div v-if="!hasMore && messages.length > 0" style="text-align: center">
           -- 聊天记录到头啦～ --
