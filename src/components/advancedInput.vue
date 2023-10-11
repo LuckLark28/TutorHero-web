@@ -230,7 +230,6 @@ const isReturnTested = ref(false)
 const handleInputKeydownEnter = (event: KeyboardEvent) => {
   // 英文下｜中文下： 13 Enter Enter
   // 中文下有文字没进入输入框情况是：299 Enter Enter
-  console.log(event);
   if (event.key == 'Enter' && event.code == 'Enter') {
     if (event.metaKey) {
       // e.metaKey == true证明是 ctrl+enter

@@ -42,6 +42,7 @@
                 <Wallet v-else-if="item.icon === 'wallet'" />
                 <Setting v-else-if="item.icon === 'setting'" />
                 <Coin v-else-if="item.icon === 'coin'" />
+                <Service v-else-if="item.icon === 'service'" />
               </el-icon>
               <span v-if="item.path === 'become-tutor'">{{ isTutor ? '切换到 tutor' : '成为 tutor' }}</span>
               <span v-else>{{ item.title }}</span>
@@ -96,12 +97,22 @@
       </div>
     </el-dialog>
     <login @handleCloseDialog="loginStore.setShowLoginDialog(false)" v-if="loginStore.showLoginDialog" />
+    <staticQrCodeDialog
+      @close-dialog="customerServiceDialogVisable = false"
+      v-if="customerServiceDialogVisable"
+      :image-path="getOssFile('PC-%E5%AE%A2%E6%88%B7%E6%94%AF%E6%8C%81.png')"
+    >
+      <template #title>
+        <h1>添加客服，问题随时问～</h1>
+        <h2>还有各种留学社群和精彩活动，等你来加入～</h2>
+      </template>
+    </staticQrCodeDialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { getAssetsFile, responseUnwrapper } from '@/utils';
+import { getAssetsFile, getOssFile, responseUnwrapper } from '@/utils';
 import { useLoginStore, useIMStore, usePostDemandStore } from '@/store'
 import { storeToRefs } from 'pinia'
 import { useRouter, RouterView } from 'vue-router'
@@ -110,6 +121,7 @@ import type { UserBaseInfo } from '@/model'
 import { userGetPublicInfos, userGetUserCount } from '@/api'
 import postDemand from '@/views/customerViews/components/postDemand/index.vue'
 import login from '@/views/customerViews/login/index.vue'
+import staticQrCodeDialog from '@/views/sharedViews/qrcodeDialog/staticQrCodeDialog.vue'
 
 const loginStore = useLoginStore()
 const { userInfo } = storeToRefs(loginStore)
@@ -122,6 +134,8 @@ const urlSplit = location.href.split('/')
 if (urlSplit[urlSplit.length - 1] && urlSplit[urlSplit.length - 1] !== 'dashboard') {
   defaultActive.value = urlSplit[urlSplit.length - 1].split('?')[0]
 }
+
+const customerServiceDialogVisable = ref(false)
 
 const imStore = useIMStore()
 RongIMLib.addEventListener(RongIMLib.Events.CONNECTED, () => {
@@ -186,6 +200,10 @@ const menuConfig = [{
   icon: 'setting',
   path: `account`,
   needAuth: true,
+}, {
+  title: '官方客服',
+  icon: 'service',
+  path: 'service',
 }]
 
 const userEditDialogVisible = ref(false)
@@ -219,7 +237,8 @@ const isTutor = computed(() => {
 })
 
 const onMenuSelect = (key: string) => {
-  if (key !== 'dashboard' && key !== 'become-tutor' && !userInfo.value.id) {
+  const doNotNeedAuth = ['dashboard', 'become-tutor', 'service']
+  if (!doNotNeedAuth.includes(key) && !userInfo.value.id) {
     loginStore.showLoginDialog = true
     return
   }
@@ -243,6 +262,9 @@ const onMenuSelect = (key: string) => {
       break
     case 'account':
       router.push('/v2/account')
+      break
+    case 'service':
+      customerServiceDialogVisable.value = true
       break
   }
 }
