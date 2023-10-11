@@ -1,7 +1,7 @@
 <template>
   <div class="block-in-main">
     <h2>
-      公域订单池
+      公域需求池
       <el-button link type="primary" @click="$router.push('/tutor/offer-manage')"
         >查看历史报价情况</el-button
       >
@@ -110,11 +110,14 @@ const loadData = () => {
   } else {
     payload.businessType = searchForm.value.businessType
   }
-  if (searchForm.value.courseCategoryId === '-1') {
-    payload.courseCategoryId = courseCategoryOptions.value
-      .filter((e) => e.id !== '-1')
-      .map((e) => e.id)
-  } else {
+  // if (searchForm.value.courseCategoryId === '-1') {
+  //   payload.courseCategoryId = courseCategoryOptions.value
+  //     .filter((e) => e.id !== '-1')
+  //     .map((e) => e.id)
+  // } else {
+  //   payload.courseCategoryId = [searchForm.value.courseCategoryId]
+  // }
+  if (searchForm.value.courseCategoryId !== '-1') {
     payload.courseCategoryId = [searchForm.value.courseCategoryId]
   }
   if (searchForm.value.expectedDeliveryTime) {
